@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mdms-ledger
+
+# Every value comes from the developer's local .env (see ../.env.example).
+ledger:
+  cluster-env-name: ${CLUSTER_ENV_NAME:}
+  mdms:
+    base-url: ${BASE_URL_MDMS_V2:}
+    context-path: ${MDMS_CONTEXT_PATH:/mdms-v2}
+    access-token: ${ACCESS_TOKEN:}
+    tenant-id: ${MDMS_TENANT_ID:}
+    running-in-docker: ${RUNNING_IN_DOCKER:false}
+    page-size: ${MDMS_PAGE_SIZE:500}
+  git:
+    repo: ${GITHUB_REPO:}
+    branch: ${GITHUB_BRANCH:main}
+    work-dir: ${LEDGER_WORK_DIR:./.ledger-work/repo}
+    data-root: mdms-leader-data
+    host-known-hosts: ${HOST_KNOWN_HOSTS:}
+    local-known-hosts: ${LEDGER_KNOWN_HOSTS:./.ledger-work/known_hosts}

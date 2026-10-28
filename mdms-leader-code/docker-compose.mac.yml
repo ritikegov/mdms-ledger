@@ -1,0 +1,15 @@
+# macOS (Docker Desktop) override - containers cannot share the Mac's network, so use a bridge
+# and reach port-forwards through host.docker.internal (Docker Desktop forwards it to the Mac's
+# localhost). Not tested on macOS yet.
+#   docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d --build
+services:
+  backend:
+    network_mode: bridge
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: "8080"
+      RUNNING_IN_DOCKER: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${LEDGER_PORT:-8085}:8080"
