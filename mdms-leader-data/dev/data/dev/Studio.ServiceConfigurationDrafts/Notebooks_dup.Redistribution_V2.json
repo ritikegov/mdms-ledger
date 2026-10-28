@@ -1,0 +1,705 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1787056732264,
+    "lastModifiedBy": "d2cfee97-9611-48eb-957a-4512a15e9e22",
+    "lastModifiedTime": 1787139526915
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "redistribution-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/redistribution-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "redistribution",
+        "type": "register"
+      },
+      {
+        "endpoint": "/redistribution-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "redistribution",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Child",
+            "name": "child",
+            "orderNumber": 1,
+            "path": "additionalFields.child",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": true,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "NotebooksRedistribution"
+      }
+    ],
+    "draftType": "REPUBLISH",
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "extendedFromSVC": "notebooks-distribution-svc-2026-08-14-001827",
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "notebooks-redistribution-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "notebooks-redistribution.application.redistribution.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "notebooks-redistribution-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "notebooks-redistribution.application.redistribution.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": false,
+    "linkedPrimary": {
+      "module": "Notebooks_dup",
+      "service": "Distribution"
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Notebooks_dup",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [ ],
+    "recordSearchStates": [
+      "STATE_NOTEBOOKS_DISTRIBUTION_3",
+      "STATE_NOTEBOOKS_REDISTRIBUTION_3"
+    ],
+    "republishTargetModule": "Notebooks",
+    "republishTargetService": "Redistribution",
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "redistribution",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "redistribution",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "redistribution",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "redistribution.apply",
+        "service": "redistribution",
+        "type": "schema"
+      }
+    },
+    "service": "Redistribution_V2",
+    "sourceServiceCode": "notebooks-redistribution-svc-2026-08-14-001828",
+    "sourceVersion": 1,
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 234,
+          "category": "NOTEBOOKS_DUP_REDISTRIBUTION_V2",
+          "chargeType": "fee",
+          "createdDate": 1787139507553,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField1",
+                      "label": "Child",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Notebooks_dup Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "NOTEBOOKS_DUP_REDISTRIBUTION_V2",
+          "createdDate": 1787139526753,
+          "flowType": "terminate"
+        },
+        "businessService": "NOTEBOOKS_DUP_REDISTRIBUTION_V2_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "razorpay"
+        },
+        "isActive": true,
+        "offlineModes": [ ],
+        "paymentMode": "online",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1786690296734,
+        "workflowStateName": "p f v"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "NOTEBOOKS_REDISTRIBUTION",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Notebooks_dup Form",
+            "name": "Notebooks_dup Form"
+          },
+          "generatedoc": [ ],
+          "id": 1786690290883,
+          "name": "start",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 113,
+            "y": 295
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_NOTEBOOKS_REDISTRIBUTION_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1786690296734,
+          "name": "p f v",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 440.73828125,
+            "y": 152.8046875
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_NOTEBOOKS_REDISTRIBUTION_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1786690299112,
+          "name": "approved",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 869,
+            "y": 270
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_NOTEBOOKS_REDISTRIBUTION_3",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1786690310196,
+          "name": "nottt",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 475.73828125,
+            "y": 422.8046875
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_NOTEBOOKS_REDISTRIBUTION_4",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1786690290883,
+          "id": 1786690296735,
+          "label": "apply",
+          "stableCode": "ACTION_1",
+          "to": 1786690296734,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1786690296734,
+          "id": 1786690303518,
+          "label": "approve",
+          "stableCode": "ACTION_2",
+          "to": 1786690299112,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1786690290883,
+          "id": 1786690310197,
+          "label": "notttt appply",
+          "stableCode": "ACTION_3",
+          "to": 1786690310196,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1786690310196,
+          "id": 1786690322154,
+          "label": "noott approve",
+          "stableCode": "ACTION_4",
+          "to": 1786690299112,
+          "type": "action"
+        }
+      ],
+      "labelOffsets": {
+        "1786629193758": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [
+        "STATE_NOTEBOOKS_REDISTRIBUTION_3",
+        "STATE_NOTEBOOKS_REDISTRIBUTION_2",
+        "STATE_NOTEBOOKS_REDISTRIBUTION_4"
+      ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Notebooks.Redistribution.v1",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_NOTEBOOKS_REDISTRIBUTION_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_NOTEBOOKS_REDISTRIBUTION_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_NOTEBOOKS_REDISTRIBUTION_3",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_NOTEBOOKS_REDISTRIBUTION_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_NOTEBOOKS_REDISTRIBUTION_3"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_NOTEBOOKS_REDISTRIBUTION_3",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_NOTEBOOKS_REDISTRIBUTION_4"
+        }
+      ]
+    }
+  },
+  "id": "ecd4e431-6f5c-4416-8c0b-8c0f6b73a2dc",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Notebooks_dup.Redistribution_V2"
+}

@@ -1,0 +1,611 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1786013133551,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1788934152160
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "launch-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "PUBLIC_LAUNCH_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "PUBLIC_LAUNCH_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "PUBLIC_LAUNCH_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/launch-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "launch",
+        "type": "register"
+      },
+      {
+        "endpoint": "/launch-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "launch",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+          "code": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Fee 1",
+          "order": "1",
+          "service": "PUBLIC_LAUNCH_PAYMENT_STAGE_1"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1785996632105",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "PublicLaunch"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_ACTION_2",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+              "transitionAction": "PAY_1785996632105"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_2",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1785996632105"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "public-launch-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "public-launch.application.launch.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "public-launch-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "public-launch.application.launch.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "public-launch-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "public_launch_payment_stage_1.receipt.id",
+        "type": "receipt"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Public",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "Launch-Public-pdf1",
+        "name": "Application Template",
+        "states": [
+          "STATE_2"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "Launch-Public-pdf5",
+        "name": "Application upload",
+        "states": [
+          "STATE_2"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "CERTIFICATE",
+        "key": "Launch-Public-pdf2",
+        "name": "certificate template",
+        "states": [
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+        "category": "DEMAND_BILL",
+        "key": "Launch-Public-pdf4",
+        "name": "Demand",
+        "states": [
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+        "category": "DEMAND_BILL",
+        "key": "Launch-Public-pdf7",
+        "name": "Demand upload",
+        "states": [
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "CERTIFICATE",
+        "key": "Launch-Public-pdf8",
+        "name": "upload certificate",
+        "states": [
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "OTHER",
+        "key": "Launch-Public-pdf9",
+        "name": "upload other",
+        "states": [
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+        "category": "INVOICE_RECEIPT",
+        "key": "Launch-Public-pdf6",
+        "name": "Invoice upload",
+        "states": [
+          "STATE_5"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+        "category": "INVOICE_RECEIPT",
+        "key": "Launch-Public-pdf3",
+        "name": "Invoice",
+        "states": [
+          "STATE_5"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "feeCategory": "FEE",
+              "feeType": "FLAT",
+              "key": "FEE_1",
+              "value": 3000
+            }
+          ],
+          "gateway": "PAYGOV",
+          "key": "PUBLIC_LAUNCH_PAYMENT_STAGE_1",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE",
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "launch",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "launch",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "launch",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "launch.apply",
+        "service": "launch",
+        "type": "schema"
+      }
+    },
+    "service": "Launch",
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Public.Launch.v1",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "PUBLIC_LAUNCH_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "PUBLIC_LAUNCH_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "PAY_1785996632105",
+              "nextState": "STATE_5",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "PUBLIC_LAUNCH_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_5"
+        }
+      ]
+    }
+  },
+  "id": "a3715202-c6c9-4511-8ee9-0ef39256a580",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Public.Launch"
+}

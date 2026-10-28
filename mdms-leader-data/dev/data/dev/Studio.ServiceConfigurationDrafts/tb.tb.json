@@ -1,0 +1,353 @@
+{
+  "auditDetails": {
+    "createdBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "createdTime": 1754398157169,
+    "lastModifiedBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "lastModifiedTime": 1754479399644
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "tb-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "CITIZEN",
+          "CITIZEN",
+          "STUDIO_ADMIN"
+        ],
+        "editor": [
+          "CITIZEN",
+          "STUDIO_ADMIN"
+        ],
+        "viewer": [
+          "CITIZEN",
+          "CITIZEN",
+          "STUDIO_ADMIN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/tb-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "tb",
+        "type": "register"
+      },
+      {
+        "endpoint": "/tb-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "tb",
+        "type": "search"
+      }
+    ],
+    "applicant": { },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": { },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "documents": [
+      {
+        "actions": [ ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "tbtb"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "tb-tb-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "tb-tb.application.tb.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "tb-tb-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "tb-tb.application.tb.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "tb",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "tb",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "tb",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "tb",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "tb.apply",
+        "service": "tb",
+        "type": "schema"
+      }
+    },
+    "service": "tb",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "business",
+      "businessService": "tb.tb",
+      "businessServiceSla": 5184000000,
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "First Process State",
+          "form": "",
+          "generatedoc": [ ],
+          "id": 1754479387103,
+          "name": "START",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "Final Process State",
+          "form": null,
+          "generatedoc": [ ],
+          "id": 1754479387730,
+          "name": "END",
+          "nodetype": "end",
+          "position": {
+            "x": 563,
+            "y": 244
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "Intermediate Process State",
+          "form": null,
+          "generatedoc": [ ],
+          "id": 1754479388248,
+          "name": "PROCESSING",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 332,
+            "y": 241
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        }
+      ],
+      "connections": [ ],
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": null
+        }
+      ]
+    }
+  },
+  "id": "55f9f952-63ce-4d12-aa1d-b5b434535017",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "tb.tb"
+}

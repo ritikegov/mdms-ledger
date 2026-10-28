@@ -1,0 +1,100 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1778499219845,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1778499219845
+  },
+  "code": "HCM-ADMIN-CONSOLE.excelIngestionGenerate",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "applyWorkbookProtection": {
+        "type": "boolean"
+      },
+      "attendanceRoleConfig": {
+        "additionalProperties": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": "object"
+      },
+      "excelIngestionGenerateName": {
+        "type": "string"
+      },
+      "multiRegisterAllowedRoles": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "sheets": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "boundaryFilter": {
+              "additionalProperties": false,
+              "properties": {
+                "levelConfig": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "mode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mode"
+              ],
+              "type": "object"
+            },
+            "generationClass": {
+              "type": "string"
+            },
+            "isGenerationClassViaExcelPopulator": {
+              "type": "boolean"
+            },
+            "order": {
+              "type": "integer"
+            },
+            "schemaName": {
+              "type": "string"
+            },
+            "sheetName": {
+              "type": "string"
+            },
+            "skipSchemaColumns": {
+              "type": "boolean"
+            },
+            "visible": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "sheetName"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "excelIngestionGenerateName",
+      "sheets"
+    ],
+    "title": "Excel Ingestion Generation Config",
+    "type": "object",
+    "x-unique": [
+      "excelIngestionGenerateName"
+    ]
+  },
+  "description": "",
+  "id": "7e73d513-b27b-4101-82fa-4a748ec67ed9",
+  "isActive": true,
+  "tenantId": "dev"
+}

@@ -1,0 +1,853 @@
+{
+  "auditDetails": {
+    "createdBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "createdTime": 1775547751317,
+    "lastModifiedBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "lastModifiedTime": 1775553232872
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "module_edit-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "EDIT_CHECK_MODULE_EDIT_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "EDIT_CHECK_MODULE_EDIT_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "EDIT_CHECK_MODULE_EDIT_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/module_edit-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "module_edit",
+        "type": "register"
+      },
+      {
+        "endpoint": "/module_edit-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "module_edit",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Edit_checkModule_Edit"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "edit_check-module_edit-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "edit_check-module_edit.application.module_edit.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "edit_check-module_edit-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "edit_check-module_edit.application.module_edit.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Edit_check",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "module_edit",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "module_edit",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "module_edit",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "module_edit.apply",
+        "service": "module_edit",
+        "type": "schema"
+      }
+    },
+    "service": "Module_Edit",
+    "uichecklists": [ ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Edit_check Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "EDIT_CHECK_MODULE_EDIT",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "EDIT_CHECK_MODULE_EDIT",
+        "code": "Employee",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Edit_check Form",
+            "name": "Edit check Form"
+          },
+          "generatedoc": [ ],
+          "id": 1775552991016,
+          "name": "create",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1775552994655,
+          "name": "Pending for verification",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 400.1999816894531,
+            "y": 136.1999969482422
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1775553009317,
+          "name": "Pending for resolution",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 725.1999816894531,
+            "y": 22.199996948242188
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1775553014937,
+          "name": "Resolved",
+          "nodetype": "end",
+          "position": {
+            "x": 1155,
+            "y": -186.66666666666652
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1775553015266,
+          "name": "Rejected",
+          "nodetype": "end",
+          "position": {
+            "x": 1226.6666666666667,
+            "y": 96.66666666666669
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1775552991016,
+          "id": 1775552994656,
+          "label": "Applied",
+          "stableCode": "ACTION_1",
+          "to": 1775552994655,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aiseditable": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1775552994655,
+          "id": 1775553009318,
+          "label": "confirm",
+          "stableCode": "ACTION_2",
+          "to": 1775553009317,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1775553009317,
+          "id": 1775553025545,
+          "label": "Resolve",
+          "stableCode": "ACTION_3",
+          "to": 1775553014937,
+          "type": "action"
+        },
+        {
+          "aiseditable": true,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1775553009317,
+          "id": 1775553029796,
+          "label": "Reject",
+          "stableCode": "ACTION_4",
+          "to": 1775553015266,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Edit_check.Module_Edit",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "EDIT_CHECK_MODULE_EDIT_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_4",
+              "roles": [
+                "EDIT_CHECK_MODULE_EDIT_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_5",
+              "roles": [
+                "EDIT_CHECK_MODULE_EDIT_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_5"
+        }
+      ]
+    }
+  },
+  "id": "50af95e7-7852-48ac-9fa9-65a1cca7c06e",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Edit_check.Module_Edit"
+}

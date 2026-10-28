@@ -1,0 +1,2576 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1788762829542,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1788934200001
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "tutorials-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "GROUP_TUTORIALS_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "GROUP_TUTORIALS_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "GROUP_TUTORIALS_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/tutorials-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "tutorials",
+        "type": "register"
+      },
+      {
+        "endpoint": "/tutorials-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "tutorials",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+          "code": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Construction Fees",
+          "order": "1",
+          "service": "GROUP_TUTORIALS_PAYMENT_STAGE_1"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": null,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1788773417571",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "GroupTutorials"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_ACTION_1",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+              "transitionAction": "PAY_1788773417571"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_1",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_GROUP_TUTORIALS_PAYMENT_STAGE_1",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1788773417571"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "group-tutorials-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "group-tutorials.application.tutorials.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "group-tutorials-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "group-tutorials.application.tutorials.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "group-tutorials-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "group_tutorials_payment_stage_1.receipt.id",
+        "type": "receipt"
+      },
+      {
+        "format": "group-tutorials-record-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "group-tutorials.application.tutorials.applicationrecord.id",
+        "type": "record"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": true,
+    "linkedPrimary": null,
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Group",
+    "moduleOrder": 0,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "Tutorials-Group-pdf1",
+        "name": "Application Template",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "CERTIFICATE",
+        "key": "Tutorials-Group-pdf2",
+        "name": "certificate template",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+        "category": "INVOICE_RECEIPT",
+        "key": "Tutorials-Group-pdf3",
+        "name": "Invoice template",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "Tutorials-Group-pdf5",
+        "name": "Application upload",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+        "category": "INVOICE_RECEIPT",
+        "key": "Tutorials-Group-pdf6",
+        "name": "Invoice upload",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+        "category": "DEMAND_BILL",
+        "key": "Tutorials-Group-pdf7",
+        "name": "Demand Upload",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+        "category": "DEMAND_BILL",
+        "key": "Tutorials-Group-pdf4",
+        "name": "Demand Template",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "CERTIFICATE",
+        "key": "Tutorials-Group-pdf8",
+        "name": "Certificate upload",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "OTHER",
+        "key": "Tutorials-Group-pdf9",
+        "name": "Other upload",
+        "states": [
+          "STATE_GROUP_TUTORIALS_2"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "Application Template",
+        "key": "Tutorials-Group-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 160,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "2bff2756-6474-4230-9bbb-10173e44eeec",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773023108ewTGASJTUT.png",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 1",
+                "localisation": null,
+                "text": "",
+                "title": "Section 1",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 24
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 48
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 3",
+                "localisation": null,
+                "text": "",
+                "title": "Section 3",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 70
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Application Details",
+            "templateId": "application-details",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "CERTIFICATE",
+          "name": "Certificate"
+        },
+        "documentName": "certificate template",
+        "key": "Tutorials-Group-pdf2",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#F6D9CE",
+                "fixed": true,
+                "hPx": 4,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header line",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 11
+              },
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 180,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Footer band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 73
+              },
+              {
+                "bold": false,
+                "fileStoreId": "ec295e30-06fa-4054-9757-691cdde2d75c",
+                "fixed": true,
+                "hPx": 48,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773070664eEnfGFvsJI.png",
+                "wPx": 48,
+                "xPct": 7,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 16,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 3.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 7.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate ID (label)",
+                "localisation": null,
+                "pairKey": "certId",
+                "text": "Certificate ID",
+                "underline": false,
+                "wPx": 240,
+                "xPct": 7,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Certificate ID (value)",
+                "localisation": null,
+                "pairKey": "certId",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 260,
+                "xPct": 7,
+                "yPct": 16.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Issued On (label)",
+                "localisation": null,
+                "pairKey": "issuedOn",
+                "text": "Issued On",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "isDate": true,
+                    "label": "Application Date",
+                    "path": "$.auditDetails.createdTime",
+                    "varKey": "applicationDate"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Issued On (value)",
+                "localisation": null,
+                "pairKey": "issuedOn",
+                "pairPrimary": true,
+                "text": "{{applicationDate}}",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 16.5
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 24,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate Name",
+                "localisation": null,
+                "text": "Certificate Name",
+                "underline": true,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 21
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 14,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subheading",
+                "localisation": null,
+                "text": "Subheading",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 26
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Description",
+                "localisation": null,
+                "text": "Write the certificate description here. Insert dynamic variables inline where needed.",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 32
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 1",
+                "localisation": null,
+                "text": "Authorized Signature 1",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 7,
+                "yPct": 83
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 2",
+                "localisation": null,
+                "text": "Authorized Signature 2",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 40,
+                "yPct": 83
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 70,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 70,
+                "xPct": 81,
+                "yPct": 77
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 94.5
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Certificate",
+            "templateId": "certificate",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "Invoice template",
+        "key": "Tutorials-Group-pdf3",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 131,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "742c7644-b493-425f-b6bf-ef052ab1dee6",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773095822TLSjVnfnjm.png",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bgColor": "#FDEEE9",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Transaction Number",
+                    "path": "$.Payments[0].transactionNumber",
+                    "varKey": "transactionNumber"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Transaction Date",
+                    "path": "$.Payments[0].transactionDate",
+                    "varKey": "transactionDate"
+                  },
+                  {
+                    "label": "Payee Name",
+                    "path": "$.Payments[0].payerName",
+                    "varKey": "payerName"
+                  },
+                  {
+                    "label": "Amount Paid",
+                    "path": "$.Payments[0].totalAmountPaid",
+                    "varKey": "totalAmountPaid"
+                  },
+                  {
+                    "label": "Payment Mode",
+                    "path": "$.Payments[0].paymentMode",
+                    "varKey": "paymentMode"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Receipt Details",
+                "localisation": null,
+                "text": "Transaction Number  : {{transactionNumber}}\nTransaction Date : {{transactionDate}}\n\nPayee Name : {{payerName}}\nAmount paid : {{totalAmountPaid}}\nMode of payment: {{paymentMode}}",
+                "title": "",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 15.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 45
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Invoice / Receipt",
+            "templateId": "invoice-receipt",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "DEMAND_BILL",
+          "name": "Demand/Bill"
+        },
+        "documentName": "Demand Template",
+        "key": "Tutorials-Group-pdf4",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 131,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "d278feee-ffa2-4f7e-9581-801cc64360cc",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773141939QuvFZPwfjg.png",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bgColor": "#FDEEE9",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Bill Number",
+                    "path": "$.Bill[0].billNumber",
+                    "varKey": "billNumber"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Bill Date",
+                    "path": "$.Bill[0].billDate",
+                    "varKey": "billDate"
+                  },
+                  {
+                    "label": "Payee Name",
+                    "path": "$.Bill[0].payerName",
+                    "varKey": "payerName"
+                  },
+                  {
+                    "label": "Total Amount",
+                    "path": "$.Bill[0].totalAmount",
+                    "varKey": "totalAmount"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Expiry Date",
+                    "path": "$.Bill[0].billDetails[0].expiryDate",
+                    "varKey": "expiryDate"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Bill Details",
+                "localisation": null,
+                "text": "Bill No.  : {{billNumber}}\nBill date : {{billDate}}\nPayee Name : {{payerName}}\nAmount to be paid : {{totalAmount}}\nExpiry Date : {{expiryDate}}",
+                "title": "",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 15.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 45
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Demand / Bill",
+            "templateId": "demand-bill",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "Application upload",
+        "key": "Tutorials-Group-pdf5",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 56,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 56,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.applicationNumber",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.workflowStatus",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Date",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 48,
+                "yPct": 49
+              }
+            ],
+            "fileStoreId": "dc155dd2-b560-4fc3-86a9-07ef8f129187",
+            "imgH": 660,
+            "imgW": 464,
+            "isTemplate": false,
+            "name": "Page.jpeg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773156541plXSyHFbjv.jpeg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "Invoice upload",
+        "key": "Tutorials-Group-pdf6",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 56,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 56,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.Application[0].applicationNumber",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].workflowStatus",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Date",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 48,
+                "yPct": 49
+              }
+            ],
+            "fileStoreId": "99be48b1-36bb-4ab3-8292-d11a12a66b7e",
+            "imgH": 660,
+            "imgW": 464,
+            "isTemplate": false,
+            "name": "Page.jpeg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773225762TGEoUbTfwu.jpeg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "DEMAND_BILL",
+          "name": "Demand/Bill"
+        },
+        "documentName": "Demand Upload",
+        "key": "Tutorials-Group-pdf7",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 56,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 56,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.Application[0].applicationNumber",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].workflowStatus",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Date",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 48,
+                "yPct": 49
+              }
+            ],
+            "fileStoreId": "7d386269-ded4-43c6-9b33-521f59e7b578",
+            "imgH": 660,
+            "imgW": 464,
+            "isTemplate": false,
+            "name": "Page.jpeg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773300074cSUyOiCGFp.jpeg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "CERTIFICATE",
+          "name": "Certificate"
+        },
+        "documentName": "Certificate upload",
+        "key": "Tutorials-Group-pdf8",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 56,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 56,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.applicationNumber",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.workflowStatus",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Date",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 48,
+                "yPct": 49
+              }
+            ],
+            "fileStoreId": "5bec86db-2f40-49e9-a160-ae2f78eb6838",
+            "imgH": 660,
+            "imgW": 464,
+            "isTemplate": false,
+            "name": "Page.jpeg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773339060ESOLVciGTs.jpeg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "OTHER",
+          "name": "Other"
+        },
+        "documentName": "Other upload",
+        "key": "Tutorials-Group-pdf9",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 56,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 56,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.applicationNumber",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.workflowStatus",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Date",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 48,
+                "yPct": 49
+              }
+            ],
+            "fileStoreId": "fbf92bb4-5159-49b6-813c-6f318d18f91c",
+            "imgH": 660,
+            "imgW": 464,
+            "isTemplate": false,
+            "name": "Page.jpeg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/7/1788773366152EKLPtiSSIz.jpeg"
+          }
+        ],
+        "source": "upload"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "feeCategory": "FEE",
+              "feeType": "FLAT",
+              "key": "FEE_1",
+              "value": 300.45
+            }
+          ],
+          "gateway": "",
+          "key": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+          "minAmountPayable": 0,
+          "mode": [
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "tutorials",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "tutorials",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "tutorials",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "tutorials.apply",
+        "service": "tutorials",
+        "type": "schema"
+      }
+    },
+    "service": "Tutorials",
+    "serviceLanding": {
+      "blocks": [
+        {
+          "id": "serviceHeader",
+          "order": 1,
+          "props": {
+            "description": ""
+          },
+          "type": "serviceHeader"
+        },
+        {
+          "id": "quickActions",
+          "order": 2,
+          "props": {
+            "labels": {
+              "apply": "",
+              "myapps": "Track Applications"
+            }
+          },
+          "type": "quickActions"
+        },
+        {
+          "id": "faq",
+          "order": 3,
+          "props": {
+            "enabled": false,
+            "items": [ ]
+          },
+          "type": "faq"
+        }
+      ]
+    },
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 300.45,
+          "category": "GROUP_TUTORIALS",
+          "chargeType": "fee",
+          "createdDate": 1788773569659,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Construction Fees",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Group - Tutorials Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "GROUP_TUTORIALS",
+          "createdDate": 1788773578064,
+          "flowType": "terminate"
+        },
+        "businessService": "GROUP_TUTORIALS_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": ""
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "offline",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1788773417571,
+        "workflowStateName": "Pending for Verification"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "GROUP_TUTORIALS",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "GROUP_TUTORIALS",
+        "code": "Employee",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Group - Tutorials Form",
+            "name": "Tutorials Form"
+          },
+          "generatedoc": [ ],
+          "id": 1788773416461,
+          "name": "Start",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_GROUP_TUTORIALS_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "Tutorials-Group-pdf1",
+              "name": "Application Template"
+            },
+            {
+              "code": "Tutorials-Group-pdf2",
+              "name": "certificate template"
+            },
+            {
+              "code": "Tutorials-Group-pdf3",
+              "name": "Invoice template"
+            },
+            {
+              "code": "Tutorials-Group-pdf5",
+              "name": "Application upload"
+            },
+            {
+              "code": "Tutorials-Group-pdf6",
+              "name": "Invoice upload"
+            },
+            {
+              "code": "Tutorials-Group-pdf7",
+              "name": "Demand Upload"
+            },
+            {
+              "code": "Tutorials-Group-pdf4",
+              "name": "Demand Template"
+            },
+            {
+              "code": "Tutorials-Group-pdf8",
+              "name": "Certificate upload"
+            },
+            {
+              "code": "Tutorials-Group-pdf9",
+              "name": "Other upload"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1788773417571,
+          "name": "Pending for Verification",
+          "nodetype": "intermediate",
+          "paidStateId": 1788773579214,
+          "paymentEnabled": true,
+          "paymentFlowType": "terminate",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 467.43538145581283,
+            "y": 108.23149799495229
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_GROUP_TUTORIALS_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1788773419225,
+          "name": "Approved",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_GROUP_TUTORIALS_3",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1788773579214,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "end",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1788773417571,
+          "paymentStageId": null,
+          "position": {
+            "x": 967.4353814558128,
+            "y": 108.23149799495229
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_GROUP_TUTORIALS_4",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1788773416461,
+          "id": 1788773428440,
+          "label": "Applied",
+          "stableCode": "ACTION_1",
+          "to": 1788773417571,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            },
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1788773417571,
+          "id": 1788773430839,
+          "label": "Approve",
+          "stableCode": "ACTION_2",
+          "to": 1788773419225,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1788773417571,
+          "id": "auto_pay_1788773417571_main",
+          "label": "Collect Payment",
+          "paymentGenerated": true,
+          "paymentMode": "offline",
+          "stableCode": "PAY_1788773417571",
+          "to": 1788773579214,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [
+        "STATE_GROUP_TUTORIALS_2"
+      ],
+      "INACTIVE": [ ],
+      "autoEscalation": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Group.Tutorials.v1",
+      "businessServiceSla": 86400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_GROUP_TUTORIALS_2",
+              "roles": [
+                "GROUP_TUTORIALS_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_GROUP_TUTORIALS_3",
+              "roles": [
+                "GROUP_TUTORIALS_EMPLOYEE",
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "PAY_1788773417571",
+              "nextState": "STATE_GROUP_TUTORIALS_4",
+              "roles": [
+                "GROUP_TUTORIALS_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_GROUP_TUTORIALS_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_GROUP_TUTORIALS_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_GROUP_TUTORIALS_4"
+        }
+      ]
+    }
+  },
+  "id": "63e01d4e-71a5-43d5-bc17-48f69f5fa890",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Group.Tutorials"
+}

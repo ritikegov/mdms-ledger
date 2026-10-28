@@ -1,0 +1,601 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1788937421151,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1788938448059
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "update-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/update-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "update",
+        "type": "register"
+      },
+      {
+        "endpoint": "/update-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "update",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": false,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "The_Fresh_OneUpdate"
+      }
+    ],
+    "draftType": "REPUBLISH",
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "extendedFromSVC": "the_fresh_one-create-svc-2026-09-09-002184",
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "the_fresh_one-update-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "the_fresh_one-update.application.update.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "the_fresh_one-update-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "the_fresh_one-update.application.update.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": false,
+    "linkedPrimary": {
+      "module": "The_Fresh_One",
+      "service": "Create"
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "The_Fresh_One",
+    "moduleOrder": 1,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [ ],
+    "recordSearchStates": [
+      "STATE_THE_FRESH_ONE_CREATE_2",
+      "STATE_THE_FRESH_ONE_UPDATE_2"
+    ],
+    "republishTargetModule": "The_Fresh_One",
+    "republishTargetService": "Update",
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "update",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "update",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "update",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "update.apply",
+        "service": "update",
+        "type": "schema"
+      }
+    },
+    "service": "Update_V2",
+    "sourceServiceCode": "the_fresh_one-update-svc-2026-09-09-002185",
+    "sourceVersion": 1,
+    "uichecklists": [ ],
+    "uifees": [ ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "The_Fresh_One - Update Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [ ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "THE_FRESH_ONE_UPDATE_V2",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "The_Fresh_One - Update Form",
+            "name": "Update Form"
+          },
+          "generatedoc": [ ],
+          "id": 1788937309276,
+          "name": "cvbj",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_THE_FRESH_ONE_UPDATE_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1788937310175,
+          "name": "cvbn",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 365,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_THE_FRESH_ONE_UPDATE_2",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1788937309276,
+          "id": 1788937312319,
+          "label": "ijn",
+          "stableCode": "ACTION_1",
+          "to": 1788937310175,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [
+        "STATE_THE_FRESH_ONE_UPDATE_2"
+      ],
+      "INACTIVE": [ ],
+      "autoEscalation": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "The_Fresh_One.Update.v2",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_THE_FRESH_ONE_UPDATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_THE_FRESH_ONE_UPDATE_2"
+        }
+      ]
+    }
+  },
+  "id": "5c109bd0-b7e2-433c-9448-511065b0f5fa",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "The_Fresh_One.Update_V2"
+}

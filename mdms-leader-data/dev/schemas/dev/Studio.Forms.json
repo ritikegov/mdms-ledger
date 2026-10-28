@@ -1,0 +1,75 @@
+{
+  "auditDetails": {
+    "createdBy": "71d23f7e-30c9-4ba4-b81b-e1862cd3fd9d",
+    "createdTime": 1753534341800,
+    "lastModifiedBy": "71d23f7e-30c9-4ba4-b81b-e1862cd3fd9d",
+    "lastModifiedTime": 1753534341800
+  },
+  "code": "Studio.Forms",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "description": "Schema for storing form configurations in MDMS",
+    "properties": {
+      "formConfig": {
+        "description": "The actual form configuration data",
+        "properties": {
+          "screens": {
+            "items": {
+              "properties": {
+                "cards": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "formDescription": {
+        "type": "string"
+      },
+      "formName": {
+        "type": "string"
+      },
+      "isActive": {
+        "type": "boolean"
+      },
+      "localization": {
+        "type": "object"
+      },
+      "module": {
+        "type": "string"
+      },
+      "service": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "module",
+      "service",
+      "formName",
+      "formConfig"
+    ],
+    "title": "Form Configuration Schema",
+    "type": "object",
+    "x-unique": [
+      "formName"
+    ]
+  },
+  "description": "Forms Create by user during service config",
+  "id": "dddb25fc-ce8e-4f42-9f9f-1fb50437cdda",
+  "isActive": true,
+  "tenantId": "dev"
+}

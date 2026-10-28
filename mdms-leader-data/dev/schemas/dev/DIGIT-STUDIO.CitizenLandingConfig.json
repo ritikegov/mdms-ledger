@@ -1,0 +1,79 @@
+{
+  "auditDetails": {
+    "createdBy": "abd2a6e6-dd8f-4c2a-b099-78d8f80eba9a",
+    "createdTime": 1782305659725,
+    "lastModifiedBy": "abd2a6e6-dd8f-4c2a-b099-78d8f80eba9a",
+    "lastModifiedTime": 1782305659725
+  },
+  "code": "DIGIT-STUDIO.CitizenLandingConfig",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "blocks": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "order": {
+              "type": "integer"
+            },
+            "props": {
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "heroBanner",
+                "heading",
+                "paragraph",
+                "serviceSearch",
+                "serviceGrid",
+                "callToAction"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "props"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "code": {
+        "description": "Unique page slug, e.g. city-services-home",
+        "type": "string"
+      },
+      "name": {
+        "description": "Human-readable page name",
+        "type": "string"
+      },
+      "theme": {
+        "properties": {
+          "primaryColor": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "code",
+      "name",
+      "blocks"
+    ],
+    "title": "PageConfig",
+    "type": "object",
+    "x-unique": [
+      "code"
+    ]
+  },
+  "description": "Configurable page layout for the citizen portal, rendered block-by-block by DIGIT Studio.",
+  "id": "99a1f5cb-c5b2-4c47-b590-1b11f6c5c151",
+  "isActive": true,
+  "tenantId": "dev"
+}

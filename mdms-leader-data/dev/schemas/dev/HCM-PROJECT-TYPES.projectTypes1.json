@@ -1,0 +1,145 @@
+{
+  "auditDetails": {
+    "createdBy": "d7867ef2-d046-4361-9a82-94c35c98416e",
+    "createdTime": 1717663577741,
+    "lastModifiedBy": "d7867ef2-d046-4361-9a82-94c35c98416e",
+    "lastModifiedTime": 1717663577741
+  },
+  "code": "HCM-PROJECT-TYPES.projectTypes1",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "beneficiaryType": {
+        "type": "string"
+      },
+      "code": {
+        "type": "string"
+      },
+      "cycles": {
+        "items": {
+          "properties": {
+            "deliveries": {
+              "items": {
+                "properties": {
+                  "deliveryStrategy": {
+                    "type": "string"
+                  },
+                  "doseCriteria": {
+                    "items": {
+                      "properties": {
+                        "ProductVariants": {
+                          "items": {
+                            "properties": {
+                              "productVariantId": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "productVariantId",
+                              "quantity"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "condition": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "condition",
+                        "ProductVariants"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "id": {
+                    "type": "number"
+                  },
+                  "mandatoryWaitSinceLastDeliveryInDays": { }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "endDate": {
+              "type": "number"
+            },
+            "id": {
+              "type": "number"
+            },
+            "mandatoryWaitSinceLastCycleInDays": {
+              "type": "string"
+            },
+            "startDate": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "group": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "observationStrategy": {
+        "type": "string"
+      },
+      "resources": {
+        "items": {
+          "properties": {
+            "isBaseUnitVariant": {
+              "type": "boolean"
+            },
+            "productVariantId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "productVariantId",
+            "isBaseUnitVariant"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "type": {
+        "type": "string"
+      },
+      "validMaxAge": {
+        "type": "number"
+      },
+      "validMinAge": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "id"
+    ]
+  },
+  "description": " HCM Project Types1",
+  "id": "779c71bb-2e55-47ee-a486-34f9b1ab4874",
+  "isActive": true,
+  "tenantId": "dev"
+}

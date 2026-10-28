@@ -1,0 +1,344 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1782224211887,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1788867337699
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "piy_m_46-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "PIY_S_46_IMP2_PIY_M_46_PIY_S_46_IMP2_PIY_M_46_APPROVER3"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "PIY_S_46_IMP2_PIY_M_46_PIY_S_46_IMP2_PIY_M_46_APPROVER3"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "PIY_S_46_IMP2_PIY_M_46_PIY_S_46_IMP2_PIY_M_46_APPROVER3"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/piy_m_46-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "piy_m_46",
+        "type": "register"
+      },
+      {
+        "endpoint": "/piy_m_46-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "piy_m_46",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": true,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [ ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "piy_s_46_imp2piy_m_46"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "piy_s_46_imp2-piy_m_46-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "piy_s_46_imp2-piy_m_46.application.piy_m_46.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "piy_s_46_imp2-piy_m_46-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "piy_s_46_imp2-piy_m_46.application.piy_m_46.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "piy_s_46_imp2",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "piy_m_46",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "piy_m_46",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "piy_m_46",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "piy_m_46.apply",
+        "service": "piy_m_46",
+        "type": "schema"
+      }
+    },
+    "service": "piy_m_46",
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "piy_s_46_imp2.piy_m_46.v1",
+      "businessServiceSla": 86400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "PIY_S_46_IMP2_PIY_M_46_46_APPROVER3",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_5",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "PIY_S_46_IMP2_PIY_M_46_46_APPROVER3",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_5"
+        }
+      ]
+    }
+  },
+  "id": "7dde3e54-b813-4dc7-9dec-a84fd8edcfc1",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "piy_s_46_imp2.piy_m_46"
+}

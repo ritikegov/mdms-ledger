@@ -1,0 +1,205 @@
+{
+  "auditDetails": {
+    "createdBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
+    "createdTime": 1781794174698,
+    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "lastModifiedTime": 1789711691259
+  },
+  "data": {
+    "entity": "IndividualModel",
+    "labelFields": [
+      {
+        "fieldKey": "headName",
+        "jsonPath": "{{contextData.0.headIndividual.IndividualModel.name.givenName}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "householdOverview"
+              ]
+            }
+          }
+        ],
+        "name": "HOUSEHOLD_HEAD_NAME"
+      },
+      {
+        "fieldKey": "idType",
+        "jsonPath": "{{contextData.0.individuals.IndividualModel.identifiers.0.identifierType}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails"
+              ]
+            }
+          }
+        ],
+        "name": "ID_TYPE"
+      },
+      {
+        "fieldKey": "givenName",
+        "jsonPath": "{{contextData.0.individuals.IndividualModel.name.givenName}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails",
+                "deliverySuccess"
+              ]
+            }
+          }
+        ],
+        "name": "NAME_OF_INDIVIDUAL"
+      },
+      {
+        "fieldKey": "idNumber",
+        "jsonPath": "{{contextData.0.individuals.IndividualModel.identifiers.0.identifierId}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails"
+              ]
+            }
+          }
+        ],
+        "name": "ID_NUMBER"
+      },
+      {
+        "fieldKey": "age",
+        "jsonPath": "{{fn:formatDate(contextData.0.individuals.IndividualModel.dateOfBirth, 'age')}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails",
+                "deliverySuccess"
+              ]
+            }
+          }
+        ],
+        "name": "AGE"
+      },
+      {
+        "fieldKey": "gender",
+        "jsonPath": "{{contextData.0.individuals.IndividualModel.gender}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails",
+                "deliverySuccess"
+              ]
+            }
+          }
+        ],
+        "name": "GENDER"
+      },
+      {
+        "fieldKey": "dateOfRegistration",
+        "jsonPath": "{{fn:formatDate(contextData.0.projectBeneficiaries.ProjectBeneficiaryModel.dateOfRegistration, 'date', dd MMM yyyy)}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails",
+                "deliverySuccess"
+              ]
+            }
+          }
+        ],
+        "name": "DATE_OF_REGISTRATION"
+      },
+      {
+        "fieldKey": "mobileNumber",
+        "jsonPath": "{{contextData.0.individuals.IndividualModel.mobileNumber}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails"
+              ]
+            }
+          }
+        ],
+        "name": "MOBILE_NUMBER"
+      },
+      {
+        "fieldKey": "givenName",
+        "jsonPath": "{{contextData.0.headIndividual.IndividualModel.name.givenName}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "householdOverview"
+              ]
+            }
+          }
+        ],
+        "name": "HCM_HOUSEHOLD_OVERVIEW_HEAD_LABEL"
+      },
+      {
+        "fieldKey": "givenName",
+        "jsonPath": "{{contextData.0.individuals.IndividualModel.name.givenName}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails"
+              ]
+            }
+          }
+        ],
+        "name": "HCM_BENEFICIARY_NAME_LABEL"
+      },
+      {
+        "fieldKey": "dateOfBirth",
+        "jsonPath": "{{fn:formatDate(contextData.0.individuals.IndividualModel.dateOfBirth, 'age')}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails"
+              ]
+            }
+          }
+        ],
+        "name": "HCM_BENEFICIARY_AGE_LABEL"
+      },
+      {
+        "fieldKey": "gender",
+        "jsonPath": "{{contextData.0.individuals.IndividualModel.gender}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "REGISTRATION": {
+              "enabledPages": [
+                "beneficiaryDetails"
+              ]
+            }
+          }
+        ],
+        "name": "HCM_BENEFICIARY_GENDER_LABEL"
+      }
+    ],
+    "modules": [
+      "REGISTRATION"
+    ]
+  },
+  "id": "ec3a0534-c86e-4dfc-ba36-f117a88f31ca",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.LabelFieldPairConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "IndividualModel"
+}

@@ -1,0 +1,802 @@
+{
+  "auditDetails": {
+    "createdBy": "d2cfee97-9611-48eb-957a-4512a15e9e22",
+    "createdTime": 1788329729532,
+    "lastModifiedBy": "d2cfee97-9611-48eb-957a-4512a15e9e22",
+    "lastModifiedTime": 1788330347913
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "test_1-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/test_1-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "test_1",
+        "type": "register"
+      },
+      {
+        "endpoint": "/test_1-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "test_1",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": true,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [ ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": null,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Test_AccessibilityTest_1"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "test_accessibility-test_1-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "test_accessibility-test_1.application.test_1.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "test_accessibility-test_1-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "test_accessibility-test_1.application.test_1.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": true,
+    "linkedPrimary": null,
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Test_Accessibility",
+    "moduleOrder": 0,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "DEMAND_BILL",
+          "name": "Demand/Bill"
+        },
+        "documentName": "Testtt",
+        "key": "Test_1-Test_Accessibility-pdf1",
+        "pages": [
+          {
+            "elements": [ ],
+            "fileStoreId": "8186cac8-fc6d-4ff3-a341-b2b827cb0fbb",
+            "imgH": 312,
+            "imgW": 1500,
+            "isTemplate": false,
+            "name": "Screenshot 2025-09-12 085806.png",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/2/1788330304678XJWxCvJlUU.png"
+          }
+        ],
+        "source": "upload"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "test_1",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "test_1",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "test_1",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "test_1.apply",
+        "service": "test_1",
+        "type": "schema"
+      }
+    },
+    "service": "Test_1",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "db4eb9f5-0c99-4b1b-9eaa-525a6162e48b",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "cbn",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "xncbxn",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Question",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2"
+            ]
+          }
+        ],
+        "description": "-",
+        "isActive": true,
+        "name": "Checklist 1"
+      }
+    ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": null,
+          "category": "TEST_ACCESSIBILITY_TEST_1",
+          "chargeType": "fee",
+          "createdDate": 1788330138448,
+          "feeType": "formula",
+          "hostEndpoint": "//endpoint",
+          "maxAmount": null,
+          "methodType": "POST",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Test_Accessibility - Test_1 Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "TEST_ACCESSIBILITY_TEST_1",
+          "createdDate": 1788330092964,
+          "selectedForm": {
+            "code": "Test_Accessibility - Test_1 Form",
+            "name": "Test_Accessibility - Test_1 Form"
+          },
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_TEST_ACCESSIBILITY_TEST_1_2",
+              "name": "Test"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "{PublicService.applicationNo} Bye",
+        "subject": "Freedom",
+        "title": "Notification 1"
+      }
+    ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "TEST_ACCESSIBILITY_TEST_1",
+          "createdDate": 1788330181057,
+          "flowType": "terminate"
+        },
+        "businessService": "TEST_ACCESSIBILITY_TEST_1_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "both",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1788329882998,
+        "workflowStateName": "Test"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "TEST_ACCESSIBILITY_TEST_1",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": "",
+          "generatedoc": [ ],
+          "id": 1788329881369,
+          "name": "",
+          "nodetype": "start",
+          "position": {
+            "x": 127,
+            "y": 84
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TEST_ACCESSIBILITY_TEST_1_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1788329882998,
+          "name": "Test",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 568,
+            "y": 17
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_TEST_ACCESSIBILITY_TEST_1_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1788329904073,
+          "name": "Test2",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TEST_ACCESSIBILITY_TEST_1_3",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1788329881369,
+          "id": 1788329899778,
+          "label": "Hi",
+          "stableCode": "ACTION_1",
+          "to": 1788329882998,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1788329882998,
+          "id": 1788329912066,
+          "label": "Bla",
+          "stableCode": "ACTION_2",
+          "to": 1788329904073,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoEscalation": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Test_Accessibility.Test_1",
+      "businessServiceSla": 86400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_TEST_ACCESSIBILITY_TEST_1_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_TEST_ACCESSIBILITY_TEST_1_3",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_TEST_ACCESSIBILITY_TEST_1_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_TEST_ACCESSIBILITY_TEST_1_3"
+        }
+      ]
+    }
+  },
+  "id": "17ab21f2-70dc-4c38-ac1f-80b2c5d75422",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Test_Accessibility.Test_1"
+}

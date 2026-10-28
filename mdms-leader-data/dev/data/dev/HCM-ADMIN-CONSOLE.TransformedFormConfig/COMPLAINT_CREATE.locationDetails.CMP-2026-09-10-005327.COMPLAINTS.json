@@ -1,0 +1,265 @@
+{
+  "auditDetails": {
+    "createdBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "createdTime": 1789711369939,
+    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "lastModifiedTime": 1789711369939
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "COMPLAINTS_COMPLAINT_CREATE_administrativeArea_ERROR",
+            "fieldName": "administrativeArea",
+            "format": "locality",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "COMPLAINT_DETAILS_administrativeArea_LABEL",
+            "mandatory": true,
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "COMPLAINT_DETAILS_administrativeArea_REQUIRED_ERROR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "COMPLAINT_DETAILS_administrativeArea_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "addressLine1",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "LOCATION_DETAILS_addressLine1_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "addressLine2",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "LOCATION_DETAILS_addressLine2_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "landmark",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "LOCATION_DETAILS_landmark_LABEL",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "pincode",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "LOCATION_DETAILS_pincode_LABEL",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "PERMANENT",
+                "name": "PERMANENT"
+              },
+              {
+                "code": "CORRESPONDENCE",
+                "name": "CORRESPONDENCE"
+              },
+              {
+                "code": "OTHER",
+                "name": "OTHER"
+              }
+            ],
+            "enums": [
+              {
+                "code": "PERMANENT",
+                "name": "PERMANENT"
+              },
+              {
+                "code": "CORRESPONDENCE",
+                "name": "CORRESPONDENCE"
+              },
+              {
+                "code": "OTHER",
+                "name": "OTHER"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "typeOfAddress",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": true,
+            "includeInForm": true,
+            "includeInSummary": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "LOCATION_DETAILS_typeOfAddress_LABEL",
+            "mandatory": false,
+            "order": 5,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditions": null,
+    "description": "LOCATION_DETAILS_DESCRIPTION",
+    "flow": "COMPLAINT_CREATE",
+    "footer": [
+      {
+        "format": "button",
+        "label": "LOCATION_DETAILS_ACTION_LABEL",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "LOCATION_DETAILS_HEADING",
+    "module": "COMPLAINTS",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "complaintRegistration",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "COMPLAINTS_COMPLAINT_CREATE_MESSAGE"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "complaintClientReferenceId",
+              "value": "{{contextData.entities.PgrServiceModel.clientReferenceId}}"
+            }
+          ],
+          "name": "complaintAcknowledgement",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "COMPLAINTS_COMPLAINTACKNOWLEDGEMENT_MESSAGE"
+              }
+            }
+          ],
+          "popUntilPageName": "complaintInbox",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 3,
+    "page": "locationDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-09-10-005327",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "34458f02-fc20-449e-bfc2-413f9cb4beeb",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "COMPLAINT_CREATE.locationDetails.CMP-2026-09-10-005327.COMPLAINTS"
+}

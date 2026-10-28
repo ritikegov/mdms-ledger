@@ -1,0 +1,2182 @@
+{
+  "auditDetails": {
+    "createdBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "createdTime": 1774514886398,
+    "lastModifiedBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "lastModifiedTime": 1774812011249
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "piys12-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "PIYM12_PIYS12_REVIEWER"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "PIYM12_PIYS12_REVIEWER",
+          "PIYM12_PIYS12_RESOLVER",
+          "PIYM12_PIYS12_REJECTOR"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "PIYM12_PIYS12_REVIEWER",
+          "PIYM12_PIYS12_RESOLVER",
+          "PIYM12_PIYS12_REJECTOR"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/piys12-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "piys12",
+        "type": "register"
+      },
+      {
+        "endpoint": "/piys12-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "piys12",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "piym12piys12"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "piym12-piys12-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "piym12-piys12.application.piys12.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "piym12-piys12-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "piym12-piys12.application.piys12.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "piym12",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "piys12",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "piys12",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "piys12",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "piys12.apply",
+        "service": "piys12",
+        "type": "schema"
+      }
+    },
+    "service": "piys12",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "b2d64cb8-0c79-43ce-b29a-246094c369d3",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "a1",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "a2",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "my q",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 1"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "6a449c75-050a-45c6-8bf2-6d2930985d2f",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "1",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "2",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "my q",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 1"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "ed34b078-a6db-4bf2-bc6f-baed3e6328a7",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Are you associate member?",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 3"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "05040c6b-4b4a-4a3c-8c65-eb340de9f3bd",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "little bit",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "did you find any issue while filling the form?",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Form fill problem"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "0f765110-05c2-4258-a6ac-eac3d37c4f27",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "Can't say",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "is this form authenticated",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 4"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "acccd527-4c16-4ef8-8218-934f887eef70",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "good",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "bad",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "very good",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_4",
+                        "key": 4,
+                        "label": "very bad",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "how was your experience with this form?",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3",
+              "SN1.OP4"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 4"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "c4dc6d42-7ca8-4bee-94a5-03960eebd597",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "wrong input",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "wrong documents",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "why did you reject this form?",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 5"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "76175087-e840-4da6-b66f-042e07b84484",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "little bit",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "did you find any issue while filling the form?",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Copy of Form fill problem"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "24611984-fb97-4fe9-8d54-0fae592a969e",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "Can't say",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "is this form authenticated",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Copy of Checklist 4"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "2749a3df-d363-4d55-a1f4-53a6394eeb92",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "Can't say",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "is this form authenticated",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Copy of Checklist 4"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "31d933a4-b340-4e4a-8203-2673e32efd30",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "Can't say",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_4",
+                        "key": 4,
+                        "label": "45",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_5",
+                        "key": 5,
+                        "label": "18",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "is this form authenticated",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3",
+              "SN1.OP4",
+              "SN1.OP5"
+            ]
+          }
+        ],
+        "description": "-",
+        "isActive": true,
+        "name": "Copy of Copy of Checklist 4"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "0bf087f0-6408-4247-94da-0c48ff5961ed",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "Can't say",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_4",
+                        "key": 4,
+                        "label": "v",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_5",
+                        "key": 5,
+                        "label": "w",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_6",
+                        "key": 6,
+                        "label": "x",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "is this form authenticated copy",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3",
+              "SN1.OP4",
+              "SN1.OP5",
+              "SN1.OP6"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Copy of Copy of Copy of Checklist 4"
+      },
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "9e8a1b13-f9e4-4c31-b232-fd60d985890a",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_3",
+                        "key": 3,
+                        "label": "Can't say",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_4",
+                        "key": 4,
+                        "label": "ojooo",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "is this form authenticated",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2",
+              "SN1.OP3",
+              "SN1.OP4"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Copy of Copy of Copy of Checklist 4"
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField1",
+                      "label": "A",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField2",
+                      "label": "Num",
+                      "tooltip": "",
+                      "type": "number"
+                    },
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField3",
+                      "label": "Date",
+                      "tooltip": "",
+                      "type": "datePicker"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "b3d133d3-c27b-41d4-b55e-01476db142cf",
+                          "name": "male"
+                        },
+                        {
+                          "code": "8250af9c-c254-40c8-9982-d9fcc00567ce",
+                          "name": "female"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField4",
+                      "label": "Drop",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "a48928b7-098b-4ca6-89f7-9dd6f090e0fb",
+                          "name": "ans1"
+                        },
+                        {
+                          "code": "bf181bd9-fd4b-490d-abf8-d7194d691fc1",
+                          "name": "ans2"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField5",
+                      "label": "Radio",
+                      "tooltip": "",
+                      "type": "radio"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField6",
+                      "label": "Mob",
+                      "tooltip": "",
+                      "type": "mobileNumber"
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Some text",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Section 1"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "Please enter a valid 6-digit pincode",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "regex": "^[1-9][0-9]{5}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "metaData": { },
+                      "order": 2,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area selection",
+                      "metaData": { },
+                      "order": 3,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "BOUNDARY_FLOW_FIX",
+                        "highestHierarchy": "VILLAGE",
+                        "lowestHierarchy": "VILLAGE",
+                        "name": "boundaryHierarchy"
+                      },
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "hierarchyDropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "format": "component",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "mapcoord",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "description": "Document Upload and Download",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUploadAndDownload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Document",
+                      "templateDownloadURL": "https://xyz.com",
+                      "tooltip": "",
+                      "type": "documentUploadAndDownload"
+                    }
+                  ],
+                  "header": "Document Section",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "piym12 Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "PIYM12_PIYS12",
+          "createdDate": 1774812011120,
+          "selectedForm": null,
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_2",
+              "name": "pend"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "dsdwd",
+        "subject": "my notif",
+        "title": "title"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "PIYM12_PIYS12",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "PIYM12_PIYS12",
+        "code": "Reviewer",
+        "description": "",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "PIYM12_PIYS12",
+        "code": "Resolver",
+        "description": "",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "PIYM12_PIYS12",
+        "code": "Rejector",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "piym12 Form",
+            "name": "piym12 Form"
+          },
+          "generatedoc": [ ],
+          "id": 1774526405496,
+          "name": "start",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1774526407516,
+          "name": "pend",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 631.1999816894531,
+            "y": 53.19999694824219
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1774526412212,
+          "name": "verif",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 622.1999816894531,
+            "y": 443.1999969482422
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1774526415693,
+          "name": "res",
+          "nodetype": "end",
+          "position": {
+            "x": 365,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1774526488811,
+          "name": "rej",
+          "nodetype": "end",
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1774526405496,
+          "id": 1774526407516,
+          "label": "fill",
+          "stableCode": "ACTION_1",
+          "to": 1774526407516,
+          "type": "action"
+        },
+        {
+          "aroles": [
+            {
+              "code": "Reviewer",
+              "name": "Reviewer"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "PIYM12.PIYS12.ACTION_2",
+              "name": "Copy of Copy of Checklist 4"
+            }
+          ],
+          "desc": "",
+          "from": 1774526407516,
+          "id": 1774526412212,
+          "label": "rev",
+          "stableCode": "ACTION_2",
+          "to": 1774526412212,
+          "type": "action"
+        },
+        {
+          "aroles": [
+            {
+              "code": "Resolver",
+              "name": "Resolver"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "PIYM12.PIYS12.ACTION_3",
+              "name": "Copy of Checklist 4"
+            }
+          ],
+          "desc": "",
+          "from": 1774526412212,
+          "id": 1774526423912,
+          "label": "res",
+          "stableCode": "ACTION_3",
+          "to": 1774526415693,
+          "type": "action"
+        },
+        {
+          "aroles": [
+            {
+              "code": "Rejector",
+              "name": "Rejector"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "PIYM12.PIYS12.ACTION_4",
+              "name": "Copy of Copy of Copy of Checklist 4"
+            }
+          ],
+          "desc": "",
+          "from": 1774526412212,
+          "id": 1774526494482,
+          "label": "rej",
+          "stableCode": "ACTION_4",
+          "to": 1774526488811,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "piym12.piys12",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "PIYM12_PIYS12_REVIEWER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_4",
+              "roles": [
+                "PIYM12_PIYS12_RESOLVER",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_5",
+              "roles": [
+                "PIYM12_PIYS12_REJECTOR",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_5"
+        }
+      ]
+    }
+  },
+  "id": "6d0631d7-59bb-4889-b6ea-361fe919cce3",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "piym12.piys12"
+}

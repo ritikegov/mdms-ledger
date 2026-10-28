@@ -1,0 +1,2639 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1785244123769,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1785304193472
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "configure-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/configure-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "configure",
+        "type": "register"
+      },
+      {
+        "endpoint": "/configure-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "configure",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+          "code": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Fee 1",
+          "order": "1",
+          "service": "THEME_CONFIGURE_PAYMENT_STAGE_1"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1785244160962",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Themeconfigure"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_ACTION_1",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+              "transitionAction": "PAY_1785244160962"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_1",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_THEME_CONFIGURE_PAYMENT_STAGE_1",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1785244160962"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "theme-configure-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "theme-configure.application.configure.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "theme-configure-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "theme-configure.application.configure.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "theme-configure-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "theme_configure_payment_stage_1.receipt.id",
+        "type": "receipt"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Theme",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "configure-Theme-pdf1",
+        "name": "Application details",
+        "states": [
+          "STATE_2",
+          "STATE_3"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "CERTIFICATE",
+        "key": "configure-Theme-pdf2",
+        "name": "certificate",
+        "states": [
+          "STATE_3"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "INVOICE_RECEIPT",
+        "key": "configure-Theme-pdf3",
+        "name": "invoice",
+        "states": [
+          "STATE_3"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "DEMAND_BILL",
+        "key": "configure-Theme-pdf4",
+        "name": "Demand",
+        "states": [
+          "STATE_3"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "configure-Theme-pdf5",
+        "name": "upload",
+        "states": [
+          "STATE_3"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "Application details",
+        "key": "configure-Theme-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fileStoreId": "7082e18a-4304-4cf4-975f-f47f7216741a",
+                "fixed": true,
+                "hPx": 80,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/28/1785244277399CrGqcsgjlS.png",
+                "wPx": 80,
+                "xPct": 6,
+                "yPct": 4
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 22,
+                "isDate": false,
+                "italics": false,
+                "kind": "header",
+                "label": "Header",
+                "localisation": null,
+                "text": "Application Details update",
+                "underline": false,
+                "wPx": 360,
+                "xPct": 24,
+                "yPct": 5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subtitle",
+                "localisation": null,
+                "text": "Summary of the submitted application.update",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 15
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 9,
+                "isDate": false,
+                "italics": false,
+                "kind": "footer",
+                "label": "Footer",
+                "localisation": null,
+                "text": "This is a system-generated document. update",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 95
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 71,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 71,
+                "xPct": 54,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.applicationNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 30,
+                "yPct": 67
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.status",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 36,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Date",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 42,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Time",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 48,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.applicants[0].name",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 54,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Mobile Number",
+                "localisation": null,
+                "path": "$.applicants[0].mobileNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 30,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Email",
+                "localisation": null,
+                "path": "$.applicants[0].emailId",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 42.00983549677647,
+                "yPct": 78.85432751746929
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Gender",
+                "localisation": null,
+                "path": "$.applicants[0].gender",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 61.90522112613389,
+                "yPct": 15.940838029827189
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "templateId": "application-details",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "CERTIFICATE",
+          "name": "Certificate"
+        },
+        "documentName": "certificate",
+        "key": "configure-Theme-pdf2",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#F6D9CE",
+                "fixed": true,
+                "hPx": 4,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header line",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 11
+              },
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 180,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Footer band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 73
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 48,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "underline": false,
+                "wPx": 48,
+                "xPct": 7,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 16,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 3.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 7.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate ID (label)",
+                "localisation": null,
+                "text": "Certificate ID",
+                "underline": false,
+                "wPx": 240,
+                "xPct": 7,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  },
+                  {
+                    "isDate": false,
+                    "label": "Application Status",
+                    "localisation": {
+                      "module": "rainmaker-studio",
+                      "prefix": null,
+                      "required": true
+                    },
+                    "path": "$.status",
+                    "varKey": "applicationStatus"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Certificate ID (value)",
+                "localisation": null,
+                "text": "{{applicationNumber}}{{applicationStatus}}",
+                "underline": false,
+                "wPx": 260,
+                "xPct": 7,
+                "yPct": 16.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Issued On (label)",
+                "localisation": null,
+                "text": "Issued On",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "inlineVars": [
+                  {
+                    "isDate": true,
+                    "label": "Application Date",
+                    "path": "$.auditDetails.createdTime",
+                    "varKey": "applicationDate"
+                  },
+                  {
+                    "isDate": false,
+                    "label": "Name",
+                    "localisation": {
+                      "module": "rainmaker-studio",
+                      "prefix": null,
+                      "required": true
+                    },
+                    "path": "$.applicants[0].name",
+                    "varKey": "name"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Issued On (value)",
+                "localisation": null,
+                "text": "{{applicationDate}}{{name}}",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 16.5
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 24,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate Name",
+                "localisation": null,
+                "text": "Certificate Name",
+                "underline": true,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 21
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 14,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subheading",
+                "localisation": null,
+                "text": "Subheading",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 26
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "inlineVars": [
+                  {
+                    "isDate": false,
+                    "label": "Name",
+                    "localisation": {
+                      "module": "rainmaker-studio",
+                      "prefix": null,
+                      "required": true
+                    },
+                    "path": "$.applicants[0].name",
+                    "varKey": "name"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Description",
+                "localisation": null,
+                "text": "Write the certificate description here. Insert dynamic variables inline where needed.{{name}}",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 32
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 1",
+                "localisation": null,
+                "text": "Authorized Signature 1",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 7,
+                "yPct": 83
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 2",
+                "localisation": null,
+                "text": "Authorized Signature 2",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 40,
+                "yPct": 83
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 70,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 70,
+                "xPct": 81,
+                "yPct": 77
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 94.5
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.applicationNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 36,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.status",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 42,
+                "yPct": 67
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Date",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 1.8691766006641903,
+                "yPct": 46.58017524791458
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Time",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 66.39930668229695,
+                "yPct": 38.94691782423915
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.applicants[0].name",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 30,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Mobile Number",
+                "localisation": null,
+                "path": "$.applicants[0].mobileNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 36,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Email",
+                "localisation": null,
+                "path": "$.applicants[0].emailId",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 7.398882412999809,
+                "yPct": 65.63241493089393
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Gender",
+                "localisation": null,
+                "path": "$.applicants[0].gender",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 69.91596638655463,
+                "yPct": 55.96012337648267
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "templateId": "certificate",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "invoice",
+        "key": "configure-Theme-pdf3",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fileStoreId": "7cb0cba0-1305-4930-aa12-2f5306de52f1",
+                "fixed": true,
+                "hPx": 80,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/28/1785244660995PfeeFOLaxy.png",
+                "wPx": 80,
+                "xPct": 6,
+                "yPct": 4
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 22,
+                "isDate": false,
+                "italics": false,
+                "kind": "header",
+                "label": "Header",
+                "localisation": null,
+                "text": "Payment Receipt",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 30,
+                "yPct": 5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subtitle",
+                "localisation": null,
+                "text": "Receipt for payment received.",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 15
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 9,
+                "isDate": false,
+                "italics": false,
+                "kind": "footer",
+                "label": "Footer",
+                "localisation": null,
+                "text": "This is a system-generated document.",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 95
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 71,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 71,
+                "xPct": 54,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.Application[0].applicationNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 30,
+                "yPct": 67
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].status",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 36,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Date",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 42,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Time",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 48,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Receipt Number",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].receiptNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 54,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Transaction Number",
+                "localisation": null,
+                "path": "$.Payments[0].transactionNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 30,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Amount Paid",
+                "localisation": null,
+                "path": "$.Payments[0].totalAmountPaid",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 53.24155153582154,
+                "yPct": 79.17202177926532
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Payment Mode",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Payments[0].paymentMode",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 61.28069877076363,
+                "yPct": 15.217687326531623
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "application",
+                "label": "Receipt Date",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].receiptDate",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 7.792495327869966,
+                "yPct": 30.083067446321564
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Consumer Code",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].bill.consumerCode",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 16.39231525045256,
+                "yPct": 42.82226691883103
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "templateId": "invoice-receipt",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "DEMAND_BILL",
+          "name": "Demand/Bill"
+        },
+        "documentName": "Demand",
+        "key": "configure-Theme-pdf4",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fileStoreId": "9b0b6578-f95c-4823-873b-e0df76237fc6",
+                "fixed": true,
+                "hPx": 80,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/28/1785244716462VOmdWQFcKW.png",
+                "wPx": 80,
+                "xPct": 6,
+                "yPct": 4
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 22,
+                "isDate": false,
+                "italics": false,
+                "kind": "header",
+                "label": "Header",
+                "localisation": null,
+                "text": "Demand Bill",
+                "underline": false,
+                "wPx": 280,
+                "xPct": 32,
+                "yPct": 5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subtitle",
+                "localisation": null,
+                "text": "Statement of dues.",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 15
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 9,
+                "isDate": false,
+                "italics": false,
+                "kind": "footer",
+                "label": "Footer",
+                "localisation": null,
+                "text": "This is a system-generated document.",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 95
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 71,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 71,
+                "xPct": 54,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.Application[0].applicationNumber",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 30,
+                "yPct": 67
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].status",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 36,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Date",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 42,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Time",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 48,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Consumer Code",
+                "localisation": null,
+                "path": "$.Bill[0].consumerCode",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 54,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Total Amount",
+                "localisation": null,
+                "path": "$.Bill[0].totalAmount",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 13.494505554579423,
+                "yPct": 59.98256767873441
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Payer Name",
+                "localisation": null,
+                "path": "$.Bill[0].payerName",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 58.18610397185934,
+                "yPct": 81.74569900433384
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 21,
+                "hPx": 42,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Bill[0].status",
+                "underline": false,
+                "wPx": 179,
+                "xPct": 11.001677858225037,
+                "yPct": 35.490014456615995
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "templateId": "demand-bill",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "upload",
+        "key": "configure-Theme-pdf5",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 224,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 224,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.applicationNumber",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.status",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Date",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 48,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Time",
+                "localisation": null,
+                "path": "$.auditDetails.createdTime",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 54,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.applicants[0].name",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 30,
+                "yPct": 67
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Mobile Number",
+                "localisation": null,
+                "path": "$.applicants[0].mobileNumber",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 36,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Email",
+                "localisation": null,
+                "path": "$.applicants[0].emailId",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 42,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 25,
+                "hPx": 50,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Gender",
+                "localisation": null,
+                "path": "$.applicants[0].gender",
+                "underline": false,
+                "wPx": 559,
+                "xPct": 48,
+                "yPct": 40
+              }
+            ],
+            "fileStoreId": "bd3ad895-dc04-4c6b-a10e-8f50a5dc88d6",
+            "imgH": 992,
+            "imgW": 1863,
+            "isTemplate": false,
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/28/1785244753879QHRPynhmIm.png"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "CERTIFICATE",
+          "name": "Certificate"
+        },
+        "documentName": "my cert2",
+        "key": "configure-Theme-pdf6",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#F6D9CE",
+                "fixed": true,
+                "hPx": 4,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header line",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 11
+              },
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 180,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Footer band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 73
+              },
+              {
+                "bold": false,
+                "fileStoreId": "a6d9aabd-7bd4-4934-9247-fda774071d9f",
+                "fixed": true,
+                "hPx": 48,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/29/1785304143635ndgFCxDQbq.jpeg",
+                "wPx": 48,
+                "xPct": 7,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 16,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 3.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 7.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate ID (label)",
+                "localisation": null,
+                "text": "Certificate ID",
+                "underline": false,
+                "wPx": 240,
+                "xPct": 7,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Certificate ID (value)",
+                "localisation": null,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 260,
+                "xPct": 7,
+                "yPct": 16.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Issued On (label)",
+                "localisation": null,
+                "text": "Issued On",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "inlineVars": [
+                  {
+                    "isDate": true,
+                    "label": "Application Date",
+                    "path": "$.auditDetails.createdTime",
+                    "varKey": "applicationDate"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Issued On (value)",
+                "localisation": null,
+                "text": "{{applicationDate}}",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 16.5
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 24,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate Name",
+                "localisation": null,
+                "text": "Certificate Name",
+                "underline": true,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 21
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 14,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subheading",
+                "localisation": null,
+                "text": "Subheading",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 26
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Description",
+                "localisation": null,
+                "text": "Write the certificate description here. Insert dynamic variables inline where needed.",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 32
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 1",
+                "localisation": null,
+                "text": "Authorized Signature 1",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 7,
+                "yPct": 83
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 2",
+                "localisation": null,
+                "text": "Authorized Signature 2",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 40,
+                "yPct": 83
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 70,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 70,
+                "xPct": 81,
+                "yPct": 77
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 94.5
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "templateId": "certificate",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "feeCategory": "FEE",
+              "feeType": "FLAT",
+              "key": "FEE_1",
+              "value": 4000
+            }
+          ],
+          "gateway": "PAYGOV",
+          "key": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "configure",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "configure",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "configure",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "configure.apply",
+        "service": "configure",
+        "type": "schema"
+      }
+    },
+    "service": "configure",
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 4000,
+          "category": "THEME_CONFIGURE",
+          "chargeType": "fee",
+          "createdDate": 1785244233669,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Theme Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "THEME_CONFIGURE",
+          "createdDate": 1785244250010,
+          "flowType": "terminate"
+        },
+        "businessService": "THEME_CONFIGURE_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [ ],
+        "paymentMode": "online",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1785244160962,
+        "workflowStateName": "pending for approval"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "THEME_CONFIGURE",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Theme Form",
+            "name": "Theme Form"
+          },
+          "generatedoc": [ ],
+          "id": 1785244160401,
+          "name": "create",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "configure-Theme-pdf1",
+              "name": "Application details"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785244160962,
+          "name": "pending for approval",
+          "nodetype": "intermediate",
+          "paidStateId": 1785244884210,
+          "paymentEnabled": true,
+          "paymentFlowType": "terminate",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 384.1702014297422,
+            "y": 232.24740997686627
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "configure-Theme-pdf1",
+              "name": "Application details"
+            },
+            {
+              "code": "configure-Theme-pdf2",
+              "name": "certificate"
+            },
+            {
+              "code": "configure-Theme-pdf3",
+              "name": "invoice"
+            },
+            {
+              "code": "configure-Theme-pdf4",
+              "name": "Demand"
+            },
+            {
+              "code": "configure-Theme-pdf5",
+              "name": "upload"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785244161467,
+          "name": "Approved",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": null,
+          "generatedoc": [ ],
+          "id": 1785244884210,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "end",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1785244160962,
+          "paymentStageId": null,
+          "position": {
+            "x": 884.1702014297422,
+            "y": 232.24740997686627
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1785244160401,
+          "id": 1785244164664,
+          "label": "Apply",
+          "stableCode": "ACTION_1",
+          "to": 1785244160962,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1785244160962,
+          "id": 1785244168060,
+          "label": "Approve",
+          "stableCode": "ACTION_2",
+          "to": 1785244161467,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1785244160962,
+          "id": "auto_pay_1785244160962_main",
+          "label": "Make Payment",
+          "paymentGenerated": true,
+          "paymentMode": "online",
+          "stableCode": "PAY_1785244160962",
+          "to": 1785244884210,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Theme.configure.v1",
+      "businessServiceSla": 86400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "PAY_1785244160962",
+              "nextState": "STATE_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        }
+      ]
+    }
+  },
+  "id": "5fa8d8ea-8317-45cd-b44b-46db4e9e65f1",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Theme.configure"
+}

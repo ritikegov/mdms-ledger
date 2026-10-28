@@ -1,0 +1,91 @@
+{
+  "auditDetails": {
+    "createdBy": null,
+    "createdTime": 1760001139481,
+    "lastModifiedBy": null,
+    "lastModifiedTime": 1760001139481
+  },
+  "code": "HCM-ADMIN-CONSOLE.PanelMaster",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "attributeToRename": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Mapping of attributes to rename",
+        "type": "object"
+      },
+      "fieldType": {
+        "description": "The type of field component to render",
+        "type": "string"
+      },
+      "metadata": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "string",
+              "integer",
+              "template"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "format"
+        ],
+        "type": "object"
+      },
+      "order": {
+        "description": "Sequential order number",
+        "minimum": 1,
+        "type": "integer"
+      },
+      "properties": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "options": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "code",
+            "options"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "type": {
+        "description": "Unique identifier for the field type",
+        "type": "string"
+      }
+    },
+    "required": [
+      "type",
+      "fieldType",
+      "metadata"
+    ],
+    "type": "object",
+    "x-unique": [
+      "type"
+    ]
+  },
+  "description": "HCM-ADMIN-CONSOLE.PanelMaster",
+  "id": "d77554cf-98c3-4e0d-b0de-382fab669f77",
+  "isActive": true,
+  "tenantId": "dev"
+}

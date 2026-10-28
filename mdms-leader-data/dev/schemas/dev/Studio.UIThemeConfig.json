@@ -1,0 +1,63 @@
+{
+  "auditDetails": {
+    "createdBy": null,
+    "createdTime": 1785223227551,
+    "lastModifiedBy": null,
+    "lastModifiedTime": 1785223227551
+  },
+  "code": "Studio.UIThemeConfig",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "Tenant-level primary/secondary/text colour overrides applied dynamically to the DIGIT Studio UI.",
+    "properties": {
+      "buttonRadius": {
+        "description": "Placeholder — not yet wired to any CSS var or consuming code.",
+        "type": "string"
+      },
+      "cardBg": {
+        "description": "Light background tint behind icon-wrapper elements (e.g. .sc-create-card) — applied via the existing --digitv2-lightTheme-primary-bg CSS var, not a new one.",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+      },
+      "cardRadius": {
+        "description": "Placeholder — not yet wired to any CSS var or consuming code.",
+        "type": "string"
+      },
+      "code": {
+        "description": "Constant marker ('ui-theme') — one active theme record per tenant. Required by MDMS as the schema's unique attribute; not otherwise meaningful.",
+        "type": "string"
+      },
+      "fontFamily": {
+        "description": "Placeholder — not yet wired to any CSS var or consuming code.",
+        "type": "string"
+      },
+      "primaryColor": {
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+      },
+      "secondaryColor": {
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+      },
+      "textColor": {
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "code",
+      "primaryColor",
+      "secondaryColor",
+      "textColor"
+    ],
+    "title": "Studio UI Theme Config",
+    "type": "object",
+    "x-unique": [
+      "code"
+    ]
+  },
+  "description": "Tenant-level primary/secondary/text colour overrides for DIGIT Studio UI",
+  "id": "82abeccd-4d55-43d1-a36c-4583f8ce2690",
+  "isActive": true,
+  "tenantId": "dev"
+}

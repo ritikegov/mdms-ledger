@@ -1,0 +1,78 @@
+{
+  "auditDetails": {
+    "createdBy": "f4e90853-80b7-47cc-91e7-f8cd5ec00e20",
+    "createdTime": 1772798173971,
+    "lastModifiedBy": "f4e90853-80b7-47cc-91e7-f8cd5ec00e20",
+    "lastModifiedTime": 1772798173971
+  },
+  "code": "TemplateBinding",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "Schema for template bindings per event and channel",
+    "properties": {
+      "channel": {
+        "description": "Communication channel (whatsapp, sms, email)",
+        "type": "string"
+      },
+      "contentSid": {
+        "description": "Provider-specific content SID (for Twilio)",
+        "type": "string"
+      },
+      "eventName": {
+        "description": "Event name (e.g., COMPLAINTS.WORKFLOW.REJECT)",
+        "type": "string"
+      },
+      "isActive": {
+        "default": true,
+        "description": "Whether this template binding is active",
+        "type": "boolean"
+      },
+      "novuApiKey": {
+        "description": "Optional template-specific Novu API key",
+        "type": "string"
+      },
+      "paramOrder": {
+        "description": "Order of parameters for template",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "requiredVars": {
+        "description": "Required variables for template",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "templateId": {
+        "description": "Template identifier in Novu",
+        "type": "string"
+      },
+      "tenantId": {
+        "description": "Tenant identifier",
+        "type": "string"
+      }
+    },
+    "required": [
+      "tenantId",
+      "eventName",
+      "channel",
+      "templateId"
+    ],
+    "title": "TemplateBinding",
+    "type": "object",
+    "x-security": [
+      "novuApiKey"
+    ],
+    "x-unique": [
+      "tenantId",
+      "eventName",
+      "channel"
+    ]
+  },
+  "description": "Schema for template bindings per event and channel",
+  "id": "5afcf2f5-98f3-4d5b-963f-4b10db1ed8bc",
+  "isActive": true,
+  "tenantId": "dev"
+}

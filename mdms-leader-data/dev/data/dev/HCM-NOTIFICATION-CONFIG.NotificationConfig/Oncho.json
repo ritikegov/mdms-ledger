@@ -1,0 +1,69 @@
+{
+  "auditDetails": {
+    "createdBy": "cfacf16d-2544-4285-9235-3bd29a547186",
+    "createdTime": 1776428739632,
+    "lastModifiedBy": "cfacf16d-2544-4285-9235-3bd29a547186",
+    "lastModifiedTime": 1776428739632
+  },
+  "data": {
+    "campaignType": "Oncho",
+    "emailEnabled": false,
+    "eventNotifications": [
+      {
+        "enabled": false,
+        "eventType": "Oncho_PRE_DISTRIBUTION",
+        "placeholders": [
+          "{HouseholdHeadName}",
+          "{DistributionDate}",
+          "{DistributionTime}",
+          "{DistributionPoint}",
+          "{CampaignName}"
+        ],
+        "recipientType": "HOUSEHOLD_HEAD",
+        "scheduledNotifications": [
+          {
+            "delayHours": 48,
+            "delayType": "BEFORE_START",
+            "enabled": true,
+            "templateCode": "HCM_Oncho_PRE_DISTRIBUTION_SMS"
+          }
+        ]
+      },
+      {
+        "enabled": true,
+        "eventType": "Oncho_POST_DISTRIBUTION",
+        "placeholders": [
+          "{HouseholdHeadName}",
+          "{DistributedDate}",
+          "{DistributedTime}",
+          "{DistributedPoint}",
+          "{CampaignName}"
+        ],
+        "recipientType": "HOUSEHOLD_HEAD",
+        "scheduledNotifications": [
+          {
+            "delayHours": 72,
+            "delayType": "AFTER_EVENT",
+            "enabled": true,
+            "templateCode": "HCM_Oncho_POST_DISTRIBUTION_3DAY_SMS"
+          },
+          {
+            "delayHours": 336,
+            "delayType": "AFTER_EVENT",
+            "enabled": false,
+            "templateCode": "HCM_Oncho_POST_DISTRIBUTION_14DAY_SMS"
+          }
+        ]
+      }
+    ],
+    "locale": [
+      "en_IN"
+    ],
+    "smsEnabled": true
+  },
+  "id": "41ccbe62-0932-438a-837d-79bae976c55c",
+  "isActive": true,
+  "schemaCode": "HCM-NOTIFICATION-CONFIG.NotificationConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Oncho"
+}

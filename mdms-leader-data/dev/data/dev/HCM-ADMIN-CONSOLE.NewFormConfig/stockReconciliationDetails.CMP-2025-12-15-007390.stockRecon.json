@@ -1,0 +1,186 @@
+{
+  "auditDetails": {
+    "createdBy": "30bcb2cb-c8de-4b40-a93b-608bee1db741",
+    "createdTime": 1765789152146,
+    "lastModifiedBy": "30bcb2cb-c8de-4b40-a93b-608bee1db741",
+    "lastModifiedTime": 1765789153297
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "",
+            "fieldName": "stockReconciliationCard",
+            "format": "custom",
+            "helpText": "STOCKRECONCILIATION_STOCKRECONCILIATION_stockReconciliationCard_HELP_TEXT",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_stockReconciliationCard_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "STOCKRECONCILIATION_STOCKRECONCILIATION_stockReconciliationCard_REQUIRED_ERROR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "STOCKRECONCILIATION_STOCKRECONCILIATION_stockReconciliationCard_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "manualCount",
+            "format": "number",
+            "helpText": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_HELP_TEXT",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "range": {
+              "errorMessage": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_MIN_ERROR",
+              "min": 0
+            },
+            "readOnly": false,
+            "required": true,
+            "required.message": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_REQUIRED_ERROR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              },
+              {
+                "message": "STOCKRECONCILIATION_STOCKRECONCILIATION_manualCount_MIN_ERROR",
+                "type": "min",
+                "value": 0
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "",
+            "fieldName": "comments",
+            "format": "textArea",
+            "helpText": "STOCKRECONCILIATION_STOCKRECONCILIATION_comments_HELP_TEXT",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_comments_LABEL",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "STOCKRECONCILIATION_STOCKRECONCILIATION_DESCRIPTION",
+    "flow": "stockReconciliationDetails",
+    "footer": [
+      {
+        "format": "button",
+        "label": "STOCKRECONCILIATION_STOCKRECONCILIATION_ACTION_LABEL",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "STOCKRECONCILIATION_STOCKRECONCILIATION_HEADING",
+    "module": "STOCKRECONCILIATION",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "stockReconciliation",
+          "data": [ ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "STOCK_RECONCILIATION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create stock."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [ ],
+          "name": "stockReconciliationSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "stockRecon",
+    "project": "CMP-2025-12-15-007390",
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "e9bebd17-7a6f-4054-a133-f2aa7e8bfd05",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "stockReconciliationDetails.CMP-2025-12-15-007390.stockRecon"
+}

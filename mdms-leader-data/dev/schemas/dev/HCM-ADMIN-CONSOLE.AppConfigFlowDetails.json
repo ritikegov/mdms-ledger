@@ -1,0 +1,120 @@
+{
+  "auditDetails": {
+    "createdBy": null,
+    "createdTime": 1760000215132,
+    "lastModifiedBy": null,
+    "lastModifiedTime": 1760000215132
+  },
+  "code": "HCM-ADMIN-CONSOLE.AppConfigFlowDetails",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": true,
+    "properties": {
+      "flows": {
+        "description": "Array of flows in the project",
+        "items": {
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "description": "Unique flow identifier",
+              "minLength": 1,
+              "type": "string"
+            },
+            "indexRoute": {
+              "description": "Optional starting page name",
+              "type": "string"
+            },
+            "name": {
+              "description": "Human-readable flow name",
+              "minLength": 1,
+              "type": "string"
+            },
+            "order": {
+              "description": "Order of flow in the project",
+              "minimum": 1,
+              "type": "number"
+            },
+            "pages": {
+              "description": "Array of pages in this flow",
+              "items": {
+                "additionalProperties": true,
+                "properties": {
+                  "flow": {
+                    "description": "Reference to parent flow ID",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Unique page name within flow",
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "order": {
+                    "description": "Order of page in the flow",
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  "project": {
+                    "description": "Reference to parent project",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flow",
+                  "project",
+                  "name",
+                  "order"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "project": {
+              "description": "Reference to parent project",
+              "type": "string"
+            },
+            "roles": {
+              "description": "Optional roles that can access this flow",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "project",
+            "name",
+            "order",
+            "pages"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "project": {
+        "description": "Unique project identifier",
+        "minLength": 1,
+        "type": "string"
+      },
+      "version": {
+        "description": "Configuration version number",
+        "type": "number"
+      }
+    },
+    "required": [
+      "version",
+      "project",
+      "flows"
+    ],
+    "type": "object",
+    "x-unique": [
+      "project"
+    ]
+  },
+  "description": "HCM-ADMIN-CONSOLE.AppConfigFlowDetails",
+  "id": "622ffa09-3e64-4ef7-93ef-781d44731d6e",
+  "isActive": true,
+  "tenantId": "dev"
+}

@@ -1,0 +1,843 @@
+{
+  "auditDetails": {
+    "createdBy": null,
+    "createdTime": 1786102689130,
+    "lastModifiedBy": null,
+    "lastModifiedTime": 1786102689130
+  },
+  "code": "Studio.ServiceConfiguration",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "access": {
+        "properties": {
+          "actions": {
+            "items": {
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "roles": {
+            "properties": {
+              "creator": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "editor": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "viewer": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "roles"
+        ],
+        "type": "object"
+      },
+      "apiconfig": {
+        "items": {
+          "properties": {
+            "endpoint": {
+              "type": "string"
+            },
+            "host": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "service": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "host",
+            "type",
+            "method",
+            "service",
+            "endpoint"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "applicant": {
+        "type": "object"
+      },
+      "bill": {
+        "properties": {
+          "BusinessService": {
+            "items": {
+              "properties": {
+                "businessService": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "collectionModesNotAllowed": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "demandUpdateTime": {
+                  "type": "number"
+                },
+                "isAdvanceAllowed": {
+                  "type": "boolean"
+                },
+                "isVoucherCreationEnabled": {
+                  "type": "boolean"
+                },
+                "minAmountPayable": {
+                  "type": "number"
+                },
+                "partPaymentAllowed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "businessService",
+                "demandUpdateTime",
+                "isAdvanceAllowed",
+                "minAmountPayable",
+                "partPaymentAllowed",
+                "isVoucherCreationEnabled",
+                "collectionModesNotAllowed"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "taxHead": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "isActualDemand": {
+                  "type": "boolean"
+                },
+                "isDebit": {
+                  "type": "boolean"
+                },
+                "isRequired": {
+                  "type": "boolean"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "string"
+                },
+                "service": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "name",
+                "order",
+                "isDebit",
+                "service",
+                "category",
+                "isActualDemand"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "taxPeriod": {
+            "items": {
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "financialYear": {
+                  "type": "string"
+                },
+                "fromDate": {
+                  "type": "number"
+                },
+                "periodCycle": {
+                  "type": "string"
+                },
+                "service": {
+                  "type": "string"
+                },
+                "toDate": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "code",
+                "toDate",
+                "service",
+                "fromDate",
+                "periodCycle",
+                "financialYear"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "taxHead",
+          "taxPeriod",
+          "BusinessService"
+        ],
+        "type": "object"
+      },
+      "boundary": {
+        "properties": {
+          "hierarchyType": {
+            "type": "string"
+          },
+          "lowestLevel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lowestLevel",
+          "hierarchyType"
+        ],
+        "type": "object"
+      },
+      "calculator": {
+        "type": "object"
+      },
+      "checklist": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "documents": {
+        "items": {
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "enabled": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "events": {
+        "items": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "post": {
+              "items": {
+                "properties": {
+                  "config": {
+                    "type": "object"
+                  },
+                  "operation": {
+                    "type": "string"
+                  },
+                  "order": {
+                    "type": "number"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order",
+                  "operation",
+                  "required"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "trigger": {
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "ON_ACTION",
+                    "ON_TRANSITION",
+                    "ON_STATE"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "trigger",
+            "post"
+          ],
+          "type": "object",
+          "x-unique": [
+            "trigger.type",
+            "trigger.action"
+          ]
+        },
+        "type": "array"
+      },
+      "fields": {
+        "items": {
+          "properties": {
+            "items": {
+              "properties": {
+                "properties": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "label": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "properties": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "type",
+            "label"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "id": {
+        "type": "string"
+      },
+      "idgen": {
+        "items": {
+          "properties": {
+            "format": {
+              "type": "string"
+            },
+            "idname": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "format",
+            "idname"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "inbox": {
+        "properties": {
+          "allowedSearchCriteria": {
+            "items": {
+              "properties": {
+                "isMandatory": {
+                  "type": "boolean"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "operator": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "path",
+                "isMandatory"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "index": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "sortBy": {
+            "properties": {
+              "defaultOrder": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "defaultOrder"
+            ],
+            "type": "object"
+          },
+          "sourceFilterPathList": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "index",
+          "module",
+          "sortBy",
+          "sourceFilterPathList",
+          "allowedSearchCriteria"
+        ],
+        "type": "object"
+      },
+      "localization": {
+        "type": "object"
+      },
+      "module": {
+        "type": "string"
+      },
+      "notification": {
+        "type": "object"
+      },
+      "payment": {
+        "properties": {
+          "gateway": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "gateway"
+        ],
+        "type": "object"
+      },
+      "pdf": {
+        "items": {
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "states": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "type",
+            "states"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "plugins": {
+        "additionalProperties": {
+          "items": {
+            "properties": {
+              "billingSlabs": {
+                "items": {
+                  "properties": {
+                    "feeCategory": {
+                      "type": "string"
+                    },
+                    "feeType": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "feeCategory",
+                    "feeType"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "channel": {
+                "type": "string"
+              },
+              "customApiUrl": {
+                "type": "string"
+              },
+              "feeType": {
+                "type": "string"
+              },
+              "gateway": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string"
+              },
+              "minAmountPayable": {
+                "type": "number"
+              },
+              "mode": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "outputFormat": {
+                "type": "string"
+              },
+              "partPaymentAllowed": {
+                "type": "boolean"
+              },
+              "templateId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "type": "object"
+      },
+      "rules": {
+        "properties": {
+          "calculator": {
+            "properties": {
+              "customFunction": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "service",
+              "customFunction"
+            ],
+            "type": "object"
+          },
+          "references": {
+            "items": {
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "service"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "registry": {
+            "properties": {
+              "service": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "service"
+            ],
+            "type": "object"
+          },
+          "validation": {
+            "properties": {
+              "customFunction": {
+                "type": "string"
+              },
+              "schemaCode": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "service",
+              "schemaCode",
+              "customFunction"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "registry",
+          "calculator",
+          "references",
+          "validation"
+        ],
+        "type": "object"
+      },
+      "service": {
+        "type": "string"
+      },
+      "workflow": {
+        "properties": {
+          "ACTIVE": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "INACTIVE": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "autoEscalation": {
+            "items": {
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stateSLA": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "state",
+                "action",
+                "stateSLA"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "business": {
+            "type": "string"
+          },
+          "businessService": {
+            "type": "string"
+          },
+          "businessServiceSla": {
+            "type": "number"
+          },
+          "states": {
+            "items": {
+              "properties": {
+                "actions": {
+                  "items": {
+                    "properties": {
+                      "action": {
+                        "type": "string"
+                      },
+                      "nextState": {
+                        "type": "string"
+                      },
+                      "roles": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "roles",
+                      "action",
+                      "nextState"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "applicationStatus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "autoTransitionEnabledStates": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "docUploadRequired": {
+                  "type": "boolean"
+                },
+                "generateDemandAt": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "isStartState": {
+                  "type": "boolean"
+                },
+                "isStateUpdatable": {
+                  "type": "boolean"
+                },
+                "isTerminateState": {
+                  "type": "boolean"
+                },
+                "nextActionAfterPayment": {
+                  "type": "string"
+                },
+                "sla": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "triggerParallelWorkflows": {
+                  "items": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "actions",
+                "isStartState",
+                "isStateUpdatable",
+                "isTerminateState",
+                "docUploadRequired"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ACTIVE",
+          "states",
+          "INACTIVE",
+          "business",
+          "businessService",
+          "businessServiceSla"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "idgen",
+      "inbox",
+      "rules",
+      "access",
+      "fields",
+      "module",
+      "service",
+      "enabled",
+      "payment",
+      "workflow",
+      "apiconfig",
+      "localization",
+      "notification"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "module",
+      "service"
+    ]
+  },
+  "description": null,
+  "id": "0206adf5-8f73-4030-b2f1-cf93831a4208",
+  "isActive": true,
+  "tenantId": "dev"
+}

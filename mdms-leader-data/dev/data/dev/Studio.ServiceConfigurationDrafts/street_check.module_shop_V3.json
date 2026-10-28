@@ -1,0 +1,1135 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1778232101683,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1778233339353
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "module_shop-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STREET_CHECK_MODULE_SHOP_EMPLOYEE_V2"
+        ],
+        "editor": [
+          "STREET_CHECK_MODULE_SHOP_EMPLOYEE_V2"
+        ],
+        "viewer": [
+          "STREET_CHECK_MODULE_SHOP_EMPLOYEE_V2"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/module_shop-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "module_shop",
+        "type": "register"
+      },
+      {
+        "endpoint": "/module_shop-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "module_shop",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Medicalreports",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Medical reports",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_5",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "street_checkmodule_shop"
+      }
+    ],
+    "draftType": "REPUBLISH",
+    "enabled": [
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Patient Details",
+        "name": "PatientDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Patient name",
+            "name": "Patientname",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "street_check-module_shop-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "street_check-module_shop.application.module_shop.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "street_check-module_shop-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "street_check-module_shop.application.module_shop.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "street_check",
+    "notification": {
+      "email": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_4"
+          ],
+          "subject": "Application is approved",
+          "template": "Application is approved {PublicService.applicationNo}"
+        },
+        {
+          "code": "Notification 2",
+          "states": [
+            "STATE_5"
+          ],
+          "subject": "Application is rejected",
+          "template": "Application is rejected {PublicService.applicationNo}"
+        },
+        {
+          "code": "Notification 3",
+          "states": [
+            "STATE_6"
+          ],
+          "subject": "Application is resolved",
+          "template": "Application is resolved {PublicService.applicationNo}"
+        }
+      ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "republishTargetModule": "street_check",
+    "republishTargetService": "module_shop",
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "module_shop",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "module_shop",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "module_shop",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "module_shop.apply",
+        "service": "module_shop",
+        "type": "schema"
+      }
+    },
+    "service": "module_shop_V3",
+    "sourceServiceCode": "street_check-module_shop-svc-2026-05-06-001211",
+    "sourceVersion": 2,
+    "uichecklists": [ ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Document Upload and Download",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Medical reports",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    }
+                  ],
+                  "header": "Document Section",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Patient name",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Patient Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "street_check Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "STREET_CHECK_MODULE_SHOP_V3",
+          "createdDate": 1778064180407,
+          "selectedForm": {
+            "code": "street_check Form",
+            "name": "street_check Form"
+          },
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_4",
+              "name": "Approved"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Application is approved {PublicService.applicationNo}",
+        "subject": "Application is approved",
+        "title": "Notification 1"
+      },
+      {
+        "additionalDetails": {
+          "category": "STREET_CHECK_MODULE_SHOP_V3",
+          "createdDate": 1778064761991,
+          "selectedForm": {
+            "code": "street_check Form",
+            "name": "street_check Form"
+          },
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_5",
+              "name": "Rejected"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Application is rejected {PublicService.applicationNo}",
+        "subject": "Application is rejected",
+        "title": "Notification 2"
+      },
+      {
+        "additionalDetails": {
+          "category": "STREET_CHECK_MODULE_SHOP_V3",
+          "createdDate": 1778232252367,
+          "selectedForm": {
+            "code": "street_check Form",
+            "name": "street_check Form"
+          },
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_6",
+              "name": "Resolved"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Application is resolved {PublicService.applicationNo}",
+        "subject": "Application is resolved",
+        "title": "Notification 3"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "STREET_CHECK_MODULE_SHOP",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": false
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "STREET_CHECK_MODULE_SHOP",
+        "code": "EMPLOYEE",
+        "description": "-",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "STREET_CHECK_MODULE_SHOP",
+        "code": "Employee v2",
+        "description": "",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "STREET_CHECK_MODULE_SHOP",
+        "code": "EMPLOYEE_V3",
+        "description": "-",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "street_check Form",
+            "name": "street check Form"
+          },
+          "generatedoc": [ ],
+          "id": 1778064013064,
+          "name": "create",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1778064013534,
+          "name": "Pending for Resolution",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 365,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1778064022984,
+          "name": "Approved",
+          "nodetype": "end",
+          "position": {
+            "x": 895,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1778064696059,
+          "name": "Rejected",
+          "nodetype": "end",
+          "position": {
+            "x": 1010.0000000000001,
+            "y": 49.999999999999886
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 2",
+              "name": "Notification 2"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1778232209668,
+          "name": "Resolved",
+          "nodetype": "end",
+          "position": {
+            "x": 400,
+            "y": 600
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 3",
+              "name": "Notification 3"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_6",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee v2",
+              "name": "Employee v2"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1778064013064,
+          "id": 1778064018418,
+          "label": "Applied",
+          "stableCode": "ACTION_1",
+          "to": 1778064013534,
+          "type": "action"
+        },
+        {
+          "acomments": true,
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee v2",
+              "name": "Employee v2"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "STREET_CHECK.MODULE_SHOP.ACTION_3.V2",
+              "name": "Checklist 1"
+            }
+          ],
+          "desc": "",
+          "from": 1778064013534,
+          "id": 1778064027287,
+          "label": "Approve",
+          "stableCode": "ACTION_3",
+          "to": 1778064022984,
+          "type": "action"
+        },
+        {
+          "acomments": true,
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee v2",
+              "name": "Employee v2"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "STREET_CHECK.MODULE_SHOP.ACTION_4.V3",
+              "name": "Checklist 2"
+            }
+          ],
+          "desc": "",
+          "from": 1778064013534,
+          "id": 1778064707839,
+          "label": "Reject",
+          "stableCode": "ACTION_4",
+          "to": 1778064696059,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "version_3",
+              "name": "Version 3"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "STREET_CHECK.MODULE_SHOP.ACTION_5.V3",
+              "name": "Checklist 3"
+            }
+          ],
+          "desc": "",
+          "from": 1778064013534,
+          "id": 1778232220007,
+          "label": "Resolve",
+          "stableCode": "ACTION_5",
+          "to": 1778232209668,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 3,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "street_check.module_shop.v3",
+      "businessServiceSla": 86400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STREET_CHECK_MODULE_SHOP_EMPLOYEE_V2",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_4",
+              "roles": [
+                "STREET_CHECK_MODULE_SHOP_EMPLOYEE_V2",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_5",
+              "roles": [
+                "STREET_CHECK_MODULE_SHOP_EMPLOYEE_V2",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_5",
+              "nextState": "STATE_6",
+              "roles": [
+                "STREET_CHECK_MODULE_SHOP_VERSION_3",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_5"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_6"
+        }
+      ]
+    }
+  },
+  "id": "be24e9e4-ce1e-459d-8f2e-f57d536dedcf",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "street_check.module_shop_V3"
+}

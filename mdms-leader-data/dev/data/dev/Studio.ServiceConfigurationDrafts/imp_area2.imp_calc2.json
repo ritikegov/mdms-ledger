@@ -1,0 +1,1493 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1785920102829,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1785939230572
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "imp_calc2-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "IMP_AREA2_IMP_CALC2_IMP_AREA2_IMP_CALC2_APPROVER"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "IMP_AREA2_IMP_CALC2_IMP_AREA2_IMP_CALC2_APPROVER"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "IMP_AREA2_IMP_CALC2_IMP_AREA2_IMP_CALC2_APPROVER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/imp_calc2-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "imp_calc2",
+        "type": "register"
+      },
+      {
+        "endpoint": "/imp_calc2-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "imp_calc2",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": true,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [ ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1785920102649",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "imp_area2imp_calc2"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "imp_area2-imp_calc2-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "imp_area2-imp_calc2.application.imp_calc2.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "imp_area2-imp_calc2-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "imp_area2-imp_calc2.application.imp_calc2.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "imp_area2",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "Receiptdfg",
+        "key": "imp_calc2-imp_area2-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 131,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "c501b326-00c3-4fc4-ad49-bb7e7c002c32",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/4/1785835746264YAwUorGHul.jpeg",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bgColor": "#FDEEE9",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Transaction Number",
+                    "path": "$.Payments[0].transactionNumber",
+                    "varKey": "transactionNumber"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Transaction Date",
+                    "path": "$.Payments[0].transactionDate",
+                    "varKey": "transactionDate"
+                  },
+                  {
+                    "label": "Payee Name",
+                    "path": "$.Payments[0].payerName",
+                    "varKey": "payerName"
+                  },
+                  {
+                    "label": "Amount Paid",
+                    "path": "$.Payments[0].totalAmountPaid",
+                    "varKey": "totalAmountPaid"
+                  },
+                  {
+                    "label": "Payment Mode",
+                    "path": "$.Payments[0].paymentMode",
+                    "varKey": "paymentMode"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Receipt Details",
+                "localisation": null,
+                "text": "Transaction Number  : {{transactionNumber}}\nTransaction Date : {{transactionDate}}\n\nPayee Name : {{payerName}}\nAmount paid : {{totalAmountPaid}}\nMode of payment: {{paymentMode}}",
+                "title": "",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 15.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 45
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Receipt",
+            "templateId": "invoice-receipt",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "fghjkl",
+        "key": "imp_calc2-imp_area2-pdf2",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 256,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 256,
+                "xPct": 30,
+                "yPct": 22
+              }
+            ],
+            "fileStoreId": "414ecfd0-dcce-4cbf-8175-22f048736075",
+            "imgH": 1264,
+            "imgW": 2137,
+            "isTemplate": false,
+            "name": "Transaction List.jpeg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/5/1785935006430mcuqVjQjNS.jpeg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "DEMAND_BILL",
+          "name": "Demand/Bill"
+        },
+        "documentName": "ghjk",
+        "key": "imp_calc2-imp_area2-pdf3",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 131,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "c9de417d-a2a4-43a2-a29e-150ac619f02f",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/5/1785935931959ZIpFmiERRA.jpeg",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bgColor": "#FDEEE9",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Bill Number",
+                    "path": "$.Bill[0].billNumber",
+                    "varKey": "billNumber"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Bill Date",
+                    "path": "$.Bill[0].billDate",
+                    "varKey": "billDate"
+                  },
+                  {
+                    "label": "Payee Name",
+                    "path": "$.Bill[0].payerName",
+                    "varKey": "payerName"
+                  },
+                  {
+                    "label": "Total Amount",
+                    "path": "$.Bill[0].totalAmount",
+                    "varKey": "totalAmount"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Expiry Date",
+                    "path": "$.Bill[0].billDetails[0].expiryDate",
+                    "varKey": "expiryDate"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Bill Details",
+                "localisation": null,
+                "text": "Bill No.  : {{billNumber}}\nBill date : {{billDate}}\nPayee Name : {{payerName}}\nAmount to be paid : {{totalAmount}}\nExpiry Date : {{expiryDate}}",
+                "title": "",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 15.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 45
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Demand / Bill",
+            "templateId": "demand-bill",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "fghjklnn",
+        "key": "imp_calc2-imp_area2-pdf4",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "appdetails",
+                "label": "Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].applicants[0].name",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "appdetails",
+                "label": "Mobile Number",
+                "localisation": null,
+                "path": "$.Application[0].applicants[0].mobileNumber",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "appdetails",
+                "label": "Email",
+                "localisation": null,
+                "path": "$.Application[0].applicants[0].emailId",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "appdetails",
+                "label": "Gender",
+                "localisation": null,
+                "path": "$.Application[0].applicants[0].gender",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 48,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.Application[0].applicationNumber",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 54,
+                "yPct": 58
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].workflowStatus",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 30,
+                "yPct": 67
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Date",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 36,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 78,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Time",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 388,
+                "xPct": 42,
+                "yPct": 31
+              }
+            ],
+            "fileStoreId": "8048e13f-666f-4149-a466-e0ce21794f47",
+            "imgH": 1566,
+            "imgW": 1292,
+            "isTemplate": false,
+            "name": "requests-asset-request-form.jpg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/5/1785937269735poOJhwmFYX.jpg"
+          }
+        ],
+        "source": "upload"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "imp_calc2",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "imp_calc2",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "imp_calc2",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "imp_calc2.apply",
+        "service": "imp_calc2",
+        "type": "schema"
+      }
+    },
+    "service": "imp_calc2",
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 0,
+          "category": "IMP_AREA2_IMP_CALC2",
+          "chargeType": "fee",
+          "createdDate": 1785920102648,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "order": 1,
+                      "required": true,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "hideSpan": true,
+                      "isMandatory": true,
+                      "isdCodePrefix": "+91",
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "maxLength": 10,
+                      "minLength": 10,
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "required": true,
+                      "type": "mobileNumber"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "invalid email",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "order": 3,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "type": "text"
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "order": 4,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "type": "dropdown"
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "Form for imp area2 imp calc2",
+        "formName": "imp_area2 Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "IMP_AREA2_IMP_CALC2",
+          "createdDate": 1785920102648,
+          "flowType": "process"
+        },
+        "businessService": "IMP_AREA2_IMP_CALC2_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": ""
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "offline",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1785920102649,
+        "workflowStateName": "pending for verification"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "imp_area2_imp_calc2",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "imp_area2_imp_calc2",
+        "code": "IMP_AREA2_IMP_CALC2_APPROVER",
+        "description": "Description for approver",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "imp area2 imp calc2 Forms",
+            "name": "imp area2 imp calc2 Forms"
+          },
+          "generatedoc": [ ],
+          "id": 1785920102648,
+          "name": "START",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785920102649,
+          "name": "pending for verification",
+          "nodetype": "intermediate",
+          "paidStateId": 1785935137550,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785920102650,
+          "name": "end",
+          "nodetype": "end",
+          "position": {
+            "x": 500,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "imp_calc2-imp_area2-pdf1",
+              "name": "Receiptdfg"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785920102651,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "end",
+          "position": {
+            "x": 700,
+            "y": 400
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "imp_calc2-imp_area2-pdf1",
+              "name": "Receiptdfg"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785935137550,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "intermediate",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1785920102649,
+          "paymentStageId": null,
+          "position": {
+            "x": 800,
+            "y": 200
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_6",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "STUDIO CITIZEN"
+            }
+          ],
+          "desc": "",
+          "from": 1785920102648,
+          "id": 1785920102648,
+          "label": "apply",
+          "stableCode": "ACTION_1",
+          "to": 1785920102649,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "IMP_AREA2_IMP_CALC2_APPROVER",
+              "name": "IMP AREA2 IMP CALC2 APPROVER"
+            }
+          ],
+          "desc": "",
+          "from": 1785920102649,
+          "id": 1785920102649,
+          "label": "approve",
+          "stableCode": "ACTION_2",
+          "to": 1785920102650,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "IMP_AREA2_IMP_CALC2_APPROVER",
+              "name": "IMP AREA2 IMP CALC2 APPROVER"
+            }
+          ],
+          "desc": "",
+          "from": 1785920102649,
+          "id": 1785920102650,
+          "label": "Collect Payment",
+          "stableCode": "ACTION_3",
+          "to": 1785920102651,
+          "type": "action"
+        },
+        {
+          "aroles": [ ],
+          "desc": "",
+          "from": 1785920102649,
+          "id": "auto_pay_1785920102649_main",
+          "label": "Collect Payment",
+          "paymentGenerated": true,
+          "paymentMode": "offline",
+          "stableCode": "PAY_1785920102649",
+          "to": 1785935137550,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "imp_area2.imp_calc2",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "IMP_AREA2_IMP_CALC2_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_4",
+              "roles": [
+                "IMP_AREA2_IMP_CALC2_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "PAY_1785920102649",
+              "nextState": "STATE_6",
+              "roles": [
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "STATE_6"
+        }
+      ]
+    }
+  },
+  "id": "9487e16e-9703-456d-abf1-c646720ca2d9",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "imp_area2.imp_calc2"
+}

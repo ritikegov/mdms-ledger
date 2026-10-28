@@ -1,0 +1,947 @@
+{
+  "auditDetails": {
+    "createdBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "createdTime": 1755672461501,
+    "lastModifiedBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "lastModifiedTime": 1755672461501
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "schema_check-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "SCHEMA_CHECK_SCHEMA_CHECK_CREATOR",
+          "SCHEMA_CHECK_SCHEMA_CHECK_CITIZEN",
+          "SCHEMA_CHECK_SCHEMA_CHECK_STUDIO_ADMIN"
+        ],
+        "editor": [
+          "SCHEMA_CHECK_SCHEMA_CHECK_CITIZEN",
+          "SCHEMA_CHECK_SCHEMA_CHECK_STUDIO_ADMIN"
+        ],
+        "viewer": [
+          "SCHEMA_CHECK_SCHEMA_CHECK_CITIZEN",
+          "SCHEMA_CHECK_SCHEMA_CHECK_STUDIO_ADMIN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/schema_check-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "schema_check",
+        "type": "register"
+      },
+      {
+        "endpoint": "/schema_check-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "schema_check",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Please enter the first option here",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "73f956f8-0c8e-4005-acb4-c37342fc92cd",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Please type your question here",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+              "isActive": true,
+              "isRequired": true,
+              "key": 2,
+              "level": 1,
+              "options": [
+                {
+                  "id": "218884c9-0661-4e5e-8a98-d2e9352eb777",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "e1c8f784-c593-4a1d-a112-2f70e8da5441",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "MultiValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+              "isActive": true,
+              "isRequired": true,
+              "key": 3,
+              "level": 1,
+              "options": [
+                {
+                  "id": "9ffbaa7a-0537-466d-b098-121da4e9ec95",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "schema check",
+          "isActive": true,
+          "name": "schema check"
+        },
+        "name": "schema check",
+        "state": "START"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Please enter the first option here",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "73f956f8-0c8e-4005-acb4-c37342fc92cd",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Please type your question here",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+              "isActive": true,
+              "isRequired": true,
+              "key": 2,
+              "level": 1,
+              "options": [
+                {
+                  "id": "218884c9-0661-4e5e-8a98-d2e9352eb777",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "e1c8f784-c593-4a1d-a112-2f70e8da5441",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "MultiValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+              "isActive": true,
+              "isRequired": true,
+              "key": 3,
+              "level": 1,
+              "options": [
+                {
+                  "id": "9ffbaa7a-0537-466d-b098-121da4e9ec95",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "schema check",
+          "isActive": true,
+          "name": "schema check"
+        },
+        "name": "schema check",
+        "state": "APPLIED"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Please enter the first option here",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "73f956f8-0c8e-4005-acb4-c37342fc92cd",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Please type your question here",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+              "isActive": true,
+              "isRequired": true,
+              "key": 2,
+              "level": 1,
+              "options": [
+                {
+                  "id": "218884c9-0661-4e5e-8a98-d2e9352eb777",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "e1c8f784-c593-4a1d-a112-2f70e8da5441",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "MultiValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+              "isActive": true,
+              "isRequired": true,
+              "key": 3,
+              "level": 1,
+              "options": [
+                {
+                  "id": "9ffbaa7a-0537-466d-b098-121da4e9ec95",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "schema check",
+          "isActive": true,
+          "name": "schema check"
+        },
+        "name": "schema check",
+        "state": "END"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Please enter the first option here",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "73f956f8-0c8e-4005-acb4-c37342fc92cd",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Please type your question here",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+              "isActive": true,
+              "isRequired": true,
+              "key": 2,
+              "level": 1,
+              "options": [
+                {
+                  "id": "218884c9-0661-4e5e-8a98-d2e9352eb777",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "e1c8f784-c593-4a1d-a112-2f70e8da5441",
+                  "key": 2,
+                  "label": "Option 2",
+                  "optionDependency": false,
+                  "parentQuestionId": "99c72dc3-b39a-458c-a2d9-7c07a9a6486b",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "MultiValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+              "isActive": true,
+              "isRequired": true,
+              "key": 3,
+              "level": 1,
+              "options": [
+                {
+                  "id": "9ffbaa7a-0537-466d-b098-121da4e9ec95",
+                  "key": 1,
+                  "label": "Option 1",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "9858a4ff-c6e7-4d91-a1e2-f86edd7a829f",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "schema structure",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "schema check",
+          "isActive": true,
+          "name": "schema check"
+        },
+        "name": "schema check",
+        "state": "PROCESSING"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "PENDING_FOR_VERIFICATION",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PENDING_FOR_APPROVAL",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "SENT_BACK",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "schema_checkschema_check"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "please enter number",
+            "format": "number",
+            "helpText": "",
+            "label": "staff present",
+            "name": "staffpresent",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "integer",
+            "validation": {
+              "message": "please enter number",
+              "regex": "^[0-9]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "DOB",
+            "name": "DOB",
+            "orderNumber": 2,
+            "required": true,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Furniture",
+            "name": "Furniture",
+            "orderNumber": 3,
+            "required": true,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "sofa",
+              "chair",
+              "Table"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "status",
+            "name": "status",
+            "orderNumber": 4,
+            "required": true,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "present",
+              "Absent"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "please enter 10 digit mobile number",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 256,
+            "minLength": 0,
+            "name": "MobileNumber",
+            "orderNumber": 5,
+            "prefix": "256",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "validation": {
+              "message": "please enter 10 digit mobile number",
+              "regex": "^[0-9]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "please enter the details",
+            "format": "text",
+            "helpText": "",
+            "label": "Additional details",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "Additionaldetails",
+            "orderNumber": 6,
+            "required": true,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "please enter the details",
+              "regex": "^[a-zA-Z]+$"
+            }
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "schema_check-schema_check-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "schema_check-schema_check.application.schema_check.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "schema_check-schema_check-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "schema_check-schema_check.application.schema_check.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "schema_check",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "schema_check",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "schema_check",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "schema_check",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "schema_check.apply",
+        "service": "schema_check",
+        "type": "schema"
+      }
+    },
+    "service": "schema_check",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "business",
+      "businessService": "schema_check.schema_check",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION",
+              "nextState": "APPLIED",
+              "roles": [
+                "SCHEMA_CHECK_SCHEMA_CHECK_CREATOR",
+                "SCHEMA_CHECK_SCHEMA_CHECK_CITIZEN",
+                "SCHEMA_CHECK_SCHEMA_CHECK_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "PENDING_FOR_VERIFICATION",
+              "nextState": "PROCESSING",
+              "roles": [
+                "SCHEMA_CHECK_SCHEMA_CHECK_EDITOR",
+                "SCHEMA_CHECK_SCHEMA_CHECK_CITIZEN",
+                "SCHEMA_CHECK_SCHEMA_CHECK_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "APPLIED"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "END"
+        },
+        {
+          "actions": [
+            {
+              "action": "PENDING_FOR_APPROVAL",
+              "nextState": "END",
+              "roles": [
+                "SCHEMA_CHECK_SCHEMA_CHECK_EDITOR",
+                "SCHEMA_CHECK_SCHEMA_CHECK_CITIZEN",
+                "SCHEMA_CHECK_SCHEMA_CHECK_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "SENT_BACK",
+              "nextState": "APPLIED",
+              "roles": [
+                "SCHEMA_CHECK_SCHEMA_CHECK_EDITOR",
+                "SCHEMA_CHECK_SCHEMA_CHECK_CITIZEN",
+                "SCHEMA_CHECK_SCHEMA_CHECK_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PROCESSING"
+        }
+      ]
+    }
+  },
+  "id": "3a5182cc-03f5-4517-a71e-2296f253abd2",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "schema_check.schema_check"
+}

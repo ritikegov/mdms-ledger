@@ -1,0 +1,1261 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1792113896512,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1792113896512
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "made-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "HL_IMP1_MADE_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "HL_IMP1_MADE_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "HL_IMP1_MADE_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/made-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Made",
+        "type": "register"
+      },
+      {
+        "endpoint": "/made-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Made",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "description": "Please provide your personal information",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "sectionOrder": 0
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "HEALTH_SERVICE_MADE_PAYMENT_STAGE_1",
+          "code": "HEALTH_SERVICE_MADE_PAYMENT_STAGE_1",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Fee 1",
+          "order": "1",
+          "service": "MADE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "HEALTH_SERVICE_MADE_PAYMENT_STAGE_1",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "MADE",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "CODEX_CHILD_20260924_B6AB07",
+      "highestLevel": "Village",
+      "lowestLevel": "Village"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Upload",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Upload",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1792054286857",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "HL_Imp1Made",
+        "sectionDescription": "Please upload required documents",
+        "sectionHeading": "Document Section",
+        "sectionOrder": 3
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_ACTION_1",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "HEALTH_SERVICE_MADE_PAYMENT_STAGE_1",
+              "transitionAction": "PAY_1792054286857"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_1",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_HEALTH_SERVICE_MADE_PAYMENT_STAGE_1",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1792054286857"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "HEALTH_SERVICE_MADE_PAYMENT_STAGE_1",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [
+      {
+        "description": "Please provide your address information",
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "pincode",
+            "orderNumber": 1,
+            "path": "address.pincode",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Street name",
+            "name": "streetName",
+            "orderNumber": 2,
+            "path": "address.streetName",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "hierarchyDropdown",
+            "helpText": "",
+            "hierarchyType": "CODEX_CHILD_20260924_B6AB07",
+            "highestHierarchy": "Village",
+            "label": "Area Selection",
+            "lowestHierarchy": "Village",
+            "name": "boundaryHierarchy",
+            "orderNumber": 3,
+            "path": "address.boundaryHierarchy",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "geolocation",
+            "helpText": "",
+            "label": "Select location on map",
+            "name": "mapCoordinates",
+            "orderNumber": 4,
+            "path": "address.mapCoordinates",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "sectionOrder": 1,
+        "type": "address"
+      },
+      {
+        "description": "Description for Section 1",
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Patient Name",
+            "name": "PatientName",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          }
+        ],
+        "sectionOrder": 2,
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "health_service-made-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "health_service-made.application.made.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "health_service-made-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "health_service-made.application.made.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "health_service_made_payment_stage_1-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "health_service_made_payment_stage_1.receipt.id",
+        "type": "receipt"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "HL_Imp1",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_HEALTH_SERVICE_MADE_3"
+          ],
+          "template": "Approved application"
+        }
+      ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "Made-Health_service-pdf1",
+        "name": "Application Details",
+        "states": [
+          "STATE_HEALTH_SERVICE_MADE_3"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "Application Details",
+        "key": "Made-Health_service-pdf1",
+        "pages": [ ],
+        "source": "upload"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "feeCategory": "FEE",
+              "feeType": "FLAT",
+              "key": "FEE_1",
+              "value": 500
+            }
+          ],
+          "gateway": "PAYGOV",
+          "key": "HEALTH_SERVICE_MADE_PAYMENT_STAGE_1",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE",
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "recordSearchStates": [ ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "Made",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "Made",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "Made",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "Made.apply",
+        "service": "Made",
+        "type": "schema"
+      }
+    },
+    "service": "Made",
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 0,
+          "category": "HL_IMP1_MADE",
+          "chargeType": "fee",
+          "createdDate": 1792113895721,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "order": 1,
+                      "required": true,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "hideSpan": true,
+                      "isMandatory": true,
+                      "isdCodePrefix": "+91",
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "maxLength": 10,
+                      "minLength": 10,
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "required": true,
+                      "type": "mobileNumber"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "invalid email",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "order": 3,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "type": "text"
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "order": 4,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "type": "dropdown"
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Please provide your address information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "order": 1,
+                      "regex": "",
+                      "required": false,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "order": 2,
+                      "required": false,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area Selection",
+                      "metaData": { },
+                      "order": 3,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "CODEX_CHILD_20260924_B6AB07",
+                        "highestHierarchy": "Village",
+                        "lowestHierarchy": "Village",
+                        "name": "boundaryHierarchy"
+                      },
+                      "required": false,
+                      "type": "hierarchyDropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "errorMessage": "",
+                      "format": "component",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 4,
+                      "required": false,
+                      "type": "mapcoord"
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_5ca02887-7dfd-434b-87fc-e767b772dfbe_newField1",
+                      "label": "Patient Name",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "5ca02887-7dfd-434b-87fc-e767b772dfbe",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Section 1"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                },
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Upload",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    }
+                  ],
+                  "header": "c954e01b-bd09-46f7-a60c-8c6c27dd7e66",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "Form for HL Imp1 Made",
+        "formName": "HL_Imp1 - Made Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "HL_IMP1_MADE",
+          "createdDate": 1792113895721,
+          "type": "sms",
+          "workflow": [
+            {
+              "code": "STATE_HEALTH_SERVICE_MADE_3",
+              "name": "STATE_HEALTH_SERVICE_MADE_3"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Approved application",
+        "subject": "",
+        "title": "Notification 1"
+      }
+    ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "HL_IMP1_MADE",
+          "createdDate": 1792113895722,
+          "flowType": "process"
+        },
+        "businessService": "HL_IMP1_MADE_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paidStateId": 1792113895724,
+        "paymentMode": "both",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1792113895722,
+        "workflowStateName": "STATE_HEALTH_SERVICE_MADE_2"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "HL_Imp1_Made",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "HL_Imp1_Made",
+        "code": "HL_IMP1_MADE_EMPLOYEE",
+        "description": "Description for employee",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": false,
+            "viewer": false
+          }
+        },
+        "category": "HL_Imp1_Made",
+        "code": "HL_IMP1_MADE_AUTO_ESCALATE",
+        "description": "Description for auto escalate",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "HL_Imp1 - Made Form",
+            "name": "HL_Imp1 - Made Form"
+          },
+          "generatedoc": [ ],
+          "id": 1792113895721,
+          "name": "START",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": null,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792113895722,
+          "name": "STATE_HEALTH_SERVICE_MADE_2",
+          "nodetype": "intermediate",
+          "paidStateId": 1792113895724,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 1,
+          "stableCode": "STATE_HEALTH_SERVICE_MADE_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "Made-Health_service-pdf1",
+              "name": "Application Details"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792113895723,
+          "name": "STATE_HEALTH_SERVICE_MADE_3",
+          "nodetype": "end",
+          "position": {
+            "x": 500,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_HEALTH_SERVICE_MADE_3",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792113895724,
+          "name": "STATE_HEALTH_SERVICE_MADE_4",
+          "nodetype": "end",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1792113895722,
+          "paymentStageId": null,
+          "position": {
+            "x": 800,
+            "y": 200
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_HEALTH_SERVICE_MADE_4",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "STUDIO CITIZEN"
+            },
+            {
+              "code": "HL_IMP1_MADE_EMPLOYEE",
+              "name": "HL IMP1 MADE EMPLOYEE"
+            }
+          ],
+          "desc": "",
+          "from": 1792113895721,
+          "id": 1792113895721,
+          "label": "ACTION_1",
+          "stableCode": "ACTION_1",
+          "to": 1792113895722,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "HL_IMP1_MADE_EMPLOYEE",
+              "name": "HL IMP1 MADE EMPLOYEE"
+            },
+            {
+              "code": "HL_IMP1_MADE_AUTO_ESCALATE",
+              "name": "HL IMP1 MADE AUTO ESCALATE"
+            }
+          ],
+          "desc": "",
+          "from": 1792113895722,
+          "id": 1792113895722,
+          "label": "ACTION_2",
+          "stableCode": "ACTION_2",
+          "to": 1792113895723,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "HL_IMP1_MADE_EMPLOYEE",
+              "name": "HL IMP1 MADE EMPLOYEE"
+            }
+          ],
+          "desc": "",
+          "from": 1792113895722,
+          "id": 1792113895723,
+          "label": "PAY_1792054286857",
+          "paymentGenerated": true,
+          "paymentMode": "both",
+          "stableCode": "PAY_1792113895722",
+          "to": 1792113895724,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoEscalation": [
+        {
+          "action": "ACTION_2",
+          "state": "STATE_HEALTH_SERVICE_MADE_2",
+          "stateSLA": 1
+        }
+      ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "HL_Imp1.Made",
+      "businessServiceSla": 3600000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_HEALTH_SERVICE_MADE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "HL_IMP1_MADE_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_HEALTH_SERVICE_MADE_3",
+              "roles": [
+                "HL_IMP1_MADE_EMPLOYEE",
+                "AUTO_ESCALATE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "PAY_1792054286857",
+              "nextState": "STATE_HEALTH_SERVICE_MADE_4",
+              "roles": [
+                "HL_IMP1_MADE_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 3600000,
+          "state": "STATE_HEALTH_SERVICE_MADE_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_HEALTH_SERVICE_MADE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_HEALTH_SERVICE_MADE_4"
+        }
+      ]
+    }
+  },
+  "id": "88394077-ad2b-48c1-89ab-ef69eb2244a0",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "HL_Imp1.Made"
+}

@@ -1,0 +1,816 @@
+{
+  "auditDetails": {
+    "createdBy": "d2cfee97-9611-48eb-957a-4512a15e9e22",
+    "createdTime": 1781607279662,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1785841573983
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "management_system-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "EVENTS_MANAGEMENT_SYSTEM_FACILITY_MANAGER",
+          "EVENTS_MANAGEMENT_SYSTEM_FINANCE_OFFICER",
+          "EVENTS_MANAGEMENT_SYSTEM_REVIEWER"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "EVENTS_MANAGEMENT_SYSTEM_FACILITY_MANAGER",
+          "EVENTS_MANAGEMENT_SYSTEM_FINANCE_OFFICER",
+          "EVENTS_MANAGEMENT_SYSTEM_REVIEWER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/management_system-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "management_system",
+        "type": "register"
+      },
+      {
+        "endpoint": "/management_system-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "management_system",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+          "code": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Facility Rent",
+          "order": "1",
+          "service": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Governmentid",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Government id",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_5",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "FEE_1781597260671",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1781597260671",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_6",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "EventsManagement_System"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_FEE_1781597260671",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+              "transitionAction": "PAY_1781597260671"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "FEE_1781597260671",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1781597260671"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [
+      {
+        "label": "Facility Details",
+        "name": "FacilityDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Facility type",
+            "name": "Facilitytype",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Community Halls",
+              "Sport Grounds",
+              "Auditoriums",
+              "Libraries"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Which community hall would you like to book?",
+            "name": "Whichcommunityhallwouldyouliketobook?",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "MKG Hall",
+              "AL Convention Centre"
+            ],
+            "visibilityExpression": "values?.Facilitytype?.code === 'COMMUNITY HALLS'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Select the sports ground",
+            "name": "Selectthesportsground",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "SMS Stadium",
+              "NM Ground",
+              "Wankhede"
+            ],
+            "visibilityExpression": "values?.Facilitytype?.code === 'SPORT GROUNDS'"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Event Details",
+        "name": "EventDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Event purpose",
+            "name": "Eventpurpose",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Date of the event",
+            "name": "Dateoftheevent",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "No of attendees",
+            "name": "Noofattendees",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "events-management_system-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "events-management_system.application.management_system.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "events-management_system-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "events-management_system.application.management_system.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "events-management_system-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "events_management_system_payment_stage_1.receipt.id",
+        "type": "receipt"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Events",
+    "notification": {
+      "email": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_8"
+          ],
+          "subject": "Congratuations!",
+          "template": "Your booking for  {PublicService.serviceDetails.FacilityDetails.Facilitytype} is confirmed for  {PublicService.serviceDetails.EventDetails.Dateoftheevent}!"
+        }
+      ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "allowedRoles": [
+                "EMPLOYEE"
+              ],
+              "feeCategory": "FEE",
+              "feeType": "USER_ENTERED",
+              "key": "FEE_1",
+              "maxAmount": 10000,
+              "minAmount": 100,
+              "remarksMandatory": true
+            }
+          ],
+          "gateway": "razorpay",
+          "key": "EVENTS_MANAGEMENT_SYSTEM_PAYMENT_STAGE_1",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE",
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "management_system",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "management_system",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "management_system",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "management_system.apply",
+        "service": "management_system",
+        "type": "schema"
+      }
+    },
+    "service": "Management_System",
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Events.Management_System.v1",
+      "businessServiceSla": 345600000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "EVENTS_MANAGEMENT_SYSTEM_REVIEWER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_5",
+              "nextState": "STATE_6",
+              "roles": [
+                "EVENTS_MANAGEMENT_SYSTEM_REVIEWER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_4",
+              "roles": [
+                "EVENTS_MANAGEMENT_SYSTEM_FACILITY_MANAGER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_5",
+              "roles": [
+                "EVENTS_MANAGEMENT_SYSTEM_FACILITY_MANAGER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [
+            {
+              "action": "FEE_1781597260671",
+              "nextState": "STATE_4",
+              "roles": [
+                "EVENTS_MANAGEMENT_SYSTEM_FINANCE_OFFICER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "PAY_1781597260671",
+              "nextState": "STATE_7",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_5"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_6"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_6",
+              "nextState": "STATE_8",
+              "roles": [
+                "EVENTS_MANAGEMENT_SYSTEM_FINANCE_OFFICER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_7"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_8"
+        }
+      ]
+    }
+  },
+  "id": "26490895-9343-4244-a5f1-373a3c8229d2",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Events.Management_System"
+}

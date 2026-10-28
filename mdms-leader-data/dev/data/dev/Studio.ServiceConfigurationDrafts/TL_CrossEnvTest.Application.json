@@ -1,0 +1,3826 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1792119125670,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1792119125670
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "application-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "TL_CROSSENVTEST_APPLICATION_COUNTER_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "TL_CROSSENVTEST_APPLICATION_DOCUMENT_VERIFIER",
+          "TL_CROSSENVTEST_APPLICATION_FIELD_INSPECTOR",
+          "TL_CROSSENVTEST_APPLICATION_APPROVER",
+          "TL_CROSSENVTEST_APPLICATION_COUNTER_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "TL_CROSSENVTEST_APPLICATION_DOCUMENT_VERIFIER",
+          "TL_CROSSENVTEST_APPLICATION_FIELD_INSPECTOR",
+          "TL_CROSSENVTEST_APPLICATION_APPROVER",
+          "TL_CROSSENVTEST_APPLICATION_COUNTER_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/application-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Application",
+        "type": "register"
+      },
+      {
+        "endpoint": "/application-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Application",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 1,
+            "path": "individual.mobilenumber",
+            "prefix": "+1",
+            "required": true,
+            "type": "mobileNumber"
+          },
+          {
+            "format": "text",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 2,
+            "path": "individual.email",
+            "required": false,
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "format": "text",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 3,
+            "path": "individual.name",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "ADMIN",
+      "highestLevel": "locality",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": null,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "BusinessRegistrationProof",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Business Registration Proof",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "IDProof",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "ID Proof",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "LocationProof",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Location Proof",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "TaxComplianceCertificate",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Tax Compliance Certificate",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1790103243795",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_5",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_6",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_7",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_8",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_9",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Trade_LicenseApplication"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Ownership Details",
+        "name": "OwnershipDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Who owns or is responsible for this business?",
+            "name": "Whoownsorisresponsibleforthisbusiness?",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Individual",
+              "Institution"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Same as applicant",
+            "name": "Sameasapplicant",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "visibilityExpression": "values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Organisation Name",
+            "name": "OrganisationName",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "values?.Whoownsorisresponsibleforthisbusiness??.code === 'INSTITUTION'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Individual Name",
+            "name": "IndividualName",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "(values?.Sameasapplicant?.code === 'NO' && values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Individual Mobile Number",
+            "name": "IndividualMobileNumber",
+            "orderNumber": 5,
+            "prefix": "91",
+            "required": false,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "visibilityExpression": "(values?.Sameasapplicant?.code === 'NO' && values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Individual Email",
+            "name": "IndividualEmail",
+            "orderNumber": 6,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "(values?.Sameasapplicant?.code === 'NO' && values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Institution Type",
+            "name": "InstitutionType",
+            "orderNumber": 7,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "x",
+              "y"
+            ],
+            "visibilityExpression": "values?.Whoownsorisresponsibleforthisbusiness??.code === 'INSTITUTION'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Institution Subtype",
+            "name": "InstitutionSubtype",
+            "orderNumber": 8,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "x",
+              "y"
+            ],
+            "visibilityExpression": "values?.Whoownsorisresponsibleforthisbusiness??.code === 'INSTITUTION'"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Business Details",
+        "name": "BusinessDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Business Name",
+            "name": "BusinessName",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Business Sector",
+            "name": "BusinessSector",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Retail",
+              "Food",
+              "Service"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Ownership Type",
+            "name": "OwnershipType",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Sole Proprietor",
+              "Partnership",
+              "Private Limited",
+              "Public Limited",
+              "LLP",
+              "Other"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Number of Employees",
+            "name": "NumberofEmployees",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Annual Turnover (in $) ",
+            "name": "AnnualTurnover(in$)",
+            "orderNumber": 5,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Please enter a valid 6-digit pincode",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "pincode",
+            "orderNumber": 1,
+            "path": "address.pincode",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Please enter a valid 6-digit pincode",
+              "regex": "^[1-9][0-9]{5}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "hierarchyDropdown",
+            "helpText": "",
+            "hierarchyType": "ADMIN",
+            "highestHierarchy": "",
+            "label": "Area Selection",
+            "lowestHierarchy": "",
+            "name": "boundaryHierarchy",
+            "orderNumber": 2,
+            "path": "address.boundaryHierarchy",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "geolocation",
+            "helpText": "",
+            "label": "Select location on map",
+            "name": "mapCoordinates",
+            "orderNumber": 3,
+            "path": "address.mapCoordinates",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Address Line 1",
+            "name": "AddressLine1",
+            "orderNumber": 4,
+            "path": "additionalFields.AddressLine1",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Address Line 2",
+            "name": "AddressLine2",
+            "orderNumber": 5,
+            "path": "additionalFields.AddressLine2",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "City",
+            "name": "City",
+            "orderNumber": 6,
+            "path": "additionalFields.City",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "State / Province",
+            "name": "State/Province",
+            "orderNumber": 7,
+            "path": "additionalFields.State/Province",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          }
+        ],
+        "type": "address"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "trade_license-application-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "trade_license-application.application.application.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "trade_license-application-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "trade_license-application.application.application.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": true,
+    "linkedPrimary": null,
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "TL_CrossEnvTest",
+    "moduleOrder": 0,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_TL_CROSSENVTEST_APPLICATION_2"
+          ],
+          "template": "Application  {PublicService.applicationNo}  for  {PublicService.serviceDetails.BusinessDetails.BusinessName}  submitted."
+        },
+        {
+          "code": "Notification 2",
+          "states": [
+            "STATE_TL_CROSSENVTEST_APPLICATION_7"
+          ],
+          "template": "Trade Licence for  {PublicService.serviceDetails.BusinessDetails.BusinessName}  issued."
+        }
+      ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "CERTIFICATE",
+          "name": "Certificate"
+        },
+        "documentName": "Certificate",
+        "key": "Application-Trade_License-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#F6D9CE",
+                "fixed": true,
+                "hPx": 4,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header line",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 11
+              },
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 180,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Footer band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 73
+              },
+              {
+                "bold": false,
+                "fileStoreId": "417961d4-7402-489b-9ec3-71552f3dd55b",
+                "fixed": true,
+                "hPx": 48,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://tfstate2pzyc.blob.core.windows.net/studio-demo-filestore/st/DigitStudio/September/23/1790104483762DdWSyYkfQe.png",
+                "wPx": 48,
+                "xPct": 7,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 16,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "eGov",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 3.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 7.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate ID (label)",
+                "localisation": null,
+                "pairKey": "certId",
+                "text": "Certificate ID",
+                "underline": false,
+                "wPx": 240,
+                "xPct": 7,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Certificate ID (value)",
+                "localisation": null,
+                "pairKey": "certId",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 260,
+                "xPct": 7,
+                "yPct": 16.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Issued On (label)",
+                "localisation": null,
+                "pairKey": "issuedOn",
+                "text": "Issued On",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "isDate": true,
+                    "label": "Application Date",
+                    "path": "$.auditDetails.createdTime",
+                    "varKey": "applicationDate"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Issued On (value)",
+                "localisation": null,
+                "pairKey": "issuedOn",
+                "pairPrimary": true,
+                "text": "{{applicationDate}}",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 16.5
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 24,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate Name",
+                "localisation": null,
+                "text": "Certificate Name",
+                "underline": true,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 21
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 14,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subheading",
+                "localisation": null,
+                "text": "Subheading",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 26
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Description",
+                "localisation": null,
+                "text": "Write the certificate description here. Insert dynamic variables inline where needed.",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 32
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 1",
+                "localisation": null,
+                "text": "Authorized Signature 1",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 7,
+                "yPct": 83
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 2",
+                "localisation": null,
+                "text": "Authorized Signature 2",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 40,
+                "yPct": 83
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 70,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 70,
+                "xPct": 81,
+                "yPct": 77
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 94.5
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Certificate",
+            "templateId": "certificate",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "Invoice",
+        "key": "Application-Trade_License-pdf2",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 131,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "8c1aaba4-e8ff-4628-841c-5c74b047193a",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://tfstate2pzyc.blob.core.windows.net/studio-demo-filestore/st/DigitStudio/September/23/1790104658128bVgTkZIxTu.png",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "eGov Foundation",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bgColor": "#FDEEE9",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Transaction Number",
+                    "path": "$.Payments[0].transactionNumber",
+                    "varKey": "transactionNumber"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Transaction Date",
+                    "path": "$.Payments[0].transactionDate",
+                    "varKey": "transactionDate"
+                  },
+                  {
+                    "label": "Payee Name",
+                    "path": "$.Payments[0].payerName",
+                    "varKey": "payerName"
+                  },
+                  {
+                    "label": "Amount Paid",
+                    "path": "$.Payments[0].totalAmountPaid",
+                    "varKey": "totalAmountPaid"
+                  },
+                  {
+                    "label": "Payment Mode",
+                    "path": "$.Payments[0].paymentMode",
+                    "varKey": "paymentMode"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Receipt Details",
+                "localisation": null,
+                "text": "Transaction Number  : {{transactionNumber}}\nTransaction Date : {{transactionDate}}\n\nPayee Name : {{payerName}}\nAmount paid : {{totalAmountPaid}}\nMode of payment: {{paymentMode}}",
+                "title": "",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 15.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 45
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Invoice / Receipt",
+            "templateId": "invoice-receipt",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "Application Detail",
+        "key": "Application-Trade_License-pdf3",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 160,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "8b74093f-f9de-4bc2-a017-db566fac8ea2",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://tfstate2pzyc.blob.core.windows.net/studio-demo-filestore/st/DigitStudio/September/23/1790104751098ksxzNDYdZJ.png",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "eGovernments Foundation",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 1",
+                "localisation": null,
+                "text": "",
+                "title": "Section 1",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 24
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 48
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 3",
+                "localisation": null,
+                "text": "",
+                "title": "Section 3",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 70
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Application Details",
+            "templateId": "application-details",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "Application",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "Application",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "Application",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "application.apply",
+        "service": "Application",
+        "type": "schema"
+      }
+    },
+    "service": "Application",
+    "serviceLanding": {
+      "blocks": [
+        {
+          "id": "serviceHeader",
+          "order": 1,
+          "props": {
+            "description": "Apply for get a Trade License!"
+          },
+          "type": "serviceHeader"
+        },
+        {
+          "id": "quickActions",
+          "order": 2,
+          "props": {
+            "labels": {
+              "Trade_License.Renewal": "Renew",
+              "apply": "Apply"
+            }
+          },
+          "type": "quickActions"
+        },
+        {
+          "id": "faq",
+          "order": 3,
+          "props": {
+            "enabled": false,
+            "items": [ ]
+          },
+          "type": "faq"
+        }
+      ]
+    },
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "2146a2b1-3fde-4133-a63f-ee4329283002",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Site visited",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2"
+            ]
+          },
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "67d9a493-4e7e-4fc5-82ca-ad9d27f47aaa",
+                  "value": {
+                    "id": "question_L1_5",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 2,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "option_question_L1_5_1",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_5",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_question_L1_5_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_5",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Business exists at location",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN2",
+            "dataType": "SingleValueList",
+            "id": "question_L1_5",
+            "isActive": true,
+            "order": 2,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN2.OP1",
+              "SN2.OP2"
+            ]
+          },
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "7ebcc3bd-c0a0-4531-b4d6-e0f3dfdc1d36",
+                  "value": {
+                    "id": "question_L1_6",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 3,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "option_question_L1_6_1",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_6",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_question_L1_6_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_6",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_question_L1_6_3",
+                        "key": 3,
+                        "label": "Partial",
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_6",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Compliance verified",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN3",
+            "dataType": "SingleValueList",
+            "id": "question_L1_6",
+            "isActive": true,
+            "order": 3,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN3.OP1",
+              "SN3.OP2",
+              "SN3.OP3"
+            ]
+          },
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "9894a34f-b12e-4076-a387-806e59c55e45",
+                  "value": {
+                    "id": "question_L1_7",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 4,
+                    "level": 1,
+                    "parentId": null,
+                    "regex": null,
+                    "subQuestions": [ ],
+                    "title": "Inspection Remarks",
+                    "type": {
+                      "code": "Text",
+                      "i18nKey": "STUDIO_TEXT"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "placeholder": "",
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN4",
+            "dataType": "Text",
+            "id": "question_L1_7",
+            "isActive": true,
+            "order": 4,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [ ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 1"
+      }
+    ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 500,
+          "category": "TL_CROSSENVTEST_APPLICATION",
+          "chargeType": "fee",
+          "createdDate": 1790103386844,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 1,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 2,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": true,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "Please enter a valid 6-digit pincode",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "regex": "^[1-9][0-9]{5}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area Selection",
+                      "metaData": { },
+                      "order": 2,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "",
+                        "highestHierarchy": "",
+                        "lowestHierarchy": "",
+                        "name": "boundaryHierarchy"
+                      },
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "hierarchyDropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": true,
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "format": "component",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "mapcoord",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField1",
+                      "label": "Address Line 1",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField2",
+                      "label": "Address Line 2",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField3",
+                      "label": "City",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField4",
+                      "label": "State / Province",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "25d89af2-eb24-442a-b379-b5ae7676e2e8",
+                          "name": "Individual"
+                        },
+                        {
+                          "code": "bb3b0887-9db4-4782-b9e7-468356c4d334",
+                          "name": "Institution"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Who owns or is responsible for this business?",
+                      "order": 1,
+                      "tooltip": "",
+                      "type": "radio"
+                    },
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "id": "3d702626-de7a-40d6-8081-641ba46117e9",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INDIVIDUAL"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "9c6a735c-20ff-4067-ab69-84b9d138a90b",
+                          "name": "Yes"
+                        },
+                        {
+                          "code": "ce774664-a54e-4129-8d9e-a54e7a661184",
+                          "name": "No"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField2",
+                      "label": "Same as applicant",
+                      "order": 2,
+                      "tooltip": "",
+                      "type": "radio"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "id": "f2c3a880-243a-49b2-ade4-0b4adcc645c0",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INSTITUTION"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField3",
+                      "label": "Organisation Name",
+                      "order": 3,
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField2",
+                            "conditionFieldLabel": "Same as applicant",
+                            "conditionFieldType": "radio",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField2",
+                                "conditionFieldLabel": "Same as applicant",
+                                "conditionFieldType": "radio",
+                                "connector": null,
+                                "id": "d2117e3c-48f7-4bde-b398-d61116e632bc",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "NO"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": "AND",
+                                "id": "b0da19b5-ac75-4776-8c56-7e6061eb4252",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INDIVIDUAL"
+                              }
+                            ],
+                            "id": "d2117e3c-48f7-4bde-b398-d61116e632bc",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "NO"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField4",
+                      "label": "Individual Name",
+                      "order": 4,
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField2",
+                            "conditionFieldLabel": "Same as applicant",
+                            "conditionFieldType": "radio",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField2",
+                                "conditionFieldLabel": "Same as applicant",
+                                "conditionFieldType": "radio",
+                                "connector": null,
+                                "id": "63b9c3ae-fd02-465e-8031-944a0cf48eb8",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "NO"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": "AND",
+                                "id": "1c00298e-0499-40e9-81d5-e582f43dc7f1",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INDIVIDUAL"
+                              }
+                            ],
+                            "id": "63b9c3ae-fd02-465e-8031-944a0cf48eb8",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "NO"
+                          }
+                        ]
+                      },
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField5",
+                      "label": "Individual Mobile Number",
+                      "order": 5,
+                      "tooltip": "",
+                      "type": "mobileNumber"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField2",
+                            "conditionFieldLabel": "Same as applicant",
+                            "conditionFieldType": "radio",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField2",
+                                "conditionFieldLabel": "Same as applicant",
+                                "conditionFieldType": "radio",
+                                "connector": null,
+                                "id": "e67664d9-60f7-429a-9e81-d9873bfe89f9",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "NO"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": "AND",
+                                "id": "a886cf4e-6eec-4118-a9ca-4666689cb197",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INDIVIDUAL"
+                              }
+                            ],
+                            "id": "e67664d9-60f7-429a-9e81-d9873bfe89f9",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "NO"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField6",
+                      "label": "Individual Email",
+                      "order": 6,
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "childFieldJsonPath": "beneficiaryLocation_Header_newField8",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "id": "4656141e-6863-48f8-a172-f935d0f0ee46",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INSTITUTION"
+                          }
+                        ]
+                      },
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "isParentField": true,
+                      "jsonPath": "beneficiaryLocation_Header_institutionType",
+                      "label": "Institution Type",
+                      "metaData": { },
+                      "order": 8,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "Trade.InstitutionType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "id": "94289674-fa3c-4e98-b48d-1447cd794e30",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INSTITUTION"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "f1a0c037-2d1b-42d7-9496-335fa40861dc",
+                          "name": "x"
+                        },
+                        {
+                          "code": "09b8d071-5c5e-4b45-9b2e-6a5401b61f66",
+                          "name": "y"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "isDependentDropdown": true,
+                      "isMdms": true,
+                      "jsonPath": "beneficiaryLocation_Header_newField8",
+                      "label": "Institution Subtype",
+                      "parentField": "institutionType",
+                      "parentKey": "parent",
+                      "parentSchemaCode": "Trade.InstitutionType",
+                      "schemaCode": "Trade.InstitutionSubType",
+                      "selectedParentSchemas": [
+                        {
+                          "name": "Trade.InstitutionType",
+                          "parentKey": "parent",
+                          "referenceType": "x-ref-schema",
+                          "schemaCode": "Trade.InstitutionType"
+                        }
+                      ],
+                      "tooltip": "",
+                      "type": "dropdown"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Ownership Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": ""
+                    }
+                  ]
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Business Name",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "7298b8db-867b-453e-b709-48f295358400",
+                          "name": "Retail"
+                        },
+                        {
+                          "code": "2c720874-cb71-4ec2-b8d4-0672e4709206",
+                          "name": "Food"
+                        },
+                        {
+                          "code": "7080a7da-ae18-480b-9444-3782db49614f",
+                          "name": "Service"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField2",
+                      "label": "Business Sector",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "2e28e07e-8689-45c7-a68f-12f0ad0f68ac",
+                          "name": "Sole Proprietor"
+                        },
+                        {
+                          "code": "45f30beb-5be2-4a96-82e4-2aaec66dd350",
+                          "name": "Partnership"
+                        },
+                        {
+                          "code": "6cd69258-ad73-41da-8b01-23ab48606b76",
+                          "name": "Private Limited"
+                        },
+                        {
+                          "code": "70410cab-adba-45eb-b1b5-e170cb8665d2",
+                          "name": "Public Limited"
+                        },
+                        {
+                          "code": "26f456f2-6fd5-4b43-95c6-c75a14a62223",
+                          "name": "LLP"
+                        },
+                        {
+                          "code": "fd93e418-b76a-4233-8efd-aa7934a5408c",
+                          "name": "Other"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField3",
+                      "label": "Ownership Type",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "MdmsDropdown": false,
+                      "active": true,
+                      "allowedFileTypes": [ ],
+                      "appType": "number",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [ ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hintText": "",
+                      "innerLabel": "",
+                      "isBoundaryData": false,
+                      "isMdms": false,
+                      "isdCodePrefix": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField4",
+                      "label": "Number of Employees",
+                      "maxFileSize": "",
+                      "maxFiles": "",
+                      "maxLength": "",
+                      "minLength": "",
+                      "readOnly": false,
+                      "regex": "",
+                      "required": false,
+                      "schemaCode": "",
+                      "showHintBelow": false,
+                      "showTextInput": false,
+                      "templateDownloadURL": "",
+                      "templatePDFKey": "",
+                      "tooltip": "",
+                      "type": "number"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField5",
+                      "label": "Annual Turnover (in $) ",
+                      "tooltip": "",
+                      "type": "number"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Business Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": ""
+                    }
+                  ]
+                },
+                {
+                  "description": "Document Upload and Download",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Business Registration Proof",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField2",
+                      "label": "ID Proof",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField3",
+                      "label": "Location Proof",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField4",
+                      "label": "Tax Compliance Certificate",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    }
+                  ],
+                  "header": "Document Section",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "TL_CrossEnvTest - Application Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "TL_CROSSENVTEST_APPLICATION",
+          "createdDate": 1790105575657,
+          "selectedForm": {
+            "code": "Trade_License - Application Form",
+            "name": "Trade_License - Application Form"
+          },
+          "type": "sms",
+          "workflow": [
+            {
+              "code": "STATE_TL_CROSSENVTEST_APPLICATION_2",
+              "name": "Pending for Verification"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Application  {PublicService.applicationNo}  for  {PublicService.serviceDetails.BusinessDetails.BusinessName}  submitted.",
+        "subject": "",
+        "title": "Notification 1"
+      },
+      {
+        "additionalDetails": {
+          "category": "TL_CROSSENVTEST_APPLICATION",
+          "createdDate": 1790105670209,
+          "selectedForm": {
+            "code": "Trade_License - Application Form",
+            "name": "Trade_License - Application Form"
+          },
+          "type": "sms",
+          "workflow": [
+            {
+              "code": "STATE_TL_CROSSENVTEST_APPLICATION_7",
+              "name": "License Issued"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Trade Licence for  {PublicService.serviceDetails.BusinessDetails.BusinessName}  issued.",
+        "subject": "",
+        "title": "Notification 2"
+      }
+    ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "TL_CROSSENVTEST_APPLICATION",
+          "createdDate": 1790103443893,
+          "flowType": "process"
+        },
+        "businessService": "TL_CROSSENVTEST_APPLICATION_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "razorpay"
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "both",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1790103243795,
+        "workflowStateName": "Approved"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "TL_CROSSENVTEST_APPLICATION",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "TL_CROSSENVTEST_APPLICATION",
+        "code": "Document Verifier",
+        "description": "Verifies documents",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "TL_CROSSENVTEST_APPLICATION",
+        "code": "Field Inspector",
+        "description": "Does field Inspection",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "TL_CROSSENVTEST_APPLICATION",
+        "code": "Approver",
+        "description": "Approved and Issues License",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "TL_CROSSENVTEST_APPLICATION",
+        "code": "COUNTER_EMPLOYEE",
+        "description": "Applies on behalf of citizen",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "TL_CrossEnvTest - Application Form",
+            "name": "TL_CrossEnvTest - Application Form"
+          },
+          "generatedoc": [ ],
+          "id": 1790102719932,
+          "name": "Start",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 45,
+            "y": 240
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790102726964,
+          "name": "Pending for Verification",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 467,
+            "y": 240
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790103134294,
+          "name": "Field Inspection Pending",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 938,
+            "y": 237
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_3",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790103186158,
+          "name": "Pending Approval",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 1410,
+            "y": 239
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_4",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790103243795,
+          "name": "Approved",
+          "nodetype": "intermediate",
+          "paidStateId": 1790103444588,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 58.83333333333297,
+            "y": 459.55555555555577
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_5",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "Application-Trade_License-pdf2",
+              "name": "Invoice"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790103444588,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "intermediate",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1790103243795,
+          "paymentStageId": null,
+          "position": {
+            "x": 558.833333333333,
+            "y": 459.55555555555577
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_6",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "Application-Trade_License-pdf1",
+              "name": "Certificate"
+            },
+            {
+              "code": "Application-Trade_License-pdf3",
+              "name": "Application Detail"
+            }
+          ],
+          "autoEscalate": {
+            "action": "ACTION_7",
+            "sla": 270
+          },
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790103532293,
+          "name": "License Issued",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 1152.3333333333335,
+            "y": 461.08333333333337
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 2",
+              "name": "Notification 2"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_7",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790104875102,
+          "name": "Terminated",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 1689.9999999999998,
+            "y": 370
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_8",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "autoEscalate": {
+            "action": "ACTION_9",
+            "sla": 90
+          },
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790104963735,
+          "name": "Due for Renewal",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 1726.666666666666,
+            "y": 609.9999999999999
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_9",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790105003074,
+          "name": "Manual Expired",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 1428.333333333333,
+            "y": 753.3333333333333
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_10",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1790105028872,
+          "name": "Expired",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 2170,
+            "y": 599.9999999999998
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_TL_CROSSENVTEST_APPLICATION_11",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "COUNTER_EMPLOYEE",
+              "name": "Counter Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790102719932,
+          "id": 1790102726965,
+          "label": "Apply",
+          "stableCode": "ACTION_1",
+          "to": 1790102726964,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Document Verifier",
+              "name": "Document verifier"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790102726964,
+          "id": 1790103134295,
+          "label": "Verify Doc",
+          "stableCode": "ACTION_2",
+          "to": 1790103134294,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Field Inspector",
+              "name": "Field inspector"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "TL_CrossEnvTest.Application.ACTION_3.V1",
+              "name": "Checklist 1"
+            }
+          ],
+          "desc": "",
+          "from": 1790103134294,
+          "id": 1790103186159,
+          "label": "Inspect Field",
+          "stableCode": "ACTION_3",
+          "to": 1790103186158,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Approver",
+              "name": "Approver"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790103186158,
+          "id": 1790103243796,
+          "label": "Approve",
+          "stableCode": "ACTION_4",
+          "to": 1790103243795,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "COUNTER_EMPLOYEE",
+              "name": "Counter Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790103243795,
+          "id": "auto_pay_1790103243795_main",
+          "label": "Collect Payment",
+          "paymentGenerated": true,
+          "paymentMode": "both",
+          "stableCode": "PAY_1790103243795",
+          "to": 1790103444588,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Approver",
+              "name": "Approver"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790103444588,
+          "id": 1790103532294,
+          "label": "Issue License",
+          "stableCode": "ACTION_5",
+          "to": 1790103532293,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Approver",
+              "name": "Approver"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790103532293,
+          "id": 1790104883983,
+          "label": "Terminate",
+          "stableCode": "ACTION_6",
+          "to": 1790104875102,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "AUTO_ESCALATE",
+              "name": "Auto Escalate"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790103532293,
+          "id": 1790104963736,
+          "label": "Enable Renewal",
+          "stableCode": "ACTION_7",
+          "to": 1790104963735,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Approver",
+              "name": "Approver"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790103532293,
+          "id": 1790105010989,
+          "label": "Manual Expire",
+          "stableCode": "ACTION_8",
+          "to": 1790105003074,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "AUTO_ESCALATE",
+              "name": "Auto Escalate"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1790104963735,
+          "id": 1790105037623,
+          "label": "Auto Expire",
+          "stableCode": "ACTION_9",
+          "to": 1790105028872,
+          "type": "action"
+        }
+      ],
+      "labelOffsets": {
+        "1790102726965": {
+          "x": 1,
+          "y": 0
+        },
+        "1790103186159": {
+          "x": -11,
+          "y": 0
+        },
+        "1790103243796": {
+          "x": -797.5,
+          "y": 7.5
+        },
+        "1790103532294": {
+          "x": -5,
+          "y": 2.500000000000057
+        },
+        "1790104883983": {
+          "x": -91.25,
+          "y": -47.5
+        },
+        "1790104963736": {
+          "x": -24.999999999999545,
+          "y": -50
+        },
+        "1790104988768": {
+          "x": -36.66666666666674,
+          "y": 80
+        },
+        "1790105037623": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "workflow": {
+      "ACTIVE": [
+        "STATE_TL_CROSSENVTEST_APPLICATION_9",
+        "STATE_TL_CROSSENVTEST_APPLICATION_10",
+        "STATE_TL_CROSSENVTEST_APPLICATION_11",
+        "STATE_TL_CROSSENVTEST_APPLICATION_2",
+        "STATE_TL_CROSSENVTEST_APPLICATION_7"
+      ],
+      "INACTIVE": [ ],
+      "autoEscalation": [
+        {
+          "action": "ACTION_7",
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_7",
+          "stateSLA": 270
+        },
+        {
+          "action": "ACTION_9",
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_9",
+          "stateSLA": 90
+        }
+      ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "TL_CrossEnvTest.Application",
+      "businessServiceSla": 439200000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "TL_CROSSENVTEST_APPLICATION_COUNTER_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_3",
+              "roles": [
+                "TL_CROSSENVTEST_APPLICATION_DOCUMENT_VERIFIER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_4",
+              "roles": [
+                "TL_CROSSENVTEST_APPLICATION_FIELD_INSPECTOR",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_3"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_5",
+              "roles": [
+                "TL_CROSSENVTEST_APPLICATION_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_4"
+        },
+        {
+          "actions": [
+            {
+              "action": "PAY_1790103243795",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_6",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "TL_CROSSENVTEST_APPLICATION_COUNTER_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_5"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_5",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_7",
+              "roles": [
+                "TL_CROSSENVTEST_APPLICATION_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_6"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_6",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_8",
+              "roles": [
+                "TL_CROSSENVTEST_APPLICATION_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "ACTION_7",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_9",
+              "roles": [
+                "AUTO_ESCALATE",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "ACTION_8",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_10",
+              "roles": [
+                "TL_CROSSENVTEST_APPLICATION_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 3600000,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_7"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_8"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_9",
+              "nextState": "STATE_TL_CROSSENVTEST_APPLICATION_11",
+              "roles": [
+                "AUTO_ESCALATE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 3600000,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_9"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_10"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_TL_CROSSENVTEST_APPLICATION_11"
+        }
+      ]
+    }
+  },
+  "id": "78582ff5-2fcb-4226-8e16-f8fb42b8f7cf",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "TL_CrossEnvTest.Application"
+}

@@ -1,0 +1,851 @@
+{
+  "auditDetails": {
+    "createdBy": "cfacf16d-2544-4285-9235-3bd29a547186",
+    "createdTime": 1758178159159,
+    "lastModifiedBy": "b2be1420-4656-407a-9176-5486a964c326",
+    "lastModifiedTime": 1758543323309
+  },
+  "data": {
+    "disabled": false,
+    "isSelected": true,
+    "name": "DELIVERYFLOW",
+    "order": 1,
+    "pages": [
+      {
+        "actionLabel": "",
+        "description": "Please enter the beneficiary code present on the voucher to search",
+        "label": "Search E-Token",
+        "navigateTo": {
+          "name": "HouseholdOverview",
+          "type": "template"
+        },
+        "order": 1,
+        "page": "SearchBeneficiary",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "fieldName": "searchByProximity",
+            "format": "searchByProximity",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BY_PROXIMITY",
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "type": "proximityRadius",
+                "value": "3"
+              },
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAIL_proximity_regex",
+                "type": "pattern",
+                "value": "^[1-9]\\d*$"
+              }
+            ],
+            "value": true
+          },
+          {
+            "deleteFlag": false,
+            "fieldName": "searchByID",
+            "format": "searchByID",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BY_ID_SEARCH",
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": true
+          },
+          {
+            "deleteFlag": false,
+            "fieldName": "searchBar",
+            "format": "searchBar",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "enter the e-token",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BAR",
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_SEARCHBENEFICIARY_BAR_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "active": true,
+                "code": "NOT_ADMINISTERED",
+                "name": "Not Administered"
+              },
+              {
+                "active": true,
+                "code": "ADMINISTRATION_SUCCESS",
+                "name": "Administration Success"
+              },
+              {
+                "active": true,
+                "code": "ADMINISTRATION_FAILED",
+                "name": "Administration Failed"
+              }
+            ],
+            "fieldName": "filter",
+            "format": "filter",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_SEARCHBENEFICIARY_FILTER_LABEL",
+            "order": 3,
+            "readOnly": false,
+            "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": [ ]
+          },
+          {
+            "deleteFlag": false,
+            "fieldName": "PrimaryButton",
+            "format": "PrimaryButton",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_SEARCHBENEFICIARY_REGISTRATION_LABEL",
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_SEARCHBENEFICIARY_REGISTRATION_LABEL_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "fieldName": "SecondaryButton",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_SEARCHBENEFICIARY_QR_LABEL",
+            "order": 5,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "SCANLIMIT_vALIDATION_MESSAGE",
+                "type": "scanLimit",
+                "value": "1"
+              }
+            ],
+            "value": true
+          }
+        ],
+        "type": "template"
+      },
+      {
+        "actionLabel": "",
+        "description": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_SCREEN_DESCRIPTION",
+        "label": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_SCREEN_HEADING",
+        "navigateTo": {
+          "name": "DELIVERYFLOW",
+          "type": "form"
+        },
+        "order": 2,
+        "page": "HouseholdOverview",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "fieldName": "editHousehold",
+            "format": "editHousehold",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_EDIT_HOUSEHOLD",
+            "order": 1,
+            "readOnly": true,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": true
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "Individual.name",
+                "fieldKey": "name",
+                "jsonPath": "Individual.name.givenName",
+                "mandatory": "true",
+                "name": "name"
+              },
+              {
+                "code": "Household.locality",
+                "fieldKey": "locality",
+                "isList": "true",
+                "jsonPath": "Household.address.locality.code",
+                "mandatory": "false",
+                "name": "locality"
+              },
+              {
+                "code": "Household.memberCount",
+                "fieldKey": "memberCount",
+                "jsonPath": "Household.memberCount",
+                "mandatory": "true",
+                "name": "memberCount"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "DetailsCard",
+            "format": "DetailsCard",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "",
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "fieldName": "editIndividual",
+            "format": "editIndividual",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_EDIT_INDIVIDUAL",
+            "order": 3,
+            "readOnly": true,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "fieldName": "addMember",
+            "format": "addMember",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_ADD_MEMBER",
+            "order": 4,
+            "readOnly": true,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": [ ]
+          },
+          {
+            "deleteFlag": false,
+            "fieldName": "PrimaryButton",
+            "format": "PrimaryButton",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_DELIVERY_DETAILS_LABEL",
+            "order": 5,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_HOUSEHOLDOVERVIEW_DELIVERY_DETAILS_LABEL_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ],
+        "type": "template"
+      },
+      {
+        "actionLabel": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_1",
+        "description": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_DESCRIPTION",
+        "label": "EOLIN Assessment",
+        "navigateTo": {
+          "name": "beneficiary-details",
+          "type": "template"
+        },
+        "order": 3,
+        "page": "EOLINAssessment",
+        "properties": [
+          {
+            "enums": [
+              {
+                "code": "YES",
+                "name": "Yes"
+              },
+              {
+                "code": "NO",
+                "name": "No"
+              }
+            ],
+            "fieldName": "assessmentQ1",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "Did you come with old net?",
+            "order": 1,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "fieldName": "assessmentQ2",
+            "format": "numeric",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "How many EOLIN did you come with?",
+            "order": 2,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": "EOLINAssessment.assessmentQ1==YES"
+            }
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "actionLabel": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_1",
+        "description": "",
+        "label": "Please check that you have inform the household of following:",
+        "navigateTo": {
+          "name": "beneficiary-acknowledgement",
+          "type": "template"
+        },
+        "order": 4,
+        "page": "healthTalk",
+        "properties": [
+          {
+            "fieldName": "healthTalkQ1",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "The e-Token enables you to redeem your net at the date written on the token slip.",
+            "order": 1,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ2",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "Keep your token safe because, No e-Token No ITN.",
+            "order": 2,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ3",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "Do not sell your e-Token.",
+            "order": 3,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ4",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "When you receive your net, air it under a shade for 24 hours before you hang over your mat, mattresses or bed.",
+            "order": 4,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ5",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "Tuck in the net properly under your sleeping material and sleep inside every night.",
+            "order": 5,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ6",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "Roll up net when not in use.",
+            "order": 6,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ7",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "When the net is dirty, wash with mild soap; spread under a shade to dry, avoid spreading under the sun.",
+            "order": 7,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ8",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "Mend your nets when torn by sewing with thread and needle.",
+            "order": 8,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ9",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "The net protects you and your family from mosquitoes that spread malaria.",
+            "order": 9,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ10",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "When you and your family sleep inside the net every night, all of you will be protected from malaria.",
+            "order": 10,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          },
+          {
+            "fieldName": "healthTalkQ11",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "label": "e-Token is proof that your family will get net when distribution starts, keep them safe.",
+            "order": 11,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [
+              {
+                "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": false
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "actionLabel": "APPONE_DELIVERY_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+        "description": "APPONE_DELIVERY_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+        "label": "APPONE_DELIVERY_DELIVERYDETAILS_SCREEN_HEADING",
+        "navigateTo": {
+          "name": "household-acknowledgement",
+          "type": "template"
+        },
+        "order": 5,
+        "page": "DeliveryDetails",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dateOfRegistration",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_DELIVERYDETAILS_label_dateOfDelivery",
+            "order": 1,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "SP1",
+                "name": "SP1"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "resourceCard",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_DELIVERYDETAILS_label_resource",
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "APPONE_DELIVERY_DELIVERYDETAILS_label_resource_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "deliveryComment",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_BENEFICIARYDETAILS_label_deliveryComments",
+            "order": 3,
+            "readOnly": false,
+            "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "scanner",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_DELIVERYDETAILS_label_scanner",
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "SCANLIMIT_VALIDATION_MESSAGE",
+                "type": "scanLimit",
+                "value": "1"
+              }
+            ],
+            "value": ""
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "actionLabel": "",
+        "description": "APPONE_DELIVERY_HOUSEHOLDACKNOWLEDGEMENT_SCREEN_DESCRIPTION",
+        "label": "APPONE_REGISTRATION_HOUSEHOLDACKNOWLEDGEMENT_SCREEN_HEADING",
+        "navigateTo": {
+          "name": "search-household",
+          "type": "template"
+        },
+        "order": 6,
+        "page": "HouseholdAcknowledgement",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "AcknowledgementTitle",
+            "format": "AcknowledgementTitle",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_TITLE",
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "HOUSEHOLDACKNOWLEDGEMENT_TITLE_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "AcknowledgementDescription",
+            "format": "AcknowledgementDescription",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_DESCRIPTION",
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "SecondaryButton",
+            "format": "SecondaryButton",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_SECONDARY_LABEL",
+            "order": 3,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": true
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "PrimaryButton",
+            "format": "PrimaryButton",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_PRIMARY_LABEL",
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "HOUSEHOLDACKNOWLEDGEMENT_PRIMARY_LABEL_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "project": "CMP-2025-09-18-006983",
+    "summary": true,
+    "version": 1
+  },
+  "id": "5d1bfe8c-2763-42b8-88bb-de15302679b8",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "DELIVERYFLOW.CMP-2025-09-18-006983"
+}

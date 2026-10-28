@@ -1,0 +1,211 @@
+{
+  "auditDetails": {
+    "createdBy": "dd885ccb-f91d-4bf2-adb8-46fb66217797",
+    "createdTime": 1765442568732,
+    "lastModifiedBy": "dd885ccb-f91d-4bf2-adb8-46fb66217797",
+    "lastModifiedTime": 1765442568732
+  },
+  "data": {
+    "disabled": false,
+    "isSelected": true,
+    "name": "ELIGIBILITYCHECKLIST",
+    "order": 2,
+    "pages": [
+      {
+        "actionLabel": "APPONE_ELIGIBILITYCHECKLIST_ACTION_LABEL",
+        "conditionalNavigateTo": [
+          {
+            "condition": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==NO",
+            "navigateTo": {
+              "name": "beneficiary-details",
+              "type": "template"
+            }
+          },
+          {
+            "condition": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==YES",
+            "navigateTo": {
+              "name": "household-overview",
+              "type": "form"
+            }
+          },
+          {
+            "condition": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO",
+            "navigateTo": {
+              "name": "beneficiary-referred",
+              "type": "form"
+            }
+          }
+        ],
+        "description": "APPONE_ELIGIBILITYCHECKLIST_DESCRIPTION",
+        "label": "APPONE_ELIGIBILITYCHECKLIST_HEADING",
+        "navigateTo": {
+          "name": "beneficiary-details",
+          "type": "template"
+        },
+        "order": 1,
+        "page": "eligibilityChecklist",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "description": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_1_DESCRIPTION",
+            "enums": [
+              {
+                "code": "YES",
+                "name": "QUESTION_1_YES"
+              },
+              {
+                "code": "NO",
+                "name": "QUESTION_1_NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec1",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_1_LABEL",
+            "order": 1,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "description": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_2_DESCRIPTION",
+            "enums": [
+              {
+                "code": "YES",
+                "name": "QUESTION_2_YES"
+              },
+              {
+                "code": "NO",
+                "name": "QUESTION_2_NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec2",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_2_LABEL",
+            "order": 2,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": "eligibilityChecklist.ec1==YES"
+            }
+          },
+          {
+            "deleteFlag": false,
+            "description": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_3_DESCRIPTION",
+            "enums": [
+              {
+                "code": "YES",
+                "name": "QUESTION_3_YES"
+              },
+              {
+                "code": "NO",
+                "name": "QUESTION_3_NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec3",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_3_LABEL",
+            "order": 3,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "description": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_4_DESCRIPTION",
+            "enums": [
+              {
+                "code": "YES",
+                "name": "QUESTION_4_YES"
+              },
+              {
+                "code": "NO",
+                "name": "QUESTION_4_NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec4",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_ELIGIBILITYCHECKLIST_QUESTION_4_LABEL",
+            "order": 4,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "project": "CMP-2025-12-11-007374",
+    "showAlertPopUp": {
+      "conditions": [
+        {
+          "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==NO",
+          "value": "TO_ADMINISTER_FLOW"
+        },
+        {
+          "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==YES",
+          "value": "TO_INELIGIBLE_FLOW"
+        },
+        {
+          "expression": "DEFAULT",
+          "value": "TO_REFERRAL_FLOW"
+        }
+      ],
+      "description": "APPONE_ELIGIBILITYCHECKLIST_ALERT_DESCRIPTION",
+      "primaryActionLabel": "APPONE_ELIGIBILITYCHECKLIST_ALERT_PRIMARY_ACTION_LABEL",
+      "secondaryActionLabel": "APPONE_ELIGIBILITYCHECKLIST_ALERT_SECONDARY_ACTION_LABEL",
+      "title": "APPONE_ELIGIBILITYCHECKLIST_ALERT_TITLE"
+    },
+    "version": 1
+  },
+  "id": "59207e20-204d-4cb2-9d0e-4eca9e2689a3",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "ELIGIBILITYCHECKLIST.CMP-2025-12-11-007374"
+}

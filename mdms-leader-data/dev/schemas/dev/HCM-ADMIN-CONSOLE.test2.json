@@ -1,0 +1,87 @@
+{
+  "auditDetails": {
+    "createdBy": "d7867ef2-d046-4361-9a82-94c35c98416e",
+    "createdTime": 1744717118263,
+    "lastModifiedBy": "d7867ef2-d046-4361-9a82-94c35c98416e",
+    "lastModifiedTime": 1744717118263
+  },
+  "code": "HCM-ADMIN-CONSOLE.test2",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "campaignTypes": {
+        "items": {
+          "properties": {
+            "campaignType": {
+              "type": "string"
+            },
+            "fields": {
+              "items": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "orderNo": {
+                    "type": "number"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "validations": {
+                    "properties": {
+                      "maxLength": {
+                        "type": "number"
+                      },
+                      "maximum": {
+                        "type": "number"
+                      },
+                      "minimum": {
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "orderNo"
+                ],
+                "type": "object",
+                "x-unique": [
+                  "orderNo"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "campaignType",
+            "fields"
+          ],
+          "type": "object",
+          "x-unique": [
+            "campaignType"
+          ]
+        },
+        "type": "array"
+      },
+      "type": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "type",
+      "campaignTypes"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "type"
+    ]
+  },
+  "description": "HCM ADMIN CONSOLE.test2",
+  "id": "fad06f69-bcc0-48fd-8e77-aa6d4166914f",
+  "isActive": true,
+  "tenantId": "dev"
+}

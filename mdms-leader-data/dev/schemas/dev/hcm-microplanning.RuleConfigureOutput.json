@@ -1,0 +1,80 @@
+{
+  "auditDetails": {
+    "createdBy": "8b110055-330f-4e7b-b4c0-f618f29b9d47",
+    "createdTime": 1732881979027,
+    "lastModifiedBy": "8b110055-330f-4e7b-b4c0-f618f29b9d47",
+    "lastModifiedTime": 1732881979027
+  },
+  "code": "hcm-microplanning.RuleConfigureOutput",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "DistributionProcess": {
+        "type": "string"
+      },
+      "RegistrationProcess": {
+        "type": "string"
+      },
+      "campaignType": {
+        "type": "string"
+      },
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately": {
+        "type": "string"
+      },
+      "outputCategories": {
+        "items": {
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            },
+            "outputs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "category",
+            "order",
+            "outputs"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "resourceDistributionStrategyCode": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "campaignType",
+      "resourceDistributionStrategyCode",
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately",
+      "RegistrationProcess",
+      "DistributionProcess"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-ref-schema": [
+      {
+        "fieldPath": "resourceDistributionStrategyCode",
+        "schemaCode": "hcm-microplanning.ResourceDistributionStrategy"
+      }
+    ],
+    "x-unique": [
+      "campaignType",
+      "resourceDistributionStrategyCode",
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately",
+      "RegistrationProcess",
+      "DistributionProcess"
+    ]
+  },
+  "description": null,
+  "id": "58bb2e1c-8ba3-4800-9911-bb9494547991",
+  "isActive": true,
+  "tenantId": "dev"
+}

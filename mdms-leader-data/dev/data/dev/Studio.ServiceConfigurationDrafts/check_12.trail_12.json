@@ -1,0 +1,1743 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1782285416956,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1782304383741
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "trail_12-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "CHECK_12_TRAIL_12_SUPERUSER"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "CHECK_12_TRAIL_12_SUPERUSER"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "CHECK_12_TRAIL_12_SUPERUSER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/trail_12-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "trail_12",
+        "type": "register"
+      },
+      {
+        "endpoint": "/trail_12-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "trail_12",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+          "code": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        },
+        {
+          "businessService": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+          "code": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        },
+        {
+          "businessService": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+          "code": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Fee 1",
+          "order": "1",
+          "service": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3"
+        },
+        {
+          "category": "FEE",
+          "code": "FEE_2",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Fee 2",
+          "order": "2",
+          "service": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2"
+        },
+        {
+          "category": "FEE",
+          "code": "FEE_3",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Fee 3",
+          "order": "3",
+          "service": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+          "toDate": 1806517799999
+        },
+        {
+          "code": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+          "toDate": 1806517799999
+        },
+        {
+          "code": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1782286381274",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1782286233074",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "FEE_1782286457076",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1782286457076",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_5",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "check_12trail_12"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_ACTION_2",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+              "transitionAction": "PAY_1782286381274"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_2",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_ACTION_4",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+              "transitionAction": "PAY_1782286381274"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_4",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_ACTION_5",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+              "transitionAction": "PAY_1782286381274"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_5",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1782286381274"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+          "type": "ON_TRANSITION"
+        }
+      },
+      {
+        "id": "evt_ACTION_1",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+              "transitionAction": "PAY_1782286233074"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_1",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1782286233074"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+          "type": "ON_TRANSITION"
+        }
+      },
+      {
+        "id": "evt_FEE_1782286457076",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+              "transitionAction": "PAY_1782286457076"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "FEE_1782286457076",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1782286457076"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "check_12-trail_12-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "check_12-trail_12.application.trail_12.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "check_12-trail_12-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "check_12-trail_12.application.trail_12.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "check_12-trail_12-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "check_12_trail_12_payment_stage_2.receipt.id",
+        "type": "receipt"
+      },
+      {
+        "format": "check_12-trail_12-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "check_12_trail_12_payment_stage_3.receipt.id",
+        "type": "receipt"
+      },
+      {
+        "format": "check_12-trail_12-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "check_12_trail_12_payment_stage_4.receipt.id",
+        "type": "receipt"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "check_12",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "endpoint": "/calculate",
+              "feeCategory": "FEE",
+              "feeType": "CUSTOM_API",
+              "host": "https://payment-studio.free.beeceptor.com",
+              "key": "FEE_2",
+              "method": "GET",
+              "timeout": 5000
+            }
+          ],
+          "gateway": "",
+          "key": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+          "minAmountPayable": 0,
+          "mode": [
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        },
+        {
+          "billingSlabs": [
+            {
+              "feeCategory": "FEE",
+              "feeType": "FLAT",
+              "key": "FEE_1",
+              "value": 550
+            }
+          ],
+          "gateway": "PAYGOV",
+          "key": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE"
+          ],
+          "partPaymentAllowed": false
+        },
+        {
+          "billingSlabs": [
+            {
+              "allowedRoles": [ ],
+              "feeCategory": "FEE",
+              "feeType": "USER_ENTERED",
+              "key": "FEE_3",
+              "maxAmount": 4000,
+              "minAmount": 400,
+              "remarksMandatory": true
+            }
+          ],
+          "gateway": "PAYGOV",
+          "key": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE",
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "trail_12",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "trail_12",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "trail_12",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "trail_12.apply",
+        "service": "trail_12",
+        "type": "schema"
+      }
+    },
+    "service": "trail_12",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "64a9f3c8-2d93-4670-b4fd-85c16d6bba56",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "parentId": null,
+                    "regex": null,
+                    "subQuestions": [ ],
+                    "title": "2mhbv",
+                    "type": {
+                      "code": "Text",
+                      "i18nKey": "STUDIO_TEXT"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "placeholder": "",
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "Text",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [ ]
+          }
+        ],
+        "description": "-",
+        "isActive": true,
+        "name": "Checklist 1"
+      }
+    ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 550,
+          "category": "CHECK_12_TRAIL_12",
+          "chargeType": "fee",
+          "createdDate": 1782286271125,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      },
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": null,
+          "category": "CHECK_12_TRAIL_12",
+          "chargeType": "fee",
+          "createdDate": 1782286300215,
+          "feeType": "formula",
+          "hostEndpoint": "https://payment-studio.free.beeceptor.com/calculate",
+          "maxAmount": null,
+          "methodType": "GET",
+          "minAmount": null
+        },
+        "feeCode": "FEE_2",
+        "feeName": "Fee 2",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      },
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": null,
+          "category": "CHECK_12_TRAIL_12",
+          "chargeType": "fee",
+          "createdDate": 1782287728195,
+          "feeType": "user_entered",
+          "hostEndpoint": "",
+          "maxAmount": 4000,
+          "methodType": "",
+          "minAmount": 400
+        },
+        "feeCode": "FEE_3",
+        "feeName": "Fee 3",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "Please enter a valid 6-digit pincode",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "regex": "^[1-9][0-9]{5}$",
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "metaData": { },
+                      "order": 2,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area Selection",
+                      "metaData": { },
+                      "order": 3,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "",
+                        "highestHierarchy": "",
+                        "lowestHierarchy": "",
+                        "name": "boundaryHierarchy"
+                      },
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "hierarchyDropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "format": "component",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "mapcoord",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "description": "Document Upload and Download",
+                  "fields": [
+                    {
+                      "active": true,
+                      "allowedFileTypes": "hgfd",
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Hgf",
+                      "required": true,
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    }
+                  ],
+                  "header": "Document Section",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "check_12 Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "CHECK_12_TRAIL_12",
+          "createdDate": 1782286441387,
+          "flowType": "process"
+        },
+        "businessService": "CHECK_12_TRAIL_12_PAYMENT_STAGE_2",
+        "feeRefs": [
+          "FEE_2"
+        ],
+        "gateway": {
+          "provider": ""
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "offline",
+        "stageId": "PAYMENT_STAGE_2",
+        "stageName": "Payment Stage 2",
+        "workflowStateId": 1782286381274,
+        "workflowStateName": "Pending for field inspection"
+      },
+      {
+        "additionalDetails": {
+          "category": "CHECK_12_TRAIL_12",
+          "createdDate": 1782287637939,
+          "flowType": "process"
+        },
+        "businessService": "CHECK_12_TRAIL_12_PAYMENT_STAGE_3",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [ ],
+        "paymentMode": "online",
+        "stageId": "PAYMENT_STAGE_3",
+        "stageName": "Payment Stage 3",
+        "workflowStateId": 1782286233074,
+        "workflowStateName": "Pending for verification"
+      },
+      {
+        "additionalDetails": {
+          "category": "CHECK_12_TRAIL_12",
+          "createdDate": 1782287750063,
+          "flowType": "terminate"
+        },
+        "businessService": "CHECK_12_TRAIL_12_PAYMENT_STAGE_4",
+        "feeRefs": [
+          "FEE_3"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "both",
+        "stageId": "PAYMENT_STAGE_4",
+        "stageName": "Payment Stage 4",
+        "workflowStateId": 1782286457076,
+        "workflowStateName": "Approved"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "CHECK_12_TRAIL_12",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "CHECK_12_TRAIL_12",
+        "code": "SUPERUSER",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "check_12 Form",
+            "name": "check 12 Form"
+          },
+          "generatedoc": [ ],
+          "id": 1782286232238,
+          "name": "create",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1782286233074,
+          "name": "Pending for verification",
+          "nodetype": "intermediate",
+          "paidStateId": 1782288086575,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_3",
+          "position": {
+            "x": 365,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1782286381274,
+          "name": "Pending for field inspection",
+          "nodetype": "intermediate",
+          "paidStateId": 1782288086574,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_2",
+          "position": {
+            "x": 792.6874694824219,
+            "y": 407.3999786376953
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1782286457076,
+          "name": "Approved",
+          "nodetype": "intermediate",
+          "paidStateId": 1782288086576,
+          "paymentEnabled": true,
+          "paymentFlowType": "terminate",
+          "paymentStageId": "PAYMENT_STAGE_4",
+          "position": {
+            "x": 1427.4281714763854,
+            "y": 88.60662113820737
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_7",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": null,
+          "generatedoc": [ ],
+          "id": 1782288086574,
+          "name": "Payment Stage 2 - Paid",
+          "nodetype": "intermediate",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1782286381274,
+          "paymentStageId": null,
+          "position": {
+            "x": 1292.6874694824219,
+            "y": 407.3999786376953
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_19",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": null,
+          "generatedoc": [ ],
+          "id": 1782288086575,
+          "name": "Payment Stage 3 - Paid",
+          "nodetype": "intermediate",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1782286233074,
+          "paymentStageId": null,
+          "position": {
+            "x": 865,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_20",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": null,
+          "generatedoc": [ ],
+          "id": 1782288086576,
+          "name": "Payment Stage 4 - Paid",
+          "nodetype": "end",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1782286457076,
+          "paymentStageId": null,
+          "position": {
+            "x": 1927.4281714763854,
+            "y": 88.60662113820737
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_21",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "SUPERUSER",
+              "name": "Superuser"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1782286232238,
+          "id": 1782286235201,
+          "label": "Apply",
+          "stableCode": "ACTION_1",
+          "to": 1782286233074,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "SUPERUSER",
+              "name": "Superuser"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1782287488311,
+          "id": 1782286381275,
+          "label": "verify",
+          "stableCode": "ACTION_2",
+          "to": 1782286381274,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "SUPERUSER",
+              "name": "Superuser"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1782288086574,
+          "id": 1782286457077,
+          "label": "Approve",
+          "stableCode": "ACTION_3",
+          "to": 1782286457076,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "SUPERUSER",
+              "name": "Superuser"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1782288083515,
+          "id": 1782287777038,
+          "label": "verify",
+          "stableCode": "ACTION_4",
+          "to": 1782286381274,
+          "type": "action"
+        },
+        {
+          "aroles": [ ],
+          "desc": "",
+          "from": 1782286381274,
+          "id": "auto_pay_1782286381274_main",
+          "label": "Collect Payment",
+          "paymentGenerated": true,
+          "paymentMode": "offline",
+          "stableCode": "PAY_1782286381274",
+          "to": 1782288086574,
+          "type": "action"
+        },
+        {
+          "aroles": [ ],
+          "desc": "",
+          "from": 1782286233074,
+          "id": "auto_pay_1782286233074_main",
+          "label": "Make Payment",
+          "paymentGenerated": true,
+          "paymentMode": "online",
+          "stableCode": "PAY_1782286233074",
+          "to": 1782288086575,
+          "type": "action"
+        },
+        {
+          "aroles": [ ],
+          "desc": "",
+          "from": 1782286457076,
+          "id": "auto_pay_1782286457076_enterfee",
+          "label": "Enter Fee",
+          "paymentGenerated": true,
+          "paymentMode": "user_entered",
+          "stableCode": "FEE_1782286457076",
+          "to": 1782286457076,
+          "type": "action"
+        },
+        {
+          "aroles": [ ],
+          "desc": "",
+          "from": 1782286457076,
+          "id": "auto_pay_1782286457076_main",
+          "label": "Collect Payment",
+          "paymentGenerated": true,
+          "paymentMode": "both",
+          "stableCode": "PAY_1782286457076",
+          "to": 1782288086576,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "SUPERUSER",
+              "name": "Superuser"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1782288086575,
+          "id": 1782288118482,
+          "label": "verify",
+          "stableCode": "ACTION_5",
+          "to": 1782286381274,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "check_12.trail_12.v1",
+      "businessServiceSla": 432000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "CHECK_12_TRAIL_12_SUPERUSER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "PAY_1782286233074",
+              "nextState": "STATE_20",
+              "roles": [
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "PAY_1782286381274",
+              "nextState": "STATE_19",
+              "roles": [
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [
+            {
+              "action": "FEE_1782286457076",
+              "nextState": "STATE_7",
+              "roles": [
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "PAY_1782286457076",
+              "nextState": "STATE_21",
+              "roles": [
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_7"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_7",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "CHECK_12_TRAIL_12_SUPERUSER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_19"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_5",
+              "nextState": "STATE_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "CHECK_12_TRAIL_12_SUPERUSER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_20"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_21"
+        }
+      ]
+    }
+  },
+  "id": "d95cb42a-3a43-43b8-a8a4-ca68a31969a4",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "check_12.trail_12"
+}

@@ -1,0 +1,886 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1788957583584,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1789468448453
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "pop-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "CARAMEL_POP_V3_EMPLOYEE"
+        ],
+        "editor": [
+          "CARAMEL_POP_V3_EMPLOYEE"
+        ],
+        "viewer": [
+          "CARAMEL_POP_V3_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/pop-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "pop",
+        "type": "register"
+      },
+      {
+        "endpoint": "/pop-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "pop",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": null,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "caramelpop"
+      }
+    ],
+    "draftType": "REPUBLISH",
+    "enabled": [
+      "EMPLOYEE"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "caramel-pop-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "caramel-pop.application.pop.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "caramel-pop-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "caramel-pop.application.pop.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "caramel-pop-record-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "caramel-pop.application.pop.applicationrecord.id",
+        "type": "record"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": true,
+    "linkedPrimary": null,
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "caramel",
+    "moduleOrder": 0,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [ ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "check",
+        "key": "pop_V3-caramel-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 160,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "74381477-61b1-4394-9093-f451b865a946",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/September/10/1789017728489WNlescbfdv.png",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 1",
+                "localisation": null,
+                "text": "",
+                "title": "Section 1",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 24
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 48
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 3",
+                "localisation": null,
+                "text": "",
+                "title": "Section 3",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 70
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Application Details",
+            "templateId": "application-details",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      }
+    ],
+    "republishTargetModule": "caramel",
+    "republishTargetService": "pop",
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "pop",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "pop",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "pop",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "pop.apply",
+        "service": "pop",
+        "type": "schema"
+      }
+    },
+    "service": "pop_V3",
+    "sourceServiceCode": "caramel-pop-svc-2026-09-09-002194",
+    "sourceVersion": 2,
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 890,
+          "category": "CARAMEL_POP_V3",
+          "chargeType": "fee",
+          "createdDate": 1789468440605,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "caramel - pop Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "CARAMEL_POP_V3",
+          "createdDate": 1789468448168,
+          "flowType": "process"
+        },
+        "businessService": "CARAMEL_POP_V3_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [ ],
+        "paymentMode": "online",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1789468398822,
+        "workflowStateName": "df"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "CARAMEL_POP_V3",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "CARAMEL_POP_V3",
+        "code": "Employee",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "caramel - pop Form",
+            "name": "pop Form"
+          },
+          "generatedoc": [ ],
+          "id": 1788956138871,
+          "name": "create",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_CARAMEL_POP_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1788956139297,
+          "name": "End",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 365,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_CARAMEL_POP_2",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1788956138871,
+          "id": 1788956141533,
+          "label": "Apply",
+          "stableCode": "ACTION_1",
+          "to": 1788956139297,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [
+        "STATE_CARAMEL_POP_2"
+      ],
+      "INACTIVE": [ ],
+      "autoEscalation": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "caramel.pop.v3",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_CARAMEL_POP_2",
+              "roles": [
+                "CARAMEL_POP_V3_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_CARAMEL_POP_2"
+        }
+      ]
+    }
+  },
+  "id": "8cdbb1df-7ffc-45d4-9d58-d6c2bbabbd6e",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "caramel.pop_V3"
+}

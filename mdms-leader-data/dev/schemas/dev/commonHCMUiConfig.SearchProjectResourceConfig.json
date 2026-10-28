@@ -1,0 +1,328 @@
+{
+  "auditDetails": {
+    "createdBy": "6920b276-0532-4fdc-82b0-1ad101dddbc2",
+    "createdTime": 1702545121160,
+    "lastModifiedBy": "6920b276-0532-4fdc-82b0-1ad101dddbc2",
+    "lastModifiedTime": 1702545121160
+  },
+  "code": "commonHCMUiConfig.SearchProjectResourceConfig",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "actionLabel": {
+        "type": "string"
+      },
+      "actionLink": {
+        "type": "string"
+      },
+      "actionRole": {
+        "type": "string"
+      },
+      "additionalSections": {
+        "properties": { },
+        "required": [ ],
+        "type": "object"
+      },
+      "apiDetails": {
+        "properties": {
+          "filterFormJsonPath": {
+            "type": "string"
+          },
+          "masterName": {
+            "type": "string"
+          },
+          "minParametersForSearchForm": {
+            "type": "number"
+          },
+          "moduleName": {
+            "type": "string"
+          },
+          "requestBody": {
+            "properties": {
+              "ProjectResource": {
+                "properties": { },
+                "required": [ ],
+                "type": "object"
+              },
+              "apiOperation": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "tenantId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ProjectResource",
+              "apiOperation",
+              "limit",
+              "offset",
+              "tenantId"
+            ],
+            "type": "object"
+          },
+          "requestParam": {
+            "properties": {
+              "limit": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "tenantId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "limit",
+              "offset",
+              "tenantId"
+            ],
+            "type": "object"
+          },
+          "searchFormJsonPath": {
+            "type": "string"
+          },
+          "serviceName": {
+            "type": "string"
+          },
+          "tableFormJsonPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "serviceName",
+          "requestParam",
+          "requestBody",
+          "minParametersForSearchForm",
+          "masterName",
+          "moduleName",
+          "tableFormJsonPath",
+          "filterFormJsonPath",
+          "searchFormJsonPath"
+        ],
+        "type": "object"
+      },
+      "label": {
+        "type": "string"
+      },
+      "sections": {
+        "properties": {
+          "search": {
+            "properties": {
+              "children": {
+                "properties": { },
+                "required": [ ],
+                "type": "object"
+              },
+              "label": {
+                "type": "string"
+              },
+              "show": {
+                "type": "boolean"
+              },
+              "uiConfig": {
+                "properties": {
+                  "defaultValues": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "fields": {
+                    "items": {
+                      "properties": {
+                        "disable": {
+                          "type": "boolean"
+                        },
+                        "isMandatory": {
+                          "type": "boolean"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "populators": {
+                          "properties": {
+                            "error": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "error"
+                          ],
+                          "type": "object"
+                        },
+                        "preProcess": {
+                          "properties": {
+                            "convertStringToRegEx": {
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "convertStringToRegEx"
+                          ],
+                          "type": "object"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "label",
+                        "type",
+                        "isMandatory",
+                        "disable",
+                        "preProcess",
+                        "populators"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "formClassName": {
+                    "type": "string"
+                  },
+                  "headerStyle": { },
+                  "minReqFields": {
+                    "type": "number"
+                  },
+                  "primaryLabel": {
+                    "type": "string"
+                  },
+                  "secondaryLabel": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "headerStyle",
+                  "primaryLabel",
+                  "secondaryLabel",
+                  "minReqFields",
+                  "formClassName",
+                  "defaultValues",
+                  "fields"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "uiConfig",
+              "label",
+              "children",
+              "show"
+            ],
+            "type": "object"
+          },
+          "searchResult": {
+            "properties": {
+              "children": {
+                "properties": { },
+                "required": [ ],
+                "type": "object"
+              },
+              "label": {
+                "type": "string"
+              },
+              "show": {
+                "type": "boolean"
+              },
+              "uiConfig": {
+                "properties": {
+                  "columns": {
+                    "items": {
+                      "properties": {
+                        "jsonPath": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "jsonPath"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "enableColumnSort": {
+                    "type": "boolean"
+                  },
+                  "enableGlobalSearch": {
+                    "type": "boolean"
+                  },
+                  "resultsJsonPath": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "columns",
+                  "enableGlobalSearch",
+                  "enableColumnSort",
+                  "resultsJsonPath"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "label",
+              "uiConfig",
+              "children",
+              "show"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "search",
+          "searchResult"
+        ],
+        "type": "object"
+      },
+      "type": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "type",
+      "actionLabel",
+      "actionRole",
+      "actionLink",
+      "apiDetails",
+      "sections",
+      "additionalSections"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "label"
+    ]
+  },
+  "description": "commonHCMUiConfig.SearchProjectResourceConfig",
+  "id": "cf359154-3be1-4b3e-9b18-33b88617bcf6",
+  "isActive": true,
+  "tenantId": "dev"
+}

@@ -1,0 +1,951 @@
+{
+  "auditDetails": {
+    "createdBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "createdTime": 1755596152463,
+    "lastModifiedBy": "71d23f7e-30c9-4ba4-b81b-e1862cd3fd9d",
+    "lastModifiedTime": 1755596790844
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "uiimportservice-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "TESTUI4_SERVICE1_CITIZEN",
+          "TESTUI4_SERVICE1_STUDIO_ADMIN"
+        ],
+        "editor": [
+          "TESTUI4_SERVICE1_CITIZEN",
+          "TESTUI4_SERVICE1_STUDIO_ADMIN"
+        ],
+        "viewer": [
+          "TESTUI4_SERVICE1_CITIZEN",
+          "TESTUI4_SERVICE1_STUDIO_ADMIN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/uiimportservice-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Service1",
+        "type": "register"
+      },
+      {
+        "endpoint": "/uiimportservice-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Service1",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "SERVICE1",
+        "code": "SERVICE1",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "SERVICE1"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "SERVICE1",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "dd66c8ce-bd6a-4398-b13f-23d861dbfc04",
+                  "key": 2,
+                  "label": "No",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Are you for real?",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+              "isActive": true,
+              "isRequired": true,
+              "key": 2,
+              "level": 1,
+              "options": [
+                {
+                  "id": "cc7abb62-48ba-4eab-b02f-e3a5923b307c",
+                  "key": 1,
+                  "label": "Cooking",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "cc68edd0-30ea-49e3-93bb-6becf43f7c7b",
+                  "key": 2,
+                  "label": "Badminton",
+                  "optionDependency": false,
+                  "parentQuestionId": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Activities Interested in?",
+              "type": {
+                "code": "MultiValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "Description for checklist data 1",
+          "isActive": true,
+          "name": "Checklist Data 1"
+        },
+        "name": "Checklist Data 1",
+        "state": "PENDING_FOR_VERIFICATION"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "dd66c8ce-bd6a-4398-b13f-23d861dbfc04",
+                  "key": 2,
+                  "label": "No",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Are you for real?",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+              "isActive": true,
+              "isRequired": true,
+              "key": 2,
+              "level": 1,
+              "options": [
+                {
+                  "id": "cc7abb62-48ba-4eab-b02f-e3a5923b307c",
+                  "key": 1,
+                  "label": "Cooking",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "cc68edd0-30ea-49e3-93bb-6becf43f7c7b",
+                  "key": 2,
+                  "label": "Badminton",
+                  "optionDependency": false,
+                  "parentQuestionId": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Activities Interested in?",
+              "type": {
+                "code": "MultiValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "Description for checklist data 1",
+          "isActive": true,
+          "name": "Checklist Data 1"
+        },
+        "name": "Checklist Data 1",
+        "state": "VERIFIED"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "APPLY",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "VERIFY",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "TESTUI4Service1"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "details for form",
+        "name": "detailsforform",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "Name",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Type",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "Type",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "uiimportmodule-uiimportservice-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "uiimportmodule-uiimportservice.application.uiimportservice.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "uiimportmodule-uiimportservice-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "uiimportmodule-uiimportservice.application.uiimportservice.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "TESTUI4",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "Service1",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "Service1",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "Service1",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "Service1.apply",
+        "service": "Service1",
+        "type": "schema"
+      }
+    },
+    "service": "Service1",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "isRequired": false,
+            "key": 1,
+            "level": 1,
+            "options": [
+              {
+                "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                "key": 1,
+                "label": "Yes",
+                "optionComment": false,
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              },
+              {
+                "id": "dd66c8ce-bd6a-4398-b13f-23d861dbfc04",
+                "key": 2,
+                "label": "No",
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              }
+            ],
+            "parentId": null,
+            "subQuestions": [ ],
+            "title": "Are you for real?",
+            "type": {
+              "code": "SingleValueList"
+            },
+            "value": null
+          },
+          {
+            "id": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+            "isActive": true,
+            "isRequired": true,
+            "key": 2,
+            "level": 1,
+            "options": [
+              {
+                "id": "cc7abb62-48ba-4eab-b02f-e3a5923b307c",
+                "key": 1,
+                "label": "Cooking",
+                "optionComment": false,
+                "optionDependency": false,
+                "parentQuestionId": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+                "subQuestions": [ ]
+              },
+              {
+                "id": "cc68edd0-30ea-49e3-93bb-6becf43f7c7b",
+                "key": 2,
+                "label": "Badminton",
+                "optionDependency": false,
+                "parentQuestionId": "b96d11ba-9fe1-47ba-808d-ec6f1cac2b71",
+                "subQuestions": [ ]
+              }
+            ],
+            "parentId": null,
+            "subQuestions": [ ],
+            "title": "Activities Interested in?",
+            "type": {
+              "code": "MultiValueList"
+            },
+            "value": null
+          }
+        ],
+        "description": "Description for checklist data 1",
+        "isActive": true,
+        "name": "Checklist Data 1"
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "NEXT",
+              "cards": [
+                {
+                  "description": "details for form",
+                  "fields": [
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "Name",
+                      "label": "Name",
+                      "maxLength": 128,
+                      "metaData": { },
+                      "minLength": 2,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "Type",
+                      "label": "Type",
+                      "maxLength": 128,
+                      "metaData": { },
+                      "minLength": 2,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text"
+                    }
+                  ],
+                  "header": "details for form",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "details for form"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "details for form"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "detailsforform",
+              "navigateTo": {
+                "name": "nextScreen",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "Form for TESTUI4 Service1 service",
+        "formName": "TESTUI4 Service1 Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "TESTUI4_Service1",
+        "code": "CITIZEN",
+        "description": "Description for citizen",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "TESTUI4_Service1",
+        "code": "STUDIO ADMIN",
+        "description": "Description for studio admin",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "TESTUI4_Service1",
+        "code": "DEV ADMIN",
+        "description": "Description for dev admin",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "State Description",
+          "form": {
+            "code": "TESTUI4 Service1 Form",
+            "name": "TESTUI4 Service1 Form"
+          },
+          "generatedoc": [ ],
+          "id": 1755596152246,
+          "name": "STATE_0",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "roles": [
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN"
+            },
+            {
+              "code": "CITIZEN",
+              "name": "CITIZEN"
+            },
+            {
+              "code": "STUDIO ADMIN",
+              "name": "STUDIO ADMIN"
+            }
+          ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "Checklist Data 1",
+              "name": "Checklist Data 1"
+            }
+          ],
+          "desc": "PENDING_FOR_VERIFICATION",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1755596152247,
+          "name": "PENDING_FOR_VERIFICATION",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "roles": [
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN"
+            },
+            {
+              "code": "CITIZEN",
+              "name": "CITIZEN"
+            },
+            {
+              "code": "STUDIO ADMIN",
+              "name": "STUDIO ADMIN"
+            }
+          ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "Checklist Data 1",
+              "name": "Checklist Data 1"
+            }
+          ],
+          "desc": "VERIFIED",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1755596152248,
+          "name": "VERIFIED",
+          "nodetype": "end",
+          "position": {
+            "x": 500,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN"
+            },
+            {
+              "code": "CITIZEN",
+              "name": "CITIZEN"
+            },
+            {
+              "code": "STUDIO ADMIN",
+              "name": "STUDIO ADMIN"
+            }
+          ],
+          "desc": "APPLY action",
+          "from": 1755596152246,
+          "id": 1755596152246,
+          "label": "APPLY",
+          "to": 1755596152247,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE DEV ADMIN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE CITIZEN"
+            },
+            {
+              "code": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN",
+              "name": "UIIMPORTMODULE UIIMPORTSERVICE STUDIO ADMIN"
+            },
+            {
+              "code": "CITIZEN",
+              "name": "CITIZEN"
+            },
+            {
+              "code": "STUDIO ADMIN",
+              "name": "STUDIO ADMIN"
+            }
+          ],
+          "desc": "VERIFY action",
+          "from": 1755596152247,
+          "id": 1755596152247,
+          "label": "VERIFY",
+          "to": 1755596152248,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "business",
+      "businessService": "TESTUI4.Service1",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "APPLY",
+              "nextState": "PENDING_FOR_VERIFICATION",
+              "roles": [
+                "TESTUI4_SERVICE1_DEV_ADMIN",
+                "TESTUI4_SERVICE1_CITIZEN",
+                "TESTUI4_SERVICE1_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "VERIFY",
+              "nextState": "VERIFIED",
+              "roles": [
+                "TESTUI4_SERVICE1_DEV_ADMIN",
+                "TESTUI4_SERVICE1_CITIZEN",
+                "TESTUI4_SERVICE1_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_VERIFICATION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "id": "bac301bf-d509-4e11-b63f-89264f6282cc",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "TESTUI4.Service1"
+}

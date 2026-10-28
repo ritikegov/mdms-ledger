@@ -1,0 +1,374 @@
+{
+  "auditDetails": {
+    "createdBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "createdTime": 1789711391477,
+    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "lastModifiedTime": 1789711391477
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_RECIEVE_DESCRIPTION",
+            "fieldName": "stockRecieveHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_RECIEVE_HEADING",
+            "icon": "Assessment",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "ISSUED"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template"
+          },
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_ISSUED_DESCRIPTION",
+            "fieldName": "stockIssuedHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_ISSUED_HEADING",
+            "icon": "Assessment",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "dispatch"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template"
+          },
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_RETURNED_DESCRIPTION",
+            "fieldName": "stockReturnedHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_RETURNED_HEADING",
+            "icon": "Assessment",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "returned"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template"
+          },
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_DAMAGED_DESCRIPTION",
+            "fieldName": "stockDamagedHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_DAMAGED_HEADING",
+            "icon": "Assessment",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "damage"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template",
+            "visible": "{{fn:hasRole('WAREHOUSE_MANAGER')}} == false"
+          },
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_LOSS_DESCRIPTION",
+            "fieldName": "stockLossHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_LOSS_HEADING",
+            "icon": "Assessment",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "loss"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template",
+            "visible": "{{fn:hasRole('DISTRIBUTOR')}} == true"
+          },
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_EXCESS_DESCRIPTION",
+            "fieldName": "stockExcessHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_EXCESS_HEADING",
+            "icon": "Assessment",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "excess"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template",
+            "visible": "{{fn:hasRole('DISTRIBUTOR')}} == true"
+          },
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_LESS_DESCRIPTION",
+            "fieldName": "stockLessHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_LESS_HEADING",
+            "icon": "Assessment",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "less"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template",
+            "visible": "{{fn:hasRole('DISTRIBUTOR')}} == true"
+          },
+          {
+            "description": "STOCKREPORTS_VIEW_REPORTS_STOCK_RECON_DESCRIPTION",
+            "fieldName": "stockReconHeading",
+            "format": "menu_card",
+            "heading": "STOCKREPORTS_VIEW_REPORTS_STOCK_RECON_HEADING",
+            "icon": "Assessment",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reportType",
+                      "value": "reconciliation"
+                    },
+                    {
+                      "key": "facilities",
+                      "value": "{{fn:getCurrentFacilities(ProjectFacilityModel)}}"
+                    },
+                    {
+                      "key": "productVariants",
+                      "value": "{{ProductVariantModel}}"
+                    }
+                  ],
+                  "name": "reckonReportDetails",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Assessment"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "STOCKREPORTS_VIEW_REPORTS_DESCRIPTION",
+    "flow": "viewReports",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "STOCKREPORTS_VIEW_REPORTS_BACK_BUTTON_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": { }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "STOCKREPORTS_VIEW_REPORTS_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "projectId",
+              "operation": "equals",
+              "value": "{{singleton.selectedProject.id}}"
+            }
+          ],
+          "name": "projectFacility",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "isSuccessorErrorScreen": false,
+    "module": "STOCKREPORTS",
+    "navigateTo": null,
+    "order": 1,
+    "page": "viewReports",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-09-10-005315",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "FacilityModel",
+          "match": {
+            "equalsFrom": "facilityId",
+            "field": "id"
+          },
+          "name": "facility"
+        },
+        {
+          "entity": "ProductVariantModel",
+          "match": {
+            "equalsFrom": "resource",
+            "field": "id"
+          },
+          "name": "productVariant"
+        }
+      ],
+      "rootEntity": "ProjectFacilityModel",
+      "searchConfig": {
+        "primary": "projectFacility",
+        "select": [
+          "projectFacility",
+          "facility",
+          "productVariant"
+        ]
+      },
+      "wrapperName": "InventoryWrapper"
+    }
+  },
+  "id": "da350286-4cfa-4b5b-821d-c1ab9fcf0ef1",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "viewReports.viewReports.CMP-2026-09-10-005315.STOCKREPORTS"
+}

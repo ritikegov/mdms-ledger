@@ -1,0 +1,2409 @@
+{
+  "auditDetails": {
+    "createdBy": "d2cfee97-9611-48eb-957a-4512a15e9e22",
+    "createdTime": 1787674948618,
+    "lastModifiedBy": "d2cfee97-9611-48eb-957a-4512a15e9e22",
+    "lastModifiedTime": 1790242390120
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "renewal-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "BUSINESS_LICENSE_TEMPLATE_RENEWAL_APPROVER"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "BUSINESS_LICENSE_TEMPLATE_RENEWAL_APPROVER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/renewal-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "renewal",
+        "type": "register"
+      },
+      {
+        "endpoint": "/renewal-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "renewal",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 1,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "type": "mobileNumber"
+          },
+          {
+            "format": "text",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 2,
+            "path": "individual.email",
+            "required": false,
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "format": "text",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 3,
+            "path": "individual.name",
+            "required": true,
+            "type": "string",
+            "validation": {
+              "message": "Please enter a valid name",
+              "regex": "^[A-Za-z ]+$"
+            }
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "ADMIN",
+      "highestLevel": "locality",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": true,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1787726398585",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_5",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_6",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_7",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Business_License_TemplateRenewal"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Ownership Details",
+        "name": "OwnershipDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Who owns or is responsible for this business?",
+            "name": "Whoownsorisresponsibleforthisbusiness?",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Individual",
+              "Institution"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Organization name",
+            "name": "Organizationname",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "values?.Whoownsorisresponsibleforthisbusiness??.code === 'INSTITUTION'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Institution type",
+            "name": "Institutiontype",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Private",
+              "Government"
+            ],
+            "visibilityExpression": "values?.Whoownsorisresponsibleforthisbusiness??.code === 'INSTITUTION'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Institution subtype",
+            "name": "Institutionsubtype",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Limited Liability Company (LLC)",
+              "Partnership",
+              "Sole Proprietorship"
+            ],
+            "visibilityExpression": "!(values?.Institutiontype?.code === 'PRIVATE' && values?.Whoownsorisresponsibleforthisbusiness??.code === 'INSTITUTION' && values?.Institutiontype?.code === 'GOVERNMENT')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Select institution subtype",
+            "name": "Selectinstitutionsubtype",
+            "orderNumber": 5,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Local Government",
+              "Central Government"
+            ],
+            "visibilityExpression": "(values?.Whoownsorisresponsibleforthisbusiness??.code === 'INSTITUTION' && values?.Institutiontype?.code === 'GOVERNMENT')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Same as applicant",
+            "name": "Sameasapplicant",
+            "orderNumber": 6,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "visibilityExpression": "values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Individual name",
+            "name": "Individualname",
+            "orderNumber": 7,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "(values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL' && values?.Sameasapplicant?.code === 'NO')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Individual mobile number",
+            "name": "Individualmobilenumber",
+            "orderNumber": 8,
+            "prefix": "91",
+            "required": false,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "visibilityExpression": "(values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL' && values?.Sameasapplicant?.code === 'NO')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Individual email",
+            "name": "Individualemail",
+            "orderNumber": 9,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "(values?.Whoownsorisresponsibleforthisbusiness??.code === 'INDIVIDUAL' && values?.Sameasapplicant?.code === 'NO')"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Business Details",
+        "name": "BusinessDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Business name",
+            "name": "Businessname",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Business sector",
+            "name": "Businesssector",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Retail",
+              "Food",
+              "Service"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Ownership type",
+            "name": "Ownershiptype",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Sole Proprietor",
+              "Partnership",
+              "Private Limited",
+              "Public Limited",
+              "LLP",
+              "Other"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Number of employees",
+            "name": "Numberofemployees",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Annual turnover",
+            "name": "Annualturnover",
+            "orderNumber": 5,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "geolocation",
+            "helpText": "",
+            "label": "Select location on map",
+            "name": "mapCoordinates",
+            "orderNumber": 1,
+            "path": "address.mapCoordinates",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "House no. / apartment no.",
+            "name": "Houseno./apartmentno.",
+            "orderNumber": 2,
+            "path": "additionalFields.Houseno./apartmentno.",
+            "required": true,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Address line 1",
+            "name": "Addressline1",
+            "orderNumber": 3,
+            "path": "additionalFields.Addressline1",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Address line 2",
+            "name": "Addressline2",
+            "orderNumber": 4,
+            "path": "additionalFields.Addressline2",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Please enter a valid 6-digit pincode",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "pincode",
+            "orderNumber": 5,
+            "path": "address.pincode",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Please enter a valid 6-digit pincode",
+              "regex": "^[1-9][0-9]{5}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "City",
+            "name": "City",
+            "orderNumber": 6,
+            "path": "additionalFields.City",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "State / province",
+            "name": "State/province",
+            "orderNumber": 7,
+            "path": "additionalFields.State/province",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          }
+        ],
+        "type": "address"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "business_license_template-renewal-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "business_license_template-renewal.application.renewal.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "business_license_template-renewal-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "business_license_template-renewal.application.renewal.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": false,
+    "linkedPrimary": {
+      "module": "Business_License_Template",
+      "service": "Application"
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Business_License_Template",
+    "moduleOrder": 1,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "recordSearchStates": [
+      "STATE_BUSINESS_LICENSE_TEMPLATE_APPLICATION_9",
+      "STATE_BUSINESS_LICENSE_TEMPLATE_APPLICATION_10",
+      "STATE_BUSINESS_LICENSE_TEMPLATE_APPLICATION_11",
+      "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_7",
+      "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_9",
+      "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_6"
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "renewal",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "renewal",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "renewal",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "renewal.apply",
+        "service": "renewal",
+        "type": "schema"
+      }
+    },
+    "service": "Renewal",
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 250,
+          "category": "BUSINESS_LICENSE_TEMPLATE_RENEWAL",
+          "chargeType": "fee",
+          "createdDate": 1787726562849,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 1,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 2,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "Please enter a valid name",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[A-Za-z ]+$",
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": true,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "format": "component",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "mapcoord",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField1",
+                      "label": "House no. / apartment no.",
+                      "order": 2,
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "required": true,
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField2",
+                      "label": "Address line 1",
+                      "order": 3,
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField3",
+                      "label": "Address line 2",
+                      "order": 4,
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "Please enter a valid 6-digit pincode",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "order": 5,
+                      "readOnly": false,
+                      "regex": "^[1-9][0-9]{5}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "Please enter a valid street name",
+                      "helpText": "",
+                      "hidden": true,
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "metaData": { },
+                      "order": 6,
+                      "readOnly": false,
+                      "regex": "^[A-Za-z0-9 ]+$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": true,
+                      "innerLabel": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area Selection",
+                      "metaData": { },
+                      "order": 7,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "AccentTest140",
+                        "highestHierarchy": "Café",
+                        "lowestHierarchy": "Café",
+                        "name": "boundaryHierarchy"
+                      },
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "hierarchyDropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField4",
+                      "label": "City",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField5",
+                      "label": "State / province",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "3b9ea399-ff7c-48c1-a294-617381299a7e",
+                          "name": "Individual"
+                        },
+                        {
+                          "code": "ec4e4248-f1fb-4440-8248-86577fecfaf4",
+                          "name": "Institution"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Who owns or is responsible for this business?",
+                      "tooltip": "",
+                      "type": "radio"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "id": "e7103b20-8860-47e2-87ff-860750c73485",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INSTITUTION"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField2",
+                      "label": "Organization name",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "id": "fe8c6cbd-eee0-491e-a1a6-03697c0bc03a",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INSTITUTION"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "ee2f996f-0bf0-4d4e-9107-abe6c359e705",
+                          "name": "Private"
+                        },
+                        {
+                          "code": "8021ef17-817e-4550-9981-7177690c6b71",
+                          "name": "Government"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField3",
+                      "label": "Institution type",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "hide",
+                            "actionLabel": "Hide",
+                            "conditionField": "beneficiaryLocation_Header_newField3",
+                            "conditionFieldLabel": "Institution type",
+                            "conditionFieldType": "dropdown",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField3",
+                                "conditionFieldLabel": "Institution type",
+                                "conditionFieldType": "dropdown",
+                                "connector": null,
+                                "id": "d30eb3ed-cdb5-4eb4-becd-089f43996747",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "PRIVATE"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": "AND",
+                                "id": "cdfcdf95-b526-4e38-9328-574d6e2d9f1d",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INSTITUTION"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField3",
+                                "conditionFieldLabel": "Institution type",
+                                "conditionFieldType": "dropdown",
+                                "connector": "AND",
+                                "id": "ea0872a3-9984-44f7-9143-aafc480bf1b9",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "GOVERNMENT"
+                              }
+                            ],
+                            "id": "d30eb3ed-cdb5-4eb4-becd-089f43996747",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "PRIVATE"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "7252f9ff-92e0-4b3f-86b1-07eb06b6e706",
+                          "name": "Limited Liability Company (LLC)"
+                        },
+                        {
+                          "code": "9566a2f3-6897-4620-b849-2f6cb65ec065",
+                          "name": "Partnership"
+                        },
+                        {
+                          "code": "d5c5461e-1293-4256-aef0-0faccc96c48a",
+                          "name": "Sole Proprietorship"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField4",
+                      "label": "Institution subtype",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": null,
+                                "id": "e9a57f27-0263-4989-be75-a09870c0d1fb",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INSTITUTION"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField3",
+                                "conditionFieldLabel": "Institution type",
+                                "conditionFieldType": "dropdown",
+                                "connector": "AND",
+                                "id": "1454d340-c909-48c1-a210-be7588655fc5",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "GOVERNMENT"
+                              }
+                            ],
+                            "id": "e9a57f27-0263-4989-be75-a09870c0d1fb",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INSTITUTION"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "75a3f8e5-2432-42a0-a199-d3efab6dee41",
+                          "name": "Local Government"
+                        },
+                        {
+                          "code": "74ad8cde-16fa-490d-9780-2b7f98b13871",
+                          "name": "Central Government"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField5",
+                      "label": "Select institution subtype",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "id": "1047fc6c-e706-4f06-8df5-4dc798741332",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INDIVIDUAL"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "f0e27dcd-6bf9-4a14-9975-6c690517e613",
+                          "name": "Yes"
+                        },
+                        {
+                          "code": "dfe5f8e7-9238-4090-924d-c07f978d69be",
+                          "name": "No"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField6",
+                      "label": "Same as applicant",
+                      "tooltip": "",
+                      "type": "radio"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": null,
+                                "id": "357da536-65e6-4075-9f92-2e2280506f06",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INDIVIDUAL"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField6",
+                                "conditionFieldLabel": "Same as applicant",
+                                "conditionFieldType": "radio",
+                                "connector": "AND",
+                                "id": "eeb1cd9a-cd8a-446c-9515-360770579763",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "NO"
+                              }
+                            ],
+                            "id": "6cb75ff7-4bbd-4b3b-bbf3-90589dac4a68",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INDIVIDUAL"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField7",
+                      "label": "Individual name",
+                      "maxLength": "",
+                      "minLength": "",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "MdmsDropdown": false,
+                      "active": true,
+                      "allowedFileTypes": [ ],
+                      "appType": "mobileNumber",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": null,
+                                "id": "7eed3382-bb0d-473f-9af7-d3acc4188d8e",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INDIVIDUAL"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField6",
+                                "conditionFieldLabel": "Same as applicant",
+                                "conditionFieldType": "radio",
+                                "connector": "AND",
+                                "id": "732fcdf3-4081-46a2-b579-b7b640dec835",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "NO"
+                              }
+                            ],
+                            "id": "e687632b-3eac-4a26-bea9-601c3e7b068f",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INDIVIDUAL"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [ ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hintText": "",
+                      "innerLabel": "",
+                      "isBoundaryData": false,
+                      "isMdms": false,
+                      "isdCodePrefix": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField8",
+                      "label": "Individual mobile number",
+                      "maxFileSize": "",
+                      "maxFiles": "",
+                      "maxLength": "",
+                      "minLength": "",
+                      "readOnly": false,
+                      "regex": "",
+                      "required": false,
+                      "schemaCode": "",
+                      "showHintBelow": false,
+                      "showTextInput": false,
+                      "templateDownloadURL": "",
+                      "templatePDFKey": "",
+                      "tooltip": "",
+                      "type": "mobileNumber"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Who owns or is responsible for this business?",
+                            "conditionFieldType": "radio",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField1",
+                                "conditionFieldLabel": "Who owns or is responsible for this business?",
+                                "conditionFieldType": "radio",
+                                "connector": null,
+                                "id": "54276a93-b214-4852-bdeb-31dc46725054",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "INDIVIDUAL"
+                              },
+                              {
+                                "conditionField": "beneficiaryLocation_Header_newField6",
+                                "conditionFieldLabel": "Same as applicant",
+                                "conditionFieldType": "radio",
+                                "connector": "AND",
+                                "id": "b834cf4b-4b25-4b52-ac99-fb9674093980",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "NO"
+                              }
+                            ],
+                            "id": "7f4fac11-d86e-4288-9480-11ecdd3adcde",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "INDIVIDUAL"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField9",
+                      "label": "Individual email",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Ownership Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Business name",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "d1db59f6-9290-413f-a891-8e2bb1a52279",
+                          "name": "Retail"
+                        },
+                        {
+                          "code": "842ec06c-05fd-4668-b652-e70562c5f92a",
+                          "name": "Food"
+                        },
+                        {
+                          "code": "69b8645c-26ae-4e51-9599-3882d30ec16f",
+                          "name": "Service"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "isDependentDropdown": false,
+                      "isMdms": false,
+                      "jsonPath": "beneficiaryLocation_Header_newField2",
+                      "label": "Business sector",
+                      "parentField": null,
+                      "parentKey": null,
+                      "parentSchemaCode": null,
+                      "schemaCode": "Tradelicence.TradeCategory",
+                      "selectedParentSchemas": [ ],
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "7acb0028-bc04-49a9-89cb-dd0ba4f5f0f3",
+                          "name": "Sole Proprietor"
+                        },
+                        {
+                          "code": "0466c252-e27d-4a98-82cb-befcc0038271",
+                          "name": "Partnership"
+                        },
+                        {
+                          "code": "a4cd7b29-03a1-4d23-bf50-95cc795adcb3",
+                          "name": "Private Limited"
+                        },
+                        {
+                          "code": "f42dc3b8-eaea-49b1-8559-196119911067",
+                          "name": "Public Limited"
+                        },
+                        {
+                          "code": "f2c93dbf-7efc-47f9-8f6d-968a1d931556",
+                          "name": "LLP"
+                        },
+                        {
+                          "code": "9add4f07-cf77-4953-baac-e82d98583ba3",
+                          "name": "Other"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField3",
+                      "label": "Ownership type",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField4",
+                      "label": "Number of employees",
+                      "tooltip": "",
+                      "type": "number"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField5",
+                      "label": "Annual turnover",
+                      "tooltip": "",
+                      "type": "number"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Business Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Business_License_Template - Renewal Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "BUSINESS_LICENSE_TEMPLATE_RENEWAL",
+          "createdDate": 1787726577050,
+          "flowType": "process"
+        },
+        "businessService": "BUSINESS_LICENSE_TEMPLATE_RENEWAL_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "razorpay"
+        },
+        "isActive": true,
+        "offlineModes": [ ],
+        "paymentMode": "online",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1787726398585,
+        "workflowStateName": "Payment Pending"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "BUSINESS_LICENSE_TEMPLATE_RENEWAL",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "BUSINESS_LICENSE_TEMPLATE_RENEWAL",
+        "code": "Approver",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "Citizen starts filling application",
+          "form": {
+            "code": "Public_Facility_Management Form",
+            "name": "Public Facility Management Form"
+          },
+          "generatedoc": [ ],
+          "id": 1781597063155,
+          "name": "Start",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": -176.30559495190974,
+            "y": 73.15951549096516
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1781597092139,
+          "name": "Pending Review",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 166.20228228358593,
+            "y": 398.4414913134413
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1781597155390,
+          "name": "Review",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 412.12487180753214,
+            "y": 9.291530128999582
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1781597260671,
+          "name": "Payment Pending",
+          "nodetype": "intermediate",
+          "paidStateId": 1781598655187,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 664.433422261731,
+            "y": -196.00665226383796
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "Details couldnt be verified",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1781597284687,
+          "name": "Rejected",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 924.401064878192,
+            "y": 127.67471452577504
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1781597380088,
+          "name": "Declined",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 709.4620225773903,
+            "y": 391.2759524602949
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_6",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1781598655187,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "intermediate",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1781597260671,
+          "paymentStageId": null,
+          "position": {
+            "x": 1164.4334222617285,
+            "y": -196.00665226383796
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_7",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1781598822303,
+          "name": "Facility Booked",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 1521.7987521592408,
+            "y": 47.39536887486241
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_8",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "Form submitted",
+          "from": 1781597063155,
+          "id": 1781597092140,
+          "label": "Requested",
+          "stableCode": "ACTION_1",
+          "to": 1781597092139,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Reviewer",
+              "name": "Reviewer"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "Assign to Facility Manager",
+          "from": 1781597092139,
+          "id": 1781597155391,
+          "label": "Assign",
+          "stableCode": "ACTION_2",
+          "to": 1781597155390,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "FACILITY_MANAGER",
+              "name": "Facility Manager"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1781597155390,
+          "id": 1781597260672,
+          "label": "Approve",
+          "stableCode": "ACTION_3",
+          "to": 1781597260671,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "FACILITY_MANAGER",
+              "name": "Facility Manager"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1781597155390,
+          "id": 1781597330858,
+          "label": "Reject",
+          "stableCode": "ACTION_4",
+          "to": 1781597284687,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Reviewer",
+              "name": "Reviewer"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "Facility not availale",
+          "from": 1781597092139,
+          "id": 1781597424223,
+          "label": "Reject",
+          "stableCode": "ACTION_5",
+          "to": 1781597380088,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "FINANCE_OFFICER",
+              "name": "Finance Officer"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1781597260671,
+          "id": "auto_pay_1781597260671_enterfee",
+          "label": "Enter Fee",
+          "paymentGenerated": true,
+          "paymentMode": "user_entered",
+          "stableCode": "FEE_1781597260671",
+          "to": 1781597260671,
+          "type": "action"
+        },
+        {
+          "aassign": false,
+          "acomments": false,
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1781597260671,
+          "id": "auto_pay_1781597260671_main",
+          "label": "Payment",
+          "paymentGenerated": true,
+          "paymentMode": "both",
+          "stableCode": "PAY_1781597260671",
+          "to": 1781598655187,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "FINANCE_OFFICER",
+              "name": "Finance Officer"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1781598655187,
+          "id": 1781598840807,
+          "label": "Block Facility",
+          "stableCode": "ACTION_6",
+          "to": 1781598822303,
+          "type": "action"
+        }
+      ],
+      "labelOffsets": {
+        "1781597330858": {
+          "x": -36.66666666666674,
+          "y": 70
+        }
+      }
+    },
+    "workflow": {
+      "ACTIVE": [
+        "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_7",
+        "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_9",
+        "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_6",
+        "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_5",
+        "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_2"
+      ],
+      "INACTIVE": [ ],
+      "autoEscalation": [
+        {
+          "action": "ACTION_4",
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_5",
+          "stateSLA": 270
+        },
+        {
+          "action": "ACTION_5",
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_6",
+          "stateSLA": 90
+        }
+      ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Business_License_Template.Renewal",
+      "businessServiceSla": 266400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_3",
+              "roles": [
+                "BUSINESS_LICENSE_TEMPLATE_RENEWAL_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "PAY_1787726398585",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_3"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_5",
+              "roles": [
+                "BUSINESS_LICENSE_TEMPLATE_RENEWAL_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_4"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_6",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "AUTO_ESCALATE",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "ACTION_6",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_8",
+              "roles": [
+                "BUSINESS_LICENSE_TEMPLATE_RENEWAL_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "ACTION_7",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_7",
+              "roles": [
+                "BUSINESS_LICENSE_TEMPLATE_RENEWAL_APPROVER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 3600000,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_5"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_5",
+              "nextState": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_9",
+              "roles": [
+                "AUTO_ESCALATE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 3600000,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_6"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_7"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_8"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_BUSINESS_LICENSE_TEMPLATE_RENEWAL_9"
+        }
+      ]
+    }
+  },
+  "id": "64a17ed5-240f-4d3e-9739-faba7637f571",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Business_License_Template.Renewal"
+}

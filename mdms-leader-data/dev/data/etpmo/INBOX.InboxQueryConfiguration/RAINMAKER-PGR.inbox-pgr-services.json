@@ -1,0 +1,94 @@
+{
+  "auditDetails": {
+    "createdBy": "6faeaa65-0fd1-4342-85ea-50c7b2ebc42d",
+    "createdTime": 1768289223491,
+    "lastModifiedBy": "6faeaa65-0fd1-4342-85ea-50c7b2ebc42d",
+    "lastModifiedTime": 1768289223491
+  },
+  "data": {
+    "allowedSearchCriteria": [
+      {
+        "isMandatory": false,
+        "name": "area",
+        "operator": "EQUAL",
+        "path": "Data.service.address.locality.code.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "status",
+        "operator": "EQUAL",
+        "path": "Data.currentProcessInstance.state.uuid.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "assignedToMe",
+        "operator": "EQUAL",
+        "path": "Data.workflow.assignes.*.uuid.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "fromDate",
+        "operator": "GTE",
+        "path": "Data.service.auditDetails.createdTime"
+      },
+      {
+        "isMandatory": false,
+        "name": "toDate",
+        "operator": "LTE",
+        "path": "Data.service.auditDetails.createdTime"
+      },
+      {
+        "isMandatory": false,
+        "name": "complaintNumber",
+        "operator": "EQUAL",
+        "path": "Data.service.serviceRequestId.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "mobileNumber",
+        "operator": "EQUAL",
+        "path": "Data.service.citizen.mobileNumber.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "tenantId",
+        "operator": "EQUAL",
+        "path": "Data.service.tenantId.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "assignee",
+        "operator": "EQUAL",
+        "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "complaintType",
+        "operator": "EQUAL",
+        "path": "Data.service.serviceCode.keyword"
+      }
+    ],
+    "index": "inbox-pgr-services",
+    "module": "RAINMAKER-PGR",
+    "sortBy": {
+      "defaultOrder": "ASC",
+      "path": "Data.service.auditDetails.createdTime"
+    },
+    "sourceFilterPathList": [
+      "Data.currentProcessInstance",
+      "Data.service.serviceRequestId",
+      "Data.service.address.locality.code",
+      "Data.service.applicationStatus",
+      "Data.service.citizen",
+      "Data.service.auditDetails.createdTime",
+      "Data.auditDetails",
+      "Data.tenantId",
+      "Data.service.serviceCode"
+    ]
+  },
+  "id": "8ef6cb29-9572-4f73-bca5-559cdf15d25d",
+  "isActive": true,
+  "schemaCode": "INBOX.InboxQueryConfiguration",
+  "tenantId": "etpmo",
+  "uniqueIdentifier": "RAINMAKER-PGR.inbox-pgr-services"
+}

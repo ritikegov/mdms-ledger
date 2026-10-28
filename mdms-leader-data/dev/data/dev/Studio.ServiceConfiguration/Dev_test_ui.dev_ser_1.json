@@ -1,0 +1,455 @@
+{
+  "auditDetails": {
+    "createdBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "createdTime": 1765184961038,
+    "lastModifiedBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "lastModifiedTime": 1765184961038
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "dev_ser_1-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "DEV_TEST_UI_DEV_SER_1_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "DEV_TEST_UI_DEV_SER_1_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "DEV_TEST_UI_DEV_SER_1_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/dev_ser_1-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "dev_ser_1",
+        "type": "register"
+      },
+      {
+        "endpoint": "/dev_ser_1-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "dev_ser_1",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "text",
+            "label": "Name",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "name",
+            "orderNumber": 1,
+            "path": "requestparam.individual.name||requestbody.individual.name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 256,
+            "minLength": 0,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "requestparam.individual.mobilenumber||requestbody.individual.mobilenumber",
+            "prefix": "91",
+            "required": true,
+            "type": "mobileNumber"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "NEWTEST00222",
+      "lowestLevel": "LOCALITY"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "APPLY",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "VERIFY",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Dev_test_uidev_ser_1"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "Pincode",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Street Name",
+            "name": "StreetName",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "hierarchyDropdown",
+            "helpText": "",
+            "hierarchyType": "NEWTEST00222",
+            "highestHierarchy": "COUNTRY",
+            "label": "Boundary Hierarchy",
+            "lowestHierarchy": "LOCALITY",
+            "name": "BoundaryHierarchy",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Select Location on Map",
+            "name": "SelectLocationonMap",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "type": "address"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "dev_test_ui-dev_ser_1-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "dev_test_ui-dev_ser_1.application.dev_ser_1.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "dev_test_ui-dev_ser_1-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "dev_test_ui-dev_ser_1.application.dev_ser_1.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Dev_test_ui",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "dev_ser_1",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "dev_ser_1",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "dev_ser_1",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "dev_ser_1.apply",
+        "service": "dev_ser_1",
+        "type": "schema"
+      }
+    },
+    "service": "dev_ser_1",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Dev_test_ui.dev_ser_1",
+      "businessServiceSla": 86400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "APPLY",
+              "nextState": "APPLIED",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "DEV_TEST_UI_DEV_SER_1_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "VERIFY",
+              "nextState": "VERIFIED",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "DEV_TEST_UI_DEV_SER_1_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "APPLIED"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "id": "c10e6c1c-7894-46f6-a061-9ee63aec4214",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Dev_test_ui.dev_ser_1"
+}

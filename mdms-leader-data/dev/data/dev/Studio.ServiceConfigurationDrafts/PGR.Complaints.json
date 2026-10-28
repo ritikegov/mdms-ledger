@@ -1,0 +1,1051 @@
+{
+  "auditDetails": {
+    "createdBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "createdTime": 1756976151033,
+    "lastModifiedBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "lastModifiedTime": 1756977425683
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "complaints-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "PGR_COMPLAINTS_CITIZEN"
+        ],
+        "editor": [
+          "PGR_COMPLAINTS_CITIZEN",
+          "PGR_COMPLAINTS_EMPLOYEE"
+        ],
+        "viewer": [
+          "PGR_COMPLAINTS_CITIZEN",
+          "PGR_COMPLAINTS_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/complaints-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "complaints",
+        "type": "register"
+      },
+      {
+        "endpoint": "/complaints-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "complaints",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "ddcf14af-6542-4389-be1e-393b28b56130",
+                  "key": 2,
+                  "label": "No",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is the user verified?",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "5bc0590c-801b-4f5b-ba0f-f66c0ab6c248",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [
+                {
+                  "id": "6ae6102e-7ad2-40c6-a70c-98d8729ec841",
+                  "key": 1,
+                  "label": "Yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "5bc0590c-801b-4f5b-ba0f-f66c0ab6c248",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "06a24476-53a6-49b7-91ff-801b75951735",
+                  "key": 2,
+                  "label": "No",
+                  "optionDependency": false,
+                  "parentQuestionId": "5bc0590c-801b-4f5b-ba0f-f66c0ab6c248",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is the complaint verified?",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Redressal TO DOs"
+        },
+        "name": "Redressal TO DOs",
+        "state": "PENDING_FOR_VERIFICATION"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "COMPLAINT_FILED",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "APPLICATION_RESOLVE",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "REJECT",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "PGRComplaints"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "Complaint Detail",
+        "name": "ComplaintDetail",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Date of Complaint",
+            "name": "DateofComplaint",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Department",
+            "name": "Department",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Water",
+              "Health"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Explain Complaint",
+            "name": "ExplainComplaint",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "pgr-complaints-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "pgr-complaints.application.complaints.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "pgr-complaints-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "pgr-complaints.application.complaints.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "PGR",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "complaints",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "complaints",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "complaints",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "complaints.apply",
+        "service": "complaints",
+        "type": "schema"
+      }
+    },
+    "service": "Complaints",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "isRequired": false,
+            "key": 1,
+            "level": 1,
+            "options": [
+              {
+                "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                "key": 1,
+                "label": "Yes",
+                "optionComment": false,
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              },
+              {
+                "id": "ddcf14af-6542-4389-be1e-393b28b56130",
+                "key": 2,
+                "label": "No",
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              }
+            ],
+            "parentId": null,
+            "subQuestions": [ ],
+            "title": "Is the user verified?",
+            "type": {
+              "code": "SingleValueList"
+            },
+            "value": null
+          },
+          {
+            "id": "5bc0590c-801b-4f5b-ba0f-f66c0ab6c248",
+            "isActive": true,
+            "isRequired": false,
+            "key": 2,
+            "level": 1,
+            "options": [
+              {
+                "id": "6ae6102e-7ad2-40c6-a70c-98d8729ec841",
+                "key": 1,
+                "label": "Yes",
+                "optionComment": false,
+                "optionDependency": false,
+                "parentQuestionId": "5bc0590c-801b-4f5b-ba0f-f66c0ab6c248",
+                "subQuestions": [ ]
+              },
+              {
+                "id": "06a24476-53a6-49b7-91ff-801b75951735",
+                "key": 2,
+                "label": "No",
+                "optionDependency": false,
+                "parentQuestionId": "5bc0590c-801b-4f5b-ba0f-f66c0ab6c248",
+                "subQuestions": [ ]
+              }
+            ],
+            "parentId": null,
+            "subQuestions": [ ],
+            "title": "Is the complaint verified?",
+            "type": {
+              "code": "SingleValueList"
+            },
+            "value": null
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Redressal TO DOs"
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_ce75607a-5b0a-4a5c-b5d0-fc926d605c3d_newField3",
+                      "label": "Date of Complaint",
+                      "order": 1,
+                      "tooltip": "",
+                      "type": "datePicker"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "code": "711ea145-6968-409d-945c-2527f1e236cf",
+                          "name": "Water"
+                        },
+                        {
+                          "code": "9f64dfb1-1325-48ff-aae9-8aff0aa7aae0",
+                          "name": "Health"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_ce75607a-5b0a-4a5c-b5d0-fc926d605c3d_newField1",
+                      "label": "Department",
+                      "order": 2,
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_ce75607a-5b0a-4a5c-b5d0-fc926d605c3d_newField2",
+                      "label": "Explain Complaint",
+                      "order": 3,
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "ce75607a-5b0a-4a5c-b5d0-fc926d605c3d",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Complaint Detail"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                },
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "name": "Male",
+                          "value": "male"
+                        },
+                        {
+                          "name": "Female",
+                          "value": "female"
+                        },
+                        {
+                          "name": "Other",
+                          "value": "other"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ]
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street Name",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [ ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "isBoundaryData": true,
+                      "jsonPath": "AddressCity",
+                      "label": "City",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Complaint Application",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "PGR_COMPLAINTS",
+          "createdDate": 1756976942862,
+          "type": "sms",
+          "workflow": [ ]
+        },
+        "isActive": true,
+        "messageBody": "Hey  {PublicService.applicants[0].Name} ,\nYou complaint with mobile no  {PublicService.applicants[0].MobileNumber}  has been received on date  {PublicService.serviceDetails.ComplaintDetail.DateofComplaint} . \n",
+        "subject": "",
+        "title": "Application Recieved"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "PGR_COMPLAINTS",
+        "code": "Citizen",
+        "description": "",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "PGR_COMPLAINTS",
+        "code": "Employee",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "First Process State",
+          "form": {
+            "code": "Complaint Application",
+            "name": "Complaint Application"
+          },
+          "generatedoc": [ ],
+          "id": 1756976984614,
+          "name": "Initiated",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "Redressal TO DOs",
+              "name": "Redressal TO DOs"
+            }
+          ],
+          "desc": "Intermediate Process State",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1756977145197,
+          "name": "Pending for Verification",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 716.384765625,
+            "y": 80.416015625
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "Final Process State",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1756977261728,
+          "name": "Resolved",
+          "nodetype": "end",
+          "position": {
+            "x": 1276,
+            "y": 100
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "Final Process State",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1756977329478,
+          "name": "Rejected",
+          "nodetype": "end",
+          "position": {
+            "x": 980,
+            "y": 449
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aroles": [
+            {
+              "code": "Citizen",
+              "name": "-"
+            }
+          ],
+          "desc": "",
+          "from": 1756976984614,
+          "id": 1756977145198,
+          "label": "Complaint Filed",
+          "to": 1756977145197,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "-"
+            }
+          ],
+          "desc": "",
+          "from": 1756977145197,
+          "id": 1756977280692,
+          "label": "Application resolve",
+          "to": 1756977261728,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "-"
+            }
+          ],
+          "desc": "",
+          "from": 1756977145197,
+          "id": 1756977333861,
+          "label": "Reject",
+          "to": 1756977329478,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "PGR.Complaints",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "COMPLAINT_FILED",
+              "nextState": "PENDING_FOR_VERIFICATION",
+              "roles": [
+                "PGR_COMPLAINTS_CITIZEN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "APPLICATION_RESOLVE",
+              "nextState": "RESOLVED",
+              "roles": [
+                "PGR_COMPLAINTS_EMPLOYEE",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "REJECT",
+              "nextState": "REJECTED",
+              "roles": [
+                "PGR_COMPLAINTS_EMPLOYEE",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_VERIFICATION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "RESOLVED"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "REJECTED"
+        }
+      ]
+    }
+  },
+  "id": "e9466221-5b5c-4133-8dd3-73a41423c67d",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "PGR.Complaints"
+}

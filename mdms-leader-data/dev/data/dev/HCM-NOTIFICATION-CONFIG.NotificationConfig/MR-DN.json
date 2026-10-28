@@ -1,0 +1,69 @@
+{
+  "auditDetails": {
+    "createdBy": "cfacf16d-2544-4285-9235-3bd29a547186",
+    "createdTime": 1776428506648,
+    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "lastModifiedTime": 1789711815048
+  },
+  "data": {
+    "campaignType": "MR-DN",
+    "emailEnabled": false,
+    "eventNotifications": [
+      {
+        "enabled": false,
+        "eventType": "MR-DN_PRE_DISTRIBUTION",
+        "placeholders": [
+          "{HouseholdHeadName}",
+          "{DistributionDate}",
+          "{DistributionTime}",
+          "{DistributionPoint}",
+          "{CampaignName}"
+        ],
+        "recipientType": "HOUSEHOLD_HEAD",
+        "scheduledNotifications": [
+          {
+            "delayHours": 48,
+            "delayType": "BEFORE_START",
+            "enabled": true,
+            "templateCode": "HCM_MR-DN_PRE_DISTRIBUTION_SMS"
+          }
+        ]
+      },
+      {
+        "enabled": true,
+        "eventType": "MR-DN_POST_DISTRIBUTION",
+        "placeholders": [
+          "{HouseholdHeadName}",
+          "{DistributedDate}",
+          "{DistributedTime}",
+          "{DistributedPoint}",
+          "{CampaignName}"
+        ],
+        "recipientType": "HOUSEHOLD_HEAD",
+        "scheduledNotifications": [
+          {
+            "delayHours": 72,
+            "delayType": "AFTER_EVENT",
+            "enabled": true,
+            "templateCode": "HCM_MR-DN_POST_DISTRIBUTION_3DAY_SMS"
+          },
+          {
+            "delayHours": 336,
+            "delayType": "AFTER_EVENT",
+            "enabled": true,
+            "templateCode": "HCM_MR-DN_POST_DISTRIBUTION_14DAY_SMS"
+          }
+        ]
+      }
+    ],
+    "locale": [
+      "en_DEMO"
+    ],
+    "smsEnabled": true
+  },
+  "id": "a3902d69-1e9d-42ec-b7a3-1dfa5a65a02e",
+  "isActive": true,
+  "schemaCode": "HCM-NOTIFICATION-CONFIG.NotificationConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "MR-DN"
+}

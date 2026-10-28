@@ -1,0 +1,618 @@
+{
+  "auditDetails": {
+    "createdBy": "2cc1dca1-bf44-4c09-bdd9-2398a4f6a9a8",
+    "createdTime": 1776671086629,
+    "lastModifiedBy": "2cc1dca1-bf44-4c09-bdd9-2398a4f6a9a8",
+    "lastModifiedTime": 1776671086629
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "application_for_trade_license-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_DOCUMENT_VERIFIER",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_APPROVER"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_DOCUMENT_VERIFIER",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_APPROVER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/application_for_trade_license-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "application_for_trade_license",
+        "type": "register"
+      },
+      {
+        "endpoint": "/application_for_trade_license-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "application_for_trade_license",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "The maximum length is 15 and minimum length is 30",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "maxLength": 30,
+            "minLength": 15,
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "The maximum length is 15 and minimum length is 30",
+              "regex": "^[A-Za-z ]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Please enter a valid mobile number",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "validation": {
+              "message": "Please enter a valid mobile number",
+              "regex": "^[6-9]\\d{9}$"
+            }
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Taxregistrationcertification",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Tax registration certification",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Businessregistrationcertification",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Business registration certification",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Propertyownership/leasedoc",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Property ownership/lease doc",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Trade_License_Guinea_BissauApplication_for_Trade_License"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Business Details",
+        "name": "BusinessDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Business name",
+            "name": "Businessname",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Type of business",
+            "name": "Typeofbusiness",
+            "orderNumber": 2,
+            "required": true,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Services",
+              "Manufacturing"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Select subtype",
+            "name": "Selectsubtype",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Textiles",
+              "Meat"
+            ],
+            "visibilityExpression": "values?.Typeofbusiness?.code === 'SERVICES'"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "trade_license_guinea_bissau-application_for_trade_license-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "trade_license_guinea_bissau-application_for_trade_license.application.application_for_trade_license.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "trade_license_guinea_bissau-application_for_trade_license-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "trade_license_guinea_bissau-application_for_trade_license.application.application_for_trade_license.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Trade_License_Guinea_Bissau",
+    "notification": {
+      "email": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_2"
+          ],
+          "subject": "Application Received",
+          "template": "Your application with  {PublicService.applicationNo} has been received on  {PublicService.submissionDate}. You can track your application using Application ID XXXX at any point by logging into the app.\n\nRegards,\nmSeva"
+        },
+        {
+          "code": "Notification 2",
+          "states": [
+            "STATE_3"
+          ],
+          "subject": "Your Documents have been verified",
+          "template": "Your documents submitted for  {PublicService.applicationNo}  have been verified. The current status of the application is  {PublicService.status}. We will keep you notified of next steps"
+        }
+      ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "application_for_trade_license",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "application_for_trade_license",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "application_for_trade_license",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "application_for_trade_license.apply",
+        "service": "application_for_trade_license",
+        "type": "schema"
+      }
+    },
+    "service": "Application_for_Trade_License",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Trade_License_Guinea_Bissau.Application_for_Trade_License",
+      "businessServiceSla": 259200000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_DOCUMENT_VERIFIER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_5",
+              "roles": [
+                "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_4",
+              "roles": [
+                "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_APPROVER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_5"
+        }
+      ]
+    }
+  },
+  "id": "3562a512-7290-4a99-b1ba-5b692909fd83",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Trade_License_Guinea_Bissau.Application_for_Trade_License"
+}

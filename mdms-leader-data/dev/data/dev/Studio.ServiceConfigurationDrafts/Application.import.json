@@ -1,0 +1,1242 @@
+{
+  "auditDetails": {
+    "createdBy": "d4dc3eb8-7a1d-4a95-ba27-5db396c4e02b",
+    "createdTime": 1773640481465,
+    "lastModifiedBy": "d4dc3eb8-7a1d-4a95-ba27-5db396c4e02b",
+    "lastModifiedTime": 1773640481465
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "module_kzrx0ii-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "APPLICATION_IMPORT_EMPLOYEE"
+        ],
+        "editor": [
+          "APPLICATION_IMPORT_EMPLOYEE"
+        ],
+        "viewer": [
+          "APPLICATION_IMPORT_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/module_kzrx0ii-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "import",
+        "type": "register"
+      },
+      {
+        "endpoint": "/module_kzrx0ii-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "import",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile number",
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[6-9]\\d{9}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "IMPORT",
+        "code": "IMPORT",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "IMPORT"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "IMPORT",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "BOUNDARY_FLOW_FIX",
+      "highestLevel": "VILLAGE",
+      "lowestLevel": "VILLAGE"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Medicalreports",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Medical reports",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Requiredhealthreports",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Required health reports",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null,
+                "visibilityExpression": "(values?.uploadedDocs?.[\"Medical reports\"] && values?.uploadedDocs?.[\"Medical reports\"].length > 0)"
+              }
+            ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Applicationimport"
+      }
+    ],
+    "enabled": [
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Patient Details",
+        "name": "PatientDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Patient name",
+            "name": "Patientname",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z ]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid Input",
+            "format": "number",
+            "helpText": "",
+            "label": "Patient age",
+            "name": "Patientage",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "integer",
+            "validation": {
+              "message": "Invalid Input",
+              "regex": "^[0-9]+$"
+            },
+            "visibilityExpression": "values?.Patientname?.includes('I')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Admitted date",
+            "name": "Admitteddate",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "date",
+            "visibilityExpression": "!(values?.Patientage < '59')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Patient id",
+            "name": "Patientid",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 ]+$"
+            },
+            "visibilityExpression": "new Date(values?.Admitteddate).getTime() > new Date('2026-03-13').getTime()"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Additional details",
+            "name": "Additionaldetails",
+            "orderNumber": 5,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "!(values?.Patientage < '59')"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Please enter a valid 6-digit pincode",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "pincode",
+            "orderNumber": 1,
+            "path": "address.pincode",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Please enter a valid 6-digit pincode",
+              "regex": "^[1-9][0-9]{5}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Street name",
+            "name": "streetName",
+            "orderNumber": 2,
+            "path": "address.streetName",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "hierarchyDropdown",
+            "helpText": "",
+            "hierarchyType": "BOUNDARY_FLOW_FIX",
+            "highestHierarchy": "VILLAGE",
+            "label": "Area Selection",
+            "lowestHierarchy": "VILLAGE",
+            "name": "boundaryHierarchy",
+            "orderNumber": 3,
+            "path": "address.boundaryHierarchy",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "geolocation",
+            "helpText": "",
+            "label": "Select location on map",
+            "name": "mapCoordinates",
+            "orderNumber": 4,
+            "path": "address.mapCoordinates",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "visibilityExpression": "(values?.boundaryHierarchy !== undefined && values?.boundaryHierarchy !== null && values?.boundaryHierarchy !== '')"
+          }
+        ],
+        "type": "address"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "service_2tpxn7m-module_kzrx0ii-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "service_2tpxn7m-module_kzrx0ii.application.module_kzrx0ii.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "service_2tpxn7m-module_kzrx0ii-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "service_2tpxn7m-module_kzrx0ii.application.module_kzrx0ii.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Application",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "import",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "import",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "import",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "import.apply",
+        "service": "import",
+        "type": "schema"
+      }
+    },
+    "service": "import",
+    "uichecklists": [ ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "order": 1,
+                      "required": true,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "hideSpan": true,
+                      "isMandatory": true,
+                      "isdCodePrefix": "+91",
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile number",
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "required": true,
+                      "type": "mobileNumber"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "invalid email",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "order": 3,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "type": "text"
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "order": 4,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "type": "dropdown"
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "Please enter a valid 6-digit pincode",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "order": 1,
+                      "regex": "^[1-9][0-9]{5}$",
+                      "required": false,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "order": 2,
+                      "required": false,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area Selection",
+                      "metaData": { },
+                      "order": 3,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "BOUNDARY_FLOW_FIX",
+                        "highestHierarchy": "VILLAGE",
+                        "lowestHierarchy": "VILLAGE",
+                        "name": "boundaryHierarchy"
+                      },
+                      "required": false,
+                      "type": "hierarchyDropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditions": [
+                              {
+                                "conditionField": null,
+                                "conditionFieldLabel": null,
+                                "conditionFieldType": null,
+                                "connector": null,
+                                "id": "532775d7-42f4-4644-9fa8-753f0d321e4c",
+                                "importedExpression": "(values?.boundaryHierarchy !== undefined && values?.boundaryHierarchy !== null && values?.boundaryHierarchy !== '')",
+                                "isImported": true,
+                                "operator": null,
+                                "value": ""
+                              }
+                            ],
+                            "id": "ebb23ac4-36f7-4c3a-910d-9ab0bb07aac7",
+                            "name": "Logic 1",
+                            "rawExpression": "(values?.boundaryHierarchy !== undefined && values?.boundaryHierarchy !== null && values?.boundaryHierarchy !== '')"
+                          }
+                        ]
+                      },
+                      "errorMessage": "",
+                      "format": "component",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 4,
+                      "required": false,
+                      "type": "mapcoord"
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField1",
+                      "label": "Patient name",
+                      "regex": "^[A-Za-z ]+$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditions": [
+                              {
+                                "conditionField": null,
+                                "conditionFieldLabel": null,
+                                "conditionFieldType": null,
+                                "connector": null,
+                                "id": "f62e9eee-22c1-459c-ab9e-98313c0dac59",
+                                "importedExpression": "values?.Patientname?.includes('I')",
+                                "isImported": true,
+                                "operator": null,
+                                "value": ""
+                              }
+                            ],
+                            "id": "6c8e4fe5-fa34-4bf1-ab06-d92cd4a62692",
+                            "name": "Logic 1",
+                            "rawExpression": "values?.Patientname?.includes('I')"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid Input",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField2",
+                      "label": "Patient age",
+                      "regex": "^[0-9]+$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "number",
+                      "visibilityExpression": "values?.Patientname?.includes('I')"
+                    },
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "hide",
+                            "actionLabel": "Hide",
+                            "conditionField": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField2",
+                            "conditionFieldLabel": "Patient age",
+                            "conditionFieldType": "number",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField2",
+                                "conditionFieldLabel": "Patient age",
+                                "conditionFieldType": "number",
+                                "connector": null,
+                                "id": "3cd4059f-057a-4928-a198-c72f13fb602d",
+                                "operator": "lessThan",
+                                "operatorLabel": "Less than",
+                                "value": "59"
+                              }
+                            ],
+                            "id": "75eebc88-0377-4701-997a-d8c0de7d9cbd",
+                            "name": "Logic 1",
+                            "operator": "lessThan",
+                            "operatorLabel": "Less than",
+                            "value": "59"
+                          }
+                        ]
+                      },
+                      "errorMessage": "",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField3",
+                      "label": "Admitted date",
+                      "regex": "",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "datePicker",
+                      "visibilityExpression": "!(values?.Patientage < '59')"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField3",
+                            "conditionFieldLabel": "Admitted date",
+                            "conditionFieldType": "datePicker",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField3",
+                                "conditionFieldLabel": "Admitted date",
+                                "conditionFieldType": "datePicker",
+                                "connector": null,
+                                "id": "e1fe4d30-bdea-4e6c-8e74-45da7a93af85",
+                                "operator": "after",
+                                "operatorLabel": "After",
+                                "value": "2026-03-13"
+                              }
+                            ],
+                            "id": "66de89ad-50df-456c-a4cf-e3be0cef999a",
+                            "name": "Logic 1",
+                            "operator": "after",
+                            "operatorLabel": "After",
+                            "value": "2026-03-13"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField4",
+                      "label": "Patient id",
+                      "regex": "^[A-Za-z0-9 ]+$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "textInput",
+                      "visibilityExpression": "new Date(values?.Admitteddate).getTime() > new Date('2026-03-13').getTime()"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "hide",
+                            "actionLabel": "Hide",
+                            "conditionField": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField2",
+                            "conditionFieldLabel": "Patient age",
+                            "conditionFieldType": "number",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField2",
+                                "conditionFieldLabel": "Patient age",
+                                "conditionFieldType": "number",
+                                "connector": null,
+                                "id": "260c631a-e13c-4912-a74e-c28501c5a655",
+                                "operator": "lessThan",
+                                "operatorLabel": "Less than",
+                                "value": "59"
+                              }
+                            ],
+                            "id": "af4c7c03-4d4e-4bcd-ae57-cab005cc42e1",
+                            "name": "Logic 1",
+                            "operator": "lessThan",
+                            "operatorLabel": "Less than",
+                            "value": "59"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_f07b5ade-a8f6-4a65-86e1-f03854274296_newField5",
+                      "label": "Additional details",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "textInput",
+                      "visibilityExpression": "!(values?.Patientage < '59')"
+                    }
+                  ],
+                  "header": "f07b5ade-a8f6-4a65-86e1-f03854274296",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Patient Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Description for Patient Details"
+                    }
+                  ]
+                },
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Medical reports",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField2",
+                      "label": "Required health reports",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    }
+                  ],
+                  "header": "7c4f0eec-ff5f-4291-b4ff-d6f4a36582b2",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "Form for Application import",
+        "formName": "Application import Forms",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "Application_import",
+        "code": "APPLICATION_IMPORT_EMPLOYEE",
+        "description": "Description for employee",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": false,
+            "viewer": false
+          }
+        },
+        "category": "Application_import",
+        "code": "APPLICATION_IMPORT_STUDIO_DESIGNER",
+        "description": "Description for studio designer",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "APPLICATION_IMPORT",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Application import Forms",
+            "name": "Application import Forms"
+          },
+          "generatedoc": [ ],
+          "id": 1773640481267,
+          "name": "START",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": null,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1773640481268,
+          "name": "end",
+          "nodetype": "end",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "APPLICATION_IMPORT_EMPLOYEE",
+              "name": "APPLICATION IMPORT EMPLOYEE"
+            },
+            {
+              "code": "APPLICATION_IMPORT_STUDIO_DESIGNER",
+              "name": "APPLICATION IMPORT STUDIO DESIGNER"
+            }
+          ],
+          "desc": "",
+          "from": 1773640481267,
+          "id": 1773640481267,
+          "label": "action",
+          "stableCode": "ACTION_1",
+          "to": 1773640481268,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Application.import",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "APPLICATION_IMPORT_EMPLOYEE",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_2"
+        }
+      ]
+    }
+  },
+  "id": "37cd5add-ef25-4284-81e5-f5a30af55005",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Application.import"
+}

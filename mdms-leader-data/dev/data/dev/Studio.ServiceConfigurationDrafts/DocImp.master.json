@@ -1,0 +1,1851 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1787828534525,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1787829538169
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "work-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "DOCIMP_MASTER_FACILITY_MANAGER",
+          "DOCIMP_MASTER_FINANCE_OFFICER",
+          "DOCIMP_MASTER_REVIEWER"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "DOCIMP_MASTER_FACILITY_MANAGER",
+          "DOCIMP_MASTER_FINANCE_OFFICER",
+          "DOCIMP_MASTER_REVIEWER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/work-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "master",
+        "type": "register"
+      },
+      {
+        "endpoint": "/work-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "master",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_1",
+          "code": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_1",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        },
+        {
+          "businessService": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_2",
+          "code": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_2",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Facility Rent",
+          "order": "1",
+          "service": "MASTER"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_1",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "MASTER",
+          "toDate": 1806517799999
+        },
+        {
+          "code": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_2",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "MASTER",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Governmentid",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Government id",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_5",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "FEE_1781597260671",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1781597260671",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_6",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "FEE_1781597155390",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1781597155390",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "DocImpmaster"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_FEE_1781597260671",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_1",
+              "transitionAction": "PAY_1781597260671"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "FEE_1781597260671",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_1",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1781597260671"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_1",
+          "type": "ON_TRANSITION"
+        }
+      },
+      {
+        "id": "evt_FEE_1781597155390",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_2",
+              "transitionAction": "PAY_1781597155390"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "FEE_1781597155390",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_2",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1781597155390"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_2",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [
+      {
+        "label": "Facility Details",
+        "name": "FacilityDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Facility type",
+            "name": "Facilitytype",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Community Halls",
+              "Sport Grounds",
+              "Auditoriums",
+              "Libraries"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Which community hall would you like to book?",
+            "name": "Whichcommunityhallwouldyouliketobook?",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "MKG Hall",
+              "AL Convention Centre"
+            ],
+            "visibilityExpression": "values?.Facilitytype?.code === 'COMMUNITY HALLS'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Select the sports ground",
+            "name": "Selectthesportsground",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "SMS Stadium",
+              "NM Ground",
+              "Wankhede"
+            ],
+            "visibilityExpression": "values?.Facilitytype?.code === 'SPORT GROUNDS'"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Event Details",
+        "name": "EventDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Event purpose",
+            "name": "Eventpurpose",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Date of the event",
+            "name": "Dateoftheevent",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "No of attendees",
+            "name": "Noofattendees",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "important_document-work-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "important_document-work.application.work.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "important_document-work-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "important_document-work.application.work.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "important_document-work-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "important_document_work_payment_stage_1.receipt.id",
+        "type": "receipt"
+      },
+      {
+        "format": "important_document-work-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "important_document_work_payment_stage_2.receipt.id",
+        "type": "receipt"
+      },
+      {
+        "format": "important_document-work-record-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "important_document-work.application.work.applicationrecord.id",
+        "type": "record"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "DocImp",
+    "notification": {
+      "email": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_8"
+          ],
+          "subject": "Congratuations!",
+          "template": "Your booking for  {PublicService.serviceDetails.FacilityDetails.Facilitytype} is confirmed for  {PublicService.serviceDetails.EventDetails.Dateoftheevent}!"
+        }
+      ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "allowedRoles": [
+                "EMPLOYEE"
+              ],
+              "feeCategory": "FEE",
+              "feeType": "USER_ENTERED",
+              "key": "FEE_1",
+              "maxAmount": 10000,
+              "minAmount": 100,
+              "remarksMandatory": true
+            }
+          ],
+          "gateway": "razorpay",
+          "key": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_1",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE",
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        },
+        {
+          "billingSlabs": [
+            {
+              "allowedRoles": [
+                "EMPLOYEE"
+              ],
+              "feeCategory": "FEE",
+              "feeType": "USER_ENTERED",
+              "key": "FEE_1",
+              "maxAmount": 10000,
+              "minAmount": 100,
+              "remarksMandatory": true
+            }
+          ],
+          "gateway": "",
+          "key": "IMPORTANT_DOCUMENT_WORK_PAYMENT_STAGE_2",
+          "minAmountPayable": 0,
+          "mode": [
+            "COUNTER"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "master",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "master",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "master",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "master.apply",
+        "service": "master",
+        "type": "schema"
+      }
+    },
+    "service": "master",
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [
+            "EMPLOYEE"
+          ],
+          "amount": null,
+          "category": "DOCIMP_MASTER",
+          "chargeType": "fee",
+          "createdDate": 1787828533808,
+          "feeType": "user_entered",
+          "hostEndpoint": "",
+          "maxAmount": 10000,
+          "methodType": "",
+          "minAmount": 100
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Facility Rent",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "order": 1,
+                      "required": true,
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "hideSpan": true,
+                      "isMandatory": true,
+                      "isdCodePrefix": "+91",
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "maxLength": 10,
+                      "minLength": 10,
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "required": true,
+                      "type": "mobileNumber"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "invalid email",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "order": 3,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "type": "text"
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "code": "b0ed9636-9038-40ee-a83a-c6952fd478aa",
+                          "name": "Community Halls"
+                        },
+                        {
+                          "code": "5d8a5b64-4bc5-4086-8762-c5937459dbb6",
+                          "name": "Sport Grounds"
+                        },
+                        {
+                          "code": "ced25b6f-477d-4fc7-b85d-a324d40b45aa",
+                          "name": "Auditoriums"
+                        },
+                        {
+                          "code": "971e4390-3f3d-43b9-8a5a-cfc0558f1924",
+                          "name": "Libraries"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField1",
+                      "label": "Facility type",
+                      "regex": "",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField1",
+                            "conditionFieldLabel": "Facility type",
+                            "conditionFieldType": "dropdown",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField1",
+                                "conditionFieldLabel": "Facility type",
+                                "conditionFieldType": "dropdown",
+                                "connector": null,
+                                "id": "bad58162-a872-4227-9077-f373740f713d",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "COMMUNITY HALLS"
+                              }
+                            ],
+                            "id": "82147fa8-a4b1-41ec-aee3-c3ba3a67b73d",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "COMMUNITY HALLS"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "acb5d156-2f0a-4ddb-80bc-cce9ba959a3a",
+                          "name": "MKG Hall"
+                        },
+                        {
+                          "code": "8fb36fb1-3b48-451c-ad39-03fb644cbf6d",
+                          "name": "AL Convention Centre"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField2",
+                      "label": "Which community hall would you like to book?",
+                      "regex": "",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "visibilityExpression": "values?.Facilitytype?.code === 'COMMUNITY HALLS'"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField1",
+                            "conditionFieldLabel": "Facility type",
+                            "conditionFieldType": "dropdown",
+                            "conditions": [
+                              {
+                                "conditionField": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField1",
+                                "conditionFieldLabel": "Facility type",
+                                "conditionFieldType": "dropdown",
+                                "connector": null,
+                                "id": "b0218b13-f15a-4775-bc8f-4209207032c8",
+                                "operator": "selected",
+                                "operatorLabel": "Selected",
+                                "value": "SPORT GROUNDS"
+                              }
+                            ],
+                            "id": "8bfd93a3-80ae-41b2-8dca-3dc7f45e2cf4",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "SPORT GROUNDS"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "8d5fac09-246a-4668-9f65-3dc8b2ea6f88",
+                          "name": "SMS Stadium"
+                        },
+                        {
+                          "code": "c08d0b56-84a7-45c0-a739-83ac268b057c",
+                          "name": "NM Ground"
+                        },
+                        {
+                          "code": "93a44eb6-ad91-41c5-af75-67a470d6c03d",
+                          "name": "Wankhede"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField3",
+                      "label": "Select the sports ground",
+                      "regex": "",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "visibilityExpression": "values?.Facilitytype?.code === 'SPORT GROUNDS'"
+                    }
+                  ],
+                  "header": "b862eea1-6a96-4c14-906b-74f2ed8ce4e1",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Facility Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Description for Facility Details"
+                    }
+                  ]
+                },
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField1",
+                      "label": "Event purpose",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField2",
+                      "label": "Date of the event",
+                      "regex": "",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "datePicker"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "charCount": false,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "isMandatory": false,
+                      "jsonPath": "beneficiaryLocation_b862eea1-6a96-4c14-906b-74f2ed8ce4e1_newField3",
+                      "label": "No of attendees",
+                      "regex": "",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "number"
+                    }
+                  ],
+                  "header": "b862eea1-6a96-4c14-906b-74f2ed8ce4e1",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Event Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Description for Event Details"
+                    }
+                  ]
+                },
+                {
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Government id",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    }
+                  ],
+                  "header": "3c062588-00af-47e5-afb9-1c487cadcd0a",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "Form for DocImp master",
+        "formName": "DocImp - master Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "DOCIMP_MASTER",
+          "createdDate": 1787828533807,
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_8",
+              "name": "Facility Booked"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Your booking for  {PublicService.serviceDetails.FacilityDetails.Facilitytype} is confirmed for  {PublicService.serviceDetails.EventDetails.Dateoftheevent}!",
+        "subject": "Congratuations!",
+        "title": "Notification 1"
+      }
+    ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "DOCIMP_MASTER",
+          "createdDate": 1787828533808,
+          "flowType": "process"
+        },
+        "businessService": "DOCIMP_MASTER_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "razorpay"
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "both",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1787828533810,
+        "workflowStateName": "Payment Pending"
+      },
+      {
+        "additionalDetails": {
+          "category": "DOCIMP_MASTER",
+          "createdDate": 1787828533808,
+          "flowType": "process"
+        },
+        "businessService": "DOCIMP_MASTER_PAYMENT_STAGE_2",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": ""
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "offline",
+        "stageId": "PAYMENT_STAGE_2",
+        "stageName": "Payment Stage 2",
+        "workflowStateId": 1787828533809,
+        "workflowStateName": "Review"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "DocImp_master",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "DocImp_master",
+        "code": "DOCIMP_MASTER_FACILITY_MANAGER",
+        "description": "Description for facility manager",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "DocImp_master",
+        "code": "DOCIMP_MASTER_FINANCE_OFFICER",
+        "description": "Description for finance officer",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          }
+        },
+        "category": "DocImp_master",
+        "code": "DOCIMP_MASTER_REVIEWER",
+        "description": "Description for reviewer",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "DocImp - master Form",
+            "name": "DocImp - master Form"
+          },
+          "generatedoc": [ ],
+          "id": 1787828533807,
+          "name": "START",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": null,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533808,
+          "name": "Pending Review",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533809,
+          "name": "Review",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 500,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533810,
+          "name": "Payment Pending",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 700,
+            "y": 400
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533811,
+          "name": "Rejected",
+          "nodetype": "end",
+          "position": {
+            "x": 900,
+            "y": 500
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533812,
+          "name": "Declined",
+          "nodetype": "end",
+          "position": {
+            "x": 1100,
+            "y": 600
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_6",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533813,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 1300,
+            "y": 700
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_7",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533814,
+          "name": "Facility Booked",
+          "nodetype": "end",
+          "position": {
+            "x": 1500,
+            "y": 800
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_8",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1787828533815,
+          "name": "Payment Stage 2 - Paid",
+          "nodetype": "end",
+          "position": {
+            "x": 1700,
+            "y": 900
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_DOCIMP_MASTER_9",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "STUDIO CITIZEN"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533807,
+          "id": 1787828533807,
+          "label": "Requested",
+          "stableCode": "ACTION_1",
+          "to": 1787828533808,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_REVIEWER",
+              "name": "DOCIMP MASTER REVIEWER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533808,
+          "id": 1787828533808,
+          "label": "Assign",
+          "stableCode": "ACTION_2",
+          "to": 1787828533809,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_REVIEWER",
+              "name": "DOCIMP MASTER REVIEWER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533808,
+          "id": 1787828533809,
+          "label": "Reject",
+          "stableCode": "ACTION_3",
+          "to": 1787828533812,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_FACILITY_MANAGER",
+              "name": "DOCIMP MASTER FACILITY MANAGER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533809,
+          "id": 1787828533809,
+          "label": "Approve",
+          "stableCode": "ACTION_4",
+          "to": 1787828533810,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_FACILITY_MANAGER",
+              "name": "DOCIMP MASTER FACILITY MANAGER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533809,
+          "id": 1787828533810,
+          "label": "Reject",
+          "stableCode": "ACTION_5",
+          "to": 1787828533811,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_FINANCE_OFFICER",
+              "name": "DOCIMP MASTER FINANCE OFFICER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533809,
+          "id": 1787828533811,
+          "label": "Enter Fee",
+          "stableCode": "ACTION_6",
+          "to": 1787828533809,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_FINANCE_OFFICER",
+              "name": "DOCIMP MASTER FINANCE OFFICER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533809,
+          "id": 1787828533812,
+          "label": "Collect Payment",
+          "stableCode": "ACTION_7",
+          "to": 1787828533815,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_FINANCE_OFFICER",
+              "name": "DOCIMP MASTER FINANCE OFFICER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533810,
+          "id": 1787828533810,
+          "label": "Enter Fee",
+          "stableCode": "ACTION_8",
+          "to": 1787828533810,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "STUDIO CITIZEN"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533810,
+          "id": 1787828533811,
+          "label": "Payment",
+          "stableCode": "ACTION_9",
+          "to": 1787828533813,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "DOCIMP_MASTER_FINANCE_OFFICER",
+              "name": "DOCIMP MASTER FINANCE OFFICER"
+            }
+          ],
+          "desc": "",
+          "from": 1787828533813,
+          "id": 1787828533813,
+          "label": "Block Facility",
+          "stableCode": "ACTION_10",
+          "to": 1787828533814,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoEscalation": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "DocImp.master",
+      "businessServiceSla": 345600000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "DOCIMP_MASTER_REVIEWER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_5",
+              "nextState": "STATE_6",
+              "roles": [
+                "DOCIMP_MASTER_REVIEWER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_4",
+              "roles": [
+                "DOCIMP_MASTER_FACILITY_MANAGER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_5",
+              "roles": [
+                "DOCIMP_MASTER_FACILITY_MANAGER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "FEE_1781597155390",
+              "nextState": "STATE_3",
+              "roles": [
+                "DOCIMP_MASTER_FINANCE_OFFICER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "PAY_1781597155390",
+              "nextState": "STATE_DOCIMP_MASTER_9",
+              "roles": [
+                "DOCIMP_MASTER_FINANCE_OFFICER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [
+            {
+              "action": "FEE_1781597260671",
+              "nextState": "STATE_4",
+              "roles": [
+                "DOCIMP_MASTER_FINANCE_OFFICER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            },
+            {
+              "action": "PAY_1781597260671",
+              "nextState": "STATE_7",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_5"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_6"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_6",
+              "nextState": "STATE_8",
+              "roles": [
+                "DOCIMP_MASTER_FINANCE_OFFICER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_7"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_8"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_DOCIMP_MASTER_9"
+        }
+      ]
+    }
+  },
+  "id": "fef738cc-0f2d-45e9-b76b-4e56e29d6005",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "DocImp.master"
+}

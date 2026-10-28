@@ -1,0 +1,2249 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1792588752533,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1792591022556
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "application-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/application-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "application",
+        "type": "register"
+      },
+      {
+        "endpoint": "/application-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "application",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "text",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "type": "mobileNumber"
+          },
+          {
+            "format": "text",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "format": "radioordropdown",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "CODEX_CHILD_20260924_B6AB07",
+      "highestLevel": "Village",
+      "lowestLevel": "Village"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "copyForm": null,
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf"
+                ],
+                "code": "MedicalReports",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Medical Reports",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [ ],
+                "code": "Requiredhealthreports",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Required health reports",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null,
+                "visibilityExpression": "(values?.uploadedDocs?.[\"Medical Reports\"] && values?.uploadedDocs?.[\"Medical Reports\"].length > 0)"
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Uploadcertificate",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Upload certificate",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": "https://www.rd.usda.gov/sites/default/files/pdf-sample_0.pdf",
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1792590321596",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Service_elxfpt6Application"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Patient Details",
+        "name": "PatientDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Patient Name",
+            "name": "PatientName",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z ]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid Input",
+            "format": "number",
+            "helpText": "",
+            "label": "Patient Age",
+            "name": "PatientAge",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "integer",
+            "validation": {
+              "message": "Invalid Input",
+              "regex": "^[0-9]+$"
+            },
+            "visibilityExpression": "values?.PatientName?.includes('I')"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Admitted Date",
+            "name": "AdmittedDate",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "date",
+            "visibilityExpression": "!((values?.PatientAge !== undefined && values?.PatientAge !== null && values?.PatientAge !== '' && Number(values?.PatientAge) < 59))"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Patient ID",
+            "name": "PatientID",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 ]+$"
+            },
+            "visibilityExpression": "new Date(values?.AdmittedDate).getTime() > new Date('2026-10-20').getTime()"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Additional Details",
+            "name": "AdditionalDetails",
+            "orderNumber": 5,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "!((values?.PatientAge !== undefined && values?.PatientAge !== null && values?.PatientAge !== '' && Number(values?.PatientAge) < 59))"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "pincode",
+            "orderNumber": 1,
+            "path": "address.pincode",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Street name",
+            "name": "streetName",
+            "orderNumber": 2,
+            "path": "address.streetName",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "hierarchyDropdown",
+            "helpText": "",
+            "hierarchyType": "CODEX_CHILD_20260924_B6AB07",
+            "highestHierarchy": "Village",
+            "label": "Area Selection",
+            "lowestHierarchy": "Village",
+            "name": "boundaryHierarchy",
+            "orderNumber": 3,
+            "path": "address.boundaryHierarchy",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "geolocation",
+            "helpText": "",
+            "label": "Select location on map",
+            "name": "mapCoordinates",
+            "orderNumber": 4,
+            "path": "address.mapCoordinates",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "visibilityExpression": "(values?.boundaryHierarchy !== undefined && values?.boundaryHierarchy !== null && values?.boundaryHierarchy !== '')"
+          }
+        ],
+        "type": "address"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "service_elxfpt6-application-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "service_elxfpt6-application.application.application.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "service_elxfpt6-application-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "service_elxfpt6-application.application.application.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": true,
+    "linkedPrimary": null,
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Service_elxfpt6",
+    "moduleOrder": 0,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_SERVICE_ELXFPT6_APPLICATION_3"
+          ],
+          "template": "Inspection completed for this  {PublicService.applicationNo}"
+        },
+        {
+          "code": "Notification 2",
+          "states": [
+            "STATE_SERVICE_ELXFPT6_APPLICATION_3"
+          ],
+          "template": "Inspection completed for this  {PublicService.applicationNo}"
+        },
+        {
+          "code": "Notification 3",
+          "states": [
+            "STATE_SERVICE_ELXFPT6_APPLICATION_3"
+          ],
+          "template": "Inspection completed for this  {PublicService.applicationNo}"
+        }
+      ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "Application Details",
+        "key": "Application-Service_elxfpt6-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 160,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 0
+              },
+              {
+                "bold": false,
+                "fileStoreId": "95b28fdc-42f9-427e-a394-16f618fc3024",
+                "fixed": true,
+                "hPx": 52,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/October/21/1792590851810gzVdDPzsRD.png?sig=OXYW%2FS4%2F1V9Zni6zcHG%2Bhiml4%2FWPG9Pzt0%2FESGKWib0%3D&st=2026-10-21T13%3A54%3A45Z&se=2026-10-22T13%3A54%3A45Z&sv=2016-05-31&sp=r&sr=b",
+                "wPx": 52,
+                "xPct": 5,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 18,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 15,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 340,
+                "xPct": 15,
+                "yPct": 5.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Application Number (label)",
+                "localisation": null,
+                "pairKey": "appNum",
+                "text": "Application Number:",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 5,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Application Number",
+                "localisation": null,
+                "pairKey": "appNum",
+                "pairPrimary": true,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 320,
+                "xPct": 28,
+                "yPct": 11
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 1",
+                "localisation": null,
+                "text": "Application details found here",
+                "title": "Section 1",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 24
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 2",
+                "localisation": null,
+                "text": "",
+                "title": "Section 2",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 48
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "boldLabels": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [ ],
+                "isDate": false,
+                "italics": false,
+                "kind": "section",
+                "label": "Section 3",
+                "localisation": null,
+                "text": "",
+                "title": "Section 3",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 70
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 60,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 60,
+                "xPct": 81,
+                "yPct": 87
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 545,
+                "xPct": 5,
+                "yPct": 96
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "name": "Application Details",
+            "templateId": "application-details",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "Invoice Details",
+        "key": "Application-Service_elxfpt6-pdf2",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 56,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 56,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.Application[0].applicationNumber",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Amount Paid",
+                "localisation": null,
+                "path": "$.Payments[0].totalAmountPaid",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "appdetails",
+                "label": "Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].applicants[0].name",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 48,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 16,
+                "hPx": 33,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "billvars",
+                "label": "Bill Number",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].bill.billNumber",
+                "underline": false,
+                "wPx": 139,
+                "xPct": 54,
+                "yPct": 58
+              }
+            ],
+            "fileStoreId": "b19fc50c-9a7a-470e-be57-f05af62e821b",
+            "imgH": 660,
+            "imgW": 464,
+            "isTemplate": false,
+            "name": "Page.jpeg",
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://egovfilestoreunifieddev.blob.core.windows.net/unified-dev-filestore/dev/DigitStudio/October/21/1792590925834gBumPRiWMp.jpeg?sig=PAt3qHepbaj3GuJ065vXbTjUra1uLP2j%2FTCzrwyiSx8%3D&st=2026-10-21T13%3A56%3A06Z&se=2026-10-22T13%3A56%3A06Z&sv=2016-05-31&sp=r&sr=b"
+          }
+        ],
+        "source": "upload"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "application",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "application",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "application",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "application.apply",
+        "service": "application",
+        "type": "schema"
+      }
+    },
+    "service": "Application",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "2f1fc541-0155-494b-91e0-566003c932b6",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 1,
+                    "level": 1,
+                    "parentId": null,
+                    "regex": null,
+                    "subQuestions": [ ],
+                    "title": "Feedback for improvement",
+                    "type": {
+                      "code": "Text",
+                      "i18nKey": "STUDIO_TEXT"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "placeholder": "",
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "Text",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [ ]
+          },
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "081334fb-a7bd-4df7-b39b-f26d8d976f78",
+                  "value": {
+                    "id": "question_L1_2",
+                    "isActive": true,
+                    "isRequired": false,
+                    "key": 2,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "option_question_L1_2_1",
+                        "key": 1,
+                        "label": "1",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_2",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_question_L1_2_2",
+                        "key": 2,
+                        "label": "2",
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_2",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_question_L1_2_3",
+                        "key": 3,
+                        "label": "3",
+                        "optionDependency": false,
+                        "parentQuestionId": "question_L1_2",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Rate the service",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN2",
+            "dataType": "SingleValueList",
+            "id": "question_L1_2",
+            "isActive": true,
+            "order": 2,
+            "reGex": null,
+            "required": false,
+            "tenantId": "dev",
+            "values": [
+              "SN2.OP1",
+              "SN2.OP2",
+              "SN2.OP3"
+            ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 1"
+      }
+    ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 500,
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "chargeType": "fee",
+          "createdDate": 1792589046887,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      },
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 500,
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "chargeType": "fee",
+          "createdDate": 1792589714874,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_2",
+        "feeName": "Fee 2",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      },
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 500,
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "chargeType": "fee",
+          "createdDate": 1792590113433,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_3",
+        "feeName": "Fee 3",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      },
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 500,
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "chargeType": "fee",
+          "createdDate": 1792590370858,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_4",
+        "feeName": "Fee 4",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "regex": "",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "metaData": { },
+                      "order": 2,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area Selection",
+                      "metaData": { },
+                      "order": 3,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "CODEX_CHILD_20260924_B6AB07",
+                        "highestHierarchy": "Village",
+                        "lowestHierarchy": "Village",
+                        "name": "boundaryHierarchy"
+                      },
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "hierarchyDropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "AddressLocation",
+                            "conditionFieldLabel": "Area Selection",
+                            "conditionFieldType": "hierarchyDropdown",
+                            "id": "83edafeb-9edd-455d-a914-8685ad4656d9",
+                            "name": "Logic 1",
+                            "operator": "isSet",
+                            "operatorLabel": "Is set",
+                            "value": null
+                          }
+                        ]
+                      },
+                      "errorMessage": "",
+                      "format": "component",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "mapcoord",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "description": "Document Upload and Download",
+                  "fields": [
+                    {
+                      "active": true,
+                      "allowedFileTypes": [
+                        "pdf"
+                      ],
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Medical Reports",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "allowedFileTypes": [ ],
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Document Section_newField1",
+                            "conditionFieldLabel": "Medical Reports",
+                            "conditionFieldType": "documentUpload",
+                            "id": "ba73c25c-7478-4c11-a3dc-c6c9296f3715",
+                            "name": "Logic 1",
+                            "operator": "isUploaded",
+                            "operatorLabel": "Is uploaded",
+                            "value": null
+                          }
+                        ]
+                      },
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField2",
+                      "label": "Required health reports",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUploadAndDownload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField3",
+                      "label": "Upload certificate",
+                      "templateDownloadURL": "https://www.rd.usda.gov/sites/default/files/pdf-sample_0.pdf",
+                      "tooltip": "",
+                      "type": "documentUploadAndDownload"
+                    }
+                  ],
+                  "header": "Document Section",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Patient Name",
+                      "regex": "^[A-Za-z ]+$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField1",
+                            "conditionFieldLabel": "Patient Name",
+                            "conditionFieldType": "textInput",
+                            "id": "ada25fc7-9589-417f-9487-baa74ce73c3f",
+                            "name": "Logic 1",
+                            "operator": "contains",
+                            "operatorLabel": "Contains",
+                            "value": "I"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid Input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField2",
+                      "label": "Patient Age",
+                      "regex": "^[0-9]+$",
+                      "tooltip": "",
+                      "type": "number"
+                    },
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "hide",
+                            "actionLabel": "Hide",
+                            "conditionField": "beneficiaryLocation_Header_newField2",
+                            "conditionFieldLabel": "Patient Age",
+                            "conditionFieldType": "number",
+                            "id": "b2b2f09e-df25-48e8-9cab-56d75a37021a",
+                            "name": "Logic 1",
+                            "operator": "lessThan",
+                            "operatorLabel": "Less than",
+                            "value": "59"
+                          }
+                        ]
+                      },
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField3",
+                      "label": "Admitted Date",
+                      "tooltip": "",
+                      "type": "datePicker"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField3",
+                            "conditionFieldLabel": "Admitted Date",
+                            "conditionFieldType": "datePicker",
+                            "id": "a3a11c15-cb06-4ec6-9618-b3f0770afb2a",
+                            "name": "Logic 1",
+                            "operator": "after",
+                            "operatorLabel": "After",
+                            "value": "2026-10-20"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField4",
+                      "label": "Patient ID",
+                      "regex": "^[A-Za-z0-9 ]+$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "hide",
+                            "actionLabel": "Hide",
+                            "conditionField": "beneficiaryLocation_Header_newField2",
+                            "conditionFieldLabel": "Patient Age",
+                            "conditionFieldType": "number",
+                            "id": "626d80d6-8750-447a-baea-7a8be5678773",
+                            "name": "Logic 1",
+                            "operator": "lessThan",
+                            "operatorLabel": "Less than",
+                            "value": "59"
+                          }
+                        ]
+                      },
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField5",
+                      "label": "Additional Details",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Patient Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Service_elxfpt6 - Application Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "createdDate": 1792589706536,
+          "selectedForm": {
+            "code": "Service_elxfpt6 - Application Form",
+            "name": "Service_elxfpt6 - Application Form"
+          },
+          "type": "sms",
+          "workflow": [
+            {
+              "code": "STATE_SERVICE_ELXFPT6_APPLICATION_3",
+              "name": "Pending for Inspection"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Inspection completed for this  {PublicService.applicationNo}",
+        "subject": "",
+        "title": "Notification 1"
+      },
+      {
+        "additionalDetails": {
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "createdDate": 1792590100577,
+          "selectedForm": {
+            "code": "Service_elxfpt6 - Application Form",
+            "name": "Service_elxfpt6 - Application Form"
+          },
+          "type": "sms",
+          "workflow": [
+            {
+              "code": "STATE_SERVICE_ELXFPT6_APPLICATION_3",
+              "name": "Pending for Inspection"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Inspection completed for this  {PublicService.applicationNo}",
+        "subject": "",
+        "title": "Notification 2"
+      },
+      {
+        "additionalDetails": {
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "createdDate": 1792590362501,
+          "selectedForm": {
+            "code": "Service_elxfpt6 - Application Form",
+            "name": "Service_elxfpt6 - Application Form"
+          },
+          "type": "sms",
+          "workflow": [
+            {
+              "code": "STATE_SERVICE_ELXFPT6_APPLICATION_3",
+              "name": "Pending for Inspection"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Inspection completed for this  {PublicService.applicationNo}",
+        "subject": "",
+        "title": "Notification 3"
+      }
+    ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "SERVICE_ELXFPT6_APPLICATION",
+          "createdDate": 1792590381302,
+          "flowType": "process"
+        },
+        "businessService": "SERVICE_ELXFPT6_APPLICATION_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "both",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1792590321596,
+        "workflowStateName": "Pending for Inspection"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "SERVICE_ELXFPT6_APPLICATION",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "SERVICE_ELXFPT6_APPLICATION",
+        "code": "Employee",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Service_elxfpt6 - Application Form",
+            "name": "Application Form"
+          },
+          "generatedoc": [ ],
+          "id": 1792590301806,
+          "name": "Start",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_SERVICE_ELXFPT6_APPLICATION_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "Application-Service_elxfpt6-pdf1",
+              "name": "Application Details"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792590302870,
+          "name": "Pending for Verification",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 450,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_SERVICE_ELXFPT6_APPLICATION_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792590321596,
+          "name": "Pending for Inspection",
+          "nodetype": "intermediate",
+          "paidStateId": 1792590382257,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 3",
+              "name": "Notification 3"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_SERVICE_ELXFPT6_APPLICATION_3",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "Application-Service_elxfpt6-pdf2",
+              "name": "Invoice Details"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792590382257,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "intermediate",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1792590321596,
+          "paymentStageId": null,
+          "position": {
+            "x": 500,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_SERVICE_ELXFPT6_APPLICATION_4",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "autoEscalate": {
+            "action": "ACTION_4",
+            "sla": 1
+          },
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792590383404,
+          "name": "Feedback",
+          "nodetype": "intermediate",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 871.1999816894531,
+            "y": 146.1999969482422
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_SERVICE_ELXFPT6_APPLICATION_5",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1792590395757,
+          "name": "Approved",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 1221.1999816894531,
+            "y": 146.1999969482422
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_SERVICE_ELXFPT6_APPLICATION_6",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1792590301806,
+          "id": 1792590309090,
+          "label": "Submit",
+          "stableCode": "ACTION_1",
+          "to": 1792590302870,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1792590302870,
+          "id": 1792590321597,
+          "label": "Verified",
+          "stableCode": "ACTION_2",
+          "to": 1792590321596,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1792590321596,
+          "id": "auto_pay_1792590321596_main",
+          "label": "Collect Payment",
+          "paymentGenerated": true,
+          "paymentMode": "both",
+          "stableCode": "PAY_1792590321596",
+          "to": 1792590382257,
+          "type": "action"
+        },
+        {
+          "aassign": false,
+          "acomments": false,
+          "aiseditable": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1792590382257,
+          "id": 1792590383405,
+          "label": "Paid",
+          "stableCode": "ACTION_3",
+          "to": 1792590383404,
+          "type": "action"
+        },
+        {
+          "acomments": true,
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "Employee",
+              "name": "Employee"
+            },
+            {
+              "code": "AUTO_ESCALATE",
+              "name": "Auto Escalate"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "SERVICE_ELXFPT6.APPLICATION.ACTION_4.V1",
+              "name": "Checklist 1"
+            }
+          ],
+          "desc": "",
+          "from": 1792590383404,
+          "id": 1792590397829,
+          "label": "Approve",
+          "stableCode": "ACTION_4",
+          "to": 1792590395757,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoEscalation": [
+        {
+          "action": "ACTION_4",
+          "state": "STATE_SERVICE_ELXFPT6_APPLICATION_5",
+          "stateSLA": 1
+        }
+      ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Service_elxfpt6.Application",
+      "businessServiceSla": 262800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_SERVICE_ELXFPT6_APPLICATION_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_SERVICE_ELXFPT6_APPLICATION_3",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_SERVICE_ELXFPT6_APPLICATION_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "PAY_1792590321596",
+              "nextState": "STATE_SERVICE_ELXFPT6_APPLICATION_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_SERVICE_ELXFPT6_APPLICATION_3"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_SERVICE_ELXFPT6_APPLICATION_5",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_SERVICE_ELXFPT6_APPLICATION_4"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_SERVICE_ELXFPT6_APPLICATION_6",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "SERVICE_ELXFPT6_APPLICATION_EMPLOYEE",
+                "AUTO_ESCALATE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 3600000,
+          "state": "STATE_SERVICE_ELXFPT6_APPLICATION_5"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_SERVICE_ELXFPT6_APPLICATION_6"
+        }
+      ]
+    }
+  },
+  "id": "728a15d2-6f43-4a52-8564-8fb52fbee51c",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Service_elxfpt6.Application"
+}

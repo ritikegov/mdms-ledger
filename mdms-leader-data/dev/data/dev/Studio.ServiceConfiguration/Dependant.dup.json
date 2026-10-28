@@ -1,0 +1,955 @@
+{
+  "auditDetails": {
+    "createdBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "createdTime": 1771316912062,
+    "lastModifiedBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "lastModifiedTime": 1771316912062
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "dup-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/dup-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "dup",
+        "type": "register"
+      },
+      {
+        "endpoint": "/dup-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "dup",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "text",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "type": "mobileNumber"
+          },
+          {
+            "format": "text",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "format": "radioordropdown",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "type": "string"
+          },
+          {
+            "format": "text",
+            "label": "Patient name",
+            "name": "patientname",
+            "orderNumber": 5,
+            "path": "additionalFields.patientname",
+            "required": false,
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "(values?.name === 'KEERTHI' || values?.mobilenumber !== '9390130639' || values?.email?.includes('@') || values?.gender?.code === 'FEMALE')"
+          },
+          {
+            "format": "number",
+            "label": "Patient age",
+            "name": "patientage",
+            "orderNumber": 6,
+            "path": "additionalFields.patientage",
+            "required": false,
+            "type": "integer",
+            "visibilityExpression": "((!values?.patientname || values?.patientname === '') && (values?.name && values?.name !== ''))"
+          },
+          {
+            "format": "date",
+            "label": "Admitted date",
+            "name": "admitteddate",
+            "orderNumber": 7,
+            "path": "additionalFields.admitteddate",
+            "required": false,
+            "type": "date",
+            "visibilityExpression": "!(values?.name === 'KEERTHI')"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "BOUNDARY_FLOW_FIX",
+      "highestLevel": "VILLAGE",
+      "lowestLevel": "VILLAGE"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                  "key": 2,
+                  "label": "no",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is user verified",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "question_L1_2",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [ ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "Feedback for improvement",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Feedback checklist"
+        },
+        "name": "Feedback checklist",
+        "state": "PENDING_FOR_VERFICATION"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                  "key": 2,
+                  "label": "no",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is user verified",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "question_L1_2",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [ ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "Feedback for improvement",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Feedback checklist"
+        },
+        "name": "Feedback checklist",
+        "state": "RESOLVED"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                  "key": 2,
+                  "label": "no",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is user verified",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "question_L1_2",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [ ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "Feedback for improvement",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Feedback checklist"
+        },
+        "name": "Feedback checklist",
+        "state": "PENDING_FOR_CORRECTION"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "APPLIED",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Document",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Document",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Upload",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Upload",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null,
+                "visibilityExpression": "(values?.uploadedDocs?.[\"Document\"] && values?.uploadedDocs?.[\"Document\"].length > 0)"
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Jhg",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Jhg",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null,
+                "visibilityExpression": "(values?.uploadedDocs?.[\"Upload\"] && values?.uploadedDocs?.[\"Upload\"].length > 0)"
+              }
+            ]
+          },
+          {
+            "action": "RESOLVE",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "SENT_BACK",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "EDIT",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Dependantdup"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Text",
+            "name": "Text",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            },
+            "visibilityExpression": "values?.Number === '123'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Number",
+            "name": "Number",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "integer",
+            "visibilityExpression": "new Date(values?.Date).getTime() === new Date('2026-02-12').getTime()"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Date",
+            "name": "Date",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Complaint type",
+            "name": "Complainttype",
+            "orderNumber": 4,
+            "reference": "mdms",
+            "required": false,
+            "schema": "studioMaster.ComplaintType",
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile",
+            "name": "Mobile",
+            "orderNumber": 5,
+            "prefix": "91",
+            "required": false,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "visibilityExpression": "values?.Complainttype?.code === 'COMMERCIAL'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Jhgfdcfghj",
+            "name": "Jhgfdcfghj",
+            "orderNumber": 6,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "hgcvb",
+              "nbv"
+            ],
+            "visibilityExpression": "values?.Text === 'K'"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Please enter a valid 6-digit pincode",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "pincode",
+            "orderNumber": 1,
+            "path": "address.pincode",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Please enter a valid 6-digit pincode",
+              "regex": "^[1-9][0-9]{5}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Street name",
+            "name": "streetName",
+            "orderNumber": 2,
+            "path": "address.streetName",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "visibilityExpression": "values?.pincode === '987654'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "hierarchyDropdown",
+            "helpText": "",
+            "hierarchyType": "BOUNDARY_FLOW_FIX",
+            "highestHierarchy": "VILLAGE",
+            "label": "Area selection",
+            "lowestHierarchy": "VILLAGE",
+            "name": "boundaryHierarchy",
+            "orderNumber": 3,
+            "path": "address.boundaryHierarchy",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "visibilityExpression": "values?.streetName !== 'ST 123'"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "geolocation",
+            "helpText": "",
+            "label": "Select location on map",
+            "name": "mapCoordinates",
+            "orderNumber": 4,
+            "path": "address.mapCoordinates",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "visibilityExpression": "(values?.boundaryHierarchy !== undefined && values?.boundaryHierarchy !== null && values?.boundaryHierarchy !== '')"
+          },
+          {
+            "defaultValue": "",
+            "dependsOn": "complaintType.code",
+            "disable": false,
+            "errorMessage": "",
+            "format": "MDMSDependentDropdown",
+            "helpText": "",
+            "label": "Subtype",
+            "name": "Subtype",
+            "orderNumber": 5,
+            "parentKey": "parent",
+            "path": "additionalFields.Subtype",
+            "reference": "mdms",
+            "required": false,
+            "schema": "studioMaster.ComplaintSubType",
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Check",
+            "name": "Check",
+            "orderNumber": 6,
+            "path": "additionalFields.Check",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          }
+        ],
+        "type": "address"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "dependant-dup-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "dependant-dup.application.dup.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "dependant-dup-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "dependant-dup.application.dup.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Dependant",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "dup",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "dup",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "dup",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "dup.apply",
+        "service": "dup",
+        "type": "schema"
+      }
+    },
+    "service": "dup",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Dependant.dup",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "APPLIED",
+              "nextState": "PENDING_FOR_VERFICATION",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "RESOLVE",
+              "nextState": "RESOLVED",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "SENT_BACK",
+              "nextState": "PENDING_FOR_CORRECTION",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_VERFICATION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "RESOLVED"
+        },
+        {
+          "actions": [
+            {
+              "action": "EDIT",
+              "nextState": "PENDING_FOR_VERFICATION",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_CORRECTION"
+        }
+      ]
+    }
+  },
+  "id": "64be09d6-3b89-4d80-a1c9-1bae6691bab9",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Dependant.dup"
+}

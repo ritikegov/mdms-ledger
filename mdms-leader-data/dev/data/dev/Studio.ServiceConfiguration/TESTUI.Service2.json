@@ -1,0 +1,404 @@
+{
+  "auditDetails": {
+    "createdBy": "8a32a4ea-dc0b-465d-b45a-95577475b45d",
+    "createdTime": 1754461278810,
+    "lastModifiedBy": "8a32a4ea-dc0b-465d-b45a-95577475b45d",
+    "lastModifiedTime": 1754461278810
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "Service2-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "SERVICE_SUPERUSER",
+          "CITIZEN",
+          "STUDIO_ADMIN"
+        ],
+        "editor": [
+          "SERVICE_SUPERUSER",
+          "CITIZEN",
+          "STUDIO_ADMIN"
+        ],
+        "viewer": [
+          "SERVICE_SUPERUSER",
+          "CITIZEN",
+          "STUDIO_ADMIN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/Service2-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Service2",
+        "type": "register"
+      },
+      {
+        "endpoint": "/Service2-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Service2",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "APPLY",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "VERIFY",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "TESTUIService2"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "Trade details",
+        "name": "Tradedetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Trade name",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "Tradename",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "isdCodePrefix": "+91",
+            "label": "Trade number",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "Tradenumber",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "testui-Service2-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "testui-Service2.application.Service2.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "testui-Service2-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "testui-Service2.application.Service2.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "TESTUI",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [
+        {
+          "code": "Studio_Notif_1",
+          "states": [
+            "PENDING_FOR_VERIFICATION",
+            "VERIFIED"
+          ],
+          "template": "Description for notif 1 {PublicService.applicants[0].name} "
+        }
+      ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "Service2",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "Service2",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "Service2",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "Service2.apply",
+        "service": "Service2",
+        "type": "schema"
+      }
+    },
+    "service": "Service2",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "business",
+      "businessService": "TESTUI.Service2",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "APPLY",
+              "nextState": "PENDING_FOR_VERIFICATION",
+              "roles": [
+                "SERVICE_SUPERUSER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "VERIFY",
+              "nextState": "VERIFIED",
+              "roles": [
+                "SERVICE_SUPERUSER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_VERIFICATION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "id": "ee00e3de-7576-47bb-b6a3-697ca1cd317f",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "TESTUI.Service2"
+}

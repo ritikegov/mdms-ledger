@@ -1,0 +1,215 @@
+{
+  "auditDetails": {
+    "createdBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "createdTime": 1789711361647,
+    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "lastModifiedTime": 1789711361647
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "enums": [
+                  {
+                    "code": "ISSUED",
+                    "name": "APP_CONFIG_INVENTORY_returnOrIssueSelection_OPTION_ISSUED"
+                  },
+                  {
+                    "code": "RETURNED",
+                    "name": "APP_CONFIG_INVENTORY_returnOrIssueSelection_OPTION_RETURNED"
+                  }
+                ],
+                "fieldName": "transactionType",
+                "format": "dropdownTemplate",
+                "id": "transactionType_1",
+                "label": "APP_CONFIG_INVENTORY_returnOrIssueSelection_TRANSACTION_TYPE_LABEL",
+                "mandatory": true,
+                "role": "WAREHOUSE_MANAGER",
+                "type": "template",
+                "valueKey": "code",
+                "visible": "{{fn:hasRole('DISTRIBUTOR')}} == false"
+              },
+              {
+                "enums": [
+                  {
+                    "code": "RETURNED",
+                    "name": "APP_CONFIG_INVENTORY_returnOrIssueSelection_OPTION_RETURNED"
+                  }
+                ],
+                "fieldName": "transactionType",
+                "format": "dropdownTemplate",
+                "id": "transactionType_2",
+                "label": "APP_CONFIG_INVENTORY_returnOrIssueSelection_TRANSACTION_TYPE_LABEL",
+                "mandatory": true,
+                "role": "DISTRIBUTOR",
+                "showWhenSingleOption": true,
+                "type": "template",
+                "valueKey": "code",
+                "visible": "{{fn:hasRole('DISTRIBUTOR')}} == true"
+              }
+            ],
+            "fieldName": "card",
+            "format": "card",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "returnOrIssueSelection",
+    "footer": [
+      {
+        "fieldName": "nextButtonLabel",
+        "format": "button",
+        "label": "APP_CONFIG_INVENTORY_returnOrIssueSelection_NEXT_BUTTON_LABEL",
+        "onAction": [
+          {
+            "actions": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "ISSUED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    },
+                    {
+                      "key": "stockBalances",
+                      "value": "{{fn:getAllStockBalances()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "condition": {
+              "expression": "transactionType == ISSUED"
+            }
+          },
+          {
+            "actions": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "RETURNED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    },
+                    {
+                      "key": "stockBalances",
+                      "value": "{{fn:getAllStockBalances()}}"
+                    },
+                    {
+                      "key": "isDistributor",
+                      "value": "{{fn:hasRole('DISTRIBUTOR')}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "condition": {
+              "expression": "transactionType == RETURNED"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "CORE_COMMON_BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": { }
+          }
+        ]
+      }
+    ],
+    "heading": "APP_CONFIG_INVENTORY_returnOrIssueSelection_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "awaitResults": true,
+          "data": [
+            {
+              "key": "tenantId",
+              "operation": "equals",
+              "root": "stock",
+              "value": "{{singleton.tenantId}}"
+            }
+          ],
+          "name": "stockSearch",
+          "primary": "stock",
+          "select": [
+            "stock"
+          ],
+          "skipAccumulatedFilters": true,
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "isSuccessorErrorScreen": false,
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 2,
+    "page": "returnOrIssueSelection",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-09-11-005330",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1
+  },
+  "id": "5cd76527-daee-47ce-bf97-dd7bf6de166c",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "returnOrIssueSelection.returnOrIssueSelection.CMP-2026-09-11-005330.INVENTORY"
+}

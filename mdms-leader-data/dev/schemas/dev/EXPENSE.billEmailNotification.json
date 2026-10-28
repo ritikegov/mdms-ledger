@@ -1,0 +1,38 @@
+{
+  "auditDetails": {
+    "createdBy": null,
+    "createdTime": 1787559272138,
+    "lastModifiedBy": null,
+    "lastModifiedTime": 1787559272138
+  },
+  "code": "EXPENSE.billEmailNotification",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "htmlBody": {
+        "description": "Full HTML email body. May contain {{LOCALIZATION_KEY}} placeholders (resolved via localization service) and {userName} / {billCount} runtime tokens.",
+        "type": "string"
+      },
+      "subject": {
+        "description": "Email subject line. May contain {{LOCALIZATION_KEY}} placeholders (resolved via localization service) and {billCount} runtime token.",
+        "type": "string"
+      },
+      "uniqueIdentifier": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "uniqueIdentifier",
+      "subject",
+      "htmlBody"
+    ],
+    "type": "object",
+    "x-unique": [
+      "uniqueIdentifier"
+    ]
+  },
+  "description": "Email notification templates for PAYMENTS.BILL workflow transitions (review and approval). Each entry contains localization keys resolved at runtime via the expense-notification module.",
+  "id": "d513fb2e-1149-4b06-ab4b-0476e71b3324",
+  "isActive": true,
+  "tenantId": "dev"
+}

@@ -1,0 +1,534 @@
+{
+  "auditDetails": {
+    "createdBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "createdTime": 1756973665791,
+    "lastModifiedBy": "baa7cbf0-6e7f-42b0-84ca-37c15df755e2",
+    "lastModifiedTime": 1756984920224
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "bed_allocation-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "HOSPITAL_MANAGEMENT_BED_ALLOCATION_SUPERUSER"
+        ],
+        "editor": [
+          "HOSPITAL_MANAGEMENT_BED_ALLOCATION_SUPERUSER",
+          "HOSPITAL_MANAGEMENT_BED_ALLOCATION_CREATOR"
+        ],
+        "viewer": [
+          "HOSPITAL_MANAGEMENT_BED_ALLOCATION_SUPERUSER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/bed_allocation-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "bed_allocation",
+        "type": "register"
+      },
+      {
+        "endpoint": "/bed_allocation-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "bed_allocation",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "OFFLINE_NEFT",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Beds",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "12a9768a-3e1a-4b5a-b490-56e7c6bab7bf",
+                  "key": 2,
+                  "label": "Vehicle",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Hospital service",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "check allotment",
+          "isActive": true,
+          "name": "Beds available"
+        },
+        "name": "Beds available checklist",
+        "state": "PENDING_FOR_APPROVAL"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Beds",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "12a9768a-3e1a-4b5a-b490-56e7c6bab7bf",
+                  "key": 2,
+                  "label": "Vehicle",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Hospital service",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "check allotment",
+          "isActive": true,
+          "name": "Beds available"
+        },
+        "name": "Beds available",
+        "state": "APPROVED"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "CREATE",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "APPROVE",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Hospital_managementbed_allocation"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "DOB",
+            "name": "DOB",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Furniture",
+            "name": "Furniture",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Furniture",
+              "sofa"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Status",
+            "name": "Status",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Present",
+              "Absent"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Number of beds",
+            "name": "Numberofbeds",
+            "orderNumber": 4,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Additional details",
+            "name": "Additionaldetails",
+            "orderNumber": 5,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "hospital-management-bed-allocation-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "hospital-management-bed-allocation.application.bed_allocation.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "hospital_management-bed_allocation-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "hospital_management-bed_allocation.application.bed_allocation.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Hospital_management",
+    "notification": {
+      "email": [
+        {
+          "code": "New Email Notification created",
+          "states": [
+            "PENDING_FOR_APPROVAL"
+          ],
+          "template": "Welcome Email notification! Customize this message to engage your users effectively."
+        }
+      ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "bed_allocation",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "bed_allocation",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "bed_allocation",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "bed_allocation.apply",
+        "service": "bed_allocation",
+        "type": "schema"
+      }
+    },
+    "service": "bed_allocation",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Hospital_management.bed_allocation",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "CREATE",
+              "nextState": "PENDING_FOR_APPROVAL",
+              "roles": [
+                "HOSPITAL_MANAGEMENT_BED_ALLOCATION_SUPERUSER",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "APPROVE",
+              "nextState": "APPROVED",
+              "roles": [
+                "HOSPITAL_MANAGEMENT_BED_ALLOCATION_SUPERUSER",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_APPROVAL"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "APPROVED"
+        }
+      ]
+    }
+  },
+  "id": "01df1dc6-c1ad-4975-ad65-542ef21afb84",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Hospital_management.bed_allocation"
+}

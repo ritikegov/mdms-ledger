@@ -1,0 +1,71 @@
+{
+  "auditDetails": {
+    "createdBy": "e1a923cf-7f91-48b6-9569-a7fa75643610",
+    "createdTime": 1747405527070,
+    "lastModifiedBy": "e1a923cf-7f91-48b6-9569-a7fa75643610",
+    "lastModifiedTime": 1747405527070
+  },
+  "code": "HCM.WORKER_RATES",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "campaignId": {
+        "description": "Unique identifier for the campaign",
+        "type": "string"
+      },
+      "currency": {
+        "description": "The currency for the rates (e.g., INR)",
+        "type": "string"
+      },
+      "eventType": {
+        "description": "Type of event (e.g., training, campaign)",
+        "type": "string"
+      },
+      "name": {
+        "description": "name for the rate config",
+        "type": "string"
+      },
+      "rates": {
+        "items": {
+          "properties": {
+            "rateBreakup": {
+              "additionalProperties": false,
+              "description": "The rate breakup type (uppercase or underscore) vs amount",
+              "patternProperties": {
+                "^[A-Z_]+$": {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "skillCode": {
+              "description": "Code for the worker's skill",
+              "type": "string"
+            }
+          },
+          "required": [
+            "skillCode",
+            "rateBreakup"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "campaignId",
+      "eventType",
+      "currency",
+      "rates"
+    ],
+    "type": "object",
+    "x-unique": [
+      "campaignId"
+    ]
+  },
+  "description": null,
+  "id": "c0801629-462a-441c-ba58-f3b50815962f",
+  "isActive": true,
+  "tenantId": "dev"
+}

@@ -1,0 +1,493 @@
+{
+  "auditDetails": {
+    "createdBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "createdTime": 1761292684515,
+    "lastModifiedBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "lastModifiedTime": 1761292684515
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "fulltest-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "UITESTUI_FULLTEST_SUPER_USER"
+        ],
+        "editor": [
+          "UITESTUI_FULLTEST_SUPER_USER"
+        ],
+        "viewer": [
+          "UITESTUI_FULLTEST_SUPER_USER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/fulltest-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "fulltest",
+        "type": "register"
+      },
+      {
+        "endpoint": "/fulltest-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "fulltest",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "text",
+            "label": "Name",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "name",
+            "orderNumber": 1,
+            "path": "requestparam.individual.name||requestbody.individual.name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 256,
+            "minLength": 0,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "requestparam.individual.mobilenumber||requestbody.individual.mobilenumber",
+            "prefix": "91",
+            "required": true,
+            "type": "mobileNumber"
+          },
+          {
+            "format": "radioordropdown",
+            "label": "Gender",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "gender",
+            "orderNumber": 3,
+            "path": "requestparam.additionalFields.gender||requestbody.additionalFields.gender",
+            "required": true,
+            "type": "enum",
+            "values": [
+              "Male",
+              "Female",
+              "Other"
+            ]
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "first",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "d40e874a-4888-4eaa-9b55-747dc8d1ed28",
+                  "key": 2,
+                  "label": "second",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "your question here",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "description 1",
+          "isActive": true,
+          "name": "form 1"
+        },
+        "name": "form 1",
+        "state": "PENDING_FOR_VERIFICATION"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "APPLY",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "APPROVE",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "UITESTUIFullTest"
+      }
+    ],
+    "enabled": [
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "text",
+            "name": "text",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "mobile",
+            "maxLength": 256,
+            "minLength": 0,
+            "name": "mobile",
+            "orderNumber": 2,
+            "prefix": "91",
+            "required": false,
+            "tooltip": "",
+            "type": "mobileNumber"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "uitestui-fulltest-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "uitestui-fulltest.application.fulltest.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "uitestui-fulltest-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "uitestui-fulltest.application.fulltest.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "UITESTUI",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [
+        {
+          "code": "New SMS Notification",
+          "states": [
+            "PENDING_FOR_VERIFICATION"
+          ],
+          "template": " {PublicService.serviceDetails.Section1.mobile} Welcome to our SMS notification! Customize this message to engage your users effectively."
+        }
+      ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "fulltest",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "fulltest",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "fulltest",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "fulltest.apply",
+        "service": "fulltest",
+        "type": "schema"
+      }
+    },
+    "service": "FullTest",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "UITESTUI.FullTest",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "APPLY",
+              "nextState": "PENDING_FOR_VERIFICATION",
+              "roles": [
+                "UITESTUI_FULLTEST_SUPER_USER",
+                "STUDIO_ADMIN",
+                "CITIZEN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "APPROVE",
+              "nextState": "APPROVED",
+              "roles": [
+                "UITESTUI_FULLTEST_SUPER_USER",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_VERIFICATION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "APPROVED"
+        }
+      ]
+    }
+  },
+  "id": "2fd47827-0451-4969-b9b9-e89921704b67",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "UITESTUI.FullTest"
+}

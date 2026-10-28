@@ -1,0 +1,1683 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1785756583980,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1788934229197
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "facilities_v2_v2-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "PROVIDE_FACILITIES_V2_V2_EMPLOYEE"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "PROVIDE_FACILITIES_V2_V2_EMPLOYEE"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "PROVIDE_FACILITIES_V2_V2_EMPLOYEE"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/facilities_v2_v2-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Facilities_V2",
+        "type": "register"
+      },
+      {
+        "endpoint": "/facilities_v2_v2-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Facilities_V2",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "text",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "type": "mobileNumber"
+          },
+          {
+            "format": "text",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "format": "radioordropdown",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1785750087276",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "ProvideFacilities_V2_V2"
+      }
+    ],
+    "draftType": "REPUBLISH",
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "provide-facilities_v2_v2-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "provide-facilities_v2_v2.application.facilities_v2_v2.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "provide-facilities_v2_v2-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "provide-facilities_v2_v2.application.facilities_v2_v2.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Provide",
+    "notification": {
+      "email": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_4"
+          ],
+          "subject": "Payment Received",
+          "template": "{PublicService.applicationNo}"
+        }
+      ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "CERTIFICATE",
+          "name": "Certificate"
+        },
+        "documentName": "Certificate",
+        "key": "Facilities-Provide-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "color": "#F6D9CE",
+                "fixed": true,
+                "hPx": 4,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Header line",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 11
+              },
+              {
+                "bold": false,
+                "color": "#FDEEE9",
+                "fixed": true,
+                "hPx": 180,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "band",
+                "label": "Footer band",
+                "localisation": null,
+                "underline": false,
+                "wPx": 595,
+                "xPct": 0,
+                "yPct": 73
+              },
+              {
+                "bold": false,
+                "fileStoreId": "c4dc846d-8dd1-484d-a6dc-f5a5b2fd4c42",
+                "fixed": true,
+                "hPx": 48,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/3/1785750577270NtEpPKEECE.png",
+                "wPx": 48,
+                "xPct": 7,
+                "yPct": 3
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 16,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Name",
+                "localisation": null,
+                "text": "Organization Name",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 3.5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#666666",
+                "fixed": true,
+                "fontSizePx": 8,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Organization Address",
+                "localisation": null,
+                "text": "Organization Address | Contact Info",
+                "underline": false,
+                "wPx": 300,
+                "xPct": 16,
+                "yPct": 7.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate ID (label)",
+                "localisation": null,
+                "text": "Certificate ID",
+                "underline": false,
+                "wPx": 240,
+                "xPct": 7,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "label": "Application Number",
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Certificate ID (value)",
+                "localisation": null,
+                "text": "{{applicationNumber}}",
+                "underline": false,
+                "wPx": 260,
+                "xPct": 7,
+                "yPct": 16.5
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Issued On (label)",
+                "localisation": null,
+                "text": "Issued On",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 14
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "color": "#555555",
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "isDate": true,
+                    "label": "Application Date",
+                    "path": "$.auditDetails.createdTime",
+                    "varKey": "applicationDate"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Issued On (value)",
+                "localisation": null,
+                "text": "{{applicationDate}}",
+                "underline": false,
+                "wPx": 130,
+                "xPct": 78,
+                "yPct": 16.5
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 24,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Certificate Name",
+                "localisation": null,
+                "text": "Certificate Name",
+                "underline": true,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 21
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 14,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subheading",
+                "localisation": null,
+                "text": "Subheading",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 26
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "inlineVars": [
+                  {
+                    "isDate": false,
+                    "label": "Name",
+                    "localisation": {
+                      "module": "rainmaker-studio",
+                      "prefix": null,
+                      "required": true
+                    },
+                    "path": "$.applicants[0].name",
+                    "varKey": "name"
+                  },
+                  {
+                    "isDate": false,
+                    "label": "Mobile Number",
+                    "localisation": null,
+                    "path": "$.applicants[0].mobileNumber",
+                    "varKey": "mobileNumber"
+                  },
+                  {
+                    "isDate": false,
+                    "label": "Email",
+                    "localisation": null,
+                    "path": "$.applicants[0].emailId",
+                    "varKey": "email"
+                  },
+                  {
+                    "isDate": false,
+                    "label": "Gender",
+                    "localisation": null,
+                    "path": "$.applicants[0].gender",
+                    "varKey": "gender"
+                  },
+                  {
+                    "isDate": false,
+                    "label": "Application Number",
+                    "localisation": null,
+                    "path": "$.applicationNumber",
+                    "varKey": "applicationNumber"
+                  },
+                  {
+                    "isDate": false,
+                    "label": "Application Status",
+                    "localisation": {
+                      "module": "rainmaker-studio",
+                      "prefix": null,
+                      "required": true
+                    },
+                    "path": "$.workflowStatus",
+                    "varKey": "applicationStatus"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Application Date",
+                    "localisation": null,
+                    "path": "$.auditDetails.createdTime",
+                    "varKey": "applicationDate"
+                  },
+                  {
+                    "isDate": true,
+                    "label": "Submission Time",
+                    "localisation": null,
+                    "path": "$.auditDetails.createdTime",
+                    "varKey": "submissionTime"
+                  }
+                ],
+                "isDate": false,
+                "italics": false,
+                "kind": "richText",
+                "label": "Description",
+                "localisation": null,
+                "text": "Write the certificate description here. Insert dynamic variables inline where needed.{{name}}{{mobileNumber}}{{email}}{{gender}}{{applicationNumber}}{{applicationStatus}}{{applicationDate}}{{submissionTime}}",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 32
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 1",
+                "localisation": null,
+                "text": "Authorized Signature 1",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 7,
+                "yPct": 83
+              },
+              {
+                "align": "left",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 10,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Authorized Signature 2",
+                "localisation": null,
+                "text": "Authorized Signature 2",
+                "underline": false,
+                "wPx": 200,
+                "xPct": 40,
+                "yPct": 83
+              },
+              {
+                "bold": false,
+                "fixed": true,
+                "hPx": 70,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "underline": false,
+                "wPx": 70,
+                "xPct": 81,
+                "yPct": 77
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "color": "#F47738",
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Bottom note",
+                "localisation": null,
+                "text": "Powered By Digit",
+                "underline": false,
+                "wPx": 512,
+                "xPct": 7,
+                "yPct": 94.5
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "templateId": "certificate",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "Invoice",
+        "key": "Facilities-Provide-pdf2",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "hPx": 230,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "qr",
+                "label": "QR Code",
+                "localisation": null,
+                "path": null,
+                "underline": false,
+                "wPx": 230,
+                "xPct": 10.934701642741668,
+                "yPct": 12.972976201873461
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 64,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Number",
+                "localisation": null,
+                "path": "$.Application[0].applicationNumber",
+                "underline": false,
+                "wPx": 714,
+                "xPct": 27.819727084250506,
+                "yPct": 2.7775741394921107
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 70,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].workflowStatus",
+                "underline": false,
+                "wPx": 649,
+                "xPct": 28.966332962636805,
+                "yPct": 21.288378875561545
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 69,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Date",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 570,
+                "xPct": 28.88222579270895,
+                "yPct": 31.490669306649593
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 70,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "system",
+                "label": "Submission Time",
+                "localisation": null,
+                "path": "$.Application[0].auditDetails.createdTime",
+                "underline": false,
+                "wPx": 571,
+                "xPct": 28.60049003359744,
+                "yPct": 49.6779333483172
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 54,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Receipt Number",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].receiptNumber",
+                "underline": false,
+                "wPx": 576,
+                "xPct": 28.924619104763742,
+                "yPct": 58.30028245750299
+              },
+              {
+                "bold": true,
+                "fixed": false,
+                "fontSizePx": 60,
+                "fontStyle": "Roboto",
+                "hPx": 85,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Transaction Number",
+                "localisation": null,
+                "path": "$.Payments[0].transactionNumber",
+                "underline": false,
+                "wPx": 673,
+                "xPct": 28.78447693552002,
+                "yPct": 74.50418212414243
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 68,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Amount Paid",
+                "localisation": null,
+                "path": "$.Payments[0].totalAmountPaid",
+                "underline": false,
+                "wPx": 565,
+                "xPct": 30.068801100616582,
+                "yPct": 10.981494011582056
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 54,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Payment Mode",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Payments[0].paymentMode",
+                "underline": false,
+                "wPx": 576,
+                "xPct": 29.966496626782757,
+                "yPct": 85.56397416670701
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 54,
+                "hidden": false,
+                "isDate": true,
+                "italics": false,
+                "kind": "application",
+                "label": "Receipt Date",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].receiptDate",
+                "underline": false,
+                "wPx": 576,
+                "xPct": 29.728350911799403,
+                "yPct": 66.36714310139266
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 54,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Consumer Code",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].bill.consumerCode",
+                "underline": false,
+                "wPx": 576,
+                "xPct": 29.178546506985562,
+                "yPct": 41.57409290936372
+              }
+            ],
+            "fileStoreId": "2e0a0dfa-da2d-4409-9d58-94333103aa2a",
+            "imgH": 1080,
+            "imgW": 1920,
+            "isTemplate": false,
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/3/1785750632530ibRCWFmhrL.png"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "Application details",
+        "key": "Facilities-Provide-pdf3",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fileStoreId": "333867a7-e477-4fea-a34b-d24d16ad5375",
+                "fixed": true,
+                "hPx": 80,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "logo",
+                "label": "Logo",
+                "localisation": null,
+                "tenantId": "dev",
+                "underline": false,
+                "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/3/1785752263897PNRgveGtFu.png",
+                "wPx": 80,
+                "xPct": 6,
+                "yPct": 4
+              },
+              {
+                "align": "center",
+                "bold": true,
+                "fixed": true,
+                "fontSizePx": 22,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "header",
+                "label": "Header",
+                "localisation": null,
+                "text": "Application Details",
+                "underline": false,
+                "wPx": 360,
+                "xPct": 24,
+                "yPct": 5
+              },
+              {
+                "align": "left",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 11,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "staticText",
+                "label": "Subtitle",
+                "localisation": null,
+                "text": "Summary of the submitted application.",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 15
+              },
+              {
+                "align": "center",
+                "bold": false,
+                "fixed": true,
+                "fontSizePx": 9,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "footer",
+                "label": "Footer",
+                "localisation": null,
+                "text": "This is a system-generated document.",
+                "underline": false,
+                "wPx": 480,
+                "xPct": 8,
+                "yPct": 95
+              }
+            ],
+            "fileStoreId": null,
+            "imgH": 842,
+            "imgW": 595,
+            "isTemplate": true,
+            "templateId": "application-details",
+            "tenantId": null,
+            "url": null
+          }
+        ],
+        "source": "template"
+      },
+      {
+        "documentCategory": {
+          "code": "DEMAND_BILL",
+          "name": "Demand/Bill"
+        },
+        "documentName": "Demand",
+        "key": "Facilities_V2-Provide-pdf4",
+        "pages": [
+          {
+            "elements": [
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 63,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "system",
+                "label": "Application Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Application[0].workflowStatus",
+                "underline": false,
+                "wPx": 751,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 70,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Consumer Code",
+                "localisation": null,
+                "path": "$.Bill[0].consumerCode",
+                "underline": false,
+                "wPx": 577,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 68,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Total Amount",
+                "localisation": null,
+                "path": "$.Bill[0].totalAmount",
+                "underline": false,
+                "wPx": 576,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 63,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Payer Name",
+                "localisation": null,
+                "path": "$.Bill[0].payerName",
+                "underline": false,
+                "wPx": 573,
+                "xPct": 48,
+                "yPct": 49
+              },
+              {
+                "bold": false,
+                "fixed": false,
+                "fontSizePx": 60,
+                "hPx": 61,
+                "hidden": false,
+                "isDate": false,
+                "italics": false,
+                "kind": "application",
+                "label": "Status",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Bill[0].status",
+                "underline": false,
+                "wPx": 566,
+                "xPct": 54,
+                "yPct": 58
+              }
+            ],
+            "fileStoreId": "f0417687-085f-40f8-b305-8ba0e7c59e3a",
+            "imgH": 994,
+            "imgW": 1864,
+            "isTemplate": false,
+            "templateId": null,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/August/3/1785756305607AGriGIagjT.png"
+          }
+        ],
+        "source": "upload"
+      }
+    ],
+    "republishTargetModule": "Provide",
+    "republishTargetService": "Facilities_V2",
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "Facilities_V2",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "Facilities_V2",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "Facilities_V2",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "facilities_v2_v2.apply",
+        "service": "Facilities_V2",
+        "type": "schema"
+      }
+    },
+    "service": "Facilities_V2_V2",
+    "sourceServiceCode": "provide-facilities_v2-svc-2026-08-03-001693",
+    "sourceVersion": 1,
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 2000,
+          "category": "PROVIDE_FACILITIES",
+          "chargeType": "fee",
+          "createdDate": 1785750149450,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Provide Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "PROVIDE_FACILITIES_V2_V2",
+          "createdDate": 1785752007833,
+          "selectedForm": {
+            "code": "Provide Form",
+            "name": "Provide Form"
+          },
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_4",
+              "name": "Payment Stage 1 - Paid"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "{PublicService.applicationNo}",
+        "subject": "Payment Received",
+        "title": "Notification 1"
+      }
+    ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "PROVIDE_FACILITIES",
+          "createdDate": 1785750175953,
+          "flowType": "terminate"
+        },
+        "businessService": "PROVIDE_FACILITIES_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [
+          "CASH"
+        ],
+        "paymentMode": "both",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1785750087276,
+        "workflowStateName": "Pending for verification"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "PROVIDE_FACILITIES",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "PROVIDE_FACILITIES",
+        "code": "Employee",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Provide Form",
+            "name": "Provide Form"
+          },
+          "generatedoc": [ ],
+          "id": 1785750086743,
+          "name": "Create",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785750087276,
+          "name": "Pending for verification",
+          "nodetype": "intermediate",
+          "paidStateId": 1785825340449,
+          "paymentEnabled": true,
+          "paymentFlowType": "terminate",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 295.216162819995,
+            "y": 172.94255301131685
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785750088581,
+          "name": "Approved",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1785825340449,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "end",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1785750087276,
+          "paymentStageId": null,
+          "position": {
+            "x": 795.216162819995,
+            "y": 172.94255301131685
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Employee",
+              "name": "Employee"
+            },
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1785750086743,
+          "id": 1785750091049,
+          "label": "Submit",
+          "stableCode": "ACTION_1",
+          "to": 1785750087276,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1785750087276,
+          "id": 1785750093387,
+          "label": "Approve",
+          "stableCode": "ACTION_2",
+          "to": 1785750088581,
+          "type": "action"
+        },
+        {
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "Employee",
+              "name": "Employee"
+            }
+          ],
+          "desc": "",
+          "from": 1785750087276,
+          "id": "auto_pay_1785750087276_main",
+          "label": "Collect Payment",
+          "paymentGenerated": true,
+          "paymentMode": "both",
+          "stableCode": "PAY_1785750087276",
+          "to": 1785825340449,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Provide.Facilities_V2",
+      "businessServiceSla": 86400000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "PROVIDE_FACILITIES_V2_V2_EMPLOYEE",
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "PROVIDE_FACILITIES_V2_V2_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "PAY_1785750087276",
+              "nextState": "STATE_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "PROVIDE_FACILITIES_V2_V2_EMPLOYEE",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        }
+      ]
+    }
+  },
+  "id": "7677d744-f3f5-4a14-961e-e027e085fe1e",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Provide.Facilities_V2_V2"
+}

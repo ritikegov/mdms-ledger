@@ -1,0 +1,1999 @@
+{
+  "auditDetails": {
+    "createdBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "createdTime": 1768883120649,
+    "lastModifiedBy": "f0a922ba-09d2-44c0-9426-d0b40d4398e3",
+    "lastModifiedTime": 1768889790634
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "service-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "DEV_SERVICE_EVALUATOR"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "DEV_SERVICE_EVALUATOR"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "DEV_SERVICE_EVALUATOR"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/service-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "service",
+        "type": "register"
+      },
+      {
+        "endpoint": "/service-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "service",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "text",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "type": "mobileNumber"
+          },
+          {
+            "format": "text",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "format": "radioordropdown",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "type": "string"
+          },
+          {
+            "format": "number",
+            "label": "Age",
+            "name": "age",
+            "orderNumber": 5,
+            "path": "additionalFields.age",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "format": "date",
+            "label": "Admission date",
+            "name": "admissiondate",
+            "orderNumber": 6,
+            "path": "additionalFields.admissiondate",
+            "required": false,
+            "type": "date"
+          },
+          {
+            "format": "radio",
+            "label": "Availability",
+            "name": "availability",
+            "orderNumber": 7,
+            "path": "additionalFields.availability",
+            "required": false,
+            "type": "enum",
+            "values": [
+              "yes",
+              "No"
+            ]
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "ADMIN",
+      "highestLevel": "Country",
+      "lowestLevel": "Locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                  "key": 2,
+                  "label": "no",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is user verified",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "question_L1_3",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [ ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "service feedback",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Verification"
+        },
+        "name": "Verification",
+        "state": "PENDING_FOR_VERIFICATION"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                  "key": 2,
+                  "label": "no",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is user verified",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "question_L1_3",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [ ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "service feedback",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Verification"
+        },
+        "name": "Verification",
+        "state": "RESOLVED"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                  "key": 2,
+                  "label": "no",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is user verified",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "question_L1_3",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [ ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "service feedback",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Verification"
+        },
+        "name": "Verification",
+        "state": "PENDING_FOR_CORRECTION"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                  "key": 2,
+                  "label": "no",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "Is user verified",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            },
+            {
+              "id": "question_L1_3",
+              "isActive": true,
+              "isRequired": false,
+              "key": 2,
+              "level": 1,
+              "options": [ ],
+              "parentId": null,
+              "regex": null,
+              "subQuestions": [ ],
+              "title": "service feedback",
+              "type": {
+                "code": "Text"
+              },
+              "value": null
+            }
+          ],
+          "description": "",
+          "isActive": true,
+          "name": "Verification"
+        },
+        "name": "Verification",
+        "state": "REJECTED"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "APPLIED",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Upload",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Upload",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Download",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Download",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": "https://pdfobject.com/pdf/sample.pdf",
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "SENT_BACK",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "EDIT",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "RESOLVE",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "REJECT",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "DevService"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Only default characters allowed",
+            "format": "text",
+            "helpText": "",
+            "label": "Patient name",
+            "name": "Patientname",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Only default characters allowed",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Patient age",
+            "name": "Patientage",
+            "orderNumber": 2,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Dob",
+            "name": "Dob",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Patient gender",
+            "name": "Patientgender",
+            "orderNumber": 4,
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Patient status",
+            "name": "Patientstatus",
+            "orderNumber": 5,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "critical",
+              "Normal"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Patient mobile number",
+            "name": "Patientmobilenumber",
+            "orderNumber": 6,
+            "prefix": "91",
+            "required": false,
+            "tooltip": "",
+            "type": "mobileNumber"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Address Details",
+        "name": "AddressDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Please enter a valid 6-digit pincode",
+            "format": "text",
+            "helpText": "",
+            "label": "Pincode",
+            "name": "pincode",
+            "orderNumber": 1,
+            "path": "address.pincode",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Please enter a valid 6-digit pincode",
+              "regex": "^[1-9][0-9]{5}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Street name",
+            "name": "streetName",
+            "orderNumber": 2,
+            "path": "address.streetName",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "hierarchyDropdown",
+            "helpText": "",
+            "hierarchyType": "ADMIN",
+            "highestHierarchy": "Country",
+            "label": "Area selection",
+            "lowestHierarchy": "Locality",
+            "name": "boundaryHierarchy",
+            "orderNumber": 3,
+            "path": "address.boundaryHierarchy",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "geolocation",
+            "helpText": "",
+            "label": "Select location on map",
+            "name": "mapCoordinates",
+            "orderNumber": 4,
+            "path": "address.mapCoordinates",
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "Number",
+            "name": "Number",
+            "orderNumber": 5,
+            "path": "additionalFields.Number",
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "Date",
+            "name": "Date",
+            "orderNumber": 6,
+            "path": "additionalFields.Date",
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Dropdown",
+            "name": "Dropdown",
+            "orderNumber": 7,
+            "path": "additionalFields.Dropdown",
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "verified",
+              "Not verified"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Radio",
+            "name": "Radio",
+            "orderNumber": 8,
+            "path": "additionalFields.Radio",
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Required",
+              "Not required"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "Mobilenumber",
+            "orderNumber": 9,
+            "path": "additionalFields.Mobilenumber",
+            "prefix": "+91",
+            "required": false,
+            "tooltip": "",
+            "type": "mobileNumber"
+          }
+        ],
+        "type": "address"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "dev-service-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "dev-service.application.service.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "dev-service-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "dev-service.application.service.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Dev",
+    "notification": {
+      "email": [
+        {
+          "code": "Resolve Notification",
+          "states": [
+            "RESOLVED"
+          ],
+          "subject": "Resolve Notification",
+          "template": "Resolve Notification {PublicService.applicants[0].Name}  {PublicService.applicants[0].MobileNumber}  {PublicService.serviceDetails.Section1.Patientage} "
+        }
+      ],
+      "push": [ ],
+      "sms": [
+        {
+          "code": "Reject Notifcation",
+          "states": [
+            "REJECTED"
+          ],
+          "template": "Reject Notifcation {PublicService.applicants[0].Name}  {PublicService.applicants[0].MobileNumber}  {PublicService.serviceDetails.Section1.Patientage} "
+        }
+      ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "service",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "service",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "service",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "service.apply",
+        "service": "service",
+        "type": "schema"
+      }
+    },
+    "service": "Service",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "isRequired": false,
+            "key": 1,
+            "level": 1,
+            "options": [
+              {
+                "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                "key": 1,
+                "label": "yes",
+                "optionComment": false,
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              },
+              {
+                "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                "key": 2,
+                "label": "no",
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              }
+            ],
+            "parentId": null,
+            "subQuestions": [ ],
+            "title": "Is user verified",
+            "type": {
+              "code": "SingleValueList"
+            },
+            "value": null
+          },
+          {
+            "id": "question_L1_3",
+            "isActive": true,
+            "isRequired": false,
+            "key": 2,
+            "level": 1,
+            "parentId": null,
+            "regex": null,
+            "subQuestions": [ ],
+            "title": "service feedback",
+            "type": {
+              "code": "Text"
+            },
+            "value": null
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Verification"
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField1",
+                      "label": "Age",
+                      "tooltip": "",
+                      "type": "number"
+                    },
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField2",
+                      "label": "Admission date",
+                      "tooltip": "",
+                      "type": "datePicker"
+                    },
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "code": "30342b93-0c0b-4d91-be5d-7859dc699f41",
+                          "name": "yes"
+                        },
+                        {
+                          "code": "47a130a6-7862-4937-b2c9-4ddb257d930b",
+                          "name": "No"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "isMdms": false,
+                      "jsonPath": "beneficiaryLocation_Applicant Details_newField3",
+                      "label": "Availability",
+                      "tooltip": "",
+                      "type": "radio"
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "Please enter a valid 6-digit pincode",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "regex": "^[1-9][0-9]{5}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street name",
+                      "metaData": { },
+                      "order": 2,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "hierarchyDropdown",
+                      "component": "HierarchyDropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressLocation",
+                      "label": "Area selection",
+                      "metaData": { },
+                      "order": 3,
+                      "populators": {
+                        "autoSelect": true,
+                        "hierarchyType": "ADMIN",
+                        "highestHierarchy": "Country",
+                        "lowestHierarchy": "Locality",
+                        "name": "boundaryHierarchy"
+                      },
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "hierarchyDropdown",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mapcoord",
+                      "component": "MapWithInput",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "disable": false,
+                      "errorMessage": "",
+                      "format": "component",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "AddressMapCoord",
+                      "label": "Select location on map",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "mapcoord",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField1",
+                      "label": "Number",
+                      "tooltip": "",
+                      "type": "number"
+                    },
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField2",
+                      "label": "Date",
+                      "tooltip": "",
+                      "type": "datePicker"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "code": "c66452b7-8743-4e57-9218-674fabaeecc4",
+                          "name": "verified"
+                        },
+                        {
+                          "code": "df74f84f-53f7-4ffa-96b9-8f358b358aea",
+                          "name": "Not verified"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField3",
+                      "label": "Dropdown",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "code": "d668d130-8b1a-4078-a86f-a9213d30cf92",
+                          "name": "Required"
+                        },
+                        {
+                          "code": "37d73fee-54fb-43e0-8c82-b85566a8dbe7",
+                          "name": "Not required"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField4",
+                      "label": "Radio",
+                      "tooltip": "",
+                      "type": "radio"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Address Details_newField5",
+                      "label": "Mobile number",
+                      "tooltip": "",
+                      "type": "mobileNumber"
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ],
+                  "sectionType": "address"
+                },
+                {
+                  "description": "Document Upload and Download",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Upload",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUploadAndDownload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField2",
+                      "label": "Download",
+                      "templateDownloadURL": "https://pdfobject.com/pdf/sample.pdf",
+                      "tooltip": "",
+                      "type": "documentUploadAndDownload"
+                    }
+                  ],
+                  "header": "Document Section",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Document Section"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload required documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "Only default characters allowed",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Patient name",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "number",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField2",
+                      "label": "Patient age",
+                      "tooltip": "",
+                      "type": "number"
+                    },
+                    {
+                      "active": true,
+                      "appType": "date",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField3",
+                      "label": "Dob",
+                      "tooltip": "",
+                      "type": "datePicker"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "beneficiaryLocation_Header_newField4",
+                      "label": "Patient gender",
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "radio",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "code": "fadfa422-25d3-484f-afad-c24ce905720c",
+                          "name": "critical"
+                        },
+                        {
+                          "code": "0b2960e9-a031-4cfe-bd8b-4286d96ff72f",
+                          "name": "Normal"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "isMdms": false,
+                      "jsonPath": "beneficiaryLocation_Header_newField5",
+                      "label": "Patient status",
+                      "tooltip": "",
+                      "type": "radio"
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField6",
+                      "label": "Patient mobile number",
+                      "tooltip": "",
+                      "type": "mobileNumber"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Section 1"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Description for Section 1"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "DEV_SERVICE",
+          "createdDate": 1768889494931,
+          "selectedForm": {
+            "code": "form",
+            "name": "form"
+          },
+          "type": "email",
+          "workflow": [ ]
+        },
+        "isActive": true,
+        "messageBody": "Resolve Notification {PublicService.applicants[0].Name}  {PublicService.applicants[0].MobileNumber}  {PublicService.serviceDetails.Section1.Patientage} ",
+        "subject": "Resolve Notification",
+        "title": "Resolve Notification"
+      },
+      {
+        "additionalDetails": {
+          "category": "DEV_SERVICE",
+          "createdDate": 1768889515429,
+          "selectedForm": {
+            "code": "form",
+            "name": "form"
+          },
+          "type": "sms",
+          "workflow": [ ]
+        },
+        "isActive": true,
+        "messageBody": "Reject Notifcation {PublicService.applicants[0].Name}  {PublicService.applicants[0].MobileNumber}  {PublicService.serviceDetails.Section1.Patientage} ",
+        "subject": "",
+        "title": "Reject Notifcation"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "DEV_SERVICE",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "DEV_SERVICE",
+        "code": "evaluator",
+        "description": "",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "form",
+            "name": "form"
+          },
+          "generatedoc": [ ],
+          "id": 1768889524613,
+          "name": "create",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "Verification",
+              "name": "Verification"
+            }
+          ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1768889525281,
+          "name": "Pending for verification",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 443,
+            "y": 182
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "Verification",
+              "name": "Verification"
+            }
+          ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1768889525765,
+          "name": "Resolved",
+          "nodetype": "end",
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Resolve Notification",
+              "name": "Resolve Notification"
+            }
+          ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "Verification",
+              "name": "Verification"
+            }
+          ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1768889533662,
+          "name": "pending for correction",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 300.06639427987733,
+            "y": -160.2982635342186
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "Verification",
+              "name": "Verification"
+            }
+          ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1768889728043,
+          "name": "Rejected",
+          "nodetype": "end",
+          "position": {
+            "x": 895,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Reject Notifcation",
+              "name": "Reject Notifcation"
+            }
+          ],
+          "sla": 24,
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "evaluator",
+              "name": "Evaluator"
+            }
+          ],
+          "desc": "",
+          "from": 1768889524613,
+          "id": 1768889528346,
+          "label": "Applied",
+          "to": 1768889525281,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "evaluator",
+              "name": "Evaluator"
+            }
+          ],
+          "desc": "",
+          "from": 1768889525281,
+          "id": 1768889533663,
+          "label": "sent back",
+          "to": 1768889533662,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "evaluator",
+              "name": "Evaluator"
+            }
+          ],
+          "desc": "",
+          "from": 1768889533662,
+          "id": 1768889542584,
+          "label": "edit",
+          "to": 1768889525281,
+          "type": "action"
+        },
+        {
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "evaluator",
+              "name": "Evaluator"
+            }
+          ],
+          "desc": "",
+          "from": 1768889525281,
+          "id": 1768889550550,
+          "label": "Resolve",
+          "to": 1768889525765,
+          "type": "action"
+        },
+        {
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            },
+            {
+              "code": "evaluator",
+              "name": "Evaluator"
+            }
+          ],
+          "desc": "",
+          "from": 1768889525281,
+          "id": 1768889730596,
+          "label": "Reject",
+          "to": 1768889728043,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Dev.Service",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "APPLIED",
+              "nextState": "PENDING_FOR_VERIFICATION",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "DEV_SERVICE_EVALUATOR",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "SENT_BACK",
+              "nextState": "PENDING_FOR_CORRECTION",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "DEV_SERVICE_EVALUATOR",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "RESOLVE",
+              "nextState": "RESOLVED",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "DEV_SERVICE_EVALUATOR",
+                "STUDIO_ADMIN"
+              ]
+            },
+            {
+              "action": "REJECT",
+              "nextState": "REJECTED",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "DEV_SERVICE_EVALUATOR",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_VERIFICATION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "RESOLVED"
+        },
+        {
+          "actions": [
+            {
+              "action": "EDIT",
+              "nextState": "PENDING_FOR_VERIFICATION",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "DEV_SERVICE_EVALUATOR",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_CORRECTION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "REJECTED"
+        }
+      ]
+    }
+  },
+  "id": "e5e64fc8-a516-4812-ab58-c27c7c497a0a",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Dev.Service"
+}

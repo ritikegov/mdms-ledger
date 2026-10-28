@@ -1,0 +1,1460 @@
+{
+  "auditDetails": {
+    "createdBy": "2cc1dca1-bf44-4c09-bdd9-2398a4f6a9a8",
+    "createdTime": 1776667456435,
+    "lastModifiedBy": "2cc1dca1-bf44-4c09-bdd9-2398a4f6a9a8",
+    "lastModifiedTime": 1776671086394
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "application_for_trade_license-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_DOCUMENT_VERIFIER",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_APPROVER"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_DOCUMENT_VERIFIER",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR",
+          "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_APPROVER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/application_for_trade_license-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "application_for_trade_license",
+        "type": "register"
+      },
+      {
+        "endpoint": "/application_for_trade_license-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "application_for_trade_license",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "The maximum length is 15 and minimum length is 30",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "maxLength": 30,
+            "minLength": 15,
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "The maximum length is 15 and minimum length is 30",
+              "regex": "^[A-Za-z ]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Please enter a valid mobile number",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "validation": {
+              "message": "Please enter a valid mobile number",
+              "regex": "^[6-9]\\d{9}$"
+            }
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Taxregistrationcertification",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Tax registration certification",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Businessregistrationcertification",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Business registration certification",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              },
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "Propertyownership/leasedoc",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "Property ownership/lease doc",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": null,
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_3",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_4",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "Trade_License_Guinea_BissauApplication_for_Trade_License"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "fields": [
+      {
+        "label": "Business Details",
+        "name": "BusinessDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "Invalid input",
+            "format": "text",
+            "helpText": "",
+            "label": "Business name",
+            "name": "Businessname",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "Invalid input",
+              "regex": "^[A-Za-z0-9 _.',]*$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Type of business",
+            "name": "Typeofbusiness",
+            "orderNumber": 2,
+            "required": true,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Services",
+              "Manufacturing"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Select subtype",
+            "name": "Selectsubtype",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "Textiles",
+              "Meat"
+            ],
+            "visibilityExpression": "values?.Typeofbusiness?.code === 'SERVICES'"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "trade_license_guinea_bissau-application_for_trade_license-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "trade_license_guinea_bissau-application_for_trade_license.application.application_for_trade_license.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "trade_license_guinea_bissau-application_for_trade_license-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "trade_license_guinea_bissau-application_for_trade_license.application.application_for_trade_license.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "Trade_License_Guinea_Bissau",
+    "notification": {
+      "email": [
+        {
+          "code": "Notification 1",
+          "states": [
+            "STATE_2"
+          ],
+          "subject": "Application Received",
+          "template": "Your application with  {PublicService.applicationNo} has been received on  {PublicService.submissionDate}. You can track your application using Application ID XXXX at any point by logging into the app.\n\nRegards,\nmSeva"
+        },
+        {
+          "code": "Notification 2",
+          "states": [
+            "STATE_3"
+          ],
+          "subject": "Your Documents have been verified",
+          "template": "Your documents submitted for  {PublicService.applicationNo}  have been verified. The current status of the application is  {PublicService.status}. We will keep you notified of next steps"
+        }
+      ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "application_for_trade_license",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "application_for_trade_license",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "application_for_trade_license",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "application_for_trade_license.apply",
+        "service": "application_for_trade_license",
+        "type": "schema"
+      }
+    },
+    "service": "Application_for_Trade_License",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "eed91fd6-eaad-4ddf-9b6a-b97e9b5609e1",
+                  "value": {
+                    "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                    "isActive": true,
+                    "isRequired": true,
+                    "key": 1,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                        "key": 1,
+                        "label": "Yes ",
+                        "optionComment": false,
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      },
+                      {
+                        "id": "option_2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": false,
+                        "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                        "subQuestions": [ ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Have you physically visited the property?",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN1",
+            "dataType": "SingleValueList",
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "order": 1,
+            "reGex": null,
+            "required": true,
+            "tenantId": "dev",
+            "values": [
+              "SN1.OP1",
+              "SN1.OP2"
+            ]
+          },
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "781d7bae-0fd3-494e-b45d-dbcd8e22713c",
+                  "value": {
+                    "id": "question_L1_2",
+                    "isActive": true,
+                    "isRequired": true,
+                    "key": 2,
+                    "level": 1,
+                    "options": [
+                      {
+                        "id": "option_question_L1_2_1",
+                        "key": 1,
+                        "label": "Yes",
+                        "optionComment": false,
+                        "optionDependency": true,
+                        "parentQuestionId": "question_L1_2",
+                        "subQuestions": [
+                          {
+                            "id": "question_L2_4",
+                            "isActive": false,
+                            "isRequired": false,
+                            "key": 4,
+                            "level": 2,
+                            "options": [
+                              {
+                                "id": "option_question_L2_4_1",
+                                "key": 1,
+                                "label": null,
+                                "optionComment": false,
+                                "optionDependency": false,
+                                "parentQuestionId": "question_L2_4",
+                                "subQuestions": [ ]
+                              }
+                            ],
+                            "parentId": "option_question_L1_2_1",
+                            "subQuestions": [ ],
+                            "title": null,
+                            "type": {
+                              "code": "SingleValueList"
+                            },
+                            "value": null
+                          }
+                        ]
+                      },
+                      {
+                        "id": "option_question_L1_2_2",
+                        "key": 2,
+                        "label": "No",
+                        "optionDependency": true,
+                        "parentQuestionId": "question_L1_2",
+                        "subQuestions": [
+                          {
+                            "id": "question_L2_3",
+                            "isActive": true,
+                            "isRequired": true,
+                            "key": 3,
+                            "level": 2,
+                            "parentId": "option_question_L1_2_2",
+                            "regex": null,
+                            "subQuestions": [ ],
+                            "title": "Which information is incorrect?",
+                            "type": {
+                              "code": "Text",
+                              "i18nKey": "STUDIO_TEXT"
+                            },
+                            "value": null
+                          }
+                        ]
+                      }
+                    ],
+                    "parentId": null,
+                    "subQuestions": [ ],
+                    "title": "Are the building details correct?",
+                    "type": {
+                      "code": "SingleValueList"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN2",
+            "dataType": "SingleValueList",
+            "id": "question_L1_2",
+            "isActive": true,
+            "order": 2,
+            "reGex": null,
+            "required": true,
+            "tenantId": "dev",
+            "values": [
+              "SN2.OP1",
+              "SN2.OP2"
+            ]
+          },
+          {
+            "additionalFields": {
+              "fields": [
+                {
+                  "key": "e8b72e4f-0194-48b3-8f6e-335547c75da8",
+                  "value": {
+                    "id": "question_L2_3",
+                    "isActive": true,
+                    "isRequired": true,
+                    "key": 3,
+                    "level": 2,
+                    "parentId": "option_question_L1_2_2",
+                    "regex": null,
+                    "subQuestions": [ ],
+                    "title": "Which information is incorrect?",
+                    "type": {
+                      "code": "Text",
+                      "i18nKey": "STUDIO_TEXT"
+                    },
+                    "value": null
+                  }
+                }
+              ],
+              "placeholder": "",
+              "schema": "serviceDefinition",
+              "version": 1
+            },
+            "code": "SN2.OP2.SN1",
+            "dataType": "Text",
+            "id": "question_L2_3",
+            "isActive": true,
+            "order": 3,
+            "reGex": null,
+            "required": true,
+            "tenantId": "dev",
+            "values": [ ]
+          }
+        ],
+        "description": "",
+        "isActive": true,
+        "name": "Checklist 1"
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "charCount": true,
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "The maximum length is 15 and minimum length is 30",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "maxLength": "30",
+                      "metaData": { },
+                      "minLength": "15",
+                      "order": 1,
+                      "readOnly": false,
+                      "regex": "^[A-Za-z ]+$",
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "Please enter a valid mobile number",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "isdCodePrefix": "",
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "regex": "^[6-9]\\d{9}$",
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": true,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": true,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                },
+                {
+                  "description": "Desc",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "Invalid input",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField1",
+                      "label": "Business name",
+                      "regex": "^[A-Za-z0-9 _.',]*$",
+                      "tooltip": "",
+                      "type": "textInput"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "dropDownOptions": [
+                        {
+                          "code": "8b3b9591-2c9d-4ead-91cb-6c21e00acf91",
+                          "name": "Services"
+                        },
+                        {
+                          "code": "844986c9-d3d5-4909-9960-ae0b055921d3",
+                          "name": "Manufacturing"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField2",
+                      "label": "Type of business",
+                      "required": true,
+                      "tooltip": "",
+                      "type": "dropdown"
+                    },
+                    {
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [
+                          {
+                            "action": "show",
+                            "actionLabel": "Show",
+                            "conditionField": "beneficiaryLocation_Header_newField2",
+                            "conditionFieldLabel": "Type of business",
+                            "conditionFieldType": "dropdown",
+                            "id": "a7e2461b-a825-44b1-baf6-3e32cfe727ed",
+                            "name": "Logic 1",
+                            "operator": "selected",
+                            "operatorLabel": "Selected",
+                            "value": "SERVICES"
+                          }
+                        ]
+                      },
+                      "dropDownOptions": [
+                        {
+                          "code": "1e284f49-1ae8-4c16-92c3-5b934a73b274",
+                          "name": "Textiles"
+                        },
+                        {
+                          "code": "43d6725e-b701-45a2-a86a-db5946cc0d9d",
+                          "name": "Meat"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Header_newField3",
+                      "label": "Select subtype",
+                      "tooltip": "",
+                      "type": "dropdown"
+                    }
+                  ],
+                  "header": "Header",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Business Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide details of your business"
+                    }
+                  ]
+                },
+                {
+                  "description": "Document Upload and Download",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField1",
+                      "label": "Tax registration certification",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField2",
+                      "label": "Business registration certification",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    },
+                    {
+                      "active": true,
+                      "appType": "documentUpload",
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "displayLogic": {
+                        "enabled": true,
+                        "logicJoin": "AND",
+                        "rules": [ ]
+                      },
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "beneficiaryLocation_Document Section_newField3",
+                      "label": "Property ownership/lease doc",
+                      "tooltip": "",
+                      "type": "documentUpload"
+                    }
+                  ],
+                  "header": "Document Section",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Business Incorporation Documents"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please upload all business incorporation documents"
+                    }
+                  ],
+                  "sectionType": "document"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "Trade_License_Guinea_Bissau Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [
+      {
+        "additionalDetails": {
+          "category": "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE",
+          "createdDate": 1776669785339,
+          "selectedForm": {
+            "code": "Trade_License_Guinea_Bissau Form",
+            "name": "Trade_License_Guinea_Bissau Form"
+          },
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_2",
+              "name": "Pending Document Verification"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Your application with  {PublicService.applicationNo} has been received on  {PublicService.submissionDate}. You can track your application using Application ID XXXX at any point by logging into the app.\n\nRegards,\nmSeva",
+        "subject": "Application Received",
+        "title": "Notification 1"
+      },
+      {
+        "additionalDetails": {
+          "category": "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE",
+          "createdDate": 1776670031971,
+          "selectedForm": {
+            "code": "Trade_License_Guinea_Bissau Form",
+            "name": "Trade_License_Guinea_Bissau Form"
+          },
+          "type": "email",
+          "workflow": [
+            {
+              "code": "STATE_3",
+              "name": "Pending Field Verification"
+            }
+          ]
+        },
+        "isActive": true,
+        "messageBody": "Your documents submitted for  {PublicService.applicationNo}  have been verified. The current status of the application is  {PublicService.status}. We will keep you notified of next steps",
+        "subject": "Your Documents have been verified",
+        "title": "Notification 2"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE",
+        "code": "Document Verifier",
+        "description": "Will verify documents and move them for field inspection",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE",
+        "code": "Field Inspector",
+        "description": "Inspects on Field",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": false,
+          "selfRegistration": false
+        },
+        "category": "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE",
+        "code": "Approver",
+        "description": "Approves the license and generates the response",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "Trade_License_Guinea_Bissau Form",
+            "name": "Trade License Guinea Bissau Form"
+          },
+          "generatedoc": [ ],
+          "id": 1776669099980,
+          "name": "Application Pending",
+          "nodetype": "start",
+          "position": {
+            "x": 42,
+            "y": 209
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1776669506762,
+          "name": "Pending Document Verification",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 341.65357272296416,
+            "y": 210.69452730770303
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 1",
+              "name": "Notification 1"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1776669803928,
+          "name": "Pending Field Verification",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 612.0773090969918,
+            "y": 215.54283643257412
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 2",
+              "name": "Notification 2"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_3",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1776670039798,
+          "name": "Approve",
+          "nodetype": "end",
+          "position": {
+            "x": 735.7250271822464,
+            "y": 434.070199894059
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1776670045439,
+          "name": "Pending Approval",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 850.5403273021271,
+            "y": 224.5010454710196
+          },
+          "roles": [ ],
+          "sendnotif": [
+            {
+              "code": "Notification 3",
+              "name": "Notification 3"
+            }
+          ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1776669099980,
+          "id": 1776669506763,
+          "label": "Apply",
+          "stableCode": "ACTION_1",
+          "to": 1776669506762,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Document Verifier",
+              "name": "Document verifier"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1776669506762,
+          "id": 1776669803929,
+          "label": "Verify Documents",
+          "stableCode": "ACTION_2",
+          "to": 1776669803928,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aiseditable": true,
+          "aroles": [
+            {
+              "code": "Field Inspector",
+              "name": "Field inspector"
+            }
+          ],
+          "checklist": [
+            {
+              "code": "TRADE_LICENSE_GUINEA_BISSAU.APPLICATION_FOR_TRADE_LICENSE.ACTION_3",
+              "name": "Checklist 1"
+            }
+          ],
+          "desc": "",
+          "from": 1776669803928,
+          "id": 1776670045440,
+          "label": "Complete Field Inspection",
+          "stableCode": "ACTION_3",
+          "to": 1776670045439,
+          "type": "action"
+        },
+        {
+          "acomments": true,
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "Approver",
+              "name": "Approver"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1776670045439,
+          "id": 1776670788604,
+          "label": "Approve",
+          "stableCode": "ACTION_4",
+          "to": 1776670039798,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "Trade_License_Guinea_Bissau.Application_for_Trade_License",
+      "businessServiceSla": 259200000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_3",
+              "roles": [
+                "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_DOCUMENT_VERIFIER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_3",
+              "nextState": "STATE_5",
+              "roles": [
+                "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_FIELD_INSPECTOR",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_3"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_4",
+              "nextState": "STATE_4",
+              "roles": [
+                "TRADE_LICENSE_GUINEA_BISSAU_APPLICATION_FOR_TRADE_LICENSE_APPROVER",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_5"
+        }
+      ]
+    }
+  },
+  "id": "37c4cfea-9ebd-44dd-871b-cafbfe1981ed",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "Trade_License_Guinea_Bissau.Application_for_Trade_License"
+}

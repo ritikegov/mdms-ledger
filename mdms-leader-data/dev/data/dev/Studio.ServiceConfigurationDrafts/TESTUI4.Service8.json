@@ -1,0 +1,988 @@
+{
+  "auditDetails": {
+    "createdBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "createdTime": 1755758843944,
+    "lastModifiedBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "lastModifiedTime": 1755758843944
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "service5-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "TESTUI4_SERVICE8_CREATOR"
+        ],
+        "editor": [
+          "TESTUI4_SERVICE8_UI_EDITOR"
+        ],
+        "viewer": [
+          "TESTUI4_SERVICE8_VIEWER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/service5-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Service8",
+        "type": "register"
+      },
+      {
+        "endpoint": "/service5-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "Service8",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "SERVICE8",
+        "code": "SERVICE8",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "SERVICE8"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "SERVICE8",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "7161cfb2-69bc-4eb5-8623-c33ab4104f39",
+                  "key": 2,
+                  "label": "No",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "is the check done?",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "checklist description",
+          "isActive": true,
+          "name": "checklist 1"
+        },
+        "name": "checklist 1",
+        "state": "PENDING_FOR_VERIFICATION"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "APPLY",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "VERIFY",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "TESTUI4Service8"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "Test Details",
+        "name": "TestDetails",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Text test",
+            "name": "Texttest",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "mob no is invalid",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "mobile number test",
+            "maxLength": 256,
+            "minLength": 0,
+            "name": "mobilenumbertest",
+            "orderNumber": 2,
+            "prefix": "+81",
+            "required": false,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "validation": {
+              "message": "mob no is invalid",
+              "regex": "^\\d{8}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "number field test",
+            "name": "numberfieldtest",
+            "orderNumber": 3,
+            "required": false,
+            "tooltip": "",
+            "type": "integer"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "testui4-service5-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "testui4-service5.application.service5.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "testui4-service5-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "testui4-service5.application.service5.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "TESTUI4",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "Service8",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "Service8",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "Service8",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "Service8.apply",
+        "service": "Service8",
+        "type": "schema"
+      }
+    },
+    "service": "Service8",
+    "uichecklists": [
+      {
+        "data": [
+          {
+            "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+            "isActive": true,
+            "isRequired": false,
+            "key": 1,
+            "level": 1,
+            "options": [
+              {
+                "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                "key": 1,
+                "label": "Yes",
+                "optionComment": false,
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              },
+              {
+                "id": "7161cfb2-69bc-4eb5-8623-c33ab4104f39",
+                "key": 2,
+                "label": "No",
+                "optionDependency": false,
+                "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                "subQuestions": [ ]
+              }
+            ],
+            "parentId": null,
+            "subQuestions": [ ],
+            "title": "is the check done?",
+            "type": {
+              "code": "SingleValueList"
+            },
+            "value": null
+          }
+        ],
+        "description": "checklist description",
+        "isActive": true,
+        "name": "checklist 1"
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "NEXT",
+              "cards": [
+                {
+                  "description": "Test Details",
+                  "fields": [
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "Texttest",
+                      "label": "Text test",
+                      "maxLength": 128,
+                      "metaData": { },
+                      "minLength": 2,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text"
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "jsonPath": "mobilenumbertest",
+                      "label": "mobile number test",
+                      "maxLength": 256,
+                      "metaData": { },
+                      "minLength": 0,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "prefix": "+81",
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "mobileNumber"
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "numberfieldtest",
+                      "label": "number field test",
+                      "maxLength": 10,
+                      "metaData": { },
+                      "minLength": 1,
+                      "readOnly": false,
+                      "required": false,
+                      "tooltip": "",
+                      "type": "number"
+                    }
+                  ],
+                  "header": "Test Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Test Details"
+                    },
+                    {
+                      "active": true,
+                      "isLocalised": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "textarea",
+                      "value": "Test Details"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "TestDetails",
+              "navigateTo": {
+                "name": "nextScreen",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            },
+            {
+              "actionLabel": "NEXT",
+              "cards": [
+                {
+                  "description": "Address Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "AddressPincode",
+                      "label": "Pincode",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "AddressStreet",
+                      "label": "Street Name",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [ ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "isBoundaryData": true,
+                      "jsonPath": "AddressCity",
+                      "label": "City",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Address Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Address Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your address information"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "addressSection",
+              "navigateTo": {
+                "name": "nextScreen",
+                "type": "form"
+              },
+              "order": 2,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            },
+            {
+              "actionLabel": "NEXT",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "defaultValue": "",
+                      "deleteFlag": true,
+                      "dropDownOptions": [
+                        {
+                          "name": "Male",
+                          "value": "male"
+                        },
+                        {
+                          "name": "Female",
+                          "value": "female"
+                        },
+                        {
+                          "name": "Other",
+                          "value": "other"
+                        }
+                      ],
+                      "errorMessage": "",
+                      "helpText": "",
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ]
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "applicantSection",
+              "navigateTo": {
+                "name": "nextScreen",
+                "type": "form"
+              },
+              "order": 3,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "Form for TESTUI4 Service8 service",
+        "formName": "TESTUI4 Service8 Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": true,
+            "viewer": false
+          }
+        },
+        "category": "TESTUI4_Service8",
+        "code": "UI EDITOR",
+        "description": "Description for ui editor",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": false,
+            "editor": false,
+            "viewer": true
+          }
+        },
+        "category": "TESTUI4_Service8",
+        "code": "VIEWER",
+        "description": "Description for viewer",
+        "isActive": true
+      },
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": false,
+            "viewer": false
+          }
+        },
+        "category": "TESTUI4_Service8",
+        "code": "CREATOR",
+        "description": "Description for creator",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "checklist": [ ],
+          "desc": "State Description",
+          "form": {
+            "code": "TESTUI4 Service8 Form",
+            "name": "TESTUI4 Service8 Form"
+          },
+          "generatedoc": [ ],
+          "id": 1755758807525,
+          "name": "START",
+          "nodetype": "start",
+          "position": {
+            "x": 100,
+            "y": 100
+          },
+          "roles": [
+            {
+              "code": "CREATOR",
+              "name": "CREATOR"
+            }
+          ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [
+            {
+              "code": "checklist 1",
+              "name": "checklist 1"
+            }
+          ],
+          "desc": "PENDING_FOR_VERIFICATION",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1755758807526,
+          "name": "PENDING_FOR_VERIFICATION",
+          "nodetype": "intermediate",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "roles": [
+            {
+              "code": "UI_EDITOR",
+              "name": "UI_EDITOR"
+            }
+          ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "VERIFIED",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1755758807527,
+          "name": "VERIFIED",
+          "nodetype": "end",
+          "position": {
+            "x": 500,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "CREATOR",
+              "name": "CREATOR"
+            }
+          ],
+          "desc": "APPLY action",
+          "from": 1755758807525,
+          "id": 1755758809111,
+          "label": "APPLY",
+          "to": 1755758807526,
+          "type": "action"
+        },
+        {
+          "aassign": true,
+          "acomments": true,
+          "aroles": [
+            {
+              "code": "UI_EDITOR",
+              "name": "UI_EDITOR"
+            }
+          ],
+          "desc": "VERIFY action",
+          "from": 1755758807526,
+          "id": 1755758810429,
+          "label": "VERIFY",
+          "to": 1755758807527,
+          "type": "action"
+        }
+      ]
+    },
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "business",
+      "businessService": "TESTUI4.Service8",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "APPLY",
+              "nextState": "PENDING_FOR_VERIFICATION",
+              "roles": [
+                "TESTUI4_SERVICE8_CREATOR",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "VERIFY",
+              "nextState": "VERIFIED",
+              "roles": [
+                "TESTUI4_SERVICE8_UI_EDITOR",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_VERIFICATION"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "id": "cfc94412-6e73-4bce-b2ca-671aecf02497",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "TESTUI4.Service8"
+}

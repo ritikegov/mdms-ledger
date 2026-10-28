@@ -1,0 +1,76 @@
+{
+  "auditDetails": {
+    "createdBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "createdTime": 1761803219263,
+    "lastModifiedBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "lastModifiedTime": 1761803219263
+  },
+  "code": "HCM-BILLING-CONFIG-PAYMENT-SETUP.CampaignTypeskills",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "campaignType": {
+        "type": "string"
+      },
+      "rateBreakupSchema": {
+        "properties": {
+          "FOOD": {
+            "type": "string"
+          },
+          "PER_DAY": {
+            "type": "string"
+          },
+          "TRAVEL": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "FOOD",
+          "TRAVEL",
+          "PER_DAY"
+        ],
+        "type": "object"
+      },
+      "skills": {
+        "items": {
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "defaultWageRate": {
+              "type": "number"
+            },
+            "description": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "name",
+            "description",
+            "defaultWageRate"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "campaignType",
+      "rateBreakupSchema",
+      "skills"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "campaignType"
+    ]
+  },
+  "description": null,
+  "id": "4f1cce92-8f84-4462-bd16-25480b7d1946",
+  "isActive": true,
+  "tenantId": "dev"
+}

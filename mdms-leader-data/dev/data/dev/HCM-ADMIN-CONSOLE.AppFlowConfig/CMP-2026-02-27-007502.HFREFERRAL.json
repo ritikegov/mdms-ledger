@@ -1,0 +1,121 @@
+{
+  "auditDetails": {
+    "createdBy": "cfacf16d-2544-4285-9235-3bd29a547186",
+    "createdTime": 1772189076721,
+    "lastModifiedBy": "cfacf16d-2544-4285-9235-3bd29a547186",
+    "lastModifiedTime": 1772189076721
+  },
+  "data": {
+    "flows": [
+      {
+        "category": "HFREFERRAL",
+        "id": "referralInbox",
+        "indexRoute": "referralInbox",
+        "name": "referralInbox",
+        "order": 1,
+        "pages": [
+          {
+            "name": "referralInbox",
+            "nextRoute": null,
+            "order": 1,
+            "previousRoute": null
+          }
+        ],
+        "project": "CMP-2026-02-27-007502",
+        "roles": [ ],
+        "type": "template"
+      },
+      {
+        "category": "HFREFERRAL",
+        "id": "REFERRAL_CREATE",
+        "indexRoute": "REFERRAL_CREATE.facilityDetails",
+        "name": "REFERRAL_CREATE",
+        "order": 2,
+        "pages": [
+          {
+            "name": "REFERRAL_CREATE.facilityDetails",
+            "nextRoute": "REFERRAL_CREATE.referralDetails",
+            "order": 2,
+            "previousRoute": null
+          },
+          {
+            "name": "REFERRAL_CREATE.referralDetails",
+            "nextRoute": "REFERRAL_CREATE.sideEffectFromCurrentCycle",
+            "order": 3,
+            "previousRoute": "REFERRAL_CREATE.facilityDetails"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectFromCurrentCycle",
+            "nextRoute": "REFERRAL_CREATE.sideEffectFromPreviousCycle",
+            "order": 4.1,
+            "previousRoute": "REFERRAL_CREATE.referralDetails"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectFromPreviousCycle",
+            "nextRoute": "REFERRAL_CREATE.sideEffectFever",
+            "order": 4.2,
+            "previousRoute": "REFERRAL_CREATE.sideEffectFromCurrentCycle"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectFever",
+            "nextRoute": "REFERRAL_CREATE.sideEffectSick",
+            "order": 4.3,
+            "previousRoute": "REFERRAL_CREATE.sideEffectFromPreviousCycle"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectSick",
+            "nextRoute": null,
+            "order": 4.4,
+            "previousRoute": "REFERRAL_CREATE.sideEffectFever"
+          }
+        ],
+        "project": "CMP-2026-02-27-007502",
+        "roles": [ ],
+        "type": "form"
+      },
+      {
+        "category": "HFREFERRAL",
+        "id": "referralOverview",
+        "indexRoute": "referralOverview",
+        "name": "referralOverview",
+        "order": 3,
+        "pages": [
+          {
+            "name": "referralOverview",
+            "nextRoute": null,
+            "order": 3,
+            "previousRoute": null
+          }
+        ],
+        "project": "CMP-2026-02-27-007502",
+        "roles": [ ],
+        "type": "template"
+      },
+      {
+        "category": "HFREFERRAL",
+        "id": "referralAcknowledgement",
+        "indexRoute": "referralAcknowledgement",
+        "name": "referralAcknowledgement",
+        "order": 4,
+        "pages": [
+          {
+            "name": "referralAcknowledgement",
+            "nextRoute": null,
+            "order": 4,
+            "previousRoute": null
+          }
+        ],
+        "project": "CMP-2026-02-27-007502",
+        "roles": [ ],
+        "type": "template"
+      }
+    ],
+    "name": "HFREFERRAL",
+    "project": "CMP-2026-02-27-007502"
+  },
+  "id": "437a5eec-28c5-41b1-8da7-fc6030695b6a",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.AppFlowConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "CMP-2026-02-27-007502.HFREFERRAL"
+}

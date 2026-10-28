@@ -1,0 +1,501 @@
+{
+  "auditDetails": {
+    "createdBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "createdTime": 1755585694418,
+    "lastModifiedBy": "45393546-c2a1-48f2-879b-3a768ca4ec2a",
+    "lastModifiedTime": 1755585694418
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "check_feature-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "CHECK_FEATURE_CHECK_FEATURE_CITIZEN",
+          "CHECK_FEATURE_CHECK_FEATURE_STUDIO_ADMIN"
+        ],
+        "editor": [
+          "CHECK_FEATURE_CHECK_FEATURE_CITIZEN",
+          "CHECK_FEATURE_CHECK_FEATURE_STUDIO_ADMIN"
+        ],
+        "viewer": [
+          "CHECK_FEATURE_CHECK_FEATURE_CITIZEN",
+          "CHECK_FEATURE_CHECK_FEATURE_STUDIO_ADMIN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/check_feature-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "check_feature",
+        "type": "register"
+      },
+      {
+        "endpoint": "/check_feature-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "check_feature",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "name": "check new feature",
+        "state": "START"
+      },
+      {
+        "name": "check new feature",
+        "state": "PROCESSING"
+      },
+      {
+        "name": "check new feature",
+        "state": "END"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "check_featurecheck_feature"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "number",
+            "helpText": "",
+            "label": "staff check",
+            "name": "staffcheck",
+            "orderNumber": 1,
+            "required": true,
+            "tooltip": "",
+            "type": "integer"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "DOB",
+            "name": "DOB",
+            "orderNumber": 2,
+            "required": true,
+            "tooltip": "",
+            "type": "date"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "status",
+            "name": "status",
+            "orderNumber": 3,
+            "required": true,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "present",
+              "Absent"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radio",
+            "helpText": "",
+            "label": "Are you sure",
+            "name": "Areyousure",
+            "orderNumber": 4,
+            "required": true,
+            "tooltip": "",
+            "type": "enum",
+            "values": [
+              "yes",
+              "No"
+            ]
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "please give 10 digit mobile number",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 256,
+            "minLength": 0,
+            "name": "MobileNumber",
+            "orderNumber": 5,
+            "prefix": "91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber",
+            "validation": {
+              "message": "please give 10 digit mobile number",
+              "regex": "^[0-9]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "please give alphabets",
+            "format": "text",
+            "helpText": "",
+            "label": "Additional details",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "Additionaldetails",
+            "orderNumber": 6,
+            "required": true,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "please give alphabets",
+              "regex": "^[a-zA-Z]+$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "date",
+            "helpText": "",
+            "label": "KOB",
+            "name": "KOB",
+            "orderNumber": 7,
+            "required": false,
+            "tooltip": "",
+            "type": "date"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "check_feature-check_feature-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "check_feature-check_feature.application.check_feature.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "check_feature-check_feature-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "check_feature-check_feature.application.check_feature.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "check_feature",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "check_feature",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "check_feature",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "check_feature",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "check_feature.apply",
+        "service": "check_feature",
+        "type": "schema"
+      }
+    },
+    "service": "check_feature",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "business",
+      "businessService": "check_feature.check_feature",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION",
+              "nextState": "PROCESSING",
+              "roles": [
+                "CHECK_FEATURE_CHECK_FEATURE_VIEW_FEATURE",
+                "CHECK_FEATURE_CHECK_FEATURE_CREATOR_FEATURE",
+                "CHECK_FEATURE_CHECK_FEATURE_EDIT_FEATURE",
+                "CHECK_FEATURE_CHECK_FEATURE_CITIZEN",
+                "CHECK_FEATURE_CHECK_FEATURE_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION",
+              "nextState": "END",
+              "roles": [
+                "CHECK_FEATURE_CHECK_FEATURE_VIEW_FEATURE",
+                "CHECK_FEATURE_CHECK_FEATURE_EDIT_FEATURE",
+                "CHECK_FEATURE_CHECK_FEATURE_CREATOR_FEATURE",
+                "CHECK_FEATURE_CHECK_FEATURE_CITIZEN",
+                "CHECK_FEATURE_CHECK_FEATURE_STUDIO_ADMIN",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PROCESSING"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 90000000,
+          "state": "END"
+        }
+      ]
+    }
+  },
+  "id": "f272cee9-01f1-4db5-baa5-4316cc654c7b",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "check_feature.check_feature"
+}

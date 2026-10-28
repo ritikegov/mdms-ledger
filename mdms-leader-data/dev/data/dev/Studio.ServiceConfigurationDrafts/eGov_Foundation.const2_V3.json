@@ -1,0 +1,234 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1788519671539,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1788523941087
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "const2-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [ ],
+        "editor": [ ],
+        "viewer": [ ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/const2-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "const2",
+        "type": "register"
+      },
+      {
+        "endpoint": "/const2-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "const2",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": true,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [ ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [ ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "eGov_Foundationconst2"
+      }
+    ],
+    "draftType": "REPUBLISH",
+    "enabled": [
+      "EMPLOYEE"
+    ],
+    "extendedFromSVC": "egov_foundation-construction-svc-2026-09-04-002077",
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "egov_foundation-const2-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "egov_foundation-const2.application.const2.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "egov_foundation-const2-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "egov_foundation-const2.application.const2.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "isPrimary": false,
+    "linkedPrimary": {
+      "module": "eGov_Foundation",
+      "service": "Construction"
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "eGov_Foundation",
+    "moduleOrder": 1,
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [ ],
+    "recordSearchStates": [
+      "STATE_EGOV_FOUNDATION_CONSTRUCTION_V2_2"
+    ],
+    "republishTargetModule": "eGov_Foundation",
+    "republishTargetService": "const2",
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "const2",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "const2",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "const2",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "const2.apply",
+        "service": "const2",
+        "type": "schema"
+      }
+    },
+    "service": "const2_V3",
+    "sourceServiceCode": "egov_foundation-const2-svc-2026-09-04-002082",
+    "sourceVersion": 1,
+    "uinotifications": [ ],
+    "version": 2,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoEscalation": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "eGov_Foundation.const2.v3",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [ ]
+    }
+  },
+  "id": "b5829107-d328-45ba-a619-bfaebbf4e9d0",
+  "isActive": false,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "eGov_Foundation.const2_V3"
+}

@@ -1,0 +1,221 @@
+{
+  "auditDetails": {
+    "createdBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "createdTime": 1702036172013,
+    "lastModifiedBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "lastModifiedTime": 1702036172013
+  },
+  "code": "Health.Project",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "additionalFields": {
+        "properties": {
+          "fields": {
+            "items": {
+              "properties": {
+                "key": {
+                  "default": "height",
+                  "type": "string"
+                },
+                "value": {
+                  "default": "180",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "version": {
+            "default": 2,
+            "type": "number"
+          }
+        },
+        "required": [
+          "schema",
+          "version",
+          "fields"
+        ],
+        "type": "object"
+      },
+      "address": {
+        "properties": {
+          "boundary": {
+            "type": "string"
+          },
+          "boundaryType": {
+            "type": "string"
+          },
+          "locality": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "default": "test",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "name"
+            ],
+            "type": "object"
+          },
+          "tenantId": {
+            "default": "dev",
+            "type": "string"
+          },
+          "type": {
+            "default": "PERMANENT",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenantId",
+          "type",
+          "boundaryType",
+          "boundary",
+          "locality"
+        ],
+        "type": "object"
+      },
+      "department": {
+        "default": " ",
+        "type": "string"
+      },
+      "description": {
+        "default": " ",
+        "type": "string"
+      },
+      "documents": {
+        "items": {
+          "properties": {
+            "documentType": {
+              "default": " ",
+              "type": "string"
+            },
+            "fileStore": {
+              "default": " ",
+              "type": "string"
+            },
+            "fileStoreId": {
+              "default": " ",
+              "type": "string"
+            },
+            "tenantId": {
+              "default": "dev",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fileStoreId",
+            "tenantId",
+            "documentType",
+            "fileStore"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "endDate": {
+        "type": "number"
+      },
+      "isTaskEnabled": {
+        "default": true,
+        "type": "boolean"
+      },
+      "name": {
+        "type": "string"
+      },
+      "parent": {
+        "type": "string"
+      },
+      "projectSubType": {
+        "default": "test",
+        "type": "string"
+      },
+      "projectType": {
+        "type": "string"
+      },
+      "projectTypeId": {
+        "type": "string"
+      },
+      "referenceID": {
+        "default": " ",
+        "type": "string"
+      },
+      "rowVersion": {
+        "default": 0,
+        "type": "number"
+      },
+      "startDate": {
+        "type": "number"
+      },
+      "targets": {
+        "items": {
+          "properties": {
+            "beneficiaryType": {
+              "type": "string"
+            },
+            "targetNo": {
+              "type": "number"
+            },
+            "totalNo": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "beneficiaryType",
+            "totalNo",
+            "targetNo"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "tenantId": {
+        "default": "dev",
+        "type": "string"
+      }
+    },
+    "required": [
+      "tenantId",
+      "name",
+      "projectType",
+      "department",
+      "description",
+      "referenceID",
+      "projectTypeId",
+      "documents",
+      "address",
+      "startDate",
+      "endDate",
+      "isTaskEnabled",
+      "targets"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-ref-schema": [
+      {
+        "fieldPath": "tenantId",
+        "schemaCode": "tenant.tenants"
+      }
+    ],
+    "x-unique": [
+      "name"
+    ]
+  },
+  "description": "Health.Project",
+  "id": "6845ef64-3c1d-4209-b79f-721662062921",
+  "isActive": true,
+  "tenantId": "dev"
+}

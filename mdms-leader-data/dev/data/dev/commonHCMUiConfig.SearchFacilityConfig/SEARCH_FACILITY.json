@@ -1,0 +1,172 @@
+{
+  "auditDetails": {
+    "createdBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "createdTime": 1702380637995,
+    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "lastModifiedTime": 1789711504197
+  },
+  "data": {
+    "actionLabel": "HCM_ADD_FACILITY",
+    "actionLink": "workbench-ui/employee/workbench/mdms-add-v4?moduleName=Health&masterName=Facility",
+    "actionRole": "SYSTEM_ADMINISTRATOR",
+    "additionalSections": { },
+    "apiDetails": {
+      "filterFormJsonPath": "requestBody.Facility",
+      "masterName": "commonUiConfig",
+      "minParametersForSearchForm": 0,
+      "moduleName": "SearchDefaultConfig",
+      "requestBody": {
+        "Facility": { }
+      },
+      "requestParam": {
+        "limit": 1,
+        "offset": 0,
+        "tenantId": "mz"
+      },
+      "searchFormJsonPath": "requestBody.Facility",
+      "serviceName": "/facility/v1/_search",
+      "tableFormJsonPath": "requestParam"
+    },
+    "label": "SEARCH_FACILITY",
+    "sections": {
+      "search": {
+        "children": { },
+        "label": "",
+        "show": true,
+        "uiConfig": {
+          "defaultValues": {
+            "boundaryCode": "",
+            "id": "",
+            "storageCapacity": "",
+            "usage": ""
+          },
+          "fields": [
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "FACILITY_ID",
+              "label": "FACILITY_ID",
+              "populators": {
+                "error": "PROJECT_PATTERN_ERR_MSG",
+                "name": "id",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,100}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "FACILITY_USAGE",
+              "label": "FACILITY_USAGE",
+              "populators": {
+                "error": "COMMON_PATTERN_ERR_MSG_MUSTER_ID",
+                "name": "usage",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,100}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "FACILITY_STORAGE_CAPACITY",
+              "label": "FACILITY_STORAGE_CAPACITY",
+              "populators": {
+                "error": "COMMON_PATTERN_ERR_MSG_MUSTER_ID",
+                "name": "storageCapacity",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,100}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "FACILITY_LOCALITY_CODE",
+              "label": "FACILITY_LOCALITY_CODE",
+              "populators": {
+                "error": "COMMON_PATTERN_ERR_MSG_MUSTER_ID",
+                "name": "boundaryCode",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,100}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            }
+          ],
+          "formClassName": " ",
+          "headerStyle": null,
+          "minReqFields": 0,
+          "primaryLabel": "ES_COMMON_SEARCH",
+          "secondaryLabel": "ES_COMMON_CLEAR_SEARCH"
+        }
+      },
+      "searchResult": {
+        "children": { },
+        "label": "Facility",
+        "show": true,
+        "uiConfig": {
+          "columns": [
+            {
+              "jsonPath": "id",
+              "label": "FACILITY_ID"
+            },
+            {
+              "jsonPath": "name",
+              "label": "FACILITY_NAME"
+            },
+            {
+              "jsonPath": "isPermanent",
+              "label": "FACILITY_IS_PERMANENT"
+            },
+            {
+              "jsonPath": "usage",
+              "label": "FACILITY_USAGE"
+            },
+            {
+              "jsonPath": "storageCapacity",
+              "label": "FACILITY_STORAGE_CAPACITY"
+            },
+            {
+              "jsonPath": "address.locality.code",
+              "label": "FACILITY_LOCALITY_CODE"
+            }
+          ],
+          "enableColumnSort": true,
+          "enableGlobalSearch": false,
+          "resultsJsonPath": "Facilities"
+        }
+      }
+    },
+    "type": "search"
+  },
+  "id": "b6e70cf1-33a1-434c-b6b2-9218f936b2d1",
+  "isActive": true,
+  "schemaCode": "commonHCMUiConfig.SearchFacilityConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "SEARCH_FACILITY"
+}

@@ -1,0 +1,1268 @@
+{
+  "auditDetails": {
+    "createdBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "createdTime": 1784633879751,
+    "lastModifiedBy": "012c5160-a258-4ab9-b72f-0e9ff5f31c2a",
+    "lastModifiedTime": 1784637160252
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "jobs-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "STUDIO_CITIZEN"
+        ],
+        "editor": [
+          "STUDIO_CITIZEN"
+        ],
+        "viewer": [
+          "STUDIO_CITIZEN"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/jobs-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "jobs",
+        "type": "register"
+      },
+      {
+        "endpoint": "/jobs-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "jobs",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "STUDIO_CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "Name",
+            "name": "name",
+            "orderNumber": 1,
+            "path": "individual.name",
+            "required": true,
+            "tooltip": "",
+            "type": "string"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "mobileNumber",
+            "helpText": "",
+            "label": "Mobile Number",
+            "maxLength": 10,
+            "minLength": 10,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "individual.mobilenumber",
+            "prefix": "+91",
+            "required": true,
+            "tooltip": "",
+            "type": "mobileNumber"
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "invalid email",
+            "format": "text",
+            "helpText": "",
+            "label": "Email",
+            "name": "email",
+            "orderNumber": 3,
+            "path": "individual.email",
+            "required": false,
+            "tooltip": "",
+            "type": "string",
+            "validation": {
+              "message": "invalid email",
+              "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+            }
+          },
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "radioordropdown",
+            "helpText": "",
+            "label": "Gender",
+            "name": "gender",
+            "orderNumber": 4,
+            "path": "individual.gender",
+            "reference": "mdms",
+            "required": false,
+            "schema": "common-masters.GenderType",
+            "tooltip": "",
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": [
+        {
+          "businessService": "MNREGA_JOBS_PAYMENT_STAGE_1",
+          "code": "MNREGA_JOBS_PAYMENT_STAGE_1",
+          "collectionModesNotAllowed": [
+            "DD",
+            "OFFLINE_NEFT",
+            "OFFLINE_RTGS",
+            "POSTAL_ORDER"
+          ],
+          "demandUpdateTime": 86400000,
+          "isAdvanceAllowed": false,
+          "isVoucherCreationEnabled": true,
+          "minAmountPayable": 0,
+          "partPaymentAllowed": false
+        }
+      ],
+      "taxHead": [
+        {
+          "category": "FEE",
+          "code": "FEE_1",
+          "isActualDemand": true,
+          "isDebit": false,
+          "name": "Fee 1",
+          "order": "1",
+          "service": "MNREGA_JOBS_PAYMENT_STAGE_1"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "MNREGA_JOBS_PAYMENT_STAGE_1",
+          "financialYear": "2026-27",
+          "fromDate": 1774981800000,
+          "periodCycle": "ANNUAL",
+          "service": "MNREGA_JOBS_PAYMENT_STAGE_1",
+          "toDate": 1806517799999
+        }
+      ]
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [ ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "ACTION_1",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "ACTION_2",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          },
+          {
+            "action": "PAY_1784636693018",
+            "assignee": {
+              "isMandatory": false,
+              "show": false
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": false
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "mnregajobs"
+      }
+    ],
+    "enabled": [
+      "CITIZEN",
+      "EMPLOYEE"
+    ],
+    "events": [
+      {
+        "id": "evt_ACTION_1",
+        "post": [
+          {
+            "config": {
+              "calculatorKey": "MNREGA_JOBS_PAYMENT_STAGE_1",
+              "transitionAction": "PAY_1784636693018"
+            },
+            "operation": "BILLING",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "action": "ACTION_1",
+          "type": "ON_ACTION"
+        }
+      },
+      {
+        "id": "evt_payment_collected_MNREGA_JOBS_PAYMENT_STAGE_1",
+        "post": [
+          {
+            "config": {
+              "action": "PAY_1784636693018"
+            },
+            "operation": "WORKFLOW_TRANSITION",
+            "order": 0,
+            "required": true,
+            "version": "1.0"
+          }
+        ],
+        "trigger": {
+          "event": "payment.collected",
+          "key": "MNREGA_JOBS_PAYMENT_STAGE_1",
+          "type": "ON_TRANSITION"
+        }
+      }
+    ],
+    "fields": [ ],
+    "idgen": [
+      {
+        "format": "mnrega-jobs-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "mnrega-jobs.application.jobs.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "mnrega-jobs-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "mnrega-jobs.application.jobs.applicationservice.id",
+        "type": "service"
+      },
+      {
+        "format": "mnrega-jobs-rcpt-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "mnrega_jobs_payment_stage_1.receipt.id",
+        "type": "receipt"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "mnrega",
+    "notification": {
+      "email": [ ],
+      "push": [ ],
+      "sms": [ ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "category": "APPLICATION_DETAILS",
+        "key": "jobs-mnrega-pdf1",
+        "name": "doc - app",
+        "states": [
+          "STATE_2",
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "category": "CERTIFICATE",
+        "key": "jobs-mnrega-pdf2",
+        "name": "doc - cert",
+        "states": [
+          "STATE_2",
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "MNREGA_JOBS_PAYMENT_STAGE_1",
+        "category": "INVOICE_RECEIPT",
+        "key": "jobs-mnrega-pdf3",
+        "name": "doc - invoice",
+        "states": [
+          "STATE_2",
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "businessService": "MNREGA_JOBS_PAYMENT_STAGE_1",
+        "category": "DEMAND_BILL",
+        "key": "jobs-mnrega-pdf4",
+        "name": "doc - demand",
+        "states": [
+          "STATE_2",
+          "STATE_4"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "pdfDocuments": [
+      {
+        "documentCategory": {
+          "code": "APPLICATION_DETAILS",
+          "name": "Application Details"
+        },
+        "documentName": "doc - app",
+        "key": "jobs-mnrega-pdf1",
+        "pages": [
+          {
+            "elements": [
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.applicants[0].name",
+                "wPx": 388,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Mobile Number",
+                "localisation": null,
+                "path": "$.applicants[0].mobileNumber",
+                "wPx": 388,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Email",
+                "localisation": null,
+                "path": "$.applicants[0].emailId",
+                "wPx": 388,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Gender",
+                "localisation": null,
+                "path": "$.applicants[0].gender",
+                "wPx": 388,
+                "xPct": 48,
+                "yPct": 49
+              }
+            ],
+            "fileStoreId": "a9d71abc-7eb3-4c14-b0c0-2b58f007a0dc",
+            "imgH": 1566,
+            "imgW": 1292,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/21/1784636354624THXbLIxWfG.jpg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "CERTIFICATE",
+          "name": "Certificate"
+        },
+        "documentName": "doc - cert",
+        "key": "jobs-mnrega-pdf2",
+        "pages": [
+          {
+            "elements": [
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.applicants[0].name",
+                "wPx": 388,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Mobile Number",
+                "localisation": null,
+                "path": "$.applicants[0].mobileNumber",
+                "wPx": 388,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Email",
+                "localisation": null,
+                "path": "$.applicants[0].emailId",
+                "wPx": 388,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Gender",
+                "localisation": null,
+                "path": "$.applicants[0].gender",
+                "wPx": 388,
+                "xPct": 48,
+                "yPct": 49
+              }
+            ],
+            "fileStoreId": "efe83ca8-90f8-484f-afe1-fcdf12adaac5",
+            "imgH": 1566,
+            "imgW": 1292,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/21/1784636501975lbAIjODHDP.jpg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "INVOICE_RECEIPT",
+          "name": "Invoice/Receipt"
+        },
+        "documentName": "doc - invoice",
+        "key": "jobs-mnrega-pdf3",
+        "pages": [
+          {
+            "elements": [
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Receipt Number",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].receiptNumber",
+                "wPx": 388,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Transaction Number",
+                "localisation": null,
+                "path": "$.Payments[0].transactionNumber",
+                "wPx": 388,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Amount Paid",
+                "localisation": null,
+                "path": "$.Payments[0].totalAmount",
+                "wPx": 388,
+                "xPct": 42,
+                "yPct": 40
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Payment Mode",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Payments[0].paymentMode",
+                "wPx": 388,
+                "xPct": 48,
+                "yPct": 49
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": true,
+                "kind": "application",
+                "label": "Receipt Date",
+                "localisation": null,
+                "path": "$.Payments[0].receiptDate",
+                "wPx": 388,
+                "xPct": 54,
+                "yPct": 58
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Consumer Code",
+                "localisation": null,
+                "path": "$.Payments[0].paymentDetails[0].consumerCode",
+                "wPx": 388,
+                "xPct": 30,
+                "yPct": 67
+              }
+            ],
+            "fileStoreId": "09cc98ee-bf67-4525-8ff3-4e10d9a898c0",
+            "imgH": 1566,
+            "imgW": 1292,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/21/1784636549127XezpImoSVT.jpg"
+          }
+        ],
+        "source": "upload"
+      },
+      {
+        "documentCategory": {
+          "code": "DEMAND_BILL",
+          "name": "Demand/Bill"
+        },
+        "documentName": "doc - demand",
+        "key": "jobs-mnrega-pdf4",
+        "pages": [
+          {
+            "elements": [
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Consumer Code",
+                "localisation": null,
+                "path": "$.Bill[0].consumerCode",
+                "wPx": 388,
+                "xPct": 30,
+                "yPct": 22
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Total Amount",
+                "localisation": null,
+                "path": "$.Bill[0].totalAmount",
+                "wPx": 388,
+                "xPct": 36,
+                "yPct": 31
+              },
+              {
+                "fontSizePx": 39,
+                "hPx": 78,
+                "isDate": false,
+                "kind": "application",
+                "label": "Payer Name",
+                "localisation": {
+                  "module": "rainmaker-studio",
+                  "prefix": null,
+                  "required": true
+                },
+                "path": "$.Bill[0].payerName",
+                "wPx": 388,
+                "xPct": 42,
+                "yPct": 40
+              }
+            ],
+            "fileStoreId": "d62de6a5-7293-4064-8228-f7332547a12e",
+            "imgH": 1566,
+            "imgW": 1292,
+            "tenantId": "dev",
+            "url": "https://unified-dev-bucket-s3.s3.ap-south-1.amazonaws.com/dev/DigitStudio/July/21/1784636619216lKWHCDdOAK.jpg"
+          }
+        ],
+        "source": "upload"
+      }
+    ],
+    "plugins": {
+      "BILLING": [
+        {
+          "billingSlabs": [
+            {
+              "feeCategory": "FEE",
+              "feeType": "FLAT",
+              "key": "FEE_1",
+              "value": 200
+            }
+          ],
+          "gateway": "PAYGOV",
+          "key": "MNREGA_JOBS_PAYMENT_STAGE_1",
+          "minAmountPayable": 0,
+          "mode": [
+            "ONLINE"
+          ],
+          "partPaymentAllowed": false
+        }
+      ]
+    },
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "jobs",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "jobs",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "jobs",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "jobs.apply",
+        "service": "jobs",
+        "type": "schema"
+      }
+    },
+    "service": "jobs",
+    "uichecklists": [ ],
+    "uifees": [
+      {
+        "additionalDetails": {
+          "allowedRoles": [ ],
+          "amount": 200,
+          "category": "MNREGA_JOBS",
+          "chargeType": "fee",
+          "createdDate": 1784636755366,
+          "feeType": "fixed",
+          "hostEndpoint": "",
+          "maxAmount": null,
+          "methodType": "",
+          "minAmount": null
+        },
+        "feeCode": "FEE_1",
+        "feeName": "Fee 1",
+        "isActive": true,
+        "isMandatory": true,
+        "version": 1
+      }
+    ],
+    "uiforms": [
+      {
+        "formConfig": {
+          "screens": [
+            {
+              "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+              "cards": [
+                {
+                  "description": "Applicant Information",
+                  "fields": [
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantName",
+                      "label": "Name",
+                      "metaData": { },
+                      "order": 1,
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "mobileNumber",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "hideSpan": true,
+                      "innerLabel": "",
+                      "isMandatory": true,
+                      "jsonPath": "ApplicantMobile",
+                      "label": "Mobile Number",
+                      "metaData": {
+                        "hideSpan": true
+                      },
+                      "order": 2,
+                      "populators": {
+                        "hideSpan": true
+                      },
+                      "readOnly": false,
+                      "required": true,
+                      "tooltip": "",
+                      "type": "mobileNumber",
+                      "value": ""
+                    },
+                    {
+                      "active": true,
+                      "appType": "text",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "invalid email",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "jsonPath": "ApplicantEmail",
+                      "label": "Email",
+                      "metaData": { },
+                      "order": 3,
+                      "readOnly": false,
+                      "regex": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+                      "required": false,
+                      "tooltip": "",
+                      "type": "text",
+                      "value": ""
+                    },
+                    {
+                      "MdmsDropdown": true,
+                      "active": true,
+                      "appType": "dropdown",
+                      "defaultValue": "",
+                      "deleteFlag": false,
+                      "displayLogic": null,
+                      "errorMessage": "",
+                      "helpText": "",
+                      "hidden": false,
+                      "innerLabel": "",
+                      "isMdms": true,
+                      "jsonPath": "ApplicantGender",
+                      "label": "Gender",
+                      "metaData": { },
+                      "order": 4,
+                      "readOnly": false,
+                      "required": false,
+                      "schemaCode": "common-masters.GenderType",
+                      "tooltip": "",
+                      "type": "dropdown",
+                      "value": ""
+                    }
+                  ],
+                  "header": "Applicant Details",
+                  "headerFields": [
+                    {
+                      "active": true,
+                      "jsonPath": "ScreenHeading",
+                      "label": "SCREEN_HEADING",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Applicant Details"
+                    },
+                    {
+                      "active": true,
+                      "jsonPath": "Description",
+                      "label": "SCREEN_DESCRIPTION",
+                      "metaData": { },
+                      "required": true,
+                      "type": "text",
+                      "value": "Please provide your personal information"
+                    }
+                  ],
+                  "sectionType": "applicant"
+                }
+              ],
+              "config": {
+                "allowCommentsAdditionAt": [
+                  "body"
+                ],
+                "allowFieldsAdditionAt": [
+                  "body"
+                ],
+                "enableComment": false,
+                "enableFieldAddition": true,
+                "enableSectionAddition": false
+              },
+              "name": "beneficiaryLocation",
+              "navigateTo": {
+                "name": "householdDetails",
+                "type": "form"
+              },
+              "order": 1,
+              "parent": "REGISTRATIONFLOW",
+              "type": "object"
+            }
+          ]
+        },
+        "formDescription": "",
+        "formName": "mnrega Form",
+        "isActive": true,
+        "localization": { }
+      }
+    ],
+    "uinotifications": [ ],
+    "uipayments": [
+      {
+        "additionalDetails": {
+          "category": "MNREGA_JOBS",
+          "createdDate": 1784636887460,
+          "flowType": "process"
+        },
+        "businessService": "MNREGA_JOBS_PAYMENT_STAGE_1",
+        "feeRefs": [
+          "FEE_1"
+        ],
+        "gateway": {
+          "provider": "PAYGOV"
+        },
+        "isActive": true,
+        "offlineModes": [ ],
+        "paymentMode": "online",
+        "stageId": "PAYMENT_STAGE_1",
+        "stageName": "Payment Stage 1",
+        "workflowStateId": 1784636693018,
+        "workflowStateName": "pending"
+      }
+    ],
+    "uiroles": [
+      {
+        "active": true,
+        "additionalDetails": {
+          "access": {
+            "creater": true,
+            "editor": true,
+            "viewer": true
+          },
+          "isDefaultRole": true,
+          "selfRegistration": false
+        },
+        "category": "MNREGA_JOBS",
+        "code": "STUDIO_CITIZEN",
+        "description": "Default Citizen Role",
+        "isActive": true
+      }
+    ],
+    "uiworkflow": {
+      "canvasElements": [
+        {
+          "attachedPdfs": [ ],
+          "checklist": [ ],
+          "desc": "",
+          "form": {
+            "code": "mnrega Form",
+            "name": "mnrega Form"
+          },
+          "generatedoc": [ ],
+          "id": 1784636689169,
+          "name": "start",
+          "nodetype": "start",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 100,
+            "y": 300
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_1",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "jobs-mnrega-pdf1",
+              "name": "doc - app"
+            },
+            {
+              "code": "jobs-mnrega-pdf2",
+              "name": "doc - cert"
+            },
+            {
+              "code": "jobs-mnrega-pdf3",
+              "name": "doc - invoice"
+            },
+            {
+              "code": "jobs-mnrega-pdf4",
+              "name": "doc - demand"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1784636693018,
+          "name": "pending",
+          "nodetype": "intermediate",
+          "paidStateId": 1784637038660,
+          "paymentEnabled": true,
+          "paymentFlowType": "process",
+          "paymentStageId": "PAYMENT_STAGE_1",
+          "position": {
+            "x": 165.11111450195312,
+            "y": 135.11111450195312
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_2",
+          "type": "node"
+        },
+        {
+          "attachedPdfs": [
+            {
+              "code": "jobs-mnrega-pdf1",
+              "name": "doc - app"
+            },
+            {
+              "code": "jobs-mnrega-pdf2",
+              "name": "doc - cert"
+            },
+            {
+              "code": "jobs-mnrega-pdf3",
+              "name": "doc - invoice"
+            },
+            {
+              "code": "jobs-mnrega-pdf4",
+              "name": "doc - demand"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "form": [ ],
+          "generatedoc": [ ],
+          "id": 1784636893219,
+          "name": "end",
+          "nodetype": "end",
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentStageId": null,
+          "position": {
+            "x": 365,
+            "y": 600
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_4",
+          "type": "node"
+        },
+        {
+          "checklist": [ ],
+          "desc": "",
+          "form": null,
+          "generatedoc": [ ],
+          "id": 1784637038660,
+          "name": "Payment Stage 1 - Paid",
+          "nodetype": "intermediate",
+          "paymentAutoGenerated": true,
+          "paymentEnabled": false,
+          "paymentFlowType": null,
+          "paymentOwnerId": 1784636693018,
+          "paymentStageId": null,
+          "position": {
+            "x": 665.1111145019531,
+            "y": 135.11111450195312
+          },
+          "roles": [ ],
+          "sendnotif": [ ],
+          "sla": 24,
+          "stableCode": "STATE_5",
+          "type": "node"
+        }
+      ],
+      "connections": [
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1784636689169,
+          "id": 1784636693019,
+          "label": "apply",
+          "stableCode": "ACTION_1",
+          "to": 1784636693018,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1784637038660,
+          "id": 1784636905132,
+          "label": "approve",
+          "stableCode": "ACTION_2",
+          "to": 1784636893219,
+          "type": "action"
+        },
+        {
+          "aiseditable": false,
+          "aroles": [
+            {
+              "code": "STUDIO_CITIZEN",
+              "name": "Citizen"
+            }
+          ],
+          "checklist": [ ],
+          "desc": "",
+          "from": 1784636693018,
+          "id": "auto_pay_1784636693018_main",
+          "label": "Make Payment",
+          "paymentGenerated": true,
+          "paymentMode": "online",
+          "stableCode": "PAY_1784636693018",
+          "to": 1784637038660,
+          "type": "action"
+        }
+      ]
+    },
+    "version": 1,
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "mnrega.jobs.v1",
+      "businessServiceSla": 172800000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "ACTION_1",
+              "nextState": "STATE_2",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": null,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "PAY_1784636693018",
+              "nextState": "STATE_5",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_2"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": null,
+          "state": "STATE_4"
+        },
+        {
+          "actions": [
+            {
+              "action": "ACTION_2",
+              "nextState": "STATE_4",
+              "roles": [
+                "STUDIO_CITIZEN",
+                "STUDIO_ADMIN",
+                "STUDIO_DESIGNER"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "STATE_5"
+        }
+      ]
+    }
+  },
+  "id": "e096b2de-d12a-4249-b8e0-02845df6bf19",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfigurationDrafts",
+  "tenantId": "dev",
+  "uniqueIdentifier": "mnrega.jobs"
+}

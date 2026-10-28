@@ -1,0 +1,59 @@
+{
+  "auditDetails": {
+    "createdBy": "data-healer",
+    "createdTime": 1791365704773,
+    "lastModifiedBy": "data-healer",
+    "lastModifiedTime": 1791365704773
+  },
+  "code": "airflow-configs.dst-data-healer-config",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "active": {
+        "description": "YES = include in the daily run",
+        "type": "string"
+      },
+      "campaignName": {
+        "description": "optional display label used in Slack; the window is identified by tenant + startDate + endDate",
+        "type": "string"
+      },
+      "endDate": {
+        "description": "YYYY-MM-DD; blank = up to the settle cutoff (newest 3 days are never healed)",
+        "type": "string"
+      },
+      "errorTracer": {
+        "description": "YES/NO; blank = YES",
+        "type": "string"
+      },
+      "rowIdentity": {
+        "description": "<tenant>::<startDate>, unique",
+        "type": "string"
+      },
+      "slackChannels": {
+        "description": "Slack channel ids for this window, comma separated, e.g. C0BDXCWCC3Z, C0ABC12345",
+        "type": "string"
+      },
+      "startDate": {
+        "description": "YYYY-MM-DD",
+        "type": "string"
+      },
+      "tenant": {
+        "description": "central cluster: the tenant to heal, e.g. so (blank = TENANT_ID); single-tenant cluster: blank or TENANT_ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "rowIdentity",
+      "startDate",
+      "active"
+    ],
+    "type": "object",
+    "x-unique": [
+      "rowIdentity"
+    ]
+  },
+  "description": "hcm_data_healer DAG: one entry per campaign window to reconcile, recover and push daily at 02:00 UTC",
+  "id": "ef5acbd8-782a-4393-868d-d78365502866",
+  "isActive": true,
+  "tenantId": "dev"
+}

@@ -1,0 +1,564 @@
+{
+  "auditDetails": {
+    "createdBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "createdTime": 1758203023542,
+    "lastModifiedBy": "22d8c3aa-5914-4ff5-a710-b8363a154347",
+    "lastModifiedTime": 1758203023542
+  },
+  "data": {
+    "access": {
+      "actions": [
+        {
+          "url": "service_1-services/v1/create"
+        }
+      ],
+      "roles": {
+        "creator": [
+          "APP_TEST_2_SERVICE_1_CREATOR"
+        ],
+        "editor": [
+          "APP_TEST_2_SERVICE_1_EDITOR"
+        ],
+        "viewer": [
+          "APP_TEST_2_SERVICE_1_VIEWER"
+        ]
+      }
+    },
+    "apiconfig": [
+      {
+        "endpoint": "/service_1-services/v1/create",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "service_1",
+        "type": "register"
+      },
+      {
+        "endpoint": "/service_1-services/v1/search",
+        "host": "https://staging.digit.org",
+        "method": "post",
+        "service": "service_1",
+        "type": "search"
+      }
+    ],
+    "applicant": {
+      "allowLoggedInUser": false,
+      "config": {
+        "systemRoles": [
+          "CITIZEN"
+        ],
+        "systemUser": true,
+        "systemUserType": "CITIZEN"
+      },
+      "individual": {
+        "properties": [
+          {
+            "format": "text",
+            "label": "Name",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "name",
+            "orderNumber": 1,
+            "path": "requestparam.individual.name||requestbody.individual.name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "mobileNumber",
+            "label": "Mobile Number",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "mobilenumber",
+            "orderNumber": 2,
+            "path": "requestparam.individual.mobilenumber||requestbody.individual.mobilenumber",
+            "prefix": "91",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "format": "text",
+            "label": "Father Name",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "fathername",
+            "orderNumber": 3,
+            "path": "requestparam.individual.fathername||requestbody.individual.fathername",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "format": "text",
+            "label": "Mother Name",
+            "maxLength": 128,
+            "minLength": 2,
+            "name": "mothername",
+            "orderNumber": 4,
+            "path": "requestparam.individual.mothername||requestbody.individual.mothername",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "maximum": 3,
+      "minimum": 1,
+      "organisation": {
+        "properties": [ ]
+      },
+      "searchby": [ ],
+      "types": [
+        "individual",
+        "organisation"
+      ]
+    },
+    "bill": {
+      "BusinessService": {
+        "businessService": "TESTBSONE",
+        "code": "TESTBSONE",
+        "collectionModesNotAllowed": [
+          "DD",
+          "OFFLINE_NEFT",
+          "OFFLINE_RTGS",
+          "POSTAL_ORDER"
+        ],
+        "demandUpdateTime": 86400000,
+        "isAdvanceAllowed": false,
+        "isVoucherCreationEnabled": true,
+        "minAmountPayable": 100,
+        "partPaymentAllowed": true
+      },
+      "taxHead": [
+        {
+          "category": "TAX",
+          "code": "applicationFee",
+          "isActualDemand": true,
+          "isDebit": false,
+          "isRequired": false,
+          "name": "applicationFee",
+          "order": "2",
+          "service": "TESTBSONE"
+        }
+      ],
+      "taxPeriod": [
+        {
+          "code": "TEST2018",
+          "financialYear": "2018-19",
+          "fromDate": 1522540800000,
+          "periodCycle": "ANNUAL",
+          "service": "TESTBSONE",
+          "toDate": 1554076799000
+        }
+      ]
+    },
+    "boundary": {
+      "hierarchyType": "REVENUE",
+      "lowestLevel": "locality"
+    },
+    "calculator": {
+      "billingSlabs": [
+        {
+          "key": "applicationFee",
+          "value": 2000
+        }
+      ],
+      "type": "custom"
+    },
+    "checklist": [
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "ddbf2d99-0f4f-4a09-88c2-87a57f9b4e7d",
+                  "key": 2,
+                  "label": "No",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "is the work done?",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "description doc checklist",
+          "isActive": true,
+          "name": "checkilst doc"
+        },
+        "name": "checkilst doc",
+        "state": "PENDING_FOR_APPROVAL"
+      },
+      {
+        "checklistData": {
+          "data": [
+            {
+              "id": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+              "isActive": true,
+              "isRequired": false,
+              "key": 1,
+              "level": 1,
+              "options": [
+                {
+                  "id": "0cff9846-03a2-4453-bf0e-200cdda5f390",
+                  "key": 1,
+                  "label": "Yes",
+                  "optionComment": false,
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                },
+                {
+                  "id": "ddbf2d99-0f4f-4a09-88c2-87a57f9b4e7d",
+                  "key": 2,
+                  "label": "No",
+                  "optionDependency": false,
+                  "parentQuestionId": "2d4a7b1e-1f2f-4a8a-9672-43396c6c9a1c",
+                  "subQuestions": [ ]
+                }
+              ],
+              "parentId": null,
+              "subQuestions": [ ],
+              "title": "is the work done?",
+              "type": {
+                "code": "SingleValueList"
+              },
+              "value": null
+            }
+          ],
+          "description": "description doc checklist",
+          "isActive": true,
+          "name": "checkilst doc"
+        },
+        "name": "checkilst doc",
+        "state": "APPROVED"
+      }
+    ],
+    "documents": [
+      {
+        "actions": [
+          {
+            "action": "VERIFY_AND_FORWARD",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [
+              {
+                "active": true,
+                "allowedFileTypes": [
+                  "pdf",
+                  "doc",
+                  "docx",
+                  "jpeg",
+                  "jpg",
+                  "png"
+                ],
+                "code": "address",
+                "documentType": "Document",
+                "hintText": "",
+                "isMandatory": false,
+                "maxFilesAllowed": 1,
+                "maxSizeInMB": 5,
+                "name": "address",
+                "showHintBelow": false,
+                "showTextInput": false,
+                "templateDownloadURL": "https://pdfobject.com/pdf/sample.pdf",
+                "templatePDFKey": null
+              }
+            ]
+          },
+          {
+            "action": "APPROVE",
+            "assignee": {
+              "isMandatory": false,
+              "show": true
+            },
+            "comments": {
+              "isMandatory": false,
+              "show": true
+            },
+            "documents": [ ]
+          }
+        ],
+        "allowedFileTypes": [
+          "pdf",
+          "doc",
+          "docx",
+          "xlsx",
+          "xls",
+          "jpeg",
+          "jpg",
+          "png"
+        ],
+        "bannerLabel": "OBPS_BANNER",
+        "maxSizeInMB": 5,
+        "module": "app_test_2service_1"
+      }
+    ],
+    "enabled": [
+      "citizen",
+      "employee"
+    ],
+    "fields": [
+      {
+        "label": "Section 1",
+        "name": "Section1",
+        "properties": [
+          {
+            "defaultValue": "",
+            "disable": false,
+            "errorMessage": "",
+            "format": "text",
+            "helpText": "",
+            "label": "add",
+            "name": "add",
+            "orderNumber": 1,
+            "required": false,
+            "tooltip": "",
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "idgen": [
+      {
+        "format": "app_test_2-service_1-app-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "app_test_2-service_1.application.service_1.applicationapp.id",
+        "type": "application"
+      },
+      {
+        "format": "app_test_2-service_1-svc-[cy:yyyy-MM-dd]-[SEQ_PUBLIC_APPLICATION]",
+        "idname": "app_test_2-service_1.application.service_1.applicationservice.id",
+        "type": "service"
+      }
+    ],
+    "inbox": {
+      "allowedSearchCriteria": [
+        {
+          "isMandatory": true,
+          "name": "tenantId",
+          "operator": "EQUAL",
+          "path": "Data.tenantId.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "status",
+          "path": "Data.workflowStatus"
+        },
+        {
+          "isMandatory": false,
+          "name": "applicationNumber",
+          "path": "Data.applicationNumber.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "module",
+          "path": "Data.module.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "businessService",
+          "path": "Data.businessService.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "locality",
+          "path": "Data.address.locality.keyword"
+        },
+        {
+          "isMandatory": false,
+          "name": "assignee",
+          "path": "Data.currentProcessInstance.assignes.uuid.keyword"
+        }
+      ],
+      "index": "public-service-index",
+      "module": "public-service",
+      "sortBy": {
+        "defaultOrder": "DESC",
+        "path": "Data.auditDetails.createdTime"
+      },
+      "sourceFilterPathList": [
+        "Data.businessService",
+        "Data.applicationNumber",
+        "Data.currentProcessInstance",
+        "Data.auditDetails",
+        "Data.additionalDetails",
+        "Data.module",
+        "Data.locality",
+        "Data.status"
+      ]
+    },
+    "localization": {
+      "modules": [
+        "digit-studio"
+      ]
+    },
+    "module": "app_test_2",
+    "notification": {
+      "email": [
+        {
+          "code": "New Email Notification verify",
+          "states": [
+            "APPROVED"
+          ],
+          "template": "Welcome to our email notification {PublicService.applicants[0].Gender}  {PublicService.address.City}  Customize this message to engage your users effectively."
+        }
+      ],
+      "push": [ ],
+      "sms": [
+        {
+          "code": "New SMS Notification create",
+          "states": [
+            "PENDING_FOR_APPROVAL"
+          ],
+          "template": "Welcome to our SMS notification  {PublicService.serviceDetails.Section1.status} {PublicService.serviceDetails.Section1.Furnitureincluded}  Customize this message to engage your users effectively."
+        }
+      ]
+    },
+    "payment": {
+      "gateway": "TODO"
+    },
+    "pdf": [
+      {
+        "key": "tl-application",
+        "states": [
+          "applied",
+          "approved"
+        ],
+        "type": "application"
+      },
+      {
+        "key": "tl-bill",
+        "states": [
+          "approved"
+        ],
+        "type": "bill"
+      },
+      {
+        "key": "tl-receipt",
+        "states": [
+          "approved"
+        ],
+        "type": "receipt"
+      }
+    ],
+    "rules": {
+      "calculator": {
+        "customFunction": "",
+        "service": "service_1",
+        "type": "custom"
+      },
+      "references": [
+        {
+          "service": "service_1",
+          "type": "initiate"
+        }
+      ],
+      "registry": {
+        "service": "service_1",
+        "type": "api"
+      },
+      "validation": {
+        "customFunction": "",
+        "schemaCode": "service_1.apply",
+        "service": "service_1",
+        "type": "schema"
+      }
+    },
+    "service": "service_1",
+    "workflow": {
+      "ACTIVE": [ ],
+      "INACTIVE": [ ],
+      "autoTransitionEnabledStates": [ ],
+      "business": "public-services",
+      "businessService": "app_test_2.service_1",
+      "businessServiceSla": 5184000000,
+      "generateDemandAt": [ ],
+      "nextActionAfterPayment": "",
+      "states": [
+        {
+          "actions": [
+            {
+              "action": "VERIFY_AND_FORWARD",
+              "nextState": "PENDING_FOR_APPROVAL",
+              "roles": [
+                "APP_TEST_2_SERVICE_1_VIEWER",
+                "APP_TEST_2_SERVICE_1_EDITOR",
+                "APP_TEST_2_SERVICE_1_CREATOR",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": true,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": null
+        },
+        {
+          "actions": [
+            {
+              "action": "APPROVE",
+              "nextState": "APPROVED",
+              "roles": [
+                "APP_TEST_2_SERVICE_1_VIEWER",
+                "APP_TEST_2_SERVICE_1_EDITOR",
+                "APP_TEST_2_SERVICE_1_CREATOR",
+                "CITIZEN",
+                "STUDIO_ADMIN"
+              ]
+            }
+          ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": false,
+          "sla": 86400000,
+          "state": "PENDING_FOR_APPROVAL"
+        },
+        {
+          "actions": [ ],
+          "applicationStatus": null,
+          "docUploadRequired": false,
+          "isStartState": false,
+          "isStateUpdatable": true,
+          "isTerminateState": true,
+          "sla": 86400000,
+          "state": "APPROVED"
+        }
+      ]
+    }
+  },
+  "id": "04d40fd5-825c-49a1-9b41-3a54e2fde090",
+  "isActive": true,
+  "schemaCode": "Studio.ServiceConfiguration",
+  "tenantId": "dev",
+  "uniqueIdentifier": "app_test_2.service_1"
+}

@@ -1,0 +1,157 @@
+{
+  "auditDetails": {
+    "createdBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "createdTime": 1701874274569,
+    "lastModifiedBy": "caad2332-b4f7-44b1-bf95-3b772502f210",
+    "lastModifiedTime": 1704345186020
+  },
+  "data": {
+    "actionLabel": "HCM_ADD_PRODUCT_VARIANT",
+    "actionLink": "workbench-ui/employee/workbench/mdms-add-v4?moduleName=Health&masterName=ProductVariant",
+    "actionRole": "SYSTEM_ADMINISTRATOR",
+    "additionalSections": { },
+    "apiDetails": {
+      "filterFormJsonPath": "requestBody.ProductVariant",
+      "masterName": "commonUiConfig",
+      "minParametersForSearchForm": 0,
+      "moduleName": "SearchDefaultConfig",
+      "requestBody": {
+        "ProductVariant": { },
+        "tenantId": "dev"
+      },
+      "requestParam": {
+        "limit": 10,
+        "offset": 0,
+        "tenantId": "dev"
+      },
+      "searchFormJsonPath": "requestBody.ProductVariant",
+      "serviceName": "/product/variant/v1/_search",
+      "tableFormJsonPath": "requestParam"
+    },
+    "label": "SEARCH_PRODUCT_VARIANT",
+    "sections": {
+      "search": {
+        "children": { },
+        "label": "",
+        "show": true,
+        "uiConfig": {
+          "defaultValues": {
+            "id": "",
+            "productId": "",
+            "sku": "",
+            "variation": ""
+          },
+          "fields": [
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "PRODUCT_SKU",
+              "label": "PRODUCT_SKU",
+              "populators": {
+                "error": "PRODUCT_SKU_ERR_MSG",
+                "name": "sku",
+                "validation": { }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "PRODUCT_VARIATION",
+              "label": "PRODUCT_VARIATION",
+              "populators": {
+                "error": "PRODUCT_VARIATION_ERR_MSG",
+                "name": "variation",
+                "validation": { }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "PRODUCT_IDS",
+              "label": "PRODUCT_IDS",
+              "populators": {
+                "error": "PRODUCT_IDS_ERR_MSG",
+                "name": "id",
+                "validation": { }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "PRODUCT_ID",
+              "label": "PRODUCT_ID",
+              "populators": {
+                "error": "PRODUCT_ID_ERR_MSG",
+                "name": "productId",
+                "validation": { }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            }
+          ],
+          "formClassName": " ",
+          "headerStyle": null,
+          "minReqFields": 0,
+          "primaryLabel": "ES_COMMON_SEARCH",
+          "secondaryLabel": "ES_COMMON_CLEAR_SEARCH"
+        }
+      },
+      "searchResult": {
+        "children": { },
+        "label": "ProductVariant",
+        "show": true,
+        "uiConfig": {
+          "columns": [
+            {
+              "jsonPath": "sku",
+              "label": "PRODUCT_SKU"
+            },
+            {
+              "jsonPath": "variation",
+              "label": "PRODUCT_VARIATION"
+            },
+            {
+              "jsonPath": "id",
+              "label": "VARIANT_ID"
+            },
+            {
+              "jsonPath": "productId",
+              "label": "PRODUCT_ID"
+            }
+          ],
+          "enableColumnSort": true,
+          "enableGlobalSearch": false,
+          "resultsJsonPath": "ProductVariant"
+        }
+      }
+    },
+    "type": "search"
+  },
+  "id": "9f87e999-2218-4b97-9706-f1057e11572d",
+  "isActive": true,
+  "schemaCode": "commonHCMUiConfig.SearchProductVariantConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "SEARCH_PRODUCT_VARIANT"
+}
