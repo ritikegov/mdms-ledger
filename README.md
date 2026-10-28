@@ -79,6 +79,8 @@ The tool's **History** tab shows the same information with a side-by-side compar
 
 ## Getting started
 
+To install every prerequisite in one go (Ubuntu/Debian or macOS), run `bash setup-local.sh`. See [LOCALSETUP.md](LOCALSETUP.md) for the details and the manual steps.
+
 You need:
 - Docker;
 - an SSH key that GitHub accepts (`ssh -T git@github.com` greets you by name);

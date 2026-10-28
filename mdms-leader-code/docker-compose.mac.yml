@@ -9,6 +9,11 @@ services:
       SERVER_ADDRESS: 0.0.0.0
       SERVER_PORT: "8080"
       RUNNING_IN_DOCKER: "true"
+    volumes:
+      # Docker Desktop cannot mount the Mac's $SSH_AUTH_SOCK; it exposes the host agent here instead.
+      - type: bind
+        source: /run/host-services/ssh-auth.sock
+        target: /ssh-agent
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
