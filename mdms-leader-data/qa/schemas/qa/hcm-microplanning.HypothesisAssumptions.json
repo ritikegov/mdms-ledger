@@ -1,0 +1,84 @@
+{
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777545763622,
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedTime": 1777545763622
+  },
+  "code": "hcm-microplanning.HypothesisAssumptions",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "DistributionProcess": {
+        "type": "string"
+      },
+      "RegistrationProcess": {
+        "type": "string"
+      },
+      "assumptionCategories": {
+        "items": {
+          "properties": {
+            "assumptions": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "category": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "category",
+            "order",
+            "assumptions"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "campaignType": {
+        "type": "string"
+      },
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately": {
+        "type": "string"
+      },
+      "resourceDistributionStrategyCode": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "campaignType",
+      "resourceDistributionStrategyCode",
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately",
+      "RegistrationProcess",
+      "DistributionProcess"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-ref-schema": [
+      {
+        "fieldPath": "resourceDistributionStrategyCode",
+        "schemaCode": "hcm-microplanning.ResourceDistributionStrategy"
+      },
+      {
+        "fieldPath": "resourceDistributionStrategyCode",
+        "schemaCode": "hcm-microplanning.ResourceDistributionStrategy"
+      }
+    ],
+    "x-unique": [
+      "campaignType",
+      "resourceDistributionStrategyCode",
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately",
+      "RegistrationProcess",
+      "DistributionProcess"
+    ]
+  },
+  "description": null,
+  "id": "ef5bc9ba-3080-467e-a70f-265ae84a75c1",
+  "isActive": true,
+  "tenantId": "qa"
+}

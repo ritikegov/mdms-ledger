@@ -1,0 +1,463 @@
+{
+  "auditDetails": {
+    "createdBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "createdTime": 1765349043432,
+    "lastModifiedBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "lastModifiedTime": 1765349665712
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "NAME_OF_INDIVIDUAL",
+                    "value": "{{contextData.0.individuals.IndividualModel.name.givenName}}"
+                  },
+                  {
+                    "key": "ID_TYPE",
+                    "value": "{{contextData.0.individuals.IndividualModel.identifiers.0.identifierType}}"
+                  },
+                  {
+                    "key": "ID_NUMBER",
+                    "value": "{{contextData.0.individuals.IndividualModel.identifiers.0.identifierId}}"
+                  },
+                  {
+                    "key": "AGE",
+                    "value": "{{fn:formatDate(contextData.0.individuals.IndividualModel.dateOfBirth, age)}}"
+                  },
+                  {
+                    "key": "GENDER",
+                    "value": "{{contextData.0.individuals.IndividualModel.gender}}"
+                  },
+                  {
+                    "key": "MOBILE_NUMBER",
+                    "value": "{{contextData.0.individuals.IndividualModel.mobileNumber}}"
+                  },
+                  {
+                    "key": "DATE_OF_REGISTRATION",
+                    "value": "{{fn:formatDate(contextData.0.projectBeneficiaries.ProjectBeneficiaryModel.dateOfRegistration, date, dd MMMM yyyy)}}"
+                  }
+                ],
+                "fieldName": "meberDetails",
+                "format": "labelPairList",
+                "hidden": true,
+                "type": "template"
+              }
+            ],
+            "fieldName": "detailsCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "children": [
+              {
+                "data": {
+                  "columns": [
+                    {
+                      "cellValue": "Dose {{item.id}}",
+                      "header": "DOSE",
+                      "hidden": false
+                    },
+                    {
+                      "cellValue": {
+                        "@condition": [
+                          {
+                            "value": "Administered",
+                            "when": "{{currentItem.id}} <= {{contextData.0.dose}}"
+                          },
+                          {
+                            "value": "To be administered",
+                            "when": "{{currentItem.id}} == {{contextData.0.nextDoseId}}"
+                          },
+                          {
+                            "value": "Pending",
+                            "when": "{{currentItem.id}} > {{contextData.0.nextDoseId}}"
+                          }
+                        ],
+                        "@default": "Unknown"
+                      },
+                      "header": "DELIVERY_STATUS",
+                      "hidden": false
+                    },
+                    {
+                      "cellValue": "{{fn:getTaskCompletionDate(currentItem.id, contextData.0.cycle)}}",
+                      "header": "COMPLETED_ON",
+                      "hidden": false
+                    }
+                  ],
+                  "rows": "{{contextData.0.targetCycle.0.deliveries}}",
+                  "source": "contextData.targetCycle.deliveries"
+                },
+                "fieldName": "deliveryTable",
+                "format": "table",
+                "hidden": true,
+                "type": "template"
+              }
+            ],
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "BENEFICIARY_DETAILS_DESC",
+    "flow": "beneficiaryDetails",
+    "footer": [
+      {
+        "disabled": "{{eligibleProductVariants}} == null",
+        "fieldName": "recordCycle",
+        "format": "button",
+        "label": "RECORD_CYCLE_DOSE",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "ProjectBeneficiaryClientReferenceId",
+                  "value": "{{projectBeneficiaries.ProjectBeneficiaryModel.clientReferenceId}}"
+                },
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{household.HouseholdModel.clientReferenceId}}"
+                },
+                {
+                  "key": "cycleIndex",
+                  "value": "{{contextData.nextCycleId}}"
+                },
+                {
+                  "key": "doseIndex",
+                  "value": "{{contextData.nextDoseId}}"
+                }
+              ],
+              "name": "DELIVERY",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template",
+        "visible": "{{fn:canRecordDelivery(contextData.0.nextCycleId)}}==true"
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "BENEFICIARY_BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "householdOverview",
+              "type": "TEMPLATE"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "BENEFICIARY_DETAILS_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "clientReferenceId",
+              "operation": "equals",
+              "value": "{{navigation.selectedIndividualClientReferenceId}}"
+            }
+          ],
+          "name": "individual",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "REGISTRATION",
+    "navigateTo": null,
+    "order": 8,
+    "page": "beneficiaryDetails",
+    "project": "CMP-2025-12-10-010284",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "computed": {
+        "currentRunningCycle": {
+          "default": -1,
+          "from": "{{singleton.selectedProject.additionalDetails.projectType.cycles}}",
+          "order": 1,
+          "select": "2b7547ca-5446-461f-960f-9b3157bc3155",
+          "takeFirst": true,
+          "where": [
+            {
+              "left": "{{startDate}}",
+              "operator": "lt",
+              "right": "{{now}}"
+            },
+            {
+              "left": "{{endDate}}",
+              "operator": "gt",
+              "right": "{{now}}"
+            }
+          ]
+        },
+        "deliveryLength": {
+          "default": 0,
+          "from": "{{singleton.selectedProject.additionalDetails.projectType.cycles}}",
+          "order": 3,
+          "select": "{{deliveries.length}}",
+          "takeFirst": true,
+          "where": {
+            "left": "2b7547ca-5446-461f-960f-9b3157bc3155",
+            "operator": "equals",
+            "right": "{{currentRunningCycle}}"
+          }
+        },
+        "hasCycleArrived": {
+          "condition": {
+            "left": "{{cycle}}",
+            "operator": "equals",
+            "right": "{{currentRunningCycle}}"
+          },
+          "fallback": false,
+          "order": 2
+        },
+        "nextCycleId": {
+          "condition": {
+            "else": {
+              "operation": "increment",
+              "value": "{{cycle}}"
+            },
+            "if": {
+              "left": {
+                "operation": "increment",
+                "value": "{{dose}}"
+              },
+              "operator": "lte",
+              "right": "{{deliveryLength}}"
+            },
+            "then": "{{cycle}}"
+          },
+          "fallback": "{{cycle}}",
+          "order": 5
+        },
+        "nextDoseId": {
+          "condition": {
+            "else": 0,
+            "if": {
+              "left": {
+                "operation": "increment",
+                "value": "{{dose}}"
+              },
+              "operator": "lte",
+              "right": "{{deliveryLength}}"
+            },
+            "then": {
+              "operation": "increment",
+              "value": "{{dose}}"
+            }
+          },
+          "fallback": 0,
+          "order": 4
+        }
+      },
+      "computedList": {
+        "currentDelivery": {
+          "fallback": null,
+          "from": "{{targetCycle.0.deliveries}}",
+          "order": 4,
+          "takeLast": true,
+          "where": {
+            "left": "2b7547ca-5446-461f-960f-9b3157bc3155",
+            "operator": "equals",
+            "right": "{{nextDoseId}}"
+          }
+        },
+        "eligibleProductVariants": {
+          "evaluateCondition": {
+            "condition": "{{item.condition}}",
+            "context": [
+              "{{individuals.0}}",
+              "{{household.0}}"
+            ],
+            "transformations": {
+              "age": {
+                "source": "dateOfBirth",
+                "type": "ageInMonths"
+              }
+            }
+          },
+          "fallback": [ ],
+          "from": "{{currentDelivery.0.doseCriteria}}",
+          "order": 5,
+          "takeLast": false
+        },
+        "futureDeliveries": {
+          "from": "singleton.selectedProject.additionalDetails.projectType.cycles",
+          "map": "{{item.deliveries}}",
+          "order": 3,
+          "skip": {
+            "from": "{{dose}}"
+          },
+          "takeWhile": {
+            "left": "{{item.deliveryStrategy}}",
+            "operator": "equals",
+            "right": "INDIRECT"
+          }
+        },
+        "futureTasks": {
+          "from": "{{tasks}}",
+          "order": 2,
+          "where": {
+            "left": "{{item.additionalFields.deliveryStrategy}}",
+            "operator": "equals",
+            "right": "INDIRECT"
+          }
+        },
+        "pastCycles": {
+          "from": "singleton.selectedProject.additionalDetails.projectType.cycles",
+          "includeCurrentIf": {
+            "condition": {
+              "left": "{{dose}}",
+              "operator": "eq",
+              "right": "{{deliveryLength}}"
+            }
+          },
+          "order": 6,
+          "where": {
+            "left": "{{item.id}}",
+            "operator": "lt",
+            "right": "{{cycle}}"
+          }
+        },
+        "targetCycle": {
+          "fallback": null,
+          "from": "{{singleton.selectedProject.additionalDetails.projectType.cycles}}",
+          "order": 1,
+          "takeLast": true,
+          "where": {
+            "left": "2b7547ca-5446-461f-960f-9b3157bc3155",
+            "operator": "equals",
+            "right": "{{currentRunningCycle}}"
+          }
+        }
+      },
+      "fields": {
+        "cycle": {
+          "default": 1,
+          "from": "{{tasks.additionalFields.fields}}",
+          "select": "{{value}}",
+          "takeLast": true,
+          "where": {
+            "left": "{{key}}",
+            "operator": "eq",
+            "right": "cycleIndex"
+          }
+        },
+        "dose": {
+          "default": 0,
+          "from": "{{tasks.additionalFields.fields}}",
+          "select": "{{value}}",
+          "takeLast": true,
+          "where": {
+            "left": "{{key}}",
+            "operator": "eq",
+            "right": "doseIndex"
+          }
+        }
+      },
+      "filters": [ ],
+      "relations": [
+        {
+          "entity": "HouseholdMemberModel",
+          "match": {
+            "equalsFrom": "IndividualModel.clientReferenceId",
+            "field": "individualClientReferenceId"
+          },
+          "name": "members"
+        },
+        {
+          "entity": "HouseholdModel",
+          "match": {
+            "equalsFrom": "members.householdClientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "household"
+        },
+        {
+          "entity": "IndividualModel",
+          "match": {
+            "field": "clientReferenceId",
+            "inFrom": "members.individualClientReferenceId"
+          },
+          "name": "individuals"
+        },
+        {
+          "entity": "ProjectBeneficiaryModel",
+          "match": {
+            "equalsFrom": "individuals.clientReferenceId",
+            "field": "beneficiaryClientReferenceId"
+          },
+          "name": "projectBeneficiaries"
+        },
+        {
+          "entity": "TaskModel",
+          "match": {
+            "field": "projectBeneficiaryClientReferenceId",
+            "inFrom": "projectBeneficiaries.clientReferenceId"
+          },
+          "name": "tasks"
+        },
+        {
+          "entity": "SideEffectModel",
+          "match": {
+            "equalsFrom": "projectBeneficiaries.clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "sideEffects"
+        },
+        {
+          "entity": "ReferralModel",
+          "match": {
+            "equalsFrom": "projectBeneficiaries.clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "referrals"
+        }
+      ],
+      "rootEntity": "IndividualModel",
+      "searchConfig": {
+        "primary": "individual",
+        "select": [
+          "individual",
+          "household",
+          "householdMember",
+          "projectBeneficiary",
+          "task"
+        ]
+      },
+      "wrapperName": "DeliveryWrapper"
+    }
+  },
+  "id": "61bd0d78-3622-47e1-9aeb-553a9ae88c76",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "beneficiaryDetails.CMP-2025-12-10-010284.beneficiaryDetails"
+}

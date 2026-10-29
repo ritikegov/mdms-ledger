@@ -1,0 +1,94 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1782472737161,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1782472737161
+  },
+  "code": "HCM.TransformTemplate",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "Fields": {
+        "items": {
+          "properties": {
+            "column": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "conditions": {
+              "items": {
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "default": {
+              "anyOf": [
+                {
+                  "title": "String",
+                  "type": "string"
+                },
+                {
+                  "title": "Number",
+                  "type": "number"
+                },
+                {
+                  "title": "Boolean",
+                  "type": "boolean"
+                }
+              ]
+            },
+            "format": {
+              "default": "NONE",
+              "enum": [
+                "NONE",
+                "GENERATE_HASH",
+                "CONCAT",
+                "AUTO_GENERATE"
+              ],
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "column"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "sheetName": {
+        "type": "string"
+      },
+      "templateName": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "templateName",
+      "Fields"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "templateName"
+    ]
+  },
+  "description": "HCM.TransformTemplate",
+  "id": "9ac04fb8-c299-46c3-bc6e-9fcaac9a0633",
+  "isActive": true,
+  "tenantId": "qa"
+}

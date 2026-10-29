@@ -1,0 +1,1180 @@
+{
+  "auditDetails": {
+    "createdBy": "40dceade-992d-4a8f-8243-19dda76a4171",
+    "createdTime": 1761629758686,
+    "lastModifiedBy": "40dceade-992d-4a8f-8243-19dda76a4171",
+    "lastModifiedTime": 1761629758686
+  },
+  "data": {
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "description": "Create records for stock received at the warehouse",
+            "format": "menu_card",
+            "heading": "Record Stock Receipt",
+            "icon": "file_upload_outlined",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "RECEIPT"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "RECEIVED"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "MANAGESTOCK",
+                  "type": "FORM"
+                }
+              }
+            ]
+          },
+          {
+            "description": "Create records for stock sent out from the warehouse",
+            "format": "menu_card",
+            "heading": "Record Stock Issued",
+            "icon": "file_download_outlined",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "ISSUED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "MANAGESTOCK",
+                  "type": "FORM"
+                }
+              }
+            ]
+          },
+          {
+            "description": "Create records for the stock returned to the warehouse",
+            "format": "menu_card",
+            "heading": "Stock Returned",
+            "icon": "settings_backup_restore",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "RETURNED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "RECEIVED"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "MANAGESTOCK",
+                  "type": "FORM"
+                }
+              }
+            ]
+          },
+          {
+            "description": "Record the list of resources damaged during campaign operations",
+            "format": "menu_card",
+            "heading": "Stock Damaged",
+            "icon": "store",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "DAMAGED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "MANAGESTOCK",
+                  "type": "FORM"
+                }
+              }
+            ]
+          },
+          {
+            "description": "Record the list of resources lost during campaign operations",
+            "format": "menu_card",
+            "heading": "Stock Loss",
+            "icon": "store",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "LOSS"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "MANAGESTOCK",
+                  "type": "FORM"
+                }
+              }
+            ]
+          }
+        ],
+        "description": "",
+        "footer": [
+          {
+            "format": "button",
+            "label": "View Transactions",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "viewTransaction",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            }
+          }
+        ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "Back",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": { }
+              }
+            ]
+          }
+        ],
+        "heading": "Manage Stock",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "projectId",
+                  "operation": "equals",
+                  "value": "{{singleton.selectedProject.id}}"
+                }
+              ],
+              "name": "projectFacility",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "manageStock",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "groupByType": true,
+          "relations": [
+            {
+              "entity": "FacilityModel",
+              "match": {
+                "equalsFrom": "facilityId",
+                "field": "id"
+              },
+              "name": "facility"
+            },
+            {
+              "entity": "ProductVariantModel",
+              "match": {
+                "equalsFrom": "resource",
+                "field": "id"
+              },
+              "name": "productVariant"
+            }
+          ],
+          "rootEntity": "ProjectFacilityModel",
+          "searchConfig": {
+            "primary": "projectFacility",
+            "select": [
+              "projectFacility",
+              "productVariant"
+            ]
+          },
+          "wrapperName": "InventoryWrapper"
+        }
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "MANAGESTOCK",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "stock",
+              "data": [
+                {
+                  "key": "stockEntryType",
+                  "value": "{{navigation.stockEntryType}}"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "{{navigation.transactionType}}"
+                },
+                {
+                  "key": "mrnNumber",
+                  "value": "{{navigation.mrnNumber}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "STOCK",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create stock."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "mrnNumber",
+                  "value": "{{navigation.mrnNumber}}"
+                }
+              ],
+              "name": "stockSuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "APPONE_MANAGESTOCK_WAREHOUSE_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_MANAGESTOCK_WAREHOUSE_SCREEN_DESCRIPTION",
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stockDetails",
+              "type": "form"
+            },
+            "order": 1,
+            "page": "warehouseDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dateOfEntry",
+                "format": "date",
+                "helpText": "Enter the date on which the stock was received",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt_mandatory_message",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "administrativeArea",
+                "format": "locality",
+                "helpText": "Select the administrative area of the warehouse",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea_mandatory_message",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "facilityToWhich",
+                "format": "custom",
+                "helpText": "Select the facility to which the stock is being sent",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "teamCode",
+                "format": "scanner",
+                "helpText": "Scan Team Code",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_teamCode",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "warehouseDetails.facilityToWhich==Delivery Team"
+                }
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "APPONE_INVENTORY_STOCKDETAILS_ACTION_BUTTON_LABEL",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "APPONE_INVENTORY_STOCKDETAILS_SCREEN_DESCRIPTION",
+            "endDate": null,
+            "format": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "APPONE_INVENTORY_STOCKDETAILS_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stockProductDetails",
+              "type": "form"
+            },
+            "order": 2,
+            "page": "stockDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "productdetail",
+                "format": "custom",
+                "helpText": "Select multiple products which are being recorded",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": true,
+                "label": "APPONE_INVENTORY_PRODUCTDETAILS_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "Product selection is required",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "facilityFromWhich",
+                "format": "custom",
+                "helpText": "Select the facility from which the stock is being received",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityFromWhich",
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "HCM.FACILITY_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "Facility from and to must be different",
+                    "type": "notEqualTo",
+                    "value": "warehouseDetails.facilityToWhich"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "deliveryTeam",
+                "format": "scanner",
+                "helpText": "Scan Team Code",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_deliveryTeamCode",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityFromWhich_mandatory_message",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "stockDetails.facilityFromWhich==Delivery Team"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "BUS",
+                    "name": "Bus"
+                  },
+                  {
+                    "code": "TRUCK",
+                    "name": "Truck"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "transportType",
+                "format": "dropdown",
+                "helpText": "Select the type of transport used",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_TRANSPORT_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Transport type is required",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "vehicleNumber",
+                "format": "text",
+                "helpText": "Enter the vehicle number",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_VEHICLE_NUMBER_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Vehicle number is required",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          },
+          {
+            "actionLabel": "APPONE_INVENTORY_PRODUCTDETAILS_ACTION_BUTTON_LABEL_1",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "APPONE_INVENTORY_PRODUCTDETAILS_SCREEN_DESCRIPTION",
+            "endDate": null,
+            "format": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "APPONE_INVENTORY_PRODUCTDETAILS_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stock-acknowledgement",
+              "type": "template"
+            },
+            "order": 3,
+            "page": "stockProductDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "wayBillNumber",
+                "format": "text",
+                "helpText": "Enter the waybill number",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_WAYBILL_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Waybill number is required",
+                    "type": "required",
+                    "value": false
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "batchNumber",
+                "format": "text",
+                "helpText": "Enter the batch number",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_BATCH_NUMBER_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Batch number is required",
+                    "type": "required",
+                    "value": false
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "expiryDate",
+                "format": "date",
+                "helpText": "Select the expiry date",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_EXPIRY_DATE_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Expiry date is required",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "quantitySent",
+                "format": "text",
+                "helpText": "Enter the quantity sent by the warehouse",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_QUANTITY_SENT_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Quantity sent is required",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "Please enter a valid number",
+                    "type": "regex",
+                    "value": "^[0-9]+$"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "quantityReceived",
+                "format": "text",
+                "helpText": "Enter the actual quantity received",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_QUANTITY_RECEIVED_LABEL",
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Quantity received is required",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "Please enter a valid number",
+                    "type": "regex",
+                    "value": "^[0-9]+$"
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "stockDetails.facilityFromWhich!=National Warehouse"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "comment",
+                "format": "textArea",
+                "helpText": "Add comments if quantities differ",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_INVENTORY_COMMENT_LABEL",
+                "order": 7,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Comment is required when quantities differ",
+                    "type": "required",
+                    "value": false
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "stockProductDetails.quantitySent!=stockProductDetails.quantityReceived"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "scanResource",
+                "format": "scanner",
+                "helpText": "Scan Resource",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_scanResource",
+                "order": 8,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "",
+                    "type": "isGS1",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          }
+        ],
+        "project": "CMP-2025-08-04-004846",
+        "screenType": "FORM",
+        "version": 1
+      },
+      {
+        "body": [
+          {
+            "description": "MRN Number {{navigation.mrnNumber}}",
+            "format": "panelCard",
+            "label": "Material receipt created successfully",
+            "primaryAction": {
+              "label": "View Transaction",
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "selectedStock",
+                        "value": "{{navigation.mrnNumber}}"
+                      }
+                    ],
+                    "name": "viewTransactionDetails",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ]
+            },
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "label": "Create New Transaction",
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "manageStock",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "description": "",
+        "heading": "",
+        "name": "stockSuccess",
+        "screenType": "TEMPLATE"
+      },
+      {
+        "body": [
+          {
+            "description": "Record new transaction to see the transaction details",
+            "format": "infoCard",
+            "hidden": "{{ context.stock.isNotEmpty }}",
+            "label": "No transactions found"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "format": "tag",
+                      "label": "MRN - {{item.groupKey}}",
+                      "type": ""
+                    },
+                    {
+                      "format": "text",
+                      "value": "{{fn:formatDate(item.items[0].dateOfEntry, dateTime, dd MMMM yyyy)}}"
+                    }
+                  ],
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "format": "text",
+                          "value": "Issued to"
+                        },
+                        {
+                          "format": "text",
+                          "value": "{{item.items[0].receiverId}}"
+                        }
+                      ],
+                      "format": "column",
+                      "properties": {
+                        "mainAxisAlignment": "spaceBetween",
+                        "mainAxisSize": "min"
+                      }
+                    },
+                    {
+                      "format": "button",
+                      "label": "view QR",
+                      "onAction": [ ],
+                      "properties": {
+                        "mainAxisAlignment": "center",
+                        "mainAxisSize": "min",
+                        "size": "small",
+                        "type": "secondary"
+                      }
+                    }
+                  ],
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  }
+                },
+                {
+                  "child": {
+                    "format": "text",
+                    "value": "{{item.additionalFields.fields.sku}}: {{item.quantity}}"
+                  },
+                  "dataSource": "item.items",
+                  "fieldName": "groupedItems",
+                  "format": "listView"
+                },
+                {
+                  "format": "button",
+                  "label": "Select transaction",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "selectedMrnNumber",
+                            "value": "{{item.groupKey}}"
+                          }
+                        ],
+                        "name": "viewTransactionDetails",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "large",
+                    "type": "primary"
+                  }
+                }
+              ],
+              "format": "card"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": "{{ context.stock.isEmpty }}"
+          }
+        ],
+        "description": "",
+        "footer": [ ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "Back",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": { }
+              }
+            ]
+          }
+        ],
+        "heading": "Select the MRN number",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientCreatedBy",
+                  "operation": "equals",
+                  "value": "{{singleton.loggedInUserUuid}}"
+                }
+              ],
+              "name": "stock",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "viewTransaction",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "groupBy": "additionalFields.fields.mrnNumber",
+          "groupByType": true,
+          "relations": [
+            {
+              "entity": "StockModel",
+              "match": {
+                "equalsFrom": "{{singleton.loggedInUserUuid}}",
+                "field": "clientAuditDetails.createdBy"
+              },
+              "name": "stock"
+            }
+          ],
+          "rootEntity": "StockModel",
+          "searchConfig": {
+            "primary": "stock",
+            "select": [
+              "stock"
+            ]
+          },
+          "wrapperName": "ViewStockWrapper"
+        }
+      },
+      {
+        "body": [
+          {
+            "child": {
+              "children": [
+                {
+                  "data": [
+                    {
+                      "key": "Resource",
+                      "value": "{{item.additionalFields.fields.sku}}"
+                    },
+                    {
+                      "key": "Received From",
+                      "value": "{{item.receiverId}}"
+                    },
+                    {
+                      "key": "MRN number",
+                      "value": "{{item.additionalFields.fields.mrnNumber}}"
+                    },
+                    {
+                      "key": "Waybill number",
+                      "value": "{{item.wayBillNumber}}"
+                    },
+                    {
+                      "key": "Batch number",
+                      "value": "{{item.additionalFields.fields.batchNumber}}"
+                    },
+                    {
+                      "key": "Expiry",
+                      "value": "{{fn:formatDate(item.additionalFields.fields.expiryDate, dateTime, dd MMMM yyyy)}}"
+                    },
+                    {
+                      "key": "Quantity received",
+                      "value": "{{item.quantity}}"
+                    },
+                    {
+                      "key": "Comments",
+                      "value": "{{item.additionalFields.fields.comments}}"
+                    }
+                  ],
+                  "format": "labelPairList"
+                }
+              ],
+              "format": "card"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "stockItems",
+            "format": "listView"
+          }
+        ],
+        "description": "",
+        "footer": [ ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "Back",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "viewTransaction",
+                  "type": "TEMPLATE"
+                }
+              }
+            ]
+          }
+        ],
+        "heading": "Stock Receipt Details",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "additionalFields",
+                  "operation": "contains",
+                  "value": "{{navigation.selectedMrnNumber}}"
+                }
+              ],
+              "name": "stock",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "viewTransactionDetails",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "groupByType": true,
+          "relations": [
+            {
+              "entity": "StockModel",
+              "name": "stock"
+            }
+          ],
+          "rootEntity": "StockModel",
+          "searchConfig": {
+            "primary": "stock",
+            "select": [
+              "stock"
+            ]
+          },
+          "wrapperName": "ViewStockWrapper"
+        }
+      }
+    ],
+    "initialPage": "manageStock",
+    "isSelected": true,
+    "name": "INVENTORY",
+    "project": "CMP-2025-10-27-009628",
+    "version": 1
+  },
+  "id": "e9e8d60a-5e58-4fbf-acac-7bb12d4544fb",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewApkConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "CMP-2025-10-27-009628.INVENTORY"
+}

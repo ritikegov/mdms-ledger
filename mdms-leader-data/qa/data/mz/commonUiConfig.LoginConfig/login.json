@@ -1,0 +1,107 @@
+{
+  "auditDetails": {
+    "createdBy": "63a21269-d40d-4c26-878f-4f4486b1f44b",
+    "createdTime": 1724746857046,
+    "lastModifiedBy": "63a21269-d40d-4c26-878f-4f4486b1f44b",
+    "lastModifiedTime": 1724746857046
+  },
+  "data": {
+    "bannerImages": [
+      {
+        "description": "CORE_HCM_DASHBOARD_DESCRIPTION_ONE",
+        "id": 1,
+        "image": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/banner/Pageone.png",
+        "title": "CORE_HCM_DASHBOARD_TITLE_ONE"
+      },
+      {
+        "description": "CORE_HCM_DASHBOARD_DESCRIPTION_SEVEN",
+        "id": 2,
+        "image": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/banner/Pagetwo.png",
+        "title": "CORE_HCM_DASHBOARD_TITLE_SEVEN"
+      },
+      {
+        "description": "CORE_HCM_DASHBOARD_DESCRIPTION_TWO",
+        "id": 3,
+        "image": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/banner/Pagethree.png",
+        "title": "CORE_HCM_DASHBOARD_TITLE_TWO"
+      },
+      {
+        "description": "CORE_HCM_DASHBOARD_DESCRIPTION_THREE",
+        "id": 4,
+        "image": "https://egov-dev-assets.s3.ap-south-1.amazonaws.com/hcm/banner/pagefour.jpeg",
+        "title": "CORE_HCM_DASHBOARD_TITLE_THREE"
+      }
+    ],
+    "inputs": [
+      {
+        "isMandatory": true,
+        "key": "username",
+        "label": "CORE_LOGIN_USERNAME",
+        "populators": {
+          "error": "ERR_USERNAME_REQUIRED",
+          "name": "username",
+          "validation": {
+            "required": true
+          }
+        },
+        "type": "text"
+      },
+      {
+        "isMandatory": true,
+        "key": "password",
+        "label": "CORE_LOGIN_PASSWORD",
+        "populators": {
+          "error": "ERR_PASSWORD_REQUIRED",
+          "name": "password",
+          "validation": {
+            "required": true
+          }
+        },
+        "type": "password"
+      },
+      {
+        "disable": false,
+        "isMandatory": true,
+        "key": "city",
+        "label": "CORE_COMMON_CITY",
+        "populators": {
+          "error": "ERR_HRMS_INVALID_CITY",
+          "mdmsConfig": {
+            "localePrefix": "TENANT_TENANTS",
+            "masterName": "tenants",
+            "moduleName": "tenant",
+            "select": "(data)=>{ return Array.isArray(data['tenant'].tenants) && Digit.Utils.getUnique(data['tenant'].tenants).map(ele=>({code:ele.code,name:Digit.Utils.locale.getTransformedLocale('TENANT_TENANTS_'+ele.code)}))}"
+          },
+          "name": "city",
+          "optionsKey": "name"
+        },
+        "type": "dropdown"
+      },
+      {
+        "component": "PrivacyComponent",
+        "customProps": {
+          "module": "HCM"
+        },
+        "disable": false,
+        "isMandatory": false,
+        "key": "check",
+        "populators": {
+          "name": "check"
+        },
+        "type": "component",
+        "withoutLabel": true
+      }
+    ],
+    "texts": {
+      "header": "CORE_COMMON_LOGIN",
+      "secondaryButtonLabel": "CORE_COMMON_FORGOT_PASSWORD",
+      "submitButtonLabel": "CORE_COMMON_CONTINUE"
+    },
+    "title": "login"
+  },
+  "id": "67309a92-4aca-4c4e-a3d6-2a12572ea7a8",
+  "isActive": true,
+  "schemaCode": "commonUiConfig.LoginConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "login"
+}

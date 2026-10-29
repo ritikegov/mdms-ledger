@@ -1,0 +1,117 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1764237073922,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1764237073922
+  },
+  "data": {
+    "flows": [
+      {
+        "id": "referralInbox",
+        "indexRoute": "referralInbox",
+        "name": "referralInbox",
+        "order": 1,
+        "pages": [
+          {
+            "name": "referralInbox",
+            "nextRoute": null,
+            "order": 1,
+            "previousRoute": null
+          }
+        ],
+        "project": "CMP-2025-11-27-009971",
+        "roles": [ ],
+        "type": "template"
+      },
+      {
+        "id": "REFERRAL_CREATE",
+        "indexRoute": "REFERRAL_CREATE.facilityDetails",
+        "name": "REFERRAL_CREATE",
+        "order": 2,
+        "pages": [
+          {
+            "name": "REFERRAL_CREATE.facilityDetails",
+            "nextRoute": "REFERRAL_CREATE.referralDetails",
+            "order": 2,
+            "previousRoute": null
+          },
+          {
+            "name": "REFERRAL_CREATE.referralDetails",
+            "nextRoute": "REFERRAL_CREATE.sideEffectFromCurrentCycle",
+            "order": 3,
+            "previousRoute": "REFERRAL_CREATE.facilityDetails"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectFromCurrentCycle",
+            "nextRoute": "REFERRAL_CREATE.sideEffectFromPreviousCycle",
+            "order": 4.1,
+            "previousRoute": "REFERRAL_CREATE.referralDetails"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectFromPreviousCycle",
+            "nextRoute": "REFERRAL_CREATE.sideEffectFever",
+            "order": 4.2,
+            "previousRoute": "REFERRAL_CREATE.sideEffectFromCurrentCycle"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectFever",
+            "nextRoute": "REFERRAL_CREATE.sideEffectSick",
+            "order": 4.3,
+            "previousRoute": "REFERRAL_CREATE.sideEffectFromPreviousCycle"
+          },
+          {
+            "name": "REFERRAL_CREATE.sideEffectSick",
+            "nextRoute": null,
+            "order": 4.4,
+            "previousRoute": "REFERRAL_CREATE.sideEffectFever"
+          }
+        ],
+        "project": "CMP-2025-11-27-009971",
+        "roles": [ ],
+        "type": "form"
+      },
+      {
+        "id": "referralAcknowledgement",
+        "indexRoute": "referralAcknowledgement",
+        "name": "referralAcknowledgement",
+        "order": 3,
+        "pages": [
+          {
+            "name": "referralAcknowledgement",
+            "nextRoute": null,
+            "order": 3,
+            "previousRoute": null
+          }
+        ],
+        "project": "CMP-2025-11-27-009971",
+        "roles": [ ],
+        "type": "template"
+      },
+      {
+        "id": "referralOverview",
+        "indexRoute": "referralOverview",
+        "name": "referralOverview",
+        "order": 4,
+        "pages": [
+          {
+            "name": "referralOverview",
+            "nextRoute": null,
+            "order": 4,
+            "previousRoute": null
+          }
+        ],
+        "project": "CMP-2025-11-27-009971",
+        "roles": [ ],
+        "type": "template"
+      }
+    ],
+    "name": "HFREFERRAL",
+    "project": "CMP-2025-11-27-009971"
+  },
+  "id": "2c2f516c-15b2-426a-83be-80544c3d3700",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.AppFlowConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "CMP-2025-11-27-009971.HFREFERRAL"
+}

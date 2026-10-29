@@ -1,0 +1,48 @@
+{
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777528935471,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1790055913444
+  },
+  "data": {
+    "attributes": [
+      {
+        "defaultVisibility": "PLAIN",
+        "jsonPath": "mobileNumber",
+        "name": "mobileNumber",
+        "patternId": "001"
+      },
+      {
+        "defaultVisibility": "MASKED",
+        "jsonPath": "identifiers/*/identifierId",
+        "name": "aadhaarNumber",
+        "patternId": "001"
+      }
+    ],
+    "model": "IndividualEncrypt",
+    "roleBasedDecryptionPolicy": [
+      {
+        "attributeAccessList": [
+          {
+            "attribute": "aadhaarNumber",
+            "firstLevelVisibility": "PLAIN",
+            "secondLevelVisibility": "PLAIN"
+          }
+        ],
+        "roles": [
+          "MUKTA_ADMIN"
+        ]
+      }
+    ],
+    "uniqueIdentifier": {
+      "jsonPath": "/id",
+      "name": "id"
+    }
+  },
+  "id": "370e966c-ad24-444e-81c6-083fdd1f4859",
+  "isActive": true,
+  "schemaCode": "DataSecurity.SecurityPolicy",
+  "tenantId": "qa",
+  "uniqueIdentifier": "IndividualEncrypt"
+}

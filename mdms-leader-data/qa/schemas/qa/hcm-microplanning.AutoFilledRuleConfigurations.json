@@ -1,0 +1,100 @@
+{
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777545760267,
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedTime": 1777545760267
+  },
+  "code": "hcm-microplanning.AutoFilledRuleConfigurations",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "DistributionProcess": {
+        "type": "string"
+      },
+      "RegistrationProcess": {
+        "type": "string"
+      },
+      "campaignType": {
+        "type": "string"
+      },
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately": {
+        "type": "string"
+      },
+      "resourceDistributionStrategyCode": {
+        "type": "string"
+      },
+      "ruleConfigurationCategories": {
+        "items": {
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            },
+            "ruleConfigurations": {
+              "items": {
+                "properties": {
+                  "assumptionValue": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "string"
+                  },
+                  "operatorName": {
+                    "type": "string"
+                  },
+                  "output": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "output",
+                  "input",
+                  "operatorName",
+                  "assumptionValue"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "category",
+            "order",
+            "ruleConfigurations"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "campaignType",
+      "resourceDistributionStrategyCode",
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately",
+      "RegistrationProcess",
+      "DistributionProcess"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-ref-schema": [
+      {
+        "fieldPath": "resourceDistributionStrategyCode",
+        "schemaCode": "hcm-microplanning.ResourceDistributionStrategy"
+      }
+    ],
+    "x-unique": [
+      "campaignType",
+      "resourceDistributionStrategyCode",
+      "isRegistrationAndDistributionHappeningTogetherOrSeparately",
+      "RegistrationProcess",
+      "DistributionProcess"
+    ]
+  },
+  "description": null,
+  "id": "3199635f-25b4-45a3-8026-c8525220c1be",
+  "isActive": true,
+  "tenantId": "qa"
+}

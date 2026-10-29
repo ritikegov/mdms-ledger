@@ -1,0 +1,99 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1790056010797,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1790056010797
+  },
+  "data": {
+    "DistributionProcess": "HOUSE_TO_HOUSE",
+    "RegistrationProcess": "HOUSE_TO_HOUSE",
+    "campaignType": "LLIN-mz",
+    "isRegistrationAndDistributionHappeningTogetherOrSeparately": "TOGETHER",
+    "resourceDistributionStrategyCode": "HOUSE_TO_HOUSE",
+    "ruleConfigurationCategories": [
+      {
+        "category": "GENERAL_ESTIMATION",
+        "order": 1,
+        "ruleConfigurations": [
+          {
+            "assumptionValue": "AVERAGE_PEOPLE_IN_A_HOUSEHOLD",
+            "input": "HCM_ADMIN_CONSOLE_TOTAL_POPULATION",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_HOUSEHOLDS_PER_BOUNDARY"
+          },
+          {
+            "assumptionValue": "NO_OF_PEOPLE_PER_BEDNET",
+            "input": "HCM_ADMIN_CONSOLE_TARGET_POPULATION",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_BEDNETS_PER_BOUNDARY"
+          },
+          {
+            "assumptionValue": "NO_OF_BEDNETS_PER_BALE",
+            "input": "NO_OF_BEDNETS_PER_BOUNDARY",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_BALES_PER_BOUNDARY"
+          }
+        ]
+      },
+      {
+        "category": "HOUSEHOLD_REGISTRATION",
+        "order": 2,
+        "ruleConfigurations": [
+          {
+            "assumptionValue": "NO_OF_BENEFICIARIES_TO_BE_REGISTERED_BY_A_HOUSEHOLD_REGISTRATION_TEAM_PER_DAY",
+            "input": "HCM_ADMIN_CONSOLE_TARGET_POPULATION",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_HOUSEHOLD_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_ONE_DAY"
+          },
+          {
+            "assumptionValue": "NO_OF_DAYS_FOR_HOUSEHOLD_REGISTRATION",
+            "input": "NO_OF_HOUSEHOLD_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_ONE_DAY",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_HOUSEHOLD_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN"
+          },
+          {
+            "assumptionValue": "NO_OF_MEMBERS_PER_HOUSEHOLD_REGISTRATION_TEAM",
+            "input": "NO_OF_HOUSEHOLD_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "NO_OF_HOUSEHOLD_REGISTRATION_TEAM_MEMBERS_PER_BOUNDARY"
+          },
+          {
+            "assumptionValue": "NO_OF_HOUSEHOLD_REGISTRATION_TEAMS_PER_MONITOR",
+            "input": "NO_OF_HOUSEHOLD_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_MONITORS_FOR_HOUSEHOLD_REGISTRATION_TEAM_PER_BOUNDARY"
+          },
+          {
+            "assumptionValue": "NO_OF_MONITORS_PER_SUPERVISOR_FOR_HOUSEHOLD_REGISTRATION",
+            "input": "NO_OF_MONITORS_FOR_HOUSEHOLD_REGISTRATION_TEAM_PER_BOUNDARY",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_SUPERVISORS_FOR_HOUSEHOLD_REGISTRATION_TEAM_PER_BOUNDARY"
+          }
+        ]
+      },
+      {
+        "category": "CAMPAIGN_COMMODITIES",
+        "order": 3,
+        "ruleConfigurations": [
+          {
+            "assumptionValue": "NO_OF_HOUSEHOLDS_PER_STICKER_ROLL",
+            "input": "NO_OF_HOUSEHOLDS_PER_BOUNDARY",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_STICKERS_ROLLS_PER_BOUNDARY"
+          }
+        ]
+      },
+      {
+        "category": "CAMPAIGN_VEHICLES",
+        "order": 4,
+        "ruleConfigurations": [ ]
+      }
+    ]
+  },
+  "id": "31cb1028-e098-48b9-a9c2-e257896638fe",
+  "isActive": true,
+  "schemaCode": "hcm-microplanning.AutoFilledRuleConfigurations",
+  "tenantId": "qa",
+  "uniqueIdentifier": "LLIN-mz.HOUSE_TO_HOUSE.TOGETHER.HOUSE_TO_HOUSE.HOUSE_TO_HOUSE"
+}

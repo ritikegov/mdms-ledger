@@ -1,0 +1,149 @@
+{
+  "auditDetails": {
+    "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "createdTime": 1792665453826,
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedTime": 1792665453826
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "defaultValue": "Sync data to generate complaint number",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_NUMBER",
+                    "value": "{{contextData.0.PgrServiceModel.serviceRequestId}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_TYPE",
+                    "value": "{{contextData.0.PgrServiceModel.serviceCode}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_DATE",
+                    "value": "{{fn:formatDate(contextData.0.PgrServiceModel.auditDetails.createdTime, 'date', dd MMM yyyy)}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_AREA",
+                    "value": "{{contextData.0.PgrServiceModel.address.locality.name}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINANT_CONTACT",
+                    "value": "{{contextData.0.PgrServiceModel.user.mobileNumber}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINT_STATUS",
+                    "value": "{{contextData.0.PgrServiceModel.applicationStatus}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINT_DESCRIPTION",
+                    "value": "{{contextData.0.PgrServiceModel.description}}"
+                  }
+                ],
+                "fieldName": "complaintsLabelPair",
+                "format": "labelPairList",
+                "mandatory": true,
+                "type": "template"
+              }
+            ],
+            "fieldName": "listOfComplaints",
+            "format": "card",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "",
+    "flow": "complaintView",
+    "footer": [
+      {
+        "fieldName": "close",
+        "format": "button",
+        "label": "COMPLAINT_VIEW_ACTION_LABEL",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "complaintInbox",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "Back",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": { }
+          }
+        ]
+      }
+    ],
+    "heading": "COMPLAINT_VIEW_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "clientReferenceId",
+              "operation": "equals",
+              "value": "{{navigation.clientReferenceId}}"
+            }
+          ],
+          "name": "pgrService",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "COMPLAINTS",
+    "navigateTo": null,
+    "order": 4,
+    "page": "complaintView",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-22-011159",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "relations": [ ],
+      "rootEntity": "PgrServiceModel",
+      "searchConfig": {
+        "primary": "pgrService",
+        "select": [
+          "pgrService"
+        ]
+      },
+      "wrapperName": "ComplaintWrapper"
+    }
+  },
+  "id": "b0d78620-cbd5-4f22-9545-f487cf6aa57c",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "complaintView.complaintView.CMP-2026-10-22-011159.COMPLAINTS"
+}

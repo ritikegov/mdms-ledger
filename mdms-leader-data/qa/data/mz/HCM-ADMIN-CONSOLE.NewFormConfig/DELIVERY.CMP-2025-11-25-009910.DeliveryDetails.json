@@ -1,0 +1,217 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1764053020440,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1764053020440
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dateOfRegistration",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_dateOfDelivery",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "resourceCard",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_resource",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "deliveryComment",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_deliveryComments",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "scanner",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_scanner",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+    "flow": "DELIVERY",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "name": "household-acknowledgement",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "delivery",
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "cycleIndex",
+              "value": "{{navigation.cycleIndex}}"
+            },
+            {
+              "key": "doseIndex",
+              "value": "{{navigation.doseIndex}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "deliverySuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "DeliveryDetails",
+    "project": "CMP-2025-11-25-009910",
+    "type": "object",
+    "version": 1
+  },
+  "id": "a9a2fe0b-c927-430c-a256-04090e8943c1",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "DELIVERY.CMP-2025-11-25-009910.DeliveryDetails"
+}

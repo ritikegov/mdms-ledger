@@ -1,0 +1,399 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1757073568647,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1757073568647
+  },
+  "data": {
+    "disabled": false,
+    "isSelected": true,
+    "name": "DELIVERYFLOW",
+    "order": 2,
+    "pages": [
+      {
+        "actionLabel": "",
+        "description": "APPONE_DELIVERY_BENEFICIARYDETAILS_SCREEN_DESCRIPTION",
+        "label": "APPONE_DELIVERY_BENEFICIARYDETAILS_SCREEN_HEADING",
+        "navigateTo": {
+          "name": "DELIVERYFLOW",
+          "type": "form"
+        },
+        "order": 1,
+        "page": "BeneficiaryDetails",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "Individual.name",
+                "fieldKey": "name",
+                "jsonPath": "Individual.name.givenName",
+                "mandatory": "true",
+                "name": "name"
+              },
+              {
+                "code": "Household.locality",
+                "fieldKey": "locality",
+                "jsonPath": "Household.address.locality.code",
+                "mandatory": "false",
+                "name": "locality"
+              },
+              {
+                "code": "Individual.dateOfBirth",
+                "fieldKey": "dateOfBirth",
+                "jsonPath": "Individual.dateOfBirth",
+                "mandatory": "false",
+                "name": "dateOfBirth"
+              },
+              {
+                "code": "Individual.identifierId",
+                "fieldKey": "identifierId",
+                "jsonPath": "Individual.identifiers[0].identifierId",
+                "mandatory": "false",
+                "name": "identifierId"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "DetailsCard",
+            "format": "DetailsCard",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_BENEFICIARYDETAILS_TITLE",
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "additionalField": "true",
+                "code": "Task.doseIndex",
+                "fieldKey": "doseIndex",
+                "jsonPath": "Task.additionalFields",
+                "mandatory": "false",
+                "name": "doseIndex"
+              },
+              {
+                "code": "Task.status",
+                "fieldKey": "status",
+                "jsonPath": "Task.status",
+                "mandatory": "false",
+                "name": "deliveryStatus"
+              },
+              {
+                "code": "Task.createdTime",
+                "fieldKey": "createdTime",
+                "jsonPath": "Task.auditDetails.createdTime",
+                "mandatory": "false",
+                "name": "createdTime"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "Table",
+            "format": "Table",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "DELIVERY_BENEFICIARYDETAILS_TABLE_HEADER",
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [ ],
+            "errorMessage": "",
+            "fieldName": "deliveryConditionDialog",
+            "format": "custom",
+            "helpText": "",
+            "hidden": true,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_BENEFICIARY_DETAILS_deliveryConditiondialog_label",
+            "order": 3,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "PrimaryButton",
+            "format": "PrimaryButton",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "DELIVERY_BENEFICIARYDETAILS_RECORD_DELIVERY_PRIMARY_LABEL",
+            "order": 3,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "DELIVERY_BENEFICIARYDETAILS_RECORD_DELIVERY_PRIMARY_LABEL_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ],
+        "type": "template"
+      },
+      {
+        "actionLabel": "APPONE_DELIVERY_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+        "description": "APPONE_DELIVERY_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+        "label": "APPONE_DELIVERY_DELIVERYDETAILS_SCREEN_HEADING",
+        "navigateTo": {
+          "name": "household-acknowledgement",
+          "type": "template"
+        },
+        "order": 2,
+        "page": "DeliveryDetails",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dateOfRegistration",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_DELIVERYDETAILS_label_dateOfDelivery",
+            "order": 1,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "SP1",
+                "name": "SP1"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "resourceCard",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_DELIVERYDETAILS_label_resource",
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "APPONE_DELIVERY_DELIVERYDETAILS_label_resource_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "deliveryComment",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_BENEFICIARYDETAILS_label_deliveryComments",
+            "order": 3,
+            "readOnly": false,
+            "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "scanner",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_DELIVERY_DELIVERYDETAILS_label_scanner",
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "SCANLIMIT_VALIDATION_MESSAGE",
+                "type": "scanLimit",
+                "value": "1"
+              }
+            ],
+            "value": ""
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "actionLabel": "",
+        "description": "APPONE_DELIVERY_HOUSEHOLDACKNOWLEDGEMENT_SCREEN_DESCRIPTION",
+        "label": "APPONE_REGISTRATION_HOUSEHOLDACKNOWLEDGEMENT_SCREEN_HEADING",
+        "navigateTo": {
+          "name": "search-household",
+          "type": "template"
+        },
+        "order": 3,
+        "page": "HouseholdAcknowledgement",
+        "properties": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "AcknowledgementTitle",
+            "format": "AcknowledgementTitle",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_TITLE",
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "HOUSEHOLDACKNOWLEDGEMENT_TITLE_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "AcknowledgementDescription",
+            "format": "AcknowledgementDescription",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_DESCRIPTION",
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "SecondaryButton",
+            "format": "SecondaryButton",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_SECONDARY_LABEL",
+            "order": 3,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [ ],
+            "value": true
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "PrimaryButton",
+            "format": "PrimaryButton",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "HOUSEHOLDACKNOWLEDGEMENT_PRIMARY_LABEL",
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "template",
+            "validations": [
+              {
+                "message": "HOUSEHOLDACKNOWLEDGEMENT_PRIMARY_LABEL_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "project": "CMP-2025-09-05-009384",
+    "version": 1
+  },
+  "id": "6ca05651-6e13-45b7-99be-08525fb3e93f",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig.v0.5",
+  "tenantId": "mz",
+  "uniqueIdentifier": "DELIVERYFLOW.CMP-2025-09-05-009384"
+}

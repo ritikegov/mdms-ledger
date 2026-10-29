@@ -1,0 +1,54 @@
+{
+  "auditDetails": {
+    "createdBy": "eafabf59-73f5-4f9b-a335-8927fea8da03",
+    "createdTime": 1722955021154,
+    "lastModifiedBy": "eafabf59-73f5-4f9b-a335-8927fea8da03",
+    "lastModifiedTime": 1722955021154
+  },
+  "data": {
+    "attributes": [
+      {
+        "defaultVisibility": "MASKED",
+        "jsonPath": "accountHolderName",
+        "name": "accountHolderName",
+        "patternId": "001"
+      },
+      {
+        "defaultVisibility": "MASKED",
+        "jsonPath": "accountNumber",
+        "name": "accountNumber",
+        "patternId": "001"
+      }
+    ],
+    "model": "BankAccountDecrypt",
+    "roleBasedDecryptionPolicy": [
+      {
+        "attributeAccessList": [
+          {
+            "attribute": "accountHolderName",
+            "firstLevelVisibility": "PLAIN",
+            "secondLevelVisibility": "PLAIN"
+          },
+          {
+            "attribute": "accountNumber",
+            "firstLevelVisibility": "PLAIN",
+            "secondLevelVisibility": "PLAIN"
+          }
+        ],
+        "roles": [
+          "BILL_ACCOUNTANT",
+          "MUKTA_ADMIN"
+        ]
+      }
+    ],
+    "uniqueIdentifier": {
+      "jsonPath": "/id",
+      "name": "id"
+    }
+  },
+  "id": "29bb0d14-f986-495a-8ae7-be849b8f51d6",
+  "isActive": true,
+  "schemaCode": "DataSecurity.SecurityPolicy",
+  "tenantId": "mz",
+  "uniqueIdentifier": "BankAccountDecrypt"
+}

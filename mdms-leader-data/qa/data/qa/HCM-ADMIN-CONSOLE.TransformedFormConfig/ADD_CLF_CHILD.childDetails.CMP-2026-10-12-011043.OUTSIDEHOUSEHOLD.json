@@ -1,0 +1,263 @@
+{
+  "auditDetails": {
+    "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "createdTime": 1791795940215,
+    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "lastModifiedTime": 1791795940215
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "gpsChild",
+            "format": "latLng",
+            "helpText": "GV_GPS_START_HELPTEXT",
+            "hidden": false,
+            "includeInSummary": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_LOCATION_CAPTURED_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": true,
+            "required": true,
+            "required.message": "GV_VALIDATION_GPS_REQUIRED",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "GV_VALIDATION_GPS_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "childName",
+            "format": "text",
+            "helpText": "GV_CHILD_NAME_HELPTEXT",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_CHILD_NAME_LABEL",
+            "lengthRange": {
+              "errorMessage": "GV_VALIDATION_MAX_200",
+              "maxLength": "200"
+            },
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "HCM_GV_CHILD_NAME_LABEL_REQUIRED_MESSAGE",
+            "systemDate": false,
+            "textCapitalization": "words",
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "HCM_GV_CHILD_NAME_LABEL_REQUIRED_MESSAGE",
+                "type": "required",
+                "value": true
+              },
+              {
+                "message": "GV_VALIDATION_MAX_200",
+                "type": "maxLength",
+                "value": "200"
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "childSex",
+            "format": "select",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "GV_CHILD_SEX_LABEL",
+            "mandatory": true,
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "GV_CHILD_SEX_LABEL_VALIDATION_REQUIRED",
+            "schemaCode": "common-masters.GenderType",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "GV_CHILD_SEX_LABEL_VALIDATION_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "",
+            "fieldName": "ageBand",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "GV_AGE_BAND_LABEL",
+            "mandatory": true,
+            "order": 4,
+            "readOnly": false,
+            "required": true,
+            "required.message": "GV_AGE_BAND_LABEL_VALIDATION_REQUIRED",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "GV_AGE_BAND_LABEL_VALIDATION_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ageBandVaccine",
+            "format": "text",
+            "helpText": "",
+            "hidden": true,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_VACCINE_LABEL",
+            "mandatory": true,
+            "order": 10,
+            "readOnly": true,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditions": null,
+    "description": "GV_CHILD_STEP_1_OF_2",
+    "flow": "ADD_CLF_CHILD",
+    "footer": [
+      {
+        "format": "button",
+        "label": "GV_ACTION_CONFIRM_VACCINATION",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "GV_CHILD_DETAILS_LABEL",
+    "module": "OUTSIDEHOUSEHOLD",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "groupVacChild",
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_RECORD_DATA"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "category": "COMMUNAL_LIVING_FACILITY",
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            },
+            {
+              "key": "SessionType",
+              "value": "CLF"
+            }
+          ],
+          "name": "clfVaccinationSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "childDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-12-011043",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": true,
+    "type": "object",
+    "version": 1
+  },
+  "id": "02e3067d-c890-482e-abfb-fc6f7281ca2a",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "ADD_CLF_CHILD.childDetails.CMP-2026-10-12-011043.OUTSIDEHOUSEHOLD"
+}

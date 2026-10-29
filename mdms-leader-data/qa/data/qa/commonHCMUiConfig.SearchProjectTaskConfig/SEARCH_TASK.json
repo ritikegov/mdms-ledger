@@ -1,0 +1,286 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1790055890106,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1790055890106
+  },
+  "data": {
+    "actionLabel": "HCM_ADD_TASK",
+    "actionLink": "workbench-ui/employee/workbench/mdms-add-v4?moduleName=Health&masterName=ProjectTask",
+    "actionRole": "SYSTEM_ADMINISTRATOR",
+    "additionalSections": { },
+    "apiDetails": {
+      "filterFormJsonPath": "requestBody.Task",
+      "masterName": "commonUiConfig",
+      "minParametersForSearchForm": 0,
+      "moduleName": "SearchDefaultConfig",
+      "requestBody": {
+        "Task": { },
+        "tenantId": "mz"
+      },
+      "requestParam": {
+        "includeDeleted": true,
+        "limit": 100,
+        "offset": 0,
+        "tenantId": "mz"
+      },
+      "searchFormJsonPath": "requestBody.Task",
+      "serviceName": "/project/task/v1/_search",
+      "tableFormJsonPath": "requestParam"
+    },
+    "label": "SEARCH_TASK",
+    "sections": {
+      "search": {
+        "children": { },
+        "label": "",
+        "show": true,
+        "uiConfig": {
+          "defaultValues": {
+            "actualEndDate": "",
+            "actualStartDate": "",
+            "clientReferenceId": [
+              ""
+            ],
+            "id": [
+              ""
+            ],
+            "localityCode": "",
+            "plannedEndDate": "",
+            "plannedStartDate": "",
+            "projectBeneficiaryId": "",
+            "projectId": "",
+            "status": ""
+          },
+          "fields": [
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "TASK_ID",
+              "label": "TASK_ID",
+              "populators": {
+                "error": "PROJECT_TASK_ID_ERR_MSG",
+                "name": "id",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,50}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "CLIENT_REFERENCE_ID",
+              "label": "CLIENT_REFERENCE_ID",
+              "populators": {
+                "error": "PROJECT_CLIENT_REFERENCE_ID_ERR_MSG",
+                "name": "clientReferenceId",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,50}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "PROJECT_ID",
+              "label": "PROJECT_ID",
+              "populators": {
+                "error": "PROJECT_ID_ERR_MSG",
+                "name": "projectId",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,50}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "PROJECT_BENEFICIARY_ID",
+              "label": "PROJECT_BENEFICIARY_ID",
+              "populators": {
+                "error": "PROJECT_BENEFICIARY_ID_ERR_MSG",
+                "name": "projectBeneficiaryId",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,50}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "START_DATE",
+              "label": "START_DATE",
+              "populators": {
+                "error": "PROJECT_START_DATE_ERR_MSG",
+                "name": "plannedStartDate",
+                "validation": { }
+              },
+              "type": "date"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "END_DATE",
+              "label": "END_DATE",
+              "populators": {
+                "error": "PROJECT_END_DATE_ERR_MSG",
+                "name": "plannedEndDate",
+                "validation": { }
+              },
+              "type": "date"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "ACTUAL_START_DATE",
+              "label": "ACTUAL_START_DATE",
+              "populators": {
+                "error": "PROJECT_START_DATE_ERR_MSG",
+                "name": "actualStartDate",
+                "validation": { }
+              },
+              "type": "date"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "ACTUAL_END_DATE",
+              "label": "ACTUAL_END_DATE",
+              "populators": {
+                "error": "PROJECT_END_DATE_ERR_MSG",
+                "name": "actualEndDate",
+                "validation": { }
+              },
+              "type": "date"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "LOCALITY_CODE",
+              "label": "LOCALITY_CODE",
+              "populators": {
+                "error": "PROJECT_LOCALITY_CODE_ERR_MSG",
+                "name": "localityCode",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,50}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "STATUS",
+              "label": "STATUS",
+              "populators": {
+                "error": "PROJECT_STATUS_CODE_ERR_MSG",
+                "name": "status",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,50}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            }
+          ],
+          "formClassName": "custom-both-clear-search",
+          "headerStyle": null,
+          "minReqFields": 0,
+          "primaryLabel": "ES_COMMON_SEARCH",
+          "secondaryLabel": "ES_COMMON_CLEAR_SEARCH"
+        }
+      },
+      "searchResult": {
+        "children": { },
+        "label": "",
+        "show": true,
+        "uiConfig": {
+          "columns": [
+            {
+              "jsonPath": "id",
+              "label": "TASK_ID"
+            },
+            {
+              "jsonPath": "clientReferenceId",
+              "label": "CLIENT_REFERENCE_ID"
+            },
+            {
+              "jsonPath": "projectId",
+              "label": "PROJECT_ID"
+            },
+            {
+              "jsonPath": "projectBeneficiaryId",
+              "label": "PROJECT_BENEFICIARY_ID"
+            },
+            {
+              "jsonPath": "plannedStartDate",
+              "label": "START_DATE"
+            },
+            {
+              "jsonPath": "plannedEndDate",
+              "label": "END_DATE"
+            },
+            {
+              "jsonPath": "actualStartDate",
+              "label": "ACTUAL_START_DATE"
+            },
+            {
+              "jsonPath": "actualEndDate",
+              "label": "ACTUAL_END_DATE"
+            },
+            {
+              "jsonPath": "localityCode",
+              "label": "LOCALITY_CODE"
+            },
+            {
+              "jsonPath": "status",
+              "label": "STATUS"
+            }
+          ],
+          "enableColumnSort": true,
+          "enableGlobalSearch": false,
+          "resultsJsonPath": "Tasks"
+        }
+      }
+    },
+    "type": "search"
+  },
+  "id": "20bfc03a-892d-4cb0-82a8-37ca0eedf1e2",
+  "isActive": true,
+  "schemaCode": "commonHCMUiConfig.SearchProjectTaskConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "SEARCH_TASK"
+}

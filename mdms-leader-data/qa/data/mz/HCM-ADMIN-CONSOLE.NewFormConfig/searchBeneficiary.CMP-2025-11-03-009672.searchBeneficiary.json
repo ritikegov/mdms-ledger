@@ -1,0 +1,321 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1762173491152,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1762173633188
+  },
+  "data": {
+    "body": [
+      {
+        "fieldName": "proximitySearch",
+        "format": "switch",
+        "label": "Proximity Search",
+        "onAction": [
+          {
+            "actionType": "EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "lat & long   //// NOT SURE ABOUT THIS SEARCH",
+                  "operation": "within",
+                  "value": "field.value"
+                }
+              ],
+              "name": "ENTITY // ADDRESS",
+              "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+            }
+          }
+        ]
+      },
+      {
+        "fieldName": "searchBar",
+        "format": "searchBar",
+        "label": "Enter the name of individual",
+        "onAction": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "givenName",
+                  "operation": "contains",
+                  "value": "field.value"
+                }
+              ],
+              "name": "name",
+              "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+            }
+          }
+        ]
+      },
+      {
+        "fieldName": "searchByFilter",
+        "format": "filter",
+        "label": "Filter Search",
+        "onAction": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "STATUS",
+                  "operation": "equals",
+                  "value": "field.value"
+                }
+              ],
+              "name": "ENTITY // TASK",
+              "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+            }
+          }
+        ]
+      },
+      {
+        "description": "Use the search above to find households or register a new one",
+        "format": "infoCard",
+        "hidden": "{{ context.household.notEmpty }}",
+        "label": "No households found"
+      },
+      {
+        "child": {
+          "children": [
+            {
+              "children": [
+                {
+                  "format": "text",
+                  "value": "{{ headIndividual.0.name.givenName }}"
+                },
+                {
+                  "format": "button",
+                  "label": "Open",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "HouseholdClientReferenceId",
+                            "value": "{{ HouseholdModel.clientReferenceId }}"
+                          }
+                        ],
+                        "name": "householdOverview",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "size": "medium",
+                    "type": "secondary"
+                  }
+                }
+              ],
+              "format": "row",
+              "properties": {
+                "mainAxisAlignment": "spaceBetween",
+                "mainAxisSize": "max"
+              }
+            },
+            {
+              "format": "text",
+              "value": "{{ headOfHousehold.0.isHeadOfHousehold }}"
+            },
+            {
+              "data": {
+                "columns": [
+                  {
+                    "cellValue": "{{item.name.givenName}}",
+                    "header": "Beneficiary"
+                  },
+                  {
+                    "cellValue": "{{fn:formatDate(item.dateOfBirth, age)}}",
+                    "header": "Age"
+                  },
+                  {
+                    "cellValue": "{{item.gender}}",
+                    "header": "Gender"
+                  }
+                ],
+                "rows": "{{contextData.0.individuals}}",
+                "source": "individuals"
+              },
+              "format": "table"
+            }
+          ],
+          "format": "card"
+        },
+        "data": "members",
+        "fieldName": "listView",
+        "format": "listView",
+        "hidden": "{{ context.household.empty }}"
+      }
+    ],
+    "description": "search beneficiary description",
+    "flow": "searchBeneficiary",
+    "footer": [
+      {
+        "format": "button",
+        "label": "register beneficiary",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "nameOfIndividual",
+                  "value": "searchBar.value"
+                }
+              ],
+              "name": "HOUSEHOLD",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      },
+      {
+        "format": "button",
+        "label": "scan beneficiary",
+        "onAction": [
+          {
+            "actionType": "EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "tag",
+                  "operation": "contains",
+                  "value": "field.value"
+                }
+              ],
+              "name": "ENTITY // PROJECTBENEFICIARY",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "secondary"
+        }
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "Back",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": { }
+          }
+        ]
+      }
+    ],
+    "heading": "Search Beneficiary",
+    "module": "REGISTRATION-DELIVERY",
+    "navigateTo": null,
+    "order": 1,
+    "page": "searchBeneficiary",
+    "project": "CMP-2025-11-03-009672",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "relations": [
+        {
+          "entity": "HouseholdMemberModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "members"
+        },
+        {
+          "entity": "HouseholdMemberModel",
+          "filters": [
+            {
+              "equals": true,
+              "field": "isHeadOfHousehold"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "headOfHousehold"
+        },
+        {
+          "entity": "IndividualModel",
+          "match": {
+            "equalsFrom": "headOfHousehold.individualClientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "headIndividual"
+        },
+        {
+          "entity": "IndividualModel",
+          "match": {
+            "field": "clientReferenceId",
+            "inFrom": "members.individualClientReferenceId"
+          },
+          "name": "individuals"
+        },
+        {
+          "entity": "ProjectBeneficiaryModel",
+          "match": {
+            "equalsFrom": "individuals.clientReferenceId",
+            "field": "beneficiaryClientReferenceId"
+          },
+          "name": "projectBeneficiaries"
+        },
+        {
+          "entity": "TaskModel",
+          "match": {
+            "field": "projectBeneficiaryClientReferenceId",
+            "inFrom": "projectBeneficiaries.clientReferenceId"
+          },
+          "name": "tasks"
+        },
+        {
+          "entity": "SideEffectModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "sideEffects"
+        },
+        {
+          "entity": "ReferralModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "referrals"
+        }
+      ],
+      "rootEntity": "HouseholdModel",
+      "searchConfig": {
+        "primary": "household",
+        "select": [
+          "household",
+          "individual",
+          "householdMember",
+          "projectBeneficiary",
+          "task"
+        ]
+      },
+      "wrapperName": "HouseholdWrapper"
+    }
+  },
+  "id": "add90ead-4b68-480e-84a1-77afb1e1334d",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "searchBeneficiary.CMP-2025-11-03-009672.searchBeneficiary"
+}

@@ -1,0 +1,167 @@
+{
+  "auditDetails": {
+    "createdBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "createdTime": 1768216314847,
+    "lastModifiedBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "lastModifiedTime": 1768219082306
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "",
+            "fieldName": "complaintType",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "COMPLAINT_TYPE_complaintType_LABEL",
+            "mandatory": true,
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "COMPLAINT_TYPE_complaintType_REQUIRED_ERROR",
+            "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "COMPLAINT_TYPE_complaintType_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "otherReason",
+            "format": "text",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "COMPLAINT_TYPE_otherReason_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "COMPLAINT_TYPE_otherReason_REQUIRED_ERROR",
+            "schemaCode": "",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "COMPLAINT_TYPE_otherReason_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": [
+                {
+                  "condition": "complaintType.complaintType==Other"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_COMPLAINTTYPE_DESCRIPTION",
+    "flow": "COMPLAINT_CREATE",
+    "footer": [
+      {
+        "format": "button",
+        "label": "COMPLAINT_TYPE_ACTION_LABEL",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "COMPLAINT_TYPE_HEADING",
+    "module": "COMPLAINTS",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "complaintRegistration",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "complaintClientReferenceId",
+              "value": "{{contextData.entities.PgrServiceModel.clientReferenceId}}"
+            }
+          ],
+          "name": "complaintAcknowledgement",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "complaintType",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-01-12-010625",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "24091114-4b90-434c-bc29-3fecd7f85e2d",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "COMPLAINT_CREATE.complaintType.CMP-2026-01-12-010625.COMPLAINTS"
+}

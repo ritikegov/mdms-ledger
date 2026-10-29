@@ -1,0 +1,355 @@
+{
+  "auditDetails": {
+    "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "createdTime": 1791961905965,
+    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "lastModifiedTime": 1791961905965
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "GV_SUMMARY_LOCATION_NAME",
+                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}"
+                  },
+                  {
+                    "key": "GV_SUMMARY_LOCATION_TYPE",
+                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.clfLocationType}}"
+                  }
+                ],
+                "fieldName": "sessionDetails",
+                "format": "labelPairList",
+                "type": "template"
+              }
+            ],
+            "fieldName": "sessionCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "todaysProgressTitle",
+            "format": "textTemplate",
+            "properties": {
+              "bottomGap": 4,
+              "style": "headingS"
+            },
+            "type": "template",
+            "value": "GV_SESSION_OVERVIEW_TODAY"
+          },
+          {
+            "children": [
+              {
+                "fieldName": "vaccinatedCount",
+                "format": "textTemplate",
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "headingXl"
+                },
+                "type": "template",
+                "value": "{{contextData.0.children.length}}"
+              },
+              {
+                "fieldName": "vaccinatedLabel",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "bodyS"
+                },
+                "type": "template",
+                "value": "GV_METRIC_VACCINATED_TODAY"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "femaleCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "style": "headingS"
+                            },
+                            "type": "template",
+                            "value": "{{contextData.0.femaleChildren.length}}"
+                          },
+                          {
+                            "fieldName": "femaleLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "style": "bodyS"
+                            },
+                            "type": "template",
+                            "value": "GV_ENUM_FEMALE"
+                          }
+                        ],
+                        "fieldName": "femalePillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "center",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "femalePill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "radius": "radius4",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "maleCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "style": "headingS"
+                            },
+                            "type": "template",
+                            "value": "{{contextData.0.malesChildren.length}}"
+                          },
+                          {
+                            "fieldName": "maleLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "style": "bodyS"
+                            },
+                            "type": "template",
+                            "value": "GV_ENUM_MALE"
+                          }
+                        ],
+                        "fieldName": "malePillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "center",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "malePill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "radius": "radius4",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  }
+                ],
+                "fieldName": "vaccinatedSplit",
+                "format": "row",
+                "properties": {
+                  "gap": 8
+                },
+                "type": "template"
+              }
+            ],
+            "fieldName": "vaccinatedTile",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "GV_CLF_SESSION_OVERVIEW_DESCRIPTION",
+    "flow": "clfSessionOverview",
+    "footer": [
+      {
+        "fieldName": "addVaccination",
+        "format": "button",
+        "label": "GV_ADD_VACCINATION_BUTTON",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "CLF"
+                },
+                {
+                  "key": "minAgeMonths",
+                  "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                },
+                {
+                  "key": "maxAgeMonths",
+                  "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                }
+              ],
+              "name": "ADD_CLF_CHILD",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "fieldName": "backLink",
+        "format": "backLink",
+        "label": "GV_BACK_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "clfSessionsList",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "GV_CLF_SESSION_OVERVIEW_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "resourceTag",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            }
+          ],
+          "name": "session",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "isSuccessorErrorScreen": false,
+    "module": "OUTSIDEHOUSEHOLD",
+    "navigateTo": null,
+    "order": 3,
+    "page": "clfSessionOverview",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-14-011060",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [
+        {
+          "equals": "CLF",
+          "field": "additionalFields.fields.sessionType"
+        }
+      ],
+      "relations": [
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "children",
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "child"
+            }
+          ]
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "MALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "malesChildren"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "FEMALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "femaleChildren"
+        }
+      ],
+      "rootEntity": "UserActionModel",
+      "searchConfig": {
+        "primary": "userAction",
+        "select": [
+          "userAction"
+        ]
+      },
+      "wrapperName": "ClfSessionWrapper"
+    }
+  },
+  "id": "a254145c-e07a-4bf7-b82b-0bc6700fe1ff",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "clfSessionOverview.clfSessionOverview.CMP-2026-10-14-011060.OUTSIDEHOUSEHOLD"
+}

@@ -1,0 +1,152 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1763709306090,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1763712633111
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "child": {
+              "children": [
+                {
+                  "data": [
+                    {
+                      "additionalField": "true",
+                      "code": "StockModel.RESOURCE",
+                      "fieldKey": "sku",
+                      "jsonPath": "{{item.additionalFields.fields.sku}}",
+                      "key": "RESOURCE",
+                      "mandatory": "false",
+                      "name": "RESOURCE",
+                      "value": "{{item.additionalFields.fields.sku}}"
+                    },
+                    {
+                      "code": "StockModel.RECEIVED_FROM",
+                      "fieldKey": "receiverId",
+                      "jsonPath": "{{item.receiverId}}",
+                      "key": "RECEIVED_FROM",
+                      "mandatory": "false",
+                      "name": "RECEIVED_FROM",
+                      "value": "{{item.receiverId}}"
+                    },
+                    {
+                      "code": "StockModel.MRN_NUMBER",
+                      "fieldKey": "mrnNumber",
+                      "jsonPath": "{{item.additionalFields.fields.mrnNumber}}",
+                      "key": "MRN_NUMBER",
+                      "mandatory": "false",
+                      "name": "MRN_NUMBER",
+                      "value": "{{item.additionalFields.fields.mrnNumber}}"
+                    },
+                    {
+                      "additionalField": "true",
+                      "code": "StockModel.WAYBILL_NUMBER",
+                      "fieldKey": "wayBillNumber",
+                      "jsonPath": "{{item.wayBillNumber}}",
+                      "key": "WAYBILL_NUMBER",
+                      "mandatory": "false",
+                      "name": "WAYBILL_NUMBER",
+                      "value": "{{item.wayBillNumber}}"
+                    },
+                    {
+                      "additionalField": "true",
+                      "code": "StockModel.BATCH_NUMBER",
+                      "fieldKey": "wayBillNumber",
+                      "jsonPath": "{{item.wayBillNumber}}",
+                      "key": "BATCH_NUMBER",
+                      "mandatory": "false",
+                      "name": "BATCH_NUMBER",
+                      "value": "{{item.wayBillNumber}}"
+                    }
+                  ],
+                  "fieldName": "stockFieldPair",
+                  "format": "labelPairList",
+                  "type": "template",
+                  "visibilityCondition": {
+                    "expression": true
+                  }
+                }
+              ],
+              "fieldName": "stockCard",
+              "format": "card",
+              "type": "template"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "stockItems",
+            "format": "listView",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "viewTransactionDetails",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "APP_CONFIG_INVENTORY_viewTransactionDetails_BACK_TO_TRANSACTIONS",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "viewTransaction",
+              "type": "TEMPLATE"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "APP_CONFIG_INVENTORY_viewTransactionDetails_TRANSACTION_DETAILS_SCREEN_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "additionalFields",
+              "operation": "contains",
+              "value": "{{navigation.selectedMrnNumber}}"
+            }
+          ],
+          "name": "stock",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 1,
+    "page": "viewTransactionDetails",
+    "project": "CMP-2025-11-21-009864",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "StockModel",
+          "name": "stock"
+        }
+      ],
+      "rootEntity": "StockModel",
+      "searchConfig": {
+        "primary": "stock",
+        "select": [
+          "stock"
+        ]
+      },
+      "wrapperName": "ViewStockWrapper"
+    }
+  },
+  "id": "0cb24d11-ad2d-427f-b565-d92a5c42331c",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "viewTransactionDetails.CMP-2025-11-21-009864.viewTransactionDetails"
+}

@@ -1,0 +1,43 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1790056066798,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1790056066798
+  },
+  "data": {
+    "addAPI": {
+      "requestBody": "{\"Facility\":{}}",
+      "requestJson": "Facility",
+      "responseJson": "Facility.id",
+      "url": "/facility/v1/_create"
+    },
+    "custom": [
+      {
+        "dataSource": {
+          "API": "/product/v1/_search",
+          "customFunction": "\"(data)=>{ return data?.Product.map(obj=>obj.id); }\"",
+          "requestBody": "\"{  \\\"Product\\\": {             }}\"",
+          "requestParams": "{\"limit\":50,\"offset\":0,\"tenantId\":\"mz\"}",
+          "responseFieldPath": "productId",
+          "responseJSON": "Product"
+        },
+        "fieldPath": "productId",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "order": [
+      "tenantId",
+      "facilityName",
+      "facilityUsage",
+      "storageCapacity"
+    ],
+    "schemaCode": "Health.Facility"
+  },
+  "id": "cb6925bd-3592-45ec-8129-c5e9e959f6a8",
+  "isActive": true,
+  "schemaCode": "Workbench.UISchema",
+  "tenantId": "qa",
+  "uniqueIdentifier": "Health.Facility"
+}

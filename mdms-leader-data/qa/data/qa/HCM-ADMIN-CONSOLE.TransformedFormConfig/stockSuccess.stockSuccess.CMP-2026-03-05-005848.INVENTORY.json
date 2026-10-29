@@ -1,0 +1,88 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1782475398360,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1782475398360
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "INVENTORY_STOCK_SUCCESS_MRN_DESCRIPTION {{navigation.mrnNumber}}",
+            "format": "panelCard",
+            "label": "INVENTORY_STOCK_SUCCESS_LABEL",
+            "mandatory": true,
+            "primaryAction": {
+              "format": "button",
+              "hidden": false,
+              "label": "INVENTORY_VIEW_TRANSACTION_LABEL",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "selectedStock",
+                        "value": "{{navigation.mrnNumber}}"
+                      }
+                    ],
+                    "name": "viewTransactionDetails",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "type": "template"
+            },
+            "primaryActionLabel": "INVENTORY_VIEW_TRANSACTION_LABEL",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "format": "button",
+              "hidden": false,
+              "label": "INVENTORY_CREATE_NEW_TRANSACTION_LABEL",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "manageStock",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "manageStock",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "type": "template"
+            },
+            "secondaryActionLabel": "INVENTORY_CREATE_NEW_TRANSACTION_LABEL",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "",
+    "flow": "stockSuccess",
+    "footer": [ ],
+    "header": [ ],
+    "heading": "",
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 3,
+    "page": "stockSuccess",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-03-05-005848",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1
+  },
+  "id": "5ab0aa06-1cb1-452d-a841-f679f3250d27",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "stockSuccess.stockSuccess.CMP-2026-03-05-005848.INVENTORY"
+}

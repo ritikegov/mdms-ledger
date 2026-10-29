@@ -1,0 +1,59 @@
+{
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538438157,
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedTime": 1777538438157
+  },
+  "code": "HCM-ADMIN-CONSOLE.excelIngestionProcess",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "excelIngestionProcessName": {
+        "type": "string"
+      },
+      "processingResultTopic": {
+        "type": "string"
+      },
+      "sheets": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "parseEnabled": {
+              "type": "boolean"
+            },
+            "processorClass": {
+              "type": "string"
+            },
+            "schemaName": {
+              "type": "string"
+            },
+            "sheetName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sheetName"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "excelIngestionProcessName",
+      "sheets"
+    ],
+    "title": "Excel Ingestion Process Config",
+    "type": "object",
+    "x-unique": [
+      "excelIngestionProcessName"
+    ]
+  },
+  "description": "",
+  "id": "181244cc-201b-4d3e-8169-b9c7776069f7",
+  "isActive": true,
+  "tenantId": "qa"
+}

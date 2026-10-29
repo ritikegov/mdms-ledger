@@ -1,0 +1,174 @@
+{
+  "auditDetails": {
+    "createdBy": "0c884c94-a09e-4c24-8781-d33d358a2d38",
+    "createdTime": 1766144529241,
+    "lastModifiedBy": "0c884c94-a09e-4c24-8781-d33d358a2d38",
+    "lastModifiedTime": 1766144693499
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "child": {
+              "children": [
+                {
+                  "data": [
+                    {
+                      "defaultValue": "Sync data to generate complaint number",
+                      "key": "COMPLAINT_INBOX_COMPLAINT_NUMBER",
+                      "value": "{{item.PgrServiceModel.serviceRequestId}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_TYPE",
+                      "value": "{{item.PgrServiceModel.serviceCode}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_DATE",
+                      "value": "{{fn:formatDate(item.PgrServiceModel.auditDetails.createdTime, dateTime, dd MMM yyyy)}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_AREA",
+                      "value": "{{item.PgrServiceModel.address.locality.code}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_STATUS",
+                      "value": "{{item.PgrServiceModel.applicationStatus}}"
+                    }
+                  ],
+                  "fieldName": "labelPairComplaint",
+                  "format": "labelPairList",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "viewDetails",
+                  "format": "button",
+                  "label": "COMPLAINT_DETAILS_VIEW_ACTION_LABEL",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "clientReferenceId",
+                            "value": "{{ item.PgrServiceModel.clientReferenceId }}"
+                          }
+                        ],
+                        "name": "complaintView",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "large",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "complaintCard",
+              "format": "card",
+              "type": "template"
+            },
+            "data": "ComplaintWrapper",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": false,
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "type": "template",
+            "visibilityCondition": "{{ context.ComplaintWrapper.empty }}"
+          }
+        ]
+      }
+    ],
+    "description": "COMPLAINT_INBOX_DESCRIPTION",
+    "flow": "complaintInbox",
+    "footer": [
+      {
+        "fieldName": "fileComplaint",
+        "format": "button",
+        "label": "COMPLAINT_INBOX_PRIMARY_ACTION",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "COMPLAINT_CREATE",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "COMPLAINT_INBOX_BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "HOME",
+              "type": "HOME"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "COMPLAINT_INBOX_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "tenantId",
+              "operation": "equals",
+              "value": "{{singleton.selectedProject.tenantId}}"
+            }
+          ],
+          "name": "pgrService",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "COMPLAINTS",
+    "navigateTo": null,
+    "order": 1,
+    "page": "complaintInbox",
+    "project": "CMP-2025-12-19-010429",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "relations": [ ],
+      "rootEntity": "PgrServiceModel",
+      "searchConfig": {
+        "primary": "pgrService",
+        "select": [
+          "pgrService"
+        ]
+      },
+      "wrapperName": "ComplaintWrapper"
+    }
+  },
+  "id": "f151e80f-10c6-44ae-9cd5-f46896e8e76e",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "complaintInbox.complaintInbox.CMP-2025-12-19-010429.COMPLAINTS"
+}

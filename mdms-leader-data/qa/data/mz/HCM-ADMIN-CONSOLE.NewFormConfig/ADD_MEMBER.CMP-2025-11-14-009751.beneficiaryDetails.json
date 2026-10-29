@@ -1,0 +1,270 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1763096606229,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1763096606229
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "nameOfIndividual",
+            "format": "text",
+            "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_helpText",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual",
+            "maxLength": "200",
+            "maxLength.message": "Size must be 2 to 200 characters",
+            "minLength": "2",
+            "minLength.message": "Size must be 2 to 200 characters",
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "Required field cannot be empty",
+            "systemDate": false,
+            "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_tooltip",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "DEFAULT",
+                "name": "DEFAULT"
+              },
+              {
+                "code": "UNIQUE_BENEFICIARY_ID",
+                "name": "UNIQUE_BENEFICIARY_ID"
+              },
+              {
+                "code": "OTHER",
+                "name": "OTHER"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "identifiers",
+            "format": "idPopulator",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_identifiers",
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "Required field cannot be empty",
+            "schemaCode": "HCM.ID_TYPE_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dobPicker",
+            "format": "dob",
+            "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_helpText",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker",
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_tooltip",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "MALE",
+                "name": "MALE"
+              },
+              {
+                "code": "FEMALE",
+                "name": "FEMALE"
+              },
+              {
+                "code": "OTHER",
+                "name": "OTHER"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "gender",
+            "format": "select",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender",
+            "order": 5,
+            "readOnly": false,
+            "schemaCode": "common-masters.GenderType",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "phone",
+            "format": "text",
+            "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_helpText",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone",
+            "order": 6,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_tooltip",
+            "type": "integer",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "scanner",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_scanner",
+            "order": 7,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_DESCRIPTION",
+    "flow": "ADD_MEMBER",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "householdId",
+                  "value": "{{formData.household.clientReferenceId}}"
+                }
+              ],
+              "name": "beneficiary-details",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "data": [
+        {
+          "key": "householdId",
+          "value": "{{formData.household.clientReferenceId}}"
+        }
+      ],
+      "name": "beneficiary-details",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "individualRegistration",
+          "data": [
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "householdOverview",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 4,
+    "page": "beneficiaryDetails",
+    "project": "CMP-2025-11-14-009751",
+    "type": "object",
+    "version": 1
+  },
+  "id": "ea18f7d4-36c7-4ce2-91d1-c3a1339e4729",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "ADD_MEMBER.CMP-2025-11-14-009751.beneficiaryDetails"
+}

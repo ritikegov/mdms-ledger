@@ -1,0 +1,117 @@
+{
+  "auditDetails": {
+    "createdBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "createdTime": 1793081383060,
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedTime": 1793081383060
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "GV_VACCINATION_SUCCESS_MESSAGE",
+            "format": "panelCard",
+            "label": "GV_VACCINATION_SUCCESS_HEADING",
+            "primaryAction": {
+              "fieldName": "recordAnother",
+              "format": "button",
+              "label": "GV_SUCCESS_RECORD_ANOTHER",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "CLF"
+                      },
+                      {
+                        "key": "minAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                      },
+                      {
+                        "key": "maxAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                      }
+                    ],
+                    "name": "ADD_CLF_CHILD",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "GV_SUCCESS_RECORD_ANOTHER",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "backToDashboard",
+              "format": "button",
+              "label": "GV_SUCCESS_BACK_TO_DASHBOARD",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "CLF"
+                      }
+                    ],
+                    "name": "clfSessionOverview",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "clfSessionOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "GV_SUCCESS_BACK_TO_DASHBOARD",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "",
+    "flow": "clfVaccinationSuccess",
+    "footer": [ ],
+    "header": [ ],
+    "heading": "",
+    "initActions": [ ],
+    "isSuccessorErrorScreen": true,
+    "module": "OUTSIDEHOUSEHOLD",
+    "navigateTo": null,
+    "order": 5,
+    "page": "clfVaccinationSuccess",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-27-011211",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1
+  },
+  "id": "e3c6d432-6635-41e1-a83c-4fdfbc644918",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "clfVaccinationSuccess.clfVaccinationSuccess.CMP-2026-10-27-011211.OUTSIDEHOUSEHOLD"
+}

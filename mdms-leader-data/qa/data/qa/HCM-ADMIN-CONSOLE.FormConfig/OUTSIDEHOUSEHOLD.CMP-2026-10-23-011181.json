@@ -1,0 +1,3068 @@
+{
+  "auditDetails": {
+    "createdBy": "089e8f16-4c5d-4efa-b854-6df73faea757",
+    "createdTime": 1792730245352,
+    "lastModifiedBy": "089e8f16-4c5d-4efa-b854-6df73faea757",
+    "lastModifiedTime": 1792730245352
+  },
+  "data": {
+    "active": true,
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "description": "GV_LOCATION_TRANSIT_POST_DESCRIPTION",
+            "fieldName": "transitPostOption",
+            "format": "menu_card",
+            "heading": "GV_LOCATION_TRANSIT_POST_HEADING",
+            "icon": "DirectionsBus",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "transitSessionsList",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "DirectionsBus"
+            },
+            "schemaCode": null,
+            "type": "template"
+          },
+          {
+            "description": "GV_LOCATION_CLF_DESCRIPTION",
+            "fieldName": "clfOption",
+            "format": "menu_card",
+            "heading": "GV_LOCATION_CLF_HEADING",
+            "icon": "Groups",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "clfSessionsList",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Groups"
+            },
+            "schemaCode": null,
+            "type": "template"
+          }
+        ],
+        "canPop": true,
+        "category": "VACCINATION_LOCATION",
+        "description": "GV_SELECT_VACCINATION_LOCATION_DESCRIPTION",
+        "footer": [ ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "GV_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "GV_SELECT_VACCINATION_LOCATION_HEADING",
+        "initActions": [ ],
+        "name": "selectVaccinationLocation",
+        "order": 1,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "fieldName": "sessionSearch",
+            "format": "searchBar",
+            "label": "GV_SESSION_SEARCH_PLACEHOLDER",
+            "onAction": [
+              {
+                "actionType": "SEARCH_EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "additionalFields",
+                      "operation": "matches",
+                      "root": "userAction",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "sessionName",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+                }
+              }
+            ],
+            "type": "template",
+            "validations": [
+              {
+                "type": "minSearchChars",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "fieldName": "sessionLocationName",
+                  "format": "textTemplate",
+                  "properties": {
+                    "bottomGap": 4,
+                    "isFieldValue": false,
+                    "style": "headingXl",
+                    "textStyle": {
+                      "color": "#0B4B66",
+                      "fontFamily": "Roboto",
+                      "fontSize": "18px",
+                      "fontWeight": 700,
+                      "lineHeight": 1.14
+                    }
+                  },
+                  "type": "template",
+                  "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
+                },
+                {
+                  "data": [
+                    {
+                      "key": "GV_SUMMARY_LOCATION_TYPE",
+                      "value": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}"
+                    },
+                    {
+                      "key": "GV_SUMMARY_LOCATION_AREA",
+                      "value": "{{item.UserActionModel.boundaryCode}}"
+                    }
+                  ],
+                  "fieldName": "sessionSummary",
+                  "format": "labelPairList",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "resumeSession",
+                  "format": "button",
+                  "label": "GV_TRANSIT_SELECT_SESSION_BUTTON",
+                  "mandatory": true,
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "SessionClientReferenceId",
+                            "value": "{{item.UserActionModel.clientReferenceId}}"
+                          },
+                          {
+                            "key": "SessionType",
+                            "value": "TRANSIT"
+                          }
+                        ],
+                        "name": "transitSessionOverview",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "medium",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "sessionCard",
+              "format": "card",
+              "properties": {
+                "cardType": "secondary",
+                "spacing": 0,
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "fieldName": "listViewSessions",
+            "format": "listView",
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "type": "template"
+          }
+        ],
+        "canPop": true,
+        "category": "TRANSITPOST",
+        "description": "GV_TRANSIT_SESSIONS_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "startSession",
+            "format": "button",
+            "label": "GV_TRANSIT_START_SESSION_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "locationName",
+                      "value": "{{searchBar}}"
+                    }
+                  ],
+                  "name": "transitSessionSetup",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "AddCircle",
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "prefixIcon": "AddCircle",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "GV_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "GV_TRANSIT_SESSIONS_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "tenantId",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.selectedProject.tenantId}}"
+                },
+                {
+                  "key": "projectId",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.selectedProject.id}}"
+                },
+                {
+                  "key": "boundaryCode",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.boundary.code}}"
+                }
+              ],
+              "name": "sessions",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "transitSessionsList",
+        "order": 1,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "TRANSIT",
+              "field": "additionalFields.fields.sessionType"
+            },
+            {
+              "contains": "{{searchBar}}",
+              "field": "additionalFields.fields.locationName",
+              "minChars": 2
+            }
+          ],
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "children"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "MALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "malesChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "FEMALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "femaleChildren"
+            }
+          ],
+          "rootEntity": "UserActionModel",
+          "searchConfig": {
+            "orderBy": {
+              "field": "clientCreatedTime",
+              "order": "DESC"
+            },
+            "primary": "userAction",
+            "select": [
+              "userAction"
+            ]
+          },
+          "wrapperName": "TransitSessionsListWrapper"
+        }
+      },
+      {
+        "category": "TRANSITPOST",
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "transitSessionSetup",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "transitSession",
+              "data": [ ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "transitSessionsList",
+              "navigationMode": "popUntilAndReplace",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "popUntilPageName": "transitSessionsList",
+              "type": "TEMPLATE"
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "TRANSIT"
+                }
+              ],
+              "name": "transitSessionOverview",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 2,
+        "pages": [
+          {
+            "actionLabel": "GV_ACTION_START_SESSION",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "GV_TRANSIT_SESSION_SETUP_DESC",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "GV_TRANSIT_SESSION_SETUP_LABEL",
+            "order": 1,
+            "page": "sessionSetup",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "locationName",
+                "format": "text",
+                "helpText": "GV_TRANSIT_SITE_LANDMARK_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_TRANSIT_SITE_LANDMARK_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_200",
+                  "maxLength": "200",
+                  "minLength": "1"
+                },
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "textCapitalization": "words",
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "transitLocationType",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_TRANSIT_LOCATION_TYPE_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "common-masters.GroupVaccinationLocations",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sessionArea",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_TRANSIT_SESSION_AREA_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sessionDate",
+                "format": "date",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_SESSION_DATE_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserName}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "workerName",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_WORKER_NAME_LABEL",
+                "order": 5,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserMobileNumber}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "workerPhone",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_WORKER_PHONE_LABEL",
+                "order": 6,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "gpsStart",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_CAPTURED_LABEL",
+                "order": 7,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_GPS_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          }
+        ],
+        "project": "POLIO",
+        "screenType": "FORM",
+        "version": 1,
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "GV_SUMMARY_LOCATION_NAME",
+                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}"
+                  },
+                  {
+                    "key": "GV_SUMMARY_LOCATION_TYPE",
+                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.transitLocationType}}"
+                  }
+                ],
+                "fieldName": "sessionDetails",
+                "format": "labelPairList",
+                "type": "template"
+              }
+            ],
+            "fieldName": "sessionCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "todaysProgressTitle",
+            "format": "textTemplate",
+            "properties": {
+              "bottomGap": 4,
+              "isFieldValue": false,
+              "style": "headingM",
+              "textStyle": {
+                "color": "#0B4B66",
+                "fontFamily": "Roboto, sans-serif",
+                "fontSize": "16px",
+                "fontWeight": 700,
+                "lineHeight": 1.14
+              }
+            },
+            "type": "template",
+            "value": "GV_SESSION_OVERVIEW_TODAY"
+          },
+          {
+            "children": [
+              {
+                "fieldName": "vaccinatedCount",
+                "format": "textTemplate",
+                "properties": {
+                  "bottomGap": 4,
+                  "isFieldValue": false,
+                  "style": "headingXl",
+                  "textStyle": {
+                    "color": "#0B4B66",
+                    "fontFamily": "Roboto, sans-serif",
+                    "fontSize": "24px",
+                    "fontWeight": 700,
+                    "lineHeight": 1.14
+                  }
+                },
+                "type": "template",
+                "value": "{{contextData.0.children.length}}"
+              },
+              {
+                "fieldName": "vaccinatedLabel",
+                "format": "textTemplate",
+                "properties": {
+                  "bottomGap": 4,
+                  "isFieldValue": false,
+                  "style": "bodyS",
+                  "textStyle": {
+                    "color": "#1D1B20",
+                    "fontFamily": "Roboto, sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": 400,
+                    "lineHeight": 1.37
+                  }
+                },
+                "type": "template",
+                "value": "GV_METRIC_VACCINATED_TODAY"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "femaleCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "headingM",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 700,
+                                "lineHeight": 1.14
+                              }
+                            },
+                            "type": "template",
+                            "value": "{{contextData.0.femaleChildren.length}}"
+                          },
+                          {
+                            "fieldName": "femaleLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "bodyS",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 400,
+                                "lineHeight": 1.37
+                              }
+                            },
+                            "type": "template",
+                            "value": "GV_ENUM_FEMALE"
+                          }
+                        ],
+                        "fieldName": "femalePillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "center",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "femalePill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "cardType": "secondary",
+                      "radius": "radius4",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "maleCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "headingM",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 700,
+                                "lineHeight": 1.14
+                              }
+                            },
+                            "type": "template",
+                            "value": "{{contextData.0.malesChildren.length}}"
+                          },
+                          {
+                            "fieldName": "maleLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "bodyS",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 400,
+                                "lineHeight": 1.37
+                              }
+                            },
+                            "type": "template",
+                            "value": "GV_ENUM_MALE"
+                          }
+                        ],
+                        "fieldName": "malePillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "center",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "malePill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "cardType": "secondary",
+                      "radius": "radius4",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  }
+                ],
+                "fieldName": "vaccinatedSplit",
+                "format": "row",
+                "properties": {
+                  "gap": 8
+                },
+                "type": "template"
+              }
+            ],
+            "fieldName": "vaccinatedTile",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "canPop": true,
+        "category": "TRANSITPOST",
+        "description": "GV_TRANSIT_SESSION_OVERVIEW_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "addVaccination",
+            "format": "button",
+            "label": "GV_ADD_VACCINATION_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                    },
+                    {
+                      "key": "SessionType",
+                      "value": "TRANSIT"
+                    },
+                    {
+                      "key": "TransitLocationType",
+                      "value": "{{contextData.0.UserActionModel.additionalFields.fields.transitLocationType}}"
+                    },
+                    {
+                      "key": "minAgeMonths",
+                      "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                    },
+                    {
+                      "key": "maxAgeMonths",
+                      "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                    }
+                  ],
+                  "name": "ADD_TRANSIT_CHILD",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "GV_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "transitSessionsList",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "GV_TRANSIT_SESSION_OVERVIEW_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "resourceTag",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "name": "session",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "transitSessionOverview",
+        "order": 3,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "TRANSIT",
+              "field": "additionalFields.fields.sessionType"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "children",
+              "relations": [
+                {
+                  "entity": "UserActionModel",
+                  "match": {
+                    "equalsFrom": "clientReferenceId",
+                    "field": "clientReferenceId"
+                  },
+                  "name": "child"
+                }
+              ]
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "MALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "malesChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "FEMALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "femaleChildren"
+            }
+          ],
+          "rootEntity": "UserActionModel",
+          "searchConfig": {
+            "primary": "userAction",
+            "select": [
+              "userAction"
+            ]
+          },
+          "wrapperName": "TransitSessionWrapper"
+        }
+      },
+      {
+        "category": "TRANSITPOST",
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "ADD_TRANSIT_CHILD",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "groupVacChild",
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "TRANSIT"
+                },
+                {
+                  "key": "TransitLocationType",
+                  "value": "{{navigation.TransitLocationType}}"
+                }
+              ],
+              "name": "transitVaccinationSuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 4,
+        "pages": [
+          {
+            "actionLabel": "GV_ACTION_VACCINATE",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "GV_CHILD_STEP_1_OF_2",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "GV_CHILD_DETAILS_LABEL",
+            "order": 1,
+            "page": "childDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "fieldName": "childName",
+                "format": "text",
+                "helpText": "GV_CHILD_NAME_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_CHILD_NAME_LABEL",
+                "mandatory": false,
+                "order": 1,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "textCapitalization": "words",
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "ageRange": {
+                  "errorMessage": "GV_VALIDATION_INVALID_AGE",
+                  "maxAge": "{{maxAgeMonths}}",
+                  "minAge": "{{minAgeMonths}}"
+                },
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "childDob",
+                "format": "dob",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_CHILD_DOB_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_CHILD_DOB_LABEL_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_INVALID_AGE",
+                    "type": "minAge",
+                    "value": "{{minAgeMonths}}"
+                  },
+                  {
+                    "message": "GV_VALIDATION_INVALID_AGE",
+                    "type": "maxAge",
+                    "value": "{{maxAgeMonths}}"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "MALE",
+                    "name": "GV_ENUM_MALE"
+                  },
+                  {
+                    "code": "FEMALE",
+                    "name": "GV_ENUM_FEMALE"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "childSex",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_CHILD_SEX_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "required": true,
+                "schemaCode": "common-masters.GenderType",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_CHILD_SEX_LABEL_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "ageBandVaccine",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_VACCINE_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "CHAD",
+                    "name": "GV_ENUM_CHAD"
+                  },
+                  {
+                    "code": "NIGERIA",
+                    "name": "GV_ENUM_NIGERIA"
+                  },
+                  {
+                    "code": "CAMEROON",
+                    "name": "GV_ENUM_CAMEROON"
+                  },
+                  {
+                    "code": "CAR",
+                    "name": "GV_ENUM_CAR"
+                  },
+                  {
+                    "code": "SUDAN",
+                    "name": "GV_ENUM_SUDAN"
+                  },
+                  {
+                    "code": "NIGER",
+                    "name": "GV_ENUM_NIGER"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "GV_ENUM_OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "nationality",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_NATIONALITY_LABEL",
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.TransitLocationType=='BORDER_CROSSING'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "ENTERING",
+                    "name": "GV_ENUM_ENTERING"
+                  },
+                  {
+                    "code": "EXITING",
+                    "name": "GV_ENUM_EXITING"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "directionOfTravel",
+                "format": "select",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_DIRECTION_OF_TRAVEL_LABEL",
+                "order": 6,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.TransitLocationType=='BORDER_CROSSING'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "GV_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "GV_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "opvPrior",
+                "format": "radio",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_OPV_PRIOR_LABEL",
+                "order": 7,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.TransitLocationType=='BORDER_CROSSING'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "gpsChild",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_CAPTURED_LABEL",
+                "order": 8,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_GPS_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          },
+          {
+            "actionLabel": "GV_ACTION_CONFIRM_VACCINATION",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "GV_CONFIRM_VACCINATION_DESC",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "GV_CONFIRM_VACCINATION_LABEL",
+            "order": 2,
+            "page": "confirmVaccination",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "twoDropsAdministered",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_TWO_DROPS_LABEL",
+                "order": 1,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [ ],
+                "value": true
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "fingerMarked",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_FINGER_MARKED_LABEL",
+                "order": 2,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [ ],
+                "value": true
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          }
+        ],
+        "project": "POLIO",
+        "screenType": "FORM",
+        "summary": false,
+        "version": 1,
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "description": "GV_VACCINATION_SUCCESS_MESSAGE",
+            "format": "panelCard",
+            "label": "GV_VACCINATION_SUCCESS_HEADING",
+            "primaryAction": {
+              "fieldName": "recordAnother",
+              "format": "button",
+              "label": "GV_SUCCESS_RECORD_ANOTHER",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "TRANSIT"
+                      },
+                      {
+                        "key": "TransitLocationType",
+                        "value": "{{navigation.TransitLocationType}}"
+                      },
+                      {
+                        "key": "minAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                      },
+                      {
+                        "key": "maxAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                      }
+                    ],
+                    "name": "ADD_TRANSIT_CHILD",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "backToDashboard",
+              "format": "button",
+              "label": "GV_SUCCESS_BACK_TO_DASHBOARD",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "TRANSIT"
+                      }
+                    ],
+                    "name": "transitSessionOverview",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "transitSessionOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "type": "template"
+          }
+        ],
+        "canPop": false,
+        "category": "TRANSITPOST",
+        "description": "",
+        "footer": [ ],
+        "header": [ ],
+        "heading": "",
+        "initActions": [ ],
+        "isSuccessorErrorScreen": true,
+        "name": "transitVaccinationSuccess",
+        "order": 5,
+        "screenType": "TEMPLATE"
+      },
+      {
+        "body": [
+          {
+            "fieldName": "sessionSearch",
+            "format": "searchBar",
+            "label": "GV_SESSION_SEARCH_PLACEHOLDER",
+            "onAction": [
+              {
+                "actionType": "SEARCH_EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "additionalFields",
+                      "operation": "matches",
+                      "root": "userAction",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "sessionName",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+                }
+              }
+            ],
+            "type": "template",
+            "validations": [
+              {
+                "type": "minSearchChars",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "fieldName": "sessionLocationName",
+                  "format": "textTemplate",
+                  "properties": {
+                    "bottomGap": 4,
+                    "isFieldValue": false,
+                    "style": "headingXl",
+                    "textStyle": {
+                      "color": "#0B4B66",
+                      "fontFamily": "Roboto",
+                      "fontSize": "18px",
+                      "fontWeight": 700,
+                      "lineHeight": 1.14
+                    }
+                  },
+                  "type": "template",
+                  "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
+                },
+                {
+                  "data": [
+                    {
+                      "key": "GV_SUMMARY_LOCATION_TYPE",
+                      "value": "{{item.UserActionModel.additionalFields.fields.clfLocationType}}"
+                    },
+                    {
+                      "key": "GV_SUMMARY_LOCATION_AREA",
+                      "value": "{{item.UserActionModel.boundaryCode}}"
+                    }
+                  ],
+                  "fieldName": "sessionSummary",
+                  "format": "labelPairList",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "resumeSession",
+                  "format": "button",
+                  "label": "GV_CLF_SELECT_SESSION_BUTTON",
+                  "mandatory": true,
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "SessionClientReferenceId",
+                            "value": "{{item.UserActionModel.clientReferenceId}}"
+                          },
+                          {
+                            "key": "SessionType",
+                            "value": "CLF"
+                          }
+                        ],
+                        "name": "clfSessionOverview",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "medium",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "sessionCard",
+              "format": "card",
+              "properties": {
+                "cardType": "secondary",
+                "spacing": 0,
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "fieldName": "listViewSessions",
+            "format": "listView",
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "type": "template"
+          }
+        ],
+        "canPop": true,
+        "category": "COMMUNAL_LIVING_FACILITY",
+        "description": "GV_CLF_SESSIONS_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "startSession",
+            "format": "button",
+            "label": "GV_CLF_START_SESSION_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "locationName",
+                      "value": "{{searchBar}}"
+                    }
+                  ],
+                  "name": "clfSessionSetup",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "AddCircle",
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "prefixIcon": "AddCircle",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "GV_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "GV_CLF_SESSIONS_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "tenantId",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.selectedProject.tenantId}}"
+                },
+                {
+                  "key": "projectId",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.selectedProject.id}}"
+                },
+                {
+                  "key": "boundaryCode",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.boundary.code}}"
+                }
+              ],
+              "name": "sessions",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "clfSessionsList",
+        "order": 1,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "CLF",
+              "field": "additionalFields.fields.sessionType"
+            },
+            {
+              "contains": "{{searchBar}}",
+              "field": "additionalFields.fields.locationName",
+              "minChars": 2
+            }
+          ],
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "children"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "MALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "malesChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "FEMALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "femaleChildren"
+            }
+          ],
+          "rootEntity": "UserActionModel",
+          "searchConfig": {
+            "orderBy": {
+              "field": "clientCreatedTime",
+              "order": "DESC"
+            },
+            "primary": "userAction",
+            "select": [
+              "userAction"
+            ]
+          },
+          "wrapperName": "ClfSessionsListWrapper"
+        }
+      },
+      {
+        "category": "COMMUNAL_LIVING_FACILITY",
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "clfSessionSetup",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "clfSession",
+              "data": [ ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "clfSessionsList",
+              "navigationMode": "popUntilAndReplace",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "popUntilPageName": "clfSessionsList",
+              "type": "TEMPLATE"
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "CLF"
+                }
+              ],
+              "name": "clfSessionOverview",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 2,
+        "pages": [
+          {
+            "actionLabel": "GV_ACTION_START_SESSION",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "GV_CLF_SESSION_SETUP_DESC",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "GV_CLF_SESSION_SETUP_LABEL",
+            "order": 1,
+            "page": "sessionSetup",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "locationName",
+                "format": "text",
+                "helpText": "GV_LOCATION_NAME_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_NAME_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_200",
+                  "maxLength": "200",
+                  "minLength": "1"
+                },
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "textCapitalization": "words",
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "clfLocationType",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_CLF_LOCATION_TYPE_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "common-masters.GroupVaccinationLocationsCLF",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sessionArea",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_CLF_SESSION_AREA_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sessionDate",
+                "format": "date",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_SESSION_DATE_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "responsiblePerson",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_RESPONSIBLE_PERSON_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_200",
+                  "maxLength": "200",
+                  "minLength": "1"
+                },
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "contactNumber",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_CONTACT_NUMBER_LABEL",
+                "lengthRange": {
+                  "errorMessage": "MOBILE_LENGTH_10_DIGIT_ERROR",
+                  "maxLength": 10,
+                  "minLength": 10
+                },
+                "order": 6,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HCM_VALIDATION_MOBILE_NO_LEADING_ZERO",
+                    "type": "pattern"
+                  },
+                  {
+                    "message": "MOBILE_LENGTH_10_DIGIT_ERROR",
+                    "type": "minLength",
+                    "value": 10
+                  },
+                  {
+                    "message": "MOBILE_LENGTH_10_DIGIT_ERROR",
+                    "type": "maxLength",
+                    "value": 10
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserName}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "workerName",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_WORKER_NAME_LABEL",
+                "order": 7,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserMobileNumber}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "workerPhone",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_WORKER_PHONE_LABEL",
+                "order": 8,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "gpsStart",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_CAPTURED_LABEL",
+                "order": 9,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_GPS_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          }
+        ],
+        "project": "POLIO",
+        "screenType": "FORM",
+        "version": 1,
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "GV_SUMMARY_LOCATION_NAME",
+                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}"
+                  },
+                  {
+                    "key": "GV_SUMMARY_LOCATION_TYPE",
+                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.clfLocationType}}"
+                  }
+                ],
+                "fieldName": "sessionDetails",
+                "format": "labelPairList",
+                "type": "template"
+              }
+            ],
+            "fieldName": "sessionCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "todaysProgressTitle",
+            "format": "textTemplate",
+            "properties": {
+              "bottomGap": 4,
+              "isFieldValue": false,
+              "style": "headingM",
+              "textStyle": {
+                "color": "#0B4B66",
+                "fontFamily": "Roboto, sans-serif",
+                "fontSize": "16px",
+                "fontWeight": 700,
+                "lineHeight": 1.14
+              }
+            },
+            "type": "template",
+            "value": "GV_SESSION_OVERVIEW_TODAY"
+          },
+          {
+            "children": [
+              {
+                "fieldName": "vaccinatedCount",
+                "format": "textTemplate",
+                "properties": {
+                  "bottomGap": 4,
+                  "isFieldValue": false,
+                  "style": "headingXl",
+                  "textStyle": {
+                    "color": "#0B4B66",
+                    "fontFamily": "Roboto Condensed, sans-serif",
+                    "fontSize": "24px",
+                    "fontWeight": 700,
+                    "lineHeight": 1.14
+                  }
+                },
+                "type": "template",
+                "value": "{{contextData.0.children.length}}"
+              },
+              {
+                "fieldName": "vaccinatedLabel",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "isFieldValue": false,
+                  "style": "bodyS",
+                  "textStyle": {
+                    "color": "#1D1B20",
+                    "fontFamily": "Roboto, sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": 400,
+                    "lineHeight": 1.37
+                  }
+                },
+                "type": "template",
+                "value": "GV_METRIC_VACCINATED_TODAY"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "femaleCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "headingM",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 700,
+                                "lineHeight": 1.14
+                              }
+                            },
+                            "type": "template",
+                            "value": "{{contextData.0.femaleChildren.length}}"
+                          },
+                          {
+                            "fieldName": "femaleLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "bodyS",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 400,
+                                "lineHeight": 1.37
+                              }
+                            },
+                            "type": "template",
+                            "value": "GV_ENUM_FEMALE"
+                          }
+                        ],
+                        "fieldName": "femalePillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "center",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "femalePill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "cardType": "secondary",
+                      "radius": "radius4",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "maleCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "headingM",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 700,
+                                "lineHeight": 1.14
+                              }
+                            },
+                            "type": "template",
+                            "value": "{{contextData.0.malesChildren.length}}"
+                          },
+                          {
+                            "fieldName": "maleLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "bodyS",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "14px",
+                                "fontWeight": 400,
+                                "lineHeight": 1.37
+                              }
+                            },
+                            "type": "template",
+                            "value": "GV_ENUM_MALE"
+                          }
+                        ],
+                        "fieldName": "malePillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "center",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "malePill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "cardType": "secondary",
+                      "radius": "radius4",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  }
+                ],
+                "fieldName": "vaccinatedSplit",
+                "format": "row",
+                "properties": {
+                  "gap": 8
+                },
+                "type": "template"
+              }
+            ],
+            "fieldName": "vaccinatedTile",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "canPop": true,
+        "category": "COMMUNAL_LIVING_FACILITY",
+        "description": "GV_CLF_SESSION_OVERVIEW_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "addVaccination",
+            "format": "button",
+            "label": "GV_ADD_VACCINATION_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                    },
+                    {
+                      "key": "SessionType",
+                      "value": "CLF"
+                    },
+                    {
+                      "key": "minAgeMonths",
+                      "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                    },
+                    {
+                      "key": "maxAgeMonths",
+                      "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                    }
+                  ],
+                  "name": "ADD_CLF_CHILD",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "GV_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "clfSessionsList",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "GV_CLF_SESSION_OVERVIEW_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "resourceTag",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "name": "session",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "clfSessionOverview",
+        "order": 3,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "CLF",
+              "field": "additionalFields.fields.sessionType"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "children",
+              "relations": [
+                {
+                  "entity": "UserActionModel",
+                  "match": {
+                    "equalsFrom": "clientReferenceId",
+                    "field": "clientReferenceId"
+                  },
+                  "name": "child"
+                }
+              ]
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "MALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "malesChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "FEMALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "femaleChildren"
+            }
+          ],
+          "rootEntity": "UserActionModel",
+          "searchConfig": {
+            "primary": "userAction",
+            "select": [
+              "userAction"
+            ]
+          },
+          "wrapperName": "ClfSessionWrapper"
+        }
+      },
+      {
+        "category": "COMMUNAL_LIVING_FACILITY",
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "ADD_CLF_CHILD",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "groupVacChild",
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "category": "COMMUNAL_LIVING_FACILITY",
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "CLF"
+                }
+              ],
+              "name": "clfVaccinationSuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 4,
+        "pages": [
+          {
+            "actionLabel": "GV_ACTION_VACCINATE",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "GV_CHILD_STEP_1_OF_2",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "GV_CHILD_DETAILS_LABEL",
+            "order": 1,
+            "page": "childDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "childName",
+                "format": "text",
+                "helpText": "GV_CHILD_NAME_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_CHILD_NAME_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_200",
+                  "maxLength": "200",
+                  "minLength": "1"
+                },
+                "mandatory": false,
+                "order": 1,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "textCapitalization": "words",
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "ageRange": {
+                  "errorMessage": "GV_VALIDATION_INVALID_AGE",
+                  "maxAge": "{{maxAgeMonths}}",
+                  "minAge": "{{minAgeMonths}}"
+                },
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "childDob",
+                "format": "dob",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "label": "GV_CHILD_DOB_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_CHILD_DOB_LABEL_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_INVALID_AGE",
+                    "type": "minAge",
+                    "value": "{{minAgeMonths}}"
+                  },
+                  {
+                    "message": "GV_VALIDATION_INVALID_AGE",
+                    "type": "maxAge",
+                    "value": "{{maxAgeMonths}}"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "MALE",
+                    "name": "GV_ENUM_MALE"
+                  },
+                  {
+                    "code": "FEMALE",
+                    "name": "GV_ENUM_FEMALE"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "childSex",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_CHILD_SEX_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "required": true,
+                "schemaCode": "common-masters.GenderType",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_CHILD_SEX_LABEL_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "ageBandVaccine",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_VACCINE_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "gpsChild",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_CAPTURED_LABEL",
+                "order": 5,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_GPS_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          },
+          {
+            "actionLabel": "GV_ACTION_CONFIRM_VACCINATION",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "GV_CONFIRM_VACCINATION_DESC",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "GV_CONFIRM_VACCINATION_LABEL",
+            "order": 2,
+            "page": "confirmVaccination",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "twoDropsAdministered",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_TWO_DROPS_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [ ],
+                "value": true
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "fingerMarked",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "GV_FINGER_MARKED_LABEL",
+                "order": 2,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [ ],
+                "value": true
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          }
+        ],
+        "project": "POLIO",
+        "screenType": "FORM",
+        "summary": false,
+        "version": 1,
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "description": "GV_VACCINATION_SUCCESS_MESSAGE",
+            "format": "panelCard",
+            "label": "GV_VACCINATION_SUCCESS_HEADING",
+            "primaryAction": {
+              "fieldName": "recordAnother",
+              "format": "button",
+              "label": "GV_SUCCESS_RECORD_ANOTHER",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "CLF"
+                      },
+                      {
+                        "key": "minAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                      },
+                      {
+                        "key": "maxAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                      }
+                    ],
+                    "name": "ADD_CLF_CHILD",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "backToDashboard",
+              "format": "button",
+              "label": "GV_SUCCESS_BACK_TO_DASHBOARD",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "CLF"
+                      }
+                    ],
+                    "name": "clfSessionOverview",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "clfSessionOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "type": "template"
+          }
+        ],
+        "canPop": false,
+        "category": "COMMUNAL_LIVING_FACILITY",
+        "description": "",
+        "footer": [ ],
+        "header": [ ],
+        "heading": "",
+        "initActions": [ ],
+        "isSuccessorErrorScreen": true,
+        "name": "clfVaccinationSuccess",
+        "order": 5,
+        "screenType": "TEMPLATE"
+      }
+    ],
+    "initialPage": "selectVaccinationLocation",
+    "isSelected": true,
+    "name": "OUTSIDEHOUSEHOLD",
+    "order": 2,
+    "project": "CMP-2026-10-23-011181",
+    "version": 1
+  },
+  "id": "1229d94c-62dc-4d8a-a5a9-f567974c6b11",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "OUTSIDEHOUSEHOLD.CMP-2026-10-23-011181"
+}

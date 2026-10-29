@@ -1,0 +1,485 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1766749162037,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1766752734121
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "format": "actionPopup",
+                "label": "COMPLAINT_INBOX_SEARCH_LABEL",
+                "properties": {
+                  "icon": "Search",
+                  "mainAxisAlignment": "start",
+                  "mainAxisSize": "min",
+                  "popupConfig": {
+                    "barrierDismissible": true,
+                    "body": [
+                      {
+                        "fieldName": "complaintNumber",
+                        "format": "textInput",
+                        "label": "COMPLAINT_INBOX_SEARCH_COMPLAINT_NUMBER_LABEL",
+                        "type": "template"
+                      },
+                      {
+                        "fieldName": "mobileNumber",
+                        "format": "textInput",
+                        "label": "COMPLAINT_INBOX_SEARCH_MOBILE_NUMBER_LABEL",
+                        "type": "template"
+                      }
+                    ],
+                    "footerActions": [
+                      {
+                        "fieldName": "cancel",
+                        "format": "button",
+                        "label": "COMPLAINT_INBOX_SEARCH_SECONDARY_ACTION_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLEAR_STATE",
+                            "properties": { }
+                          },
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "secondary"
+                        },
+                        "type": "template"
+                      },
+                      {
+                        "fieldName": "search",
+                        "format": "button",
+                        "label": "COMPLAINT_INBOX_SEARCH_PRIMARY_ACTION_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          },
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "serviceRequestId",
+                                  "operation": "in",
+                                  "value": "{{ widgetData.complaintNumber }}"
+                                },
+                                {
+                                  "key": "serviceRequestId",
+                                  "operation": "in",
+                                  "value": "{{ widgetData.mobileNumber }}"
+                                }
+                              ],
+                              "name": "PgrServiceModel"
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "primary"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "showCloseButton": true,
+                    "title": "COMPLAINT_INBOX_SEARCH_LABEL",
+                    "titleIcon": "Search",
+                    "type": "default"
+                  },
+                  "size": "medium",
+                  "suffixIcon": "Search",
+                  "type": "tertiary"
+                },
+                "type": "template"
+              },
+              {
+                "format": "actionPopup",
+                "icon": "FilterAlt",
+                "label": "COMPLAINT_INBOX_FILTER_LABEL",
+                "properties": {
+                  "icon": "FilterAlt",
+                  "mainAxisAlignment": "start",
+                  "mainAxisSize": "min",
+                  "popupConfig": {
+                    "barrierDismissible": true,
+                    "body": [
+                      {
+                        "data": [
+                          {
+                            "code": "ASSIGN_TO_ME",
+                            "name": "ASSIGN_TO_ME"
+                          },
+                          {
+                            "code": "ASSIGN_TO_ALL",
+                            "name": "ASSIGN_TO_ALL"
+                          }
+                        ],
+                        "fieldName": "assignTo",
+                        "format": "radioList",
+                        "type": "template"
+                      },
+                      {
+                        "enums": "{{fn:getUniqueComplaintTypes()}}",
+                        "fieldName": "complaintType",
+                        "format": "dropdownTemplate",
+                        "label": "COMPLAINT_INBOX_FILTER_COMPLAINT_TYPE_LABEL",
+                        "type": "template"
+                      },
+                      {
+                        "enums": "{{fn:getUniqueLocalities()}}",
+                        "fieldName": "locality",
+                        "format": "dropdownTemplate",
+                        "label": "COMPLAINT_INBOX_FILTER_LOCALITY_TYPE_LABEL",
+                        "type": "template"
+                      }
+                    ],
+                    "footerActions": [
+                      {
+                        "fieldName": "cancel",
+                        "format": "button",
+                        "label": "COMPLAINT_INBOX_FILTER_SECONDARY_ACTION_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLEAR_STATE",
+                            "properties": { }
+                          },
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "secondary"
+                        },
+                        "type": "template"
+                      },
+                      {
+                        "fieldName": "filter",
+                        "format": "button",
+                        "label": "COMPLAINT_INBOX_FILTER_PRIMARY_ACTION_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          },
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "applyIf": "{{ widgetData.assignTo == 'ASSIGN_TO_ME' }}",
+                                  "key": "name",
+                                  "operation": "equals",
+                                  "root": "pgrComplainant",
+                                  "value": "{{singleton.loggedInUserName}}"
+                                },
+                                {
+                                  "applyIf": "{{ widgetData.complaintType.isNotEmpty }}",
+                                  "key": "serviceCode",
+                                  "operation": "equals",
+                                  "value": "{{ widgetData.complaintType }}"
+                                },
+                                {
+                                  "applyIf": "{{ widgetData.locality.isNotEmpty }}",
+                                  "key": "locality.code",
+                                  "operation": "equals",
+                                  "root": "address",
+                                  "value": "{{ widgetData.locality }}"
+                                }
+                              ],
+                              "defaultRoot": "pgrService"
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "primary"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "showCloseButton": true,
+                    "title": "COMPLAINT_INBOX_FILTER_LABEL",
+                    "titleIcon": "FilterAlt",
+                    "type": "default"
+                  },
+                  "size": "medium",
+                  "type": "tertiary"
+                },
+                "type": "template"
+              },
+              {
+                "format": "actionPopup",
+                "label": "COMPLAINT_INBOX_SORT_LABEL",
+                "properties": {
+                  "icon": "SortSvg",
+                  "mainAxisAlignment": "start",
+                  "mainAxisSize": "min",
+                  "popupConfig": {
+                    "barrierDismissible": true,
+                    "body": [
+                      {
+                        "data": [
+                          {
+                            "code": "LATEST_FIRST",
+                            "name": "COMPLAINT_INBOX_SORT_LATEST_FIRST"
+                          },
+                          {
+                            "code": "LATEST_LAST",
+                            "name": "COMPLAINT_INBOX_SORT_LATEST_LAST"
+                          }
+                        ],
+                        "fieldName": "sotyBy",
+                        "format": "radioList",
+                        "type": "template"
+                      }
+                    ],
+                    "footerActions": [
+                      {
+                        "fieldName": "cancel",
+                        "format": "button",
+                        "label": "COMPLAINT_INBOX_SORT_SECONDARY_ACTION_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLEAR_STATE",
+                            "properties": { }
+                          },
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "secondary"
+                        },
+                        "type": "template"
+                      },
+                      {
+                        "fieldName": "sort",
+                        "format": "button",
+                        "label": "COMPLAINT_INBOX_SORT_PRIMARY_ACTION_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          },
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "status",
+                                  "operation": "in",
+                                  "value": "{{ widgetData.selectedStatus }}"
+                                }
+                              ],
+                              "name": "IndividualModel"
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "primary"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "showCloseButton": true,
+                    "title": "COMPLAINT_INBOX_SORT_POPUP_LABEL",
+                    "titleIcon": "SortSvg",
+                    "type": "default"
+                  },
+                  "size": "medium",
+                  "type": "tertiary"
+                },
+                "suffixIcon": "SortSvg",
+                "type": "template"
+              }
+            ],
+            "format": "row",
+            "hidden": false,
+            "properties": {
+              "mainAxisAlignment": "spaceBetween",
+              "mainAxisSize": "max"
+            }
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "data": [
+                    {
+                      "defaultValue": "Sync data to generate complaint number",
+                      "key": "COMPLAINT_INBOX_COMPLAINT_NUMBER",
+                      "value": "{{item.PgrServiceModel.serviceRequestId}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_TYPE",
+                      "value": "{{item.PgrServiceModel.serviceCode}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_DATE",
+                      "value": "{{fn:formatDate(item.PgrServiceModel.auditDetails.createdTime, dateTime, dd MMM yyyy)}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_AREA",
+                      "value": "{{item.PgrServiceModel.address.locality.code}}"
+                    },
+                    {
+                      "key": "COMPLAINT_INBOX_COMPLAINT_STATUS",
+                      "value": "{{item.PgrServiceModel.applicationStatus}}"
+                    }
+                  ],
+                  "fieldName": "labelPairComplaint",
+                  "format": "labelPairList",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "viewDetails",
+                  "format": "button",
+                  "label": "COMPLAINT_DETAILS_VIEW_ACTION_LABEL",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "clientReferenceId",
+                            "value": "{{ item.PgrServiceModel.clientReferenceId }}"
+                          }
+                        ],
+                        "name": "complaintView",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "large",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "complaintCard",
+              "format": "card",
+              "type": "template"
+            },
+            "data": "ComplaintWrapper",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": false,
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "type": "template",
+            "visibilityCondition": "{{ context.ComplaintWrapper.empty }}"
+          }
+        ]
+      }
+    ],
+    "description": "COMPLAINT_INBOX_DESCRIPTION",
+    "flow": "complaintInbox",
+    "footer": [
+      {
+        "fieldName": "fileComplaint",
+        "format": "button",
+        "label": "COMPLAINT_INBOX_PRIMARY_ACTION",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "COMPLAINT_CREATE",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "COMPLAINT_INBOX_BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "HOME",
+              "type": "HOME"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "COMPLAINT_INBOX_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "tenantId",
+              "operation": "equals",
+              "value": "{{singleton.selectedProject.tenantId}}"
+            }
+          ],
+          "name": "pgrService",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "COMPLAINTS",
+    "navigateTo": null,
+    "order": 1,
+    "page": "complaintInbox",
+    "project": "CMP-2025-12-26-010528",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "relations": [ ],
+      "rootEntity": "PgrServiceModel",
+      "searchConfig": {
+        "primary": "pgrService",
+        "select": [
+          "pgrService"
+        ]
+      },
+      "wrapperName": "ComplaintWrapper"
+    }
+  },
+  "id": "e6a1a394-01d3-497d-b338-08f8a62104fa",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "complaintInbox.complaintInbox.CMP-2025-12-26-010528.COMPLAINTS"
+}

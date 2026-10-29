@@ -1,0 +1,268 @@
+{
+  "auditDetails": {
+    "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "createdTime": 1791787202645,
+    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
+    "lastModifiedTime": 1791787220825
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_dateOfEntry_ERROR",
+            "fieldName": "dateOfEntry",
+            "format": "date",
+            "helpText": "INVENTORY_DATE_OF_ENTRY_HELP_TEXT",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": true,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt_mandatory_message",
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_administrativeArea_ERROR",
+            "fieldName": "administrativeArea",
+            "format": "locality",
+            "helpText": "INVENTORY_ADMINISTRATIVE_AREA_HELP_TEXT",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea_mandatory_message",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_facilityToWhich_ERROR",
+            "fieldName": "facilityToWhich",
+            "format": "custom",
+            "helpText": "INVENTORY_FACILITY_TO_WHICH_HELP_TEXT",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_teamCode_ERROR",
+            "fieldName": "teamCode",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APP_CONFIG_INVENTORY_warehouseDetails_teamCode_LABEL",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": [
+                {
+                  "condition": "warehouseDetails.facilityToWhich==DELIVERY_TEAM"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": null,
+    "description": "APPONE_MANAGESTOCK_WAREHOUSE_SCREEN_DESCRIPTION",
+    "flow": "RECORDLESSEXCESS",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_MANAGESTOCK_WAREHOUSE_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "lessExcessDetails",
+              "type": "form"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_MANAGESTOCK_WAREHOUSE_SCREEN_HEADING",
+    "module": "INVENTORY",
+    "navigateTo": {
+      "name": "lessExcessDetails",
+      "type": "form"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "stockLessExcess",
+          "data": [
+            {
+              "key": "stockEntryType",
+              "value": "{{formData.lessExcessDetails.recordType}}"
+            },
+            {
+              "key": "mrnNumber",
+              "value": "{{navigation.mrnNumber}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "INVENTORY_RECORDLESSEXCESS_MESSAGE"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "STOCK",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "INVENTORY_RECORDLESSEXCESS_MESSAGE"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "UPDATE_STOCK_BALANCE",
+        "properties": {
+          "entity": "STOCK",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "INVENTORY_RECORDLESSEXCESS_MESSAGE"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "mrnNumber",
+              "value": "{{navigation.mrnNumber}}"
+            }
+          ],
+          "name": "stockSuccess",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "INVENTORY_STOCKSUCCESS_MESSAGE"
+              }
+            }
+          ],
+          "popUntilPageName": "manageStock",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "warehouseDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-12-011039",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "16c9d37d-506a-4995-8e53-81d93b941923",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "RECORDLESSEXCESS.warehouseDetails.CMP-2026-10-12-011039.INVENTORY"
+}

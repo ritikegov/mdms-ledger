@@ -1,0 +1,124 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1762169226710,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1762169248841
+  },
+  "data": {
+    "body": [
+      {
+        "child": {
+          "children": [
+            {
+              "data": [
+                {
+                  "key": "Resource",
+                  "value": "{{item.additionalFields.fields.sku}}"
+                },
+                {
+                  "key": "Received From",
+                  "value": "{{item.receiverId}}"
+                },
+                {
+                  "key": "MRN number",
+                  "value": "{{item.additionalFields.fields.mrnNumber}}"
+                },
+                {
+                  "key": "Waybill number",
+                  "value": "{{item.wayBillNumber}}"
+                },
+                {
+                  "key": "Batch number",
+                  "value": "{{item.additionalFields.fields.batchNumber}}"
+                },
+                {
+                  "key": "Expiry",
+                  "value": "{{fn:formatDate(item.additionalFields.fields.expiryDate, dateTime, dd MMMM yyyy)}}"
+                },
+                {
+                  "key": "Quantity received",
+                  "value": "{{item.quantity}}"
+                },
+                {
+                  "key": "Comments",
+                  "value": "{{item.additionalFields.fields.comments}}"
+                }
+              ],
+              "format": "labelPairList"
+            }
+          ],
+          "format": "card"
+        },
+        "dataSource": "StockModel",
+        "fieldName": "stockItems",
+        "format": "listView"
+      }
+    ],
+    "flow": "viewTransactionDetails",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "APP_CONFIG_INVENTORY_viewTransactionDetails_BACK_TO_TRANSACTIONS",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "viewTransaction",
+              "type": "TEMPLATE"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "APP_CONFIG_INVENTORY_viewTransactionDetails_TRANSACTION_DETAILS_SCREEN_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "additionalFields",
+              "operation": "contains",
+              "value": "{{navigation.selectedMrnNumber}}"
+            }
+          ],
+          "name": "stock",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 1,
+    "page": "viewTransactionDetails",
+    "project": "CMP-2025-11-03-009668",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "StockModel",
+          "name": "stock"
+        }
+      ],
+      "rootEntity": "StockModel",
+      "searchConfig": {
+        "primary": "stock",
+        "select": [
+          "stock"
+        ]
+      },
+      "wrapperName": "ViewStockWrapper"
+    }
+  },
+  "id": "0ab796b5-7694-4fd5-82a8-5ba5ae1675ba",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "viewTransactionDetails.CMP-2025-11-03-009668.viewTransactionDetails"
+}

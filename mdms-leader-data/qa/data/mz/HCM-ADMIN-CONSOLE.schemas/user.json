@@ -1,0 +1,176 @@
+{
+  "auditDetails": {
+    "createdBy": "bfab6822-ec28-40f0-aef1-efd1cda8fcd5",
+    "createdTime": 1750763115805,
+    "lastModifiedBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
+    "lastModifiedTime": 1768980044751
+  },
+  "data": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "enumProperties": [
+        {
+          "color": "#93c47d",
+          "description": "Employement Type",
+          "enum": [
+            "Temporary",
+            "Permanent"
+          ],
+          "errorMessage": "Employment Type is missing or invalid.",
+          "freezeColumnIfFilled": true,
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_EMPLOYMENT_TYPE",
+          "orderNumber": 4,
+          "uniqueKey": "userEmployementType"
+        },
+        {
+          "color": "#93c47d",
+          "description": "User Usage",
+          "enum": [
+            "Active",
+            "Inactive"
+          ],
+          "errorMessage": "User usage is missing or invalid.",
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_USAGE",
+          "orderNumber": 5,
+          "uniqueKey": "userUsage"
+        }
+      ],
+      "stringProperties": [
+        {
+          "color": "#93c47d",
+          "description": "User Role",
+          "errorMessage": "At least one user role is required.",
+          "freezeColumnIfFilled": true,
+          "freezeTillData": true,
+          "hideColumn": true,
+          "multiSelectDetails": {
+            "enum": [
+              "DISTRIBUTOR",
+              "HEALTH_FACILITY_WORKER",
+              "WAREHOUSE_MANAGER"
+            ],
+            "maxSelections": 5,
+            "minSelections": 1
+          },
+          "name": "HCM_ADMIN_CONSOLE_USER_ROLE",
+          "orderNumber": 3,
+          "prefix": "ACCESSCONTROL_ROLES_ROLES_",
+          "uniqueKey": "userRoles"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Phone Number",
+          "errorMessage": "Phone Number must be 10 digits and entered with a leading ' to keep leading zeros (e.g., '0801234567).",
+          "freezeColumnIfFilled": true,
+          "isRequired": true,
+          "isUnique": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_PHONE_NUMBER",
+          "orderNumber": 2,
+          "pattern": "^[0-9]{10}$",
+          "type": "string",
+          "uniqueKey": "userPhoneNumber"
+        },
+        {
+          "color": "#93c47d",
+          "description": "User Name",
+          "errorMessage": "Name must be alphanumeric, can include spaces and hyphens, and be between 2 to 128 characters.",
+          "freezeColumnIfFilled": true,
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_NAME",
+          "orderNumber": 1,
+          "pattern": "^[A-Za-z0-9 \\-]{2,128}$",
+          "type": "string",
+          "uniqueKey": "userPrefferedName"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Boundary Code (Mandatory)",
+          "errorMessage": "Boundary Code is required and must be a valid string.",
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+          "orderNumber": 7,
+          "type": "string",
+          "uniqueKey": "boundaryCodes"
+        },
+        {
+          "color": "#93C47D",
+          "description": "Boundary Name",
+          "hideColumn": true,
+          "isRequired": false,
+          "name": "HCM_ADMIN_CONSOLE_BOUNDARY_NAME",
+          "orderNumber": 12,
+          "type": "string",
+          "uniqueKey": "boundaryName"
+        },
+        {
+          "color": "#ffff00",
+          "description": "status",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "isUpdate": true,
+          "name": "#status#",
+          "orderNumber": 9,
+          "showInProcessed": true,
+          "type": "string"
+        },
+        {
+          "color": "#ffff00",
+          "description": "uuid",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "isUpdate": true,
+          "name": "UserService Uuids",
+          "orderNumber": 11,
+          "type": "string",
+          "uniqueKey": "userServiceUuids"
+        },
+        {
+          "color": "#ffff00",
+          "description": "error details",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "isUpdate": true,
+          "name": "#errorDetails#",
+          "orderNumber": 10,
+          "showInProcessed": true,
+          "type": "string"
+        },
+        {
+          "color": "#93c47d",
+          "description": "user name",
+          "errorMessage": "Username must be 3–30 characters long, start with a letter, and contain only letters, numbers, dots (.), underscores (_), or hyphens (-).",
+          "freezeColumn": false,
+          "freezeColumnIfFilled": true,
+          "freezeTillData": true,
+          "isUnique": true,
+          "name": "UserName",
+          "orderNumber": 7,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{2,29}$",
+          "type": "string",
+          "uniqueKey": "userUserName"
+        },
+        {
+          "color": "#ffff00",
+          "description": "password",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "minLength": 8,
+          "name": "Password",
+          "orderNumber": 8,
+          "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$",
+          "showInProcessed": true,
+          "type": "string",
+          "uniqueKey": "userPassword"
+        }
+      ]
+    },
+    "title": "user"
+  },
+  "id": "7d5dcbd3-0f87-42b7-a669-c8c03686721b",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+  "tenantId": "mz",
+  "uniqueIdentifier": "user"
+}

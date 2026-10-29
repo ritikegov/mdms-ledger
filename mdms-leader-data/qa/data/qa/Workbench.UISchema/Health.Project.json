@@ -1,0 +1,50 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1790056066855,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1790056066855
+  },
+  "data": {
+    "addAPI": {
+      "requestBody": "{\"Projects\":[]}",
+      "requestJson": "Projects[0]",
+      "responseJson": "Project[0].projectNumber",
+      "url": "/project/v1/_create"
+    },
+    "custom": [
+      {
+        "dataSource": {
+          "API": "/product/v1/_search",
+          "customFunction": "\"(data)=>{ return data?.Product.map(obj=>obj.id); }\"",
+          "requestBody": "\"{  \\\"Product\\\": {             }}\"",
+          "requestParams": "{\"limit\":50,\"offset\":0,\"tenantId\":\"mz\"}",
+          "responseFieldPath": "productId",
+          "responseJSON": "Product"
+        },
+        "fieldPath": "productId",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "order": [
+      "tenantId",
+      "name",
+      "projectType",
+      "projectTypeId",
+      "parent",
+      "startDate",
+      "endDate",
+      "department",
+      "description",
+      "referenceId",
+      "projectSubType"
+    ],
+    "schemaCode": "Health.Project"
+  },
+  "id": "08944442-2596-48b2-a67f-2fe8c8c3d043",
+  "isActive": true,
+  "schemaCode": "Workbench.UISchema",
+  "tenantId": "qa",
+  "uniqueIdentifier": "Health.Project"
+}

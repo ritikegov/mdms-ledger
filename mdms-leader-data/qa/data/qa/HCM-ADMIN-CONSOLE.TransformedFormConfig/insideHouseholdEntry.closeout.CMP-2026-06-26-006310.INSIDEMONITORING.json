@@ -1,0 +1,201 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1782475197429,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1782475197429
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "gpsLastHousehold",
+            "format": "latLng",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "IHM_GPS_LAST_HOUSEHOLD_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "YES",
+                "name": "IHM_ENUM_YES"
+              },
+              {
+                "code": "NO",
+                "name": "IHM_ENUM_NO"
+              }
+            ],
+            "enums": [
+              {
+                "code": "YES",
+                "name": "IHM_ENUM_YES"
+              },
+              {
+                "code": "NO",
+                "name": "IHM_ENUM_NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "poorlyCoveredAreas",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "IHM_POORLY_COVERED_AREAS_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "IHM_VALIDATION_REQUIRED",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "IHM_VALIDATION_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "finalComments",
+            "format": "textArea",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "IHM_FINAL_COMMENTS_LABEL",
+            "lengthRange": {
+              "errorMessage": "IHM_VALIDATION_MAX_500",
+              "maxLength": 500
+            },
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "IHM_VALIDATION_MAX_500",
+                "type": "maxLength",
+                "value": 500
+              }
+            ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "description": "IHM_CLOSEOUT_DESC",
+    "flow": "insideHouseholdEntry",
+    "footer": [
+      {
+        "format": "button",
+        "label": "IHM_SUBMIT",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "IHM_CLOSEOUT_LABEL",
+    "module": "INSIDEMONITORING",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "polioInsideHousehold",
+          "data": [ ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "IHM_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "IHM_ERROR_CREATE_RECORD"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+            }
+          ],
+          "name": "insideMonitoringSummary",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "IHM_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 3,
+    "page": "closeout",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-26-006310",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "f33b622c-0f83-4858-923f-799999771a34",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "insideHouseholdEntry.closeout.CMP-2026-06-26-006310.INSIDEMONITORING"
+}

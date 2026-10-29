@@ -1,0 +1,40 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1790056067090,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1790056067090
+  },
+  "data": {
+    "addAPI": {
+      "requestBody": "{\"ProductVariant\": [],  \"tenantId\":\"mz\",      \"apiOperation\": \"CREATE\"}",
+      "requestJson": "ProductVariant[0]",
+      "responseJson": "ProductVariant[0].id",
+      "url": "/product/variant/v1/_create"
+    },
+    "custom": [
+      {
+        "dataSource": {
+          "API": "/product/v1/_search",
+          "customFunction": "(data)=>{ return data?.Product.map(obj=>obj.id); }",
+          "requestBody": "{\"Product\": {}}",
+          "requestParams": "{\"limit\":50,\"offset\":0,\"tenantId\":\"mz\"}",
+          "responseFieldPath": "productId",
+          "responseJSON": "Product"
+        },
+        "fieldPath": "productId",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "order": [
+      "order"
+    ],
+    "schemaCode": "Health.ProductVariant"
+  },
+  "id": "3f3f39c6-69ff-4594-8bc7-eeb7f09f7e83",
+  "isActive": true,
+  "schemaCode": "Workbench.UISchema",
+  "tenantId": "qa",
+  "uniqueIdentifier": "Health.ProductVariant"
+}

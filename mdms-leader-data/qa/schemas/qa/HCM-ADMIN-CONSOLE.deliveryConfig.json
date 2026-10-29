@@ -1,0 +1,122 @@
+{
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777533926134,
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedTime": 1777533926134
+  },
+  "code": "HCM-ADMIN-CONSOLE.deliveryConfig",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "attrAddDisable": {
+        "type": "boolean"
+      },
+      "customAttribute": {
+        "type": "boolean"
+      },
+      "cycleConfig": {
+        "properties": {
+          "cycle": {
+            "type": "number"
+          },
+          "deliveries": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cycle",
+          "deliveries"
+        ],
+        "type": "object"
+      },
+      "deliveryAddDisable": {
+        "type": "boolean"
+      },
+      "deliveryConfig": {
+        "items": {
+          "properties": {
+            "attributeConfig": {
+              "items": {
+                "properties": {
+                  "attrType": {
+                    "type": "string"
+                  },
+                  "attrValue": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "number"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "attrType",
+                  "attrValue"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "productConfig": {
+              "items": {
+                "properties": {
+                  "count": {
+                    "type": "number"
+                  },
+                  "key": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "count",
+                  "value",
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "attributeConfig",
+            "productConfig"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "projectType": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "projectType",
+      "attrAddDisable",
+      "deliveryAddDisable",
+      "customAttribute",
+      "cycleConfig",
+      "deliveryConfig"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "projectType"
+    ]
+  },
+  "description": null,
+  "id": "80d67972-5733-4b77-bf32-362073d6781f",
+  "isActive": true,
+  "tenantId": "qa"
+}

@@ -1,0 +1,233 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1762172791731,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1762172791731
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "nameOfIndividual",
+            "format": "text",
+            "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_helpText",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual",
+            "maxLength": "200",
+            "maxLength.message": "Size must be 2 to 200 characters",
+            "minLength": "2",
+            "minLength.message": "Size must be 2 to 200 characters",
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "Required field cannot be empty",
+            "systemDate": false,
+            "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_tooltip",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "isHeadOfFamily",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily",
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "Required field cannot be empty",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "boolean",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "DEFAULT",
+                "name": "DEFAULT"
+              },
+              {
+                "code": "UNIQUE_BENEFICIARY_ID",
+                "name": "UNIQUE_BENEFICIARY_ID"
+              },
+              {
+                "code": "OTHER",
+                "name": "OTHER"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "identifiers",
+            "format": "idPopulator",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_identifiers",
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "Required field cannot be empty",
+            "schemaCode": "HCM.ID_TYPE_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dobPicker",
+            "format": "dob",
+            "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_helpText",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker",
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_tooltip",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "MALE",
+                "name": "MALE"
+              },
+              {
+                "code": "FEMALE",
+                "name": "FEMALE"
+              },
+              {
+                "code": "OTHER",
+                "name": "OTHER"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "gender",
+            "format": "select",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender",
+            "order": 5,
+            "readOnly": false,
+            "schemaCode": "common-masters.GenderType",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "phone",
+            "format": "mobileNumber",
+            "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_helpText",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone",
+            "order": 6,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_tooltip",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "scanner",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_scanner",
+            "order": 7,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_DESCRIPTION",
+    "flow": "complaintDetails",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "householdId",
+                  "value": "{{formData.household.clientReferenceId}}"
+                }
+              ],
+              "name": "beneficiary-details",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_HEADING",
+    "module": "COMPLAINTS",
+    "navigateTo": {
+      "data": [
+        {
+          "key": "householdId",
+          "value": "{{formData.household.clientReferenceId}}"
+        }
+      ],
+      "name": "beneficiary-details",
+      "type": "template"
+    },
+    "order": 4,
+    "page": "beneficiaryDetails",
+    "project": "CMP-2025-11-03-009672",
+    "type": "object",
+    "version": 1
+  },
+  "id": "7115f097-027c-4b2f-afc6-9e9c7d94126b",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "complaintDetails.CMP-2025-11-03-009672.beneficiaryDetails"
+}

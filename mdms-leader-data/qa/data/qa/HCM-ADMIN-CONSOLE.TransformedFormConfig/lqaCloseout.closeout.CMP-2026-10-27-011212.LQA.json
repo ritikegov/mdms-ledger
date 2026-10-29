@@ -1,0 +1,152 @@
+{
+  "auditDetails": {
+    "createdBy": "089e8f16-4c5d-4efa-b854-6df73faea757",
+    "createdTime": 1793090176976,
+    "lastModifiedBy": "089e8f16-4c5d-4efa-b854-6df73faea757",
+    "lastModifiedTime": 1793090176976
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "LQA_LQACLOSEOUT_finalComments_ERROR",
+            "fieldName": "finalComments",
+            "format": "textArea",
+            "helpText": "LQA_FINAL_COMMENTS_HELPTEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "LQA_FINAL_COMMENTS_LABEL",
+            "lengthRange": {
+              "errorMessage": "LQA_VALIDATION_MAX_500_CHARS",
+              "maxLength": 500
+            },
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "LQA_VALIDATION_MAX_500_CHARS",
+                "type": "maxLength",
+                "value": 500
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "gpsFinal",
+            "format": "latLng",
+            "helpText": "LQA_GPS_FINAL_HELPTEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "LQA_GPS_FINAL_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "conditions": null,
+    "description": "LQA_CLOSEOUT_DESCRIPTION",
+    "flow": "lqaCloseout",
+    "footer": [
+      {
+        "format": "button",
+        "label": "LQA_ACTION_SUBMIT",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "LQA_CLOSEOUT_LABEL",
+    "module": "LQA",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "lqaCloseoutData",
+          "data": [
+            {
+              "key": "ClusterClientReferenceId",
+              "value": "{{navigation.ClusterClientReferenceId}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "LQA_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "LQA_ERROR_RECORD_DATA"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "name": "lqaSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "LQA_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "closeout",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-27-011212",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "b669b349-5965-4cbe-bb05-a25e3ba26945",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "lqaCloseout.closeout.CMP-2026-10-27-011212.LQA"
+}

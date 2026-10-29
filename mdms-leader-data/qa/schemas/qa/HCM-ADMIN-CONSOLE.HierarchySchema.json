@@ -1,0 +1,68 @@
+{
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777538600360,
+    "lastModifiedBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "lastModifiedTime": 1777538600360
+  },
+  "code": "HCM-ADMIN-CONSOLE.HierarchySchema",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-09/schema#",
+    "properties": {
+      "department": {
+        "description": "An array of departments from the department master.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "group": {
+        "description": "An array of disease groups from the project type master.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "hierarchy": {
+        "description": "The type of hierarchy, must be a unique string.",
+        "type": "string",
+        "unique": true
+      },
+      "highestHierarchy": {
+        "description": "The highest administrative level in the hierarchy.",
+        "type": "string"
+      },
+      "lowestHierarchy": {
+        "description": "The lowest administrative level in the hierarchy.",
+        "type": "string"
+      },
+      "splitBoundariesOn": {
+        "description": "The level on which boundaries are split.",
+        "type": "string"
+      },
+      "type": {
+        "description": "Specifies the type of hierarchy configuration.",
+        "enum": [
+          "default",
+          "microplan",
+          "campaign",
+          "console"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "hierarchy",
+      "type"
+    ],
+    "title": "Hierarchy Configuration Schema",
+    "type": "object",
+    "x-unique": [
+      "type"
+    ]
+  },
+  "description": null,
+  "id": "ea61be12-3228-43a3-9872-401f47fe816b",
+  "isActive": true,
+  "tenantId": "qa"
+}

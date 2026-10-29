@@ -1,0 +1,340 @@
+{
+  "auditDetails": {
+    "createdBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "createdTime": 1763103156433,
+    "lastModifiedBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "lastModifiedTime": 1763103156433
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "YES",
+                "name": "YES"
+              },
+              {
+                "code": "NO",
+                "name": "NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec1",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "IS_CHILD_SICK",
+            "order": 1,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "YES",
+                "name": "YES"
+              },
+              {
+                "code": "NO",
+                "name": "NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec2",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "IS_CHILD_WITH_FEVER",
+            "order": 2,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "value": "",
+            "visibilityCondition": {
+              "expression": "eligibilityChecklist.ec1==YES"
+            }
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "YES",
+                "name": "YES"
+              },
+              {
+                "code": "NO",
+                "name": "NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec3",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "QUESTION1",
+            "order": 3,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": [
+              {
+                "code": "YES",
+                "name": "YES"
+              },
+              {
+                "code": "NO",
+                "name": "NO"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "ec4",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMultiSelect": false,
+            "label": "QUESTION2",
+            "order": 3,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+    "flow": "CHECKLIST",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "ELIGIBILITY_CHECKLIST",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "name": "household-acknowledgement",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actions": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "selectedIndividualClientReferenceId",
+                  "value": "{{contextData.navigation.selectedIndividualClientReferenceId}}"
+                }
+              ],
+              "name": "beneficiaryDetails",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "condition": {
+          "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==NO"
+        }
+      },
+      {
+        "actions": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "ineligibleConfig",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch ineligible config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "TASK",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create task records."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "reason",
+                  "value": "SP_CTX_TAKEN_RECENTLY"
+                }
+              ],
+              "name": "householdOverview",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation to flow failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "condition": {
+          "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==YES"
+        }
+      },
+      {
+        "actions": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "referralConfig",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch referral config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "TASK",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create referral records."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "referralReason",
+                  "value": "HEALTH_COMPLICATIONS"
+                }
+              ],
+              "name": "REFERRAL",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation to referral flow failed."
+                  }
+                }
+              ],
+              "type": "FORM"
+            }
+          }
+        ],
+        "condition": {
+          "expression": "DEFAULT"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "eligibilityChecklist",
+    "project": "CMP-2025-11-14-009756",
+    "showAlertPopUp": {
+      "conditions": [
+        {
+          "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==NO",
+          "value": "To Administer"
+        },
+        {
+          "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==YES",
+          "value": "Ineligible flow"
+        },
+        {
+          "expression": "DEFAULT",
+          "value": "referral flow"
+        }
+      ],
+      "description": "Based on responses you are going to '{value}'. Are you sure you want to proceed?",
+      "primaryActionLabel": "Submit",
+      "secondaryActionLabel": "Cancel",
+      "title": "Ready to submit?"
+    },
+    "type": "object",
+    "version": 1
+  },
+  "id": "495cad10-e6a8-4b83-9965-6d5db4ef60ff",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "CHECKLIST.CMP-2025-11-14-009756.eligibilityChecklist"
+}

@@ -1,0 +1,216 @@
+{
+  "auditDetails": {
+    "createdBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "createdTime": 1764848721906,
+    "lastModifiedBy": "e2bd8b28-e7d5-4f88-9ef9-952988bcd391",
+    "lastModifiedTime": 1764848745963
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "administrativeArea",
+            "format": "locality",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "HFREFERRAL_FACILITY_DETAILS_administrativeArea_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "HFREFERRAL_FACILITY_DETAILS_administrativeArea_REQUIRED_ERROR",
+            "schemaCode": "",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "HFREFERRAL_FACILITY_DETAILS_administrativeArea_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dateOfEvaluation",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "HFREFERRAL_FACILITY_DETAILS_dateOfEvaluation_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "HFREFERRAL_FACILITY_DETAILS_dateOfEvaluation_REQUIRED_ERROR",
+            "schemaCode": "",
+            "systemDate": true,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "HFREFERRAL_FACILITY_DETAILS_dateOfEvaluation_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "",
+            "fieldName": "evaluationFacility",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "HFREFERRAL_FACILITY_DETAILS_evaluationFacility_LABEL",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "required": false,
+            "required.message": "HFREFERRAL_FACILITY_DETAILS_evaluationFacility_REQUIRED_ERROR",
+            "schemaCode": "",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "HFREFERRAL_FACILITY_DETAILS_evaluationFacility_REQUIRED_ERROR",
+                "type": "required",
+                "value": false
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "hfCoordinator",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "HFREFERRAL_FACILITY_DETAILS_hfCoordinator_LABEL",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "schemaCode": "",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "HFREFERRAL_FACILITY_DETAILS_DESCRIPTION",
+    "flow": "REFERRAL_CREATE",
+    "footer": [
+      {
+        "format": "button",
+        "label": "HFREFERRAL_FACILITY_DETAILS_ACTION_LABEL",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "referralDetails",
+              "type": "form"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "HFREFERRAL_FACILITY_DETAILS_HEADING",
+    "module": "HFREFERRAL",
+    "navigateTo": {
+      "name": "referralDetails",
+      "type": "form"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "referralCreation",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [ ],
+          "name": "referralAcknowledgement",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 2,
+    "page": "facilityDetails",
+    "project": "CMP-2025-12-04-010158",
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "47c80cb9-7e71-4f99-a813-d4903e6ec3ad",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "REFERRAL_CREATE.CMP-2025-12-04-010158.facilityDetails"
+}

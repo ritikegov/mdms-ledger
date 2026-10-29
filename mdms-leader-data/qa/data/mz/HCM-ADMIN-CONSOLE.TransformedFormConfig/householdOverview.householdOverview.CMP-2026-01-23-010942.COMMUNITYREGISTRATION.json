@@ -1,0 +1,269 @@
+{
+  "auditDetails": {
+    "createdBy": "1c69d641-db27-4fc9-9e56-d2fbe5590bf5",
+    "createdTime": 1769148352574,
+    "lastModifiedBy": "1c69d641-db27-4fc9-9e56-d2fbe5590bf5",
+    "lastModifiedTime": 1769148352574
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "fieldName": "editHosuehold",
+                    "format": "button",
+                    "label": "EDIT_HOUSEHOLD",
+                    "onAction": [
+                      {
+                        "actionType": "REVERSE_TRANSFORM",
+                        "properties": {
+                          "configName": "beneficiaryRegistration",
+                          "entityTypes": [
+                            "HouseholdModel"
+                          ]
+                        }
+                      },
+                      {
+                        "actionType": "NAVIGATION",
+                        "properties": {
+                          "data": [
+                            {
+                              "key": "HouseholdClientReferenceId",
+                              "value": "{{ context.household.clientReferenceId }}"
+                            },
+                            {
+                              "key": "isEdit",
+                              "value": "true"
+                            }
+                          ],
+                          "name": "HOUSEHOLD",
+                          "type": "FORM"
+                        }
+                      }
+                    ],
+                    "properties": {
+                      "mainAxisAlignment": "center",
+                      "mainAxisSize": "min",
+                      "size": "large",
+                      "type": "tertiary"
+                    }
+                  }
+                ],
+                "fieldName": "editHouseholdRow",
+                "format": "row",
+                "properties": {
+                  "mainAxisAlignment": "end"
+                }
+              },
+              {
+                "data": [
+                  {
+                    "hidden": false,
+                    "key": "HOUSEHOLD_HEAD_NAME",
+                    "value": "{{contextData.0.headIndividual.IndividualModel.name.givenName}}"
+                  },
+                  {
+                    "key": "HOUSEHOLD_LOCALITY",
+                    "value": "{{contextData.0.household.HouseholdModel.address.locality.code}}"
+                  },
+                  {
+                    "key": "MEMBER_COUNT",
+                    "value": "{{contextData.0.household.HouseholdModel.memberCount}}"
+                  }
+                ],
+                "fieldName": "labelFieldPair",
+                "format": "labelPairList"
+              },
+              {
+                "fieldName": "viewMemberButton",
+                "format": "button",
+                "label": "VIEW_MEMBER",
+                "onAction": [
+                  {
+                    "actionType": "NAVIGATION",
+                    "properties": {
+                      "data": [
+                        {
+                          "key": "HouseholdClientReferenceId",
+                          "value": "{{HouseholdModel.clientReferenceId }}"
+                        }
+                      ],
+                      "name": "IndividualOverview",
+                      "type": "TEMPLATE"
+                    }
+                  }
+                ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "min",
+                  "size": "large",
+                  "type": "tertiary"
+                }
+              }
+            ],
+            "fieldName": "householdOverviewCard",
+            "format": "card",
+            "type": "primary"
+          }
+        ]
+      }
+    ],
+    "description": "REGISTRATION_HOUSEHOLD_OVERVIEW_DESC",
+    "flow": "householdOverview",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "Back",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "REGISTRATION_HOUSEHOLD_OVERVIEW_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "clientReferenceId",
+              "operation": "equals",
+              "value": "{{navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "household",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "COMMUNITYREGISTRATION",
+    "navigateTo": null,
+    "order": 3,
+    "page": "householdOverview",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-01-23-010942",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [
+        {
+          "equalsFrom": "{{context.household.clientReferenceId}}",
+          "field": "clientReferenceId"
+        }
+      ],
+      "relations": [
+        {
+          "entity": "HouseholdModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "household"
+        },
+        {
+          "entity": "HouseholdMemberModel",
+          "filters": [
+            {
+              "equals": true,
+              "field": "isHeadOfHousehold"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "headOfHousehold"
+        },
+        {
+          "entity": "IndividualModel",
+          "match": {
+            "equalsFrom": "headOfHousehold.individualClientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "headIndividual"
+        },
+        {
+          "entity": "HouseholdMemberModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "members",
+          "relations": [
+            {
+              "entity": "HouseholdMemberModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "member"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "equalsFrom": "individualClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "individual"
+            },
+            {
+              "entity": "ProjectBeneficiaryModel",
+              "match": {
+                "equalsFrom": "individual.clientReferenceId",
+                "field": "beneficiaryClientReferenceId"
+              },
+              "name": "projectBeneficiary"
+            },
+            {
+              "entity": "TaskModel",
+              "match": {
+                "equalsFrom": "projectBeneficiary.clientReferenceId",
+                "field": "projectBeneficiaryClientReferenceId"
+              },
+              "name": "task"
+            },
+            {
+              "entity": "ReferralModel",
+              "match": {
+                "equalsFrom": "projectBeneficiary.clientReferenceId",
+                "field": "projectBeneficiaryClientReferenceId"
+              },
+              "name": "referral"
+            }
+          ]
+        }
+      ],
+      "rootEntity": "HouseholdModel",
+      "searchConfig": {
+        "primary": "household",
+        "select": [
+          "household",
+          "individual",
+          "householdMember",
+          "projectBeneficiary",
+          "task",
+          "referral"
+        ]
+      },
+      "wrapperName": "HouseholdWrapper"
+    }
+  },
+  "id": "29700829-a841-4bab-812c-b9174ff442f4",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "householdOverview.householdOverview.CMP-2026-01-23-010942.COMMUNITYREGISTRATION"
+}

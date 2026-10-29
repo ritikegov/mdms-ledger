@@ -1,0 +1,136 @@
+{
+  "auditDetails": {
+    "createdBy": "39697f56-6a6d-4a37-956c-fbeb84c49120",
+    "createdTime": 1768918827932,
+    "lastModifiedBy": "39697f56-6a6d-4a37-956c-fbeb84c49120",
+    "lastModifiedTime": 1768918827932
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "child": {
+              "children": [
+                {
+                  "data": [
+                    {
+                      "key": "RESOURCE",
+                      "value": "{{item.additionalFields.fields.sku}}"
+                    },
+                    {
+                      "key": "{{fn:getTransactingPartyLabelByEntryType(item.additionalFields.fields.stockEntryType)}}",
+                      "value": "{{fn:getTransactingPartyByEntryType(item.additionalFields.fields.stockEntryType, item.senderId, item.receiverId)}}"
+                    },
+                    {
+                      "key": "MRN_NUMBER",
+                      "value": "{{item.additionalFields.fields.mrnNumber}}"
+                    },
+                    {
+                      "key": "WAYBILL_NUMBER",
+                      "value": "{{item.wayBillNumber}}"
+                    },
+                    {
+                      "key": "BATCH_NUMBER",
+                      "value": "{{item.additionalFields.fields.batchNumber}}"
+                    },
+                    {
+                      "key": "STOCK_EXPIRY",
+                      "value": "{{fn:formatDate(item.additionalFields.fields.expiryDate, 'date', dd MMM yyyy)}}"
+                    },
+                    {
+                      "key": "QUANTITY_RECEIVED",
+                      "value": "{{item.quantity}}"
+                    },
+                    {
+                      "key": "COMMENTS",
+                      "value": "{{item.additionalFields.fields.comments}}"
+                    }
+                  ],
+                  "fieldName": "stockFieldPair",
+                  "format": "labelPairList",
+                  "mandatory": true,
+                  "type": "template"
+                }
+              ],
+              "fieldName": "stockCard",
+              "format": "card",
+              "type": "template"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "stockItems",
+            "format": "listView",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "viewTransactionDetails",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "APP_CONFIG_INVENTORY_viewTransactionDetails_BACK_TO_TRANSACTIONS",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "viewTransaction",
+              "type": "TEMPLATE"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "APP_CONFIG_INVENTORY_viewTransactionDetails_TRANSACTION_DETAILS_SCREEN_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "additionalFields",
+              "operation": "contains",
+              "value": "{{navigation.selectedStock}}"
+            }
+          ],
+          "name": "stock",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 4,
+    "page": "viewTransactionDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-01-20-010831",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "StockModel",
+          "name": "stock"
+        }
+      ],
+      "rootEntity": "StockModel",
+      "searchConfig": {
+        "primary": "stock",
+        "select": [
+          "stock"
+        ]
+      },
+      "wrapperName": "ViewStockWrapper"
+    }
+  },
+  "id": "3f237787-68e6-479e-9ec6-8c43710493bd",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "viewTransactionDetails.viewTransactionDetails.CMP-2026-01-20-010831.INVENTORY"
+}

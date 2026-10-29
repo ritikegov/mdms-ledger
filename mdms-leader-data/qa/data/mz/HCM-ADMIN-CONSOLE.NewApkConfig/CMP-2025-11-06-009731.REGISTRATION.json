@@ -1,0 +1,2710 @@
+{
+  "auditDetails": {
+    "createdBy": "dfb32b6e-fb85-4152-9c93-2ff55e242480",
+    "createdTime": 1762409184173,
+    "lastModifiedBy": "dfb32b6e-fb85-4152-9c93-2ff55e242480",
+    "lastModifiedTime": 1762409184173
+  },
+  "data": {
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "fieldName": "proximitySearch",
+            "format": "switch",
+            "label": "PROXIMITY_SEARCH",
+            "onAction": [
+              {
+                "actionType": "EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "lat & long   //// NOT SURE ABOUT THIS SEARCH",
+                      "operation": "within",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "ENTITY // ADDRESS",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+                }
+              }
+            ],
+            "type": "template"
+          },
+          {
+            "fieldName": "searchBar",
+            "format": "searchBar",
+            "label": "NAME_OF_INDIVIDUAL",
+            "onAction": [
+              {
+                "actionType": "SEARCH_EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "givenName",
+                      "operation": "contains",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "name",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+                }
+              }
+            ],
+            "type": "template"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "fieldName": "headOfHousehold",
+                      "format": "textTemplate",
+                      "type": "template",
+                      "value": "{{ headIndividual.0.name.givenName }}"
+                    },
+                    {
+                      "fieldName": "openMemberCard",
+                      "format": "button",
+                      "label": "OPEN",
+                      "onAction": [
+                        {
+                          "actionType": "NAVIGATION",
+                          "properties": {
+                            "data": [
+                              {
+                                "key": "HouseholdClientReferenceId",
+                                "value": "{{ HouseholdModel.clientReferenceId }}"
+                              }
+                            ],
+                            "name": "householdOverview",
+                            "type": "TEMPLATE"
+                          }
+                        }
+                      ],
+                      "properties": {
+                        "size": "medium",
+                        "type": "secondary"
+                      },
+                      "type": "template"
+                    }
+                  ],
+                  "fieldName": "detailsRow",
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  },
+                  "type": "template"
+                },
+                {
+                  "fieldName": "headOfHousehold",
+                  "format": "textTemplate",
+                  "type": "template",
+                  "value": "{{ headOfHousehold.0.isHeadOfHousehold }}"
+                },
+                {
+                  "data": {
+                    "columns": [
+                      {
+                        "cellValue": "{{item.name.givenName}}",
+                        "header": "Beneficiary"
+                      },
+                      {
+                        "cellValue": "{{fn:formatDate(item.dateOfBirth, age)}}",
+                        "header": "Age"
+                      },
+                      {
+                        "cellValue": "{{item.gender}}",
+                        "header": "Gender"
+                      }
+                    ],
+                    "rows": "{{contextData.0.individuals}}",
+                    "source": "individuals"
+                  },
+                  "fieldName": "memberTable",
+                  "format": "table",
+                  "type": "template"
+                }
+              ],
+              "fieldName": "memberCard",
+              "format": "card",
+              "type": "template"
+            },
+            "data": "members",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": "{{ context.household.empty }}",
+            "type": "template"
+          }
+        ],
+        "description": "search beneficiary description",
+        "footer": [
+          {
+            "fieldName": "registerBeneficiary",
+            "format": "button",
+            "label": "REGISTER_BENEFICIARY",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "nameOfIndividual",
+                      "value": "searchBar.value"
+                    }
+                  ],
+                  "name": "HOUSEHOLD",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "scanBeneficiary",
+            "format": "button",
+            "label": "SCAN_BENEFICIARY",
+            "onAction": [
+              {
+                "actionType": "EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "tag",
+                      "operation": "contains",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "ENTITY // PROJECTBENEFICIARY",
+                  "type": "SEARCH_EVENT"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "secondary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "BACK",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": { }
+              }
+            ]
+          }
+        ],
+        "heading": "Search Beneficiary",
+        "name": "searchBeneficiary",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "relations": [
+            {
+              "entity": "HouseholdMemberModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "householdClientReferenceId"
+              },
+              "name": "members"
+            },
+            {
+              "entity": "HouseholdMemberModel",
+              "filters": [
+                {
+                  "equals": true,
+                  "field": "isHeadOfHousehold"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "householdClientReferenceId"
+              },
+              "name": "headOfHousehold"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "equalsFrom": "headOfHousehold.individualClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "headIndividual"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "field": "clientReferenceId",
+                "inFrom": "members.individualClientReferenceId"
+              },
+              "name": "individuals"
+            },
+            {
+              "entity": "ProjectBeneficiaryModel",
+              "match": {
+                "equalsFrom": "individuals.clientReferenceId",
+                "field": "beneficiaryClientReferenceId"
+              },
+              "name": "projectBeneficiaries"
+            },
+            {
+              "entity": "TaskModel",
+              "match": {
+                "field": "projectBeneficiaryClientReferenceId",
+                "inFrom": "projectBeneficiaries.clientReferenceId"
+              },
+              "name": "tasks"
+            },
+            {
+              "entity": "SideEffectModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "sideEffects"
+            },
+            {
+              "entity": "ReferralModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "referrals"
+            }
+          ],
+          "rootEntity": "HouseholdModel",
+          "searchConfig": {
+            "primary": "household",
+            "select": [
+              "household",
+              "individual",
+              "householdMember",
+              "projectBeneficiary",
+              "task"
+            ]
+          },
+          "wrapperName": "HouseholdWrapper"
+        }
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "HOUSEHOLD",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "beneficiaryRegistration",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create household."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{contextData.entities.HouseholdModel.clientReferenceId}}"
+                }
+              ],
+              "name": "householdOverview",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_SCREEN_DESCRIPTION",
+            "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "householdDetails",
+              "type": "form"
+            },
+            "order": 2,
+            "page": "beneficiaryLocation",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "administrativeArea",
+                "format": "locality",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_administrativeArea_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_administrativeArea",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "latLng",
+                "format": "latLng",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_latlong_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_latlong",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "addressLine1",
+                "format": "text",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine1_helpText",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine1",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "addressLine2",
+                "format": "text",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine2_helpText",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_addressLine2",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "landmark",
+                "format": "text",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_landmark_helpText",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_landmark",
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "pincode",
+                "format": "text",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_pincode_helpText",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_pincode",
+                "order": 6,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "PERMANENT",
+                    "name": "PERMANENT"
+                  },
+                  {
+                    "code": "CORRESPONDENCE",
+                    "name": "CORRESPONDENCE"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "typeOfAddress",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARY_LOCATION_label_typeOfAddress",
+                "order": 7,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "PERMANENT"
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_SCREEN_DESCRIPTION",
+            "label": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "beneficiaryDetails",
+              "type": "form"
+            },
+            "order": 3,
+            "page": "householdDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dateOfRegistration",
+                "format": "date",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_dateOfRegistration",
+                "order": 1,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "childrenCount",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_childrenCount",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "pregnantWomenCount",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_pregnantWomenCount",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "memberCount",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_HOUSEHOLDDETAILS_label_memberCount",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "Total household members cannot be less than 1",
+                    "type": "min",
+                    "value": "1"
+                  },
+                  {
+                    "message": "Total household members cannot be more than 10",
+                    "type": "max",
+                    "value": "10"
+                  }
+                ],
+                "value": "1"
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_DESCRIPTION",
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_HEADING",
+            "navigateTo": {
+              "data": [
+                {
+                  "key": "householdId",
+                  "value": "{{formData.household.clientReferenceId}}"
+                }
+              ],
+              "name": "beneficiary-details",
+              "type": "template"
+            },
+            "order": 4,
+            "page": "beneficiaryDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "nameOfIndividual",
+                "format": "text",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_tooltip",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "Size must be 2 to 200 characters",
+                    "type": "minLength",
+                    "value": "2"
+                  },
+                  {
+                    "message": "Size must be 2 to 200 characters",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "isHeadOfFamily",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_isHeadOfFamily",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "DEFAULT",
+                    "name": "DEFAULT"
+                  },
+                  {
+                    "code": "UNIQUE_BENEFICIARY_ID",
+                    "name": "UNIQUE_BENEFICIARY_ID"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "identifiers",
+                "format": "idPopulator",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_identifiers",
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "HCM.ID_TYPE_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dobPicker",
+                "format": "dob",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_tooltip",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "MALE",
+                    "name": "MALE"
+                  },
+                  {
+                    "code": "FEMALE",
+                    "name": "FEMALE"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "gender",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender",
+                "order": 5,
+                "readOnly": false,
+                "schemaCode": "common-masters.GenderType",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "phone",
+                "format": "mobileNumber",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone",
+                "order": 6,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_tooltip",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "scanner",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_scanner",
+                "order": 7,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1,
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": true,
+              "field": "isHeadOfHousehold"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "HouseholdModel",
+              "match": {
+                "equalsFrom": "householdClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "household"
+            },
+            {
+              "entity": "HouseholdMemberModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "householdClientReferenceId"
+              },
+              "name": "members"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "equalsFrom": "HouseholdMemberModel.individualClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "headOfHousehold"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "field": "clientReferenceId",
+                "inFrom": "members.individualClientReferenceId"
+              },
+              "name": "individuals"
+            },
+            {
+              "entity": "ProjectBeneficiaryModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "beneficiaryClientReferenceId"
+              },
+              "name": "projectBeneficiaries"
+            },
+            {
+              "entity": "TaskModel",
+              "match": {
+                "field": "projectBeneficiaryClientReferenceId",
+                "inFrom": "projectBeneficiaries.clientReferenceId"
+              },
+              "name": "tasks"
+            },
+            {
+              "entity": "SideEffectModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "sideEffects"
+            },
+            {
+              "entity": "ReferralModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "referrals"
+            }
+          ],
+          "rootEntity": "HouseholdMemberModel",
+          "searchConfig": {
+            "primary": "household",
+            "select": [
+              "individual",
+              "household",
+              "householdMember",
+              "projectBeneficiary",
+              "task"
+            ]
+          },
+          "wrapperName": "HouseholdWrapper"
+        }
+      },
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "Household head name",
+                    "value": "{{contextData.0.headIndividual.IndividualModel.name.givenName}}"
+                  },
+                  {
+                    "key": "Village",
+                    "value": "{{contextData.0.household.HouseholdModel.address.locality.code}}"
+                  },
+                  {
+                    "key": "Member Count",
+                    "value": "{{contextData.0.household.HouseholdModel.memberCount}}"
+                  }
+                ],
+                "fieldName": "householdDetails",
+                "format": "labelPairList",
+                "type": "template"
+              },
+              {
+                "child": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "fieldName": "individualName",
+                          "format": "textTemplate",
+                          "type": "template",
+                          "value": "{{ individual.0.name.givenName }}"
+                        }
+                      ],
+                      "format": "row",
+                      "properties": {
+                        "mainAxisAlignment": "spaceBetween",
+                        "mainAxisSize": "max"
+                      },
+                      "type": "template"
+                    },
+                    {
+                      "fieldName": "genderAge",
+                      "format": "textTemplate",
+                      "type": "template",
+                      "value": "{{individual.0.gender }} | {{fn:formatDate(individual.0.dateOfBirth, age)}}"
+                    },
+                    {
+                      "fieldName": "statusTag",
+                      "format": "tag",
+                      "label": "{{fn:checkEligibilityForAgeAndSideEffect(individual.0.dateOfBirth)}}",
+                      "type": "template"
+                    },
+                    {
+                      "fieldName": "deliveryButton",
+                      "format": "button",
+                      "label": "DELIVERY",
+                      "onAction": [
+                        {
+                          "actionType": "NAVIGATION",
+                          "properties": {
+                            "data": [
+                              {
+                                "key": "selectedIndividualClientReferenceId",
+                                "value": "{{individual.0.clientReferenceId}}"
+                              }
+                            ],
+                            "name": "CHECKLIST",
+                            "type": "FORM"
+                          }
+                        }
+                      ],
+                      "properties": {
+                        "mainAxisAlignment": "center",
+                        "mainAxisSize": "max",
+                        "size": "medium",
+                        "type": "primary"
+                      },
+                      "type": "template"
+                    }
+                  ],
+                  "fieldName": "memberCard",
+                  "format": "card",
+                  "properties": {
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                },
+                "dataSource": "members",
+                "fieldName": "listViewMembers",
+                "format": "listView",
+                "hidden": false,
+                "type": "template"
+              },
+              {
+                "fieldName": "addMember",
+                "format": "button",
+                "label": "ADD_MEMBER",
+                "onAction": [
+                  {
+                    "actionType": "NAVIGATION",
+                    "properties": {
+                      "data": [
+                        {
+                          "key": "HouseholdClientReferenceId",
+                          "value": "{{household.HouseholdModel.clientReferenceId}}"
+                        }
+                      ],
+                      "name": "ADD_MEMBER",
+                      "type": "FORM"
+                    }
+                  }
+                ],
+                "properties": {
+                  "icon": "Add",
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "min",
+                  "size": "large",
+                  "type": "secondary"
+                },
+                "type": "template"
+              }
+            ],
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "description": "Overview of beneficiary",
+        "footer": [ ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "HOUSEHOLD_BACK",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "searchBeneficiary",
+                  "type": "TEMPLATE"
+                }
+              }
+            ]
+          }
+        ],
+        "heading": "Household Overview",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientReferenceId",
+                  "operation": "equals",
+                  "value": "{{navigation.HouseholdClientReferenceId}}"
+                }
+              ],
+              "name": "household",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "householdOverview",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equalsFrom": "{{context.household.clientReferenceId}}",
+              "field": "clientReferenceId"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "HouseholdModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "household"
+            },
+            {
+              "entity": "HouseholdMemberModel",
+              "filters": [
+                {
+                  "equals": true,
+                  "field": "isHeadOfHousehold"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "householdClientReferenceId"
+              },
+              "name": "headOfHousehold"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "equalsFrom": "headOfHousehold.individualClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "headIndividual"
+            },
+            {
+              "entity": "HouseholdMemberModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "householdClientReferenceId"
+              },
+              "name": "members",
+              "relations": [
+                {
+                  "entity": "IndividualModel",
+                  "match": {
+                    "equalsFrom": "individualClientReferenceId",
+                    "field": "clientReferenceId"
+                  },
+                  "name": "individual"
+                },
+                {
+                  "entity": "ProjectBeneficiaryModel",
+                  "match": {
+                    "equalsFrom": "individual.clientReferenceId",
+                    "field": "beneficiaryClientReferenceId"
+                  },
+                  "name": "projectBeneficiary"
+                },
+                {
+                  "entity": "TaskModel",
+                  "match": {
+                    "equalsFrom": "projectBeneficiary.clientReferenceId",
+                    "field": "projectBeneficiaryClientReferenceId"
+                  },
+                  "name": "task"
+                },
+                {
+                  "entity": "ReferralModel",
+                  "match": {
+                    "equalsFrom": "projectBeneficiary.clientReferenceId",
+                    "field": "projectBeneficiaryClientReferenceId"
+                  },
+                  "name": "referral"
+                }
+              ]
+            }
+          ],
+          "rootEntity": "HouseholdModel",
+          "searchConfig": {
+            "primary": "household",
+            "select": [
+              "household",
+              "individual",
+              "householdMember",
+              "projectBeneficiary",
+              "task"
+            ]
+          },
+          "wrapperName": "HouseholdWrapper"
+        }
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "ADD_MEMBER",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "individualRegistration",
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create household."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+                }
+              ],
+              "name": "householdOverview",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "APPONE_REGISTRATION_BENEFICIARYDETAILS_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_DESCRIPTION",
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_SCREEN_HEADING",
+            "navigateTo": {
+              "data": [
+                {
+                  "key": "householdId",
+                  "value": "{{formData.household.clientReferenceId}}"
+                }
+              ],
+              "name": "beneficiary-details",
+              "type": "template"
+            },
+            "order": 4,
+            "page": "beneficiaryDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "nameOfIndividual",
+                "format": "text",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_nameOfIndividual_tooltip",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "Size must be 2 to 200 characters",
+                    "type": "minLength",
+                    "value": "2"
+                  },
+                  {
+                    "message": "Size must be 2 to 200 characters",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "DEFAULT",
+                    "name": "DEFAULT"
+                  },
+                  {
+                    "code": "UNIQUE_BENEFICIARY_ID",
+                    "name": "UNIQUE_BENEFICIARY_ID"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "identifiers",
+                "format": "idPopulator",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_identifiers",
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "HCM.ID_TYPE_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "Required field cannot be empty",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dobPicker",
+                "format": "dob",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_tooltip",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "MALE",
+                    "name": "MALE"
+                  },
+                  {
+                    "code": "FEMALE",
+                    "name": "FEMALE"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "gender",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_gender",
+                "order": 5,
+                "readOnly": false,
+                "schemaCode": "common-masters.GenderType",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "phone",
+                "format": "text",
+                "helpText": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_helpText",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone",
+                "order": 6,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_phone_tooltip",
+                "type": "integer",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "scanner",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_scanner",
+                "order": 7,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1,
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": true,
+              "field": "isHeadOfHousehold"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "HouseholdModel",
+              "match": {
+                "equalsFrom": "householdClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "household"
+            },
+            {
+              "entity": "HouseholdMemberModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "householdClientReferenceId"
+              },
+              "name": "members"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "equalsFrom": "HouseholdMemberModel.individualClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "headOfHousehold"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "field": "clientReferenceId",
+                "inFrom": "members.individualClientReferenceId"
+              },
+              "name": "individuals"
+            },
+            {
+              "entity": "ProjectBeneficiaryModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "beneficiaryClientReferenceId"
+              },
+              "name": "projectBeneficiaries"
+            },
+            {
+              "entity": "TaskModel",
+              "match": {
+                "field": "projectBeneficiaryClientReferenceId",
+                "inFrom": "projectBeneficiaries.clientReferenceId"
+              },
+              "name": "tasks"
+            },
+            {
+              "entity": "SideEffectModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "sideEffects"
+            },
+            {
+              "entity": "ReferralModel",
+              "match": {
+                "equalsFrom": "household.clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "referrals"
+            }
+          ],
+          "rootEntity": "HouseholdMemberModel",
+          "searchConfig": {
+            "primary": "household",
+            "select": [
+              "individual",
+              "household",
+              "householdMember",
+              "projectBeneficiary",
+              "task"
+            ]
+          },
+          "wrapperName": "HouseholdWrapper"
+        }
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "CHECKLIST",
+        "onAction": [
+          {
+            "actions": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "selectedIndividualClientReferenceId",
+                      "value": "{{contextData.navigation.selectedIndividualClientReferenceId}}"
+                    }
+                  ],
+                  "name": "beneficiaryDetails",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "Navigation failed."
+                      }
+                    }
+                  ],
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "condition": {
+              "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==NO"
+            }
+          },
+          {
+            "actions": [
+              {
+                "actionType": "FETCH_TRANSFORMER_CONFIG",
+                "properties": {
+                  "configName": "ineligibleConfig",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "Failed to fetch ineligible config."
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "CREATE_EVENT",
+                "properties": {
+                  "entity": "TASK",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "Failed to create task records."
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "reason",
+                      "value": "SP_CTX_TAKEN_RECENTLY"
+                    }
+                  ],
+                  "name": "householdOverview",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "Navigation to flow failed."
+                      }
+                    }
+                  ],
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "condition": {
+              "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==YES"
+            }
+          },
+          {
+            "actions": [
+              {
+                "actionType": "FETCH_TRANSFORMER_CONFIG",
+                "properties": {
+                  "configName": "referralConfig",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "Failed to fetch referral config."
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "CREATE_EVENT",
+                "properties": {
+                  "entity": "TASK",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "Failed to create referral records."
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "referralReason",
+                      "value": "HEALTH_COMPLICATIONS"
+                    }
+                  ],
+                  "name": "REFERRAL",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "Navigation to referral flow failed."
+                      }
+                    }
+                  ],
+                  "type": "FORM"
+                }
+              }
+            ],
+            "condition": {
+              "expression": "DEFAULT"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+            "label": "ELIGIBILITY_CHECKLIST",
+            "navigateTo": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            },
+            "order": 1,
+            "page": "eligibilityChecklist",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "ec1",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IS_CHILD_SICK",
+                "order": 1,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "ec2",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IS_CHILD_WITH_FEVER",
+                "order": 2,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "eligibilityChecklist.ec1==YES"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "ec3",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "QUESTION1",
+                "order": 3,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "ec4",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "QUESTION2",
+                "order": 3,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "showAlertPopUp": {
+              "conditions": [
+                {
+                  "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==NO",
+                  "value": "To Administer"
+                },
+                {
+                  "expression": "eligibilityChecklist.ec1==NO && eligibilityChecklist.ec3==NO && eligibilityChecklist.ec4==YES",
+                  "value": "Ineligible flow"
+                },
+                {
+                  "expression": "DEFAULT",
+                  "value": "referral flow"
+                }
+              ],
+              "description": "Based on responses you are going to '{value}'. Are you sure you want to proceed?",
+              "primaryActionLabel": "Submit",
+              "secondaryActionLabel": "Cancel",
+              "title": "Ready to submit?"
+            },
+            "type": "object"
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1
+      },
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "Name",
+                    "value": "{{contextData.0.individuals.IndividualModel.name.givenName}}"
+                  },
+                  {
+                    "key": "ID Type",
+                    "value": "{{contextData.0.individuals.IndividualModel.identifiers.0.identifierType}}"
+                  },
+                  {
+                    "key": "ID Number",
+                    "value": "{{contextData.0.individuals.IndividualModel.identifiers.0.identifierId}}"
+                  },
+                  {
+                    "key": "Age",
+                    "value": "{{fn:formatDate(contextData.0.individuals.IndividualModel.dateOfBirth, age)}}"
+                  },
+                  {
+                    "key": "Gender",
+                    "value": "{{contextData.0.individuals.IndividualModel.gender}}"
+                  },
+                  {
+                    "key": "Mobile Number",
+                    "value": "{{contextData.0.individuals.IndividualModel.mobileNumber}}"
+                  },
+                  {
+                    "key": "Date of Registration",
+                    "value": "{{fn:formatDate(contextData.0.projectBeneficiaries.ProjectBeneficiaryModel.dateOfRegistration, date, dd MMMM yyyy)}}"
+                  }
+                ],
+                "fieldName": "meberDetails",
+                "format": "labelPairList",
+                "type": "template"
+              }
+            ],
+            "fieldName": "detailsCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "children": [
+              {
+                "data": {
+                  "columns": [
+                    {
+                      "cellValue": "Dose {{item.id}}",
+                      "header": "Dose"
+                    },
+                    {
+                      "cellValue": {
+                        "@condition": [
+                          {
+                            "value": "Administered",
+                            "when": "{{currentItem.id}} < {{contextData.nextDoseId}}"
+                          },
+                          {
+                            "value": "To be administered",
+                            "when": "{{currentItem.id}} == {{contextData.nextDoseId}}"
+                          },
+                          {
+                            "value": "Incomplete",
+                            "when": "{{currentItem.id}} > {{contextData.nextDoseId}}"
+                          }
+                        ],
+                        "@default": "Unknown"
+                      },
+                      "header": "Status"
+                    },
+                    {
+                      "cellValue": "",
+                      "header": "Completed On"
+                    }
+                  ],
+                  "rows": "{{contextData.0.targetCycle.0.deliveries}}",
+                  "source": "contextData.targetCycle.deliveries"
+                },
+                "fieldName": "deliveryTable",
+                "format": "table",
+                "type": "template"
+              }
+            ],
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "description": "Details of beneficiary",
+        "footer": [
+          {
+            "fieldName": "recordCycle",
+            "format": "button",
+            "label": "RECORD_CYCLE_DOSE",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "ProjectBeneficiaryClientReferenceId",
+                      "value": "{{projectBeneficiaries.ProjectBeneficiaryModel.clientReferenceId}}"
+                    },
+                    {
+                      "key": "HouseholdClientReferenceId",
+                      "value": "{{household.HouseholdModel.clientReferenceId}}"
+                    },
+                    {
+                      "key": "cycleIndex",
+                      "value": "{{nextCycleId}}"
+                    },
+                    {
+                      "key": "doseIndex",
+                      "value": "{{nextDoseId}}"
+                    }
+                  ],
+                  "name": "DELIVERY",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "BENEFICIARY_BACK",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "householdOverview",
+                  "type": "TEMPLATE"
+                }
+              }
+            ]
+          }
+        ],
+        "heading": "Beneficiary Details",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientReferenceId",
+                  "operation": "equals",
+                  "value": "{{navigation.selectedIndividualClientReferenceId}}"
+                }
+              ],
+              "name": "individual",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "beneficiaryDetails",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "computed": {
+            "currentRunningCycle": {
+              "default": -1,
+              "from": "{{singleton.selectedProject.additionalDetails.projectType.cycles}}",
+              "select": "69adde33-64d5-4b55-aca4-b8572731429b",
+              "takeFirst": true,
+              "where": [
+                {
+                  "left": "{{startDate}}",
+                  "operator": "lt",
+                  "right": "{{now}}"
+                },
+                {
+                  "left": "{{endDate}}",
+                  "operator": "gt",
+                  "right": "{{now}}"
+                }
+              ]
+            },
+            "deliveryLength": {
+              "default": 0,
+              "from": "{{singleton.selectedProject.additionalDetails.projectType.cycles}}",
+              "map": "{{deliveries.length}}",
+              "where": {
+                "left": "69adde33-64d5-4b55-aca4-b8572731429b",
+                "operator": "equals",
+                "right": "{{currentRunningCycle}}"
+              }
+            },
+            "hasCycleArrived": {
+              "condition": {
+                "left": "{{cycle}}",
+                "operator": "equals",
+                "right": "{{currentRunningCycle}}"
+              },
+              "fallback": false
+            },
+            "nextCycleId": {
+              "condition": {
+                "else": {
+                  "operation": "increment",
+                  "value": "{{cycle}}"
+                },
+                "if": {
+                  "left": "{{dose}}",
+                  "operator": "lt",
+                  "right": "{{deliveryLength}}"
+                },
+                "then": "{{cycle}}"
+              },
+              "fallback": "{{cycle}}"
+            },
+            "nextDoseId": {
+              "condition": {
+                "else": 1,
+                "if": {
+                  "left": "{{dose}}",
+                  "operator": "lt",
+                  "right": "{{deliveryLength}}"
+                },
+                "then": {
+                  "operation": "increment",
+                  "value": "{{dose}}"
+                }
+              },
+              "fallback": "{{dose}}"
+            }
+          },
+          "computedList": {
+            "currentDelivery": {
+              "fallback": null,
+              "from": "{{targetCycle.0.deliveries}}",
+              "takeLast": true,
+              "where": {
+                "left": "69adde33-64d5-4b55-aca4-b8572731429b",
+                "operator": "equals",
+                "right": "{{nextDoseId}}"
+              }
+            },
+            "eligibleProductVariants": {
+              "evaluateCondition": {
+                "condition": "{{item.condition}}",
+                "context": [
+                  "{{individuals.0}}",
+                  "{{household.0}}"
+                ],
+                "transformations": {
+                  "age": {
+                    "source": "dateOfBirth",
+                    "type": "ageInMonths"
+                  }
+                }
+              },
+              "fallback": [ ],
+              "from": "{{currentDelivery.0.doseCriteria}}",
+              "takeLast": false
+            },
+            "futureDeliveries": {
+              "from": "singleton.selectedProject.additionalDetails.projectType.cycles",
+              "map": "{{item.deliveries}}",
+              "skip": {
+                "from": "{{dose}}"
+              },
+              "takeWhile": {
+                "left": "{{item.deliveryStrategy}}",
+                "operator": "equals",
+                "right": "INDIRECT"
+              }
+            },
+            "futureTasks": {
+              "from": "{{tasks}}",
+              "where": {
+                "left": "{{item.additionalFields.deliveryStrategy}}",
+                "operator": "equals",
+                "right": "INDIRECT"
+              }
+            },
+            "pastCycles": {
+              "from": "singleton.selectedProject.additionalDetails.projectType.cycles",
+              "includeCurrentIf": {
+                "condition": {
+                  "left": "{{dose}}",
+                  "operator": "eq",
+                  "right": "{{deliveryLength}}"
+                }
+              },
+              "where": {
+                "left": "{{item.id}}",
+                "operator": "lt",
+                "right": "{{cycle}}"
+              }
+            },
+            "targetCycle": {
+              "fallback": null,
+              "from": "{{singleton.selectedProject.additionalDetails.projectType.cycles}}",
+              "takeLast": true,
+              "where": {
+                "left": "69adde33-64d5-4b55-aca4-b8572731429b",
+                "operator": "equals",
+                "right": "{{currentRunningCycle}}"
+              }
+            }
+          },
+          "fields": {
+            "cycle": {
+              "default": 1,
+              "from": "{{tasks.additionalFields.fields}}",
+              "select": "{{value}}",
+              "takeLast": true,
+              "where": {
+                "left": "{{key}}",
+                "operator": "eq",
+                "right": "cycleIndex"
+              }
+            },
+            "dose": {
+              "default": 0,
+              "from": "{{tasks.additionalFields.fields}}",
+              "select": "{{value}}",
+              "takeLast": true,
+              "where": {
+                "left": "{{key}}",
+                "operator": "eq",
+                "right": "doseIndex"
+              }
+            }
+          },
+          "filters": [ ],
+          "relations": [
+            {
+              "entity": "HouseholdMemberModel",
+              "match": {
+                "equalsFrom": "IndividualModel.clientReferenceId",
+                "field": "individualClientReferenceId"
+              },
+              "name": "members"
+            },
+            {
+              "entity": "HouseholdModel",
+              "match": {
+                "equalsFrom": "members.householdClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "household"
+            },
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "field": "clientReferenceId",
+                "inFrom": "members.individualClientReferenceId"
+              },
+              "name": "individuals"
+            },
+            {
+              "entity": "ProjectBeneficiaryModel",
+              "match": {
+                "equalsFrom": "individuals.clientReferenceId",
+                "field": "beneficiaryClientReferenceId"
+              },
+              "name": "projectBeneficiaries"
+            },
+            {
+              "entity": "TaskModel",
+              "match": {
+                "field": "projectBeneficiaryClientReferenceId",
+                "inFrom": "projectBeneficiaries.clientReferenceId"
+              },
+              "name": "tasks"
+            },
+            {
+              "entity": "SideEffectModel",
+              "match": {
+                "equalsFrom": "projectBeneficiaries.clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "sideEffects"
+            },
+            {
+              "entity": "ReferralModel",
+              "match": {
+                "equalsFrom": "projectBeneficiaries.clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "referrals"
+            }
+          ],
+          "rootEntity": "IndividualModel",
+          "searchConfig": {
+            "primary": "individual",
+            "select": [
+              "individual",
+              "household",
+              "householdMember",
+              "projectBeneficiary",
+              "task"
+            ]
+          },
+          "wrapperName": "DeliveryWrapper"
+        }
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "DELIVERY",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "delivery",
+              "data": [
+                {
+                  "key": "ProjectBeneficiaryClientReferenceId",
+                  "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+                },
+                {
+                  "key": "cycleIndex",
+                  "value": "{{navigation.cycleIndex}}"
+                },
+                {
+                  "key": "doseIndex",
+                  "value": "{{navigation.doseIndex}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create household."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "ProjectBeneficiaryClientReferenceId",
+                  "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+                },
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+                }
+              ],
+              "name": "deliverySuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            },
+            "order": 1,
+            "page": "DeliveryDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dateOfRegistration",
+                "format": "date",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_dateOfDelivery",
+                "order": 1,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "SP1",
+                    "name": "SP1"
+                  },
+                  {
+                    "code": "SP2",
+                    "name": "SP2"
+                  },
+                  {
+                    "code": "AQ1",
+                    "name": "AQ1"
+                  },
+                  {
+                    "code": "AQ2",
+                    "name": "AQ2"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "resourceCard",
+                "format": "custom",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_resource",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "deliveryComment",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_deliveryComments",
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "scanner",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_scanner",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "REFERRAL",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "delivery",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create household."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "deliverySuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+            "description": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            },
+            "order": 1,
+            "page": "DeliveryDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dateOfRegistration",
+                "format": "date",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_dateOfDelivery",
+                "order": 1,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "resourceCard",
+                "format": "custom",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_resource",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "deliveryComment",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_deliveryComments",
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "scanner",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_scanner",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1
+      },
+      {
+        "body": [
+          {
+            "description": "The resource is successfully delivered",
+            "fieldName": "successCard",
+            "format": "panelCard",
+            "label": "DELIVERY_SUCCESSFUL",
+            "primaryAction": {
+              "fieldName": "viewHouseholdButton",
+              "format": "button",
+              "label": "VIEW_HOUSEHOLD_DETAILS",
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "HouseholdClientReferenceId",
+                        "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+                      }
+                    ],
+                    "name": "householdOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "goBack",
+              "format": "button",
+              "label": "GO_BACK",
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "searchBeneficiary",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "type": "template"
+          }
+        ],
+        "description": "The delivery is successful",
+        "header": [
+          {
+            "fieldName": "deliveryBack",
+            "format": "backLink",
+            "label": "DELIVERY_BACK",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "householdOverview",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "Successful Delivery",
+        "name": "deliverySuccess",
+        "screenType": "TEMPLATE"
+      }
+    ],
+    "initialPage": "searchBeneficiary",
+    "isSelected": true,
+    "name": "REGISTRATION",
+    "project": "CMP-2025-11-06-009731",
+    "version": 1
+  },
+  "id": "83cc56ae-e1d3-4c8f-a352-ba1d3ac2de00",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewApkConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "CMP-2025-11-06-009731.REGISTRATION"
+}

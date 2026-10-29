@@ -1,0 +1,177 @@
+{
+  "auditDetails": {
+    "createdBy": "bfab6822-ec28-40f0-aef1-efd1cda8fcd5",
+    "createdTime": 1732106022765,
+    "lastModifiedBy": "bfab6822-ec28-40f0-aef1-efd1cda8fcd5",
+    "lastModifiedTime": 1732106022765
+  },
+  "data": {
+    "DistributionProcess": "HOUSE_TO_HOUSE",
+    "RegistrationProcess": "FIXED_POST",
+    "campaignType": "MR-DN",
+    "isRegistrationAndDistributionHappeningTogetherOrSeparately": "SEPARATELY",
+    "resourceDistributionStrategyCode": "MIXED",
+    "ruleConfigurationCategories": [
+      {
+        "category": "GENERAL_ESTIMATION",
+        "order": 1,
+        "ruleConfigurations": [
+          {
+            "assumptionValue": "TOTAL_CYCLES_OF_SMC",
+            "input": "HCM_ADMIN_CONSOLE_TARGET_POPULATION_AGE_3TO11",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_SPAQ_1_FOR_AGE_3_TO_11_MONTHS"
+          },
+          {
+            "assumptionValue": "TOTAL_BUFFER_MULTIPLIER",
+            "input": "TOTAL_SPAQ_1_FOR_AGE_3_TO_11_MONTHS",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_SPAQ_1_FOR_AGE_3_TO_11_MONTHS_WITH_BUFFER"
+          },
+          {
+            "assumptionValue": "TOTAL_CYCLES_OF_SMC",
+            "input": "HCM_ADMIN_CONSOLE_TARGET_POPULATION_AGE_12TO59",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_SPAQ_2_FOR_AGE_12_TO_59_MONTHS"
+          },
+          {
+            "assumptionValue": "TOTAL_BUFFER_MULTIPLIER",
+            "input": "TOTAL_SPAQ_2_FOR_AGE_12_TO_59_MONTHS",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_SPAQ_2_FOR_AGE_12_TO_59_MONTHS_WITH_BUFFER"
+          },
+          {
+            "assumptionValue": "TOTAL_SPAQ_2_FOR_AGE_12_TO_59_MONTHS",
+            "input": "TOTAL_SPAQ_1_FOR_AGE_3_TO_11_MONTHS",
+            "operatorName": "ADDITION",
+            "output": "TOTAL_SPAQ_REQUIRED"
+          },
+          {
+            "assumptionValue": "TOTAL_SPAQ_2_FOR_AGE_12_TO_59_MONTHS_WITH_BUFFER",
+            "input": "TOTAL_SPAQ_1_FOR_AGE_3_TO_11_MONTHS_WITH_BUFFER",
+            "operatorName": "ADDITION",
+            "output": "TOTAL_SPAQ_REQUIRED_WITH_BUFFER"
+          },
+          {
+            "assumptionValue": "HCM_ADMIN_CONSOLE_TARGET_POPULATION_AGE_12TO59",
+            "input": "HCM_ADMIN_CONSOLE_TARGET_POPULATION_AGE_3TO11",
+            "operatorName": "ADDITION",
+            "output": "TOTAL_TARGET_POPULATION"
+          }
+        ]
+      },
+      {
+        "category": "FIXED_POST_REGISTRATION",
+        "order": 2,
+        "ruleConfigurations": [
+          {
+            "assumptionValue": "NO_OF_BENEFICIARIES_TO_BE_REGISTERED_PER_TEAM_PER_DAY_AT_THE_FIXED_POST_DISTRIBUTION_POINT",
+            "input": "TOTAL_TARGET_POPULATION",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_ONE_DAY"
+          },
+          {
+            "assumptionValue": "NO_OF_DAYS_FOR_FIXED_POST_REGISTRATION",
+            "input": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_ONE_DAY",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN"
+          },
+          {
+            "assumptionValue": "NO_OF_MEMBERS_PER_FIXED_POST_REGISTRATION_TEAM",
+            "input": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "NO_OF_FIXED_POST_REGISTRATION_TEAM_MEMBERS_PER_BOUNDARY"
+          },
+          {
+            "assumptionValue": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_SUPERVISOR",
+            "input": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_FIXED_POST_REGISTRATION_TEAM_SUPERVISORS_PER_BOUNDARY"
+          }
+        ]
+      },
+      {
+        "category": "HOUSEHOLD_DISTRIBUTION",
+        "order": 3,
+        "ruleConfigurations": [
+          {
+            "assumptionValue": "NO_OF_BENEFICIARIES_TO_BE_CATERED_BY_A_HOUSEHOLD_DISTRIBUTION_TEAM_PER_DAY_PER_CYCLE",
+            "input": "TOTAL_TARGET_POPULATION",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_BOUNDARY_FOR_ONE_DAY"
+          },
+          {
+            "assumptionValue": "NO_OF_DAYS_FOR_HOUSEHOLD_DISTRIBUTION",
+            "input": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_BOUNDARY_FOR_ONE_DAY",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN"
+          },
+          {
+            "assumptionValue": "NO_OF_MEMBERS_PER_HOUSEHOLD_DISTRIBUTION_TEAM",
+            "input": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAM_MEMBERS_PER_BOUNDARY"
+          },
+          {
+            "assumptionValue": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_SUPERVISOR",
+            "input": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAM_MEMBERS_PER_BOUNDARY",
+            "operatorName": "DIVIDED_BY",
+            "output": "NO_OF_SUPERVISORS_FOR_HOUSEHOLD_DISTRIBUTION_TEAM_PER_BOUNDARY"
+          }
+        ]
+      },
+      {
+        "category": "CAMPAIGN_COMMODITIES",
+        "order": 4,
+        "ruleConfigurations": [
+          {
+            "assumptionValue": "NO_OF_PENS_PER_TEAM_PER_CYCLE_FOR_HOUSEHOLD_DISTRIBUTION_TEAM",
+            "input": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_NO_OF_PENS_REQUIRED_PER_BOUNDARY_FOR_HOUSEHOLD_DISTRIBUTION_TEAM"
+          },
+          {
+            "assumptionValue": "NO_OF_CHALKS_PER_TEAM_PER_CYCLE_FOR_HOUSEHOLD_DISTRIBUTION_TEAM",
+            "input": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_NO_OF_CHALKS_REQUIRED_PER_BOUNDARY_FOR_HOUSEHOLD_DISTRIBUTION_TEAM"
+          },
+          {
+            "assumptionValue": "NO_OF_BAGS_PER_TEAM_PER_CYCLE_FOR_HOUSEHOLD_DISTRIBUTION_TEAM",
+            "input": "NO_OF_HOUSEHOLD_DISTRIBUTION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_NO_OF_BAGS_REQUIRED_PER_BOUNDARY_FOR_HOUSEHOLD_DISTRIBUTION_TEAM"
+          },
+          {
+            "assumptionValue": "NO_OF_PENS_PER_TEAM_PER_CYCLE_FOR_FIXED_POST_REGISTRATION_TEAM",
+            "input": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_NO_OF_PENS_REQUIRED_PER_BOUNDARY_FOR_FIXED_POST_REGISTRATION_TEAM"
+          },
+          {
+            "assumptionValue": "NO_OF_CHALKS_PER_TEAM_PER_CYCLE_FOR_FIXED_POST_REGISTRATION_TEAM",
+            "input": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_NO_OF_CHALKS_REQUIRED_PER_BOUNDARY_FOR_FIXED_POST_REGISTRATION_TEAM"
+          },
+          {
+            "assumptionValue": "NO_OF_BAGS_PER_TEAM_PER_CYCLE_FOR_FIXED_POST_REGISTRATION_TEAM",
+            "input": "NO_OF_FIXED_POST_REGISTRATION_TEAMS_PER_BOUNDARY_FOR_THE_CAMPAIGN",
+            "operatorName": "MULTIPLIED_BY",
+            "output": "TOTAL_NO_OF_BAGS_REQUIRED_PER_BOUNDARY_FOR_FIXED_POST_REGISTRATION_TEAM"
+          }
+        ]
+      },
+      {
+        "category": "CAMPAIGN_VEHICLES",
+        "order": 5,
+        "ruleConfigurations": [ ]
+      }
+    ]
+  },
+  "id": "69ad229e-7dff-49cc-80fd-d21532b48dab",
+  "isActive": true,
+  "schemaCode": "hcm-microplanning.AutoFilledRuleConfigurations",
+  "tenantId": "mz",
+  "uniqueIdentifier": "MR-DN.MIXED.SEPARATELY.FIXED_POST.HOUSE_TO_HOUSE"
+}

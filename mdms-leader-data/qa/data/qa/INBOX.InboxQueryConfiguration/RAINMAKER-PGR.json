@@ -1,0 +1,97 @@
+{
+  "auditDetails": {
+    "createdBy": "3496b299-06f3-4dd2-8340-573cf8c4f1fc",
+    "createdTime": 1777546949902,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1790056057329
+  },
+  "data": {
+    "allowedSearchCriteria": [
+      {
+        "isMandatory": false,
+        "name": "area",
+        "operator": "WILDCARD",
+        "path": "Data.service.address.locality.code.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "status",
+        "operator": "EQUAL",
+        "path": "Data.currentProcessInstance.state.uuid.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "tenantId",
+        "operator": "EQUAL",
+        "path": "Data.tenantId.keyword"
+      },
+      {
+        "isHashingRequired": true,
+        "isMandatory": false,
+        "name": "assignedToMe",
+        "operator": "EQUAL",
+        "path": "Data.workflow.assignes.*.uuid.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "fromDate",
+        "operator": "GTE",
+        "path": "Data.service.auditDetails.createdTime"
+      },
+      {
+        "isMandatory": false,
+        "name": "toDate",
+        "operator": "LTE",
+        "path": "Data.service.auditDetails.createdTime"
+      },
+      {
+        "isMandatory": false,
+        "name": "complaintNumber",
+        "operator": "EQUAL",
+        "path": "Data.service.serviceRequestId.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "complaintType",
+        "operator": "EQUAL",
+        "path": "Data.service.serviceCode.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "mobileNumber",
+        "operator": "EQUAL",
+        "path": "Data.service.user.mobileNumber.keyword"
+      },
+      {
+        "isMandatory": false,
+        "name": "additionalDetail",
+        "operator": "EQUAL",
+        "path": "Data.service.additionalDetail"
+      }
+    ],
+    "index": "pgr-services-health",
+    "module": "RAINMAKER-PGR",
+    "sortBy": {
+      "defaultOrder": "DESC",
+      "path": "Data.service.auditDetails.createdTime"
+    },
+    "sourceFilterPathList": [
+      "Data.service.serviceRequestId",
+      "Data.service.address.locality.code",
+      "Data.service.applicationStatus",
+      "Data.service.serviceCode",
+      "Data.workflow",
+      "Data.service.user",
+      "Data.auditDetails",
+      "Data.service.additionalDetails",
+      "Data.tenantId",
+      "Data.service.additionalDetail",
+      "Data.currentProcessInstance"
+    ]
+  },
+  "id": "7f233217-9f17-4726-84ae-4b83cafe64d3",
+  "isActive": true,
+  "schemaCode": "INBOX.InboxQueryConfiguration",
+  "tenantId": "qa",
+  "uniqueIdentifier": "RAINMAKER-PGR"
+}

@@ -1,0 +1,336 @@
+{
+  "auditDetails": {
+    "createdBy": "350c35e0-fbcc-401e-a0a2-573875456565",
+    "createdTime": 1762238307978,
+    "lastModifiedBy": "350c35e0-fbcc-401e-a0a2-573875456565",
+    "lastModifiedTime": 1762238307978
+  },
+  "data": {
+    "body": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "format": "button",
+                "label": "Edit",
+                "onAction": [
+                  {
+                    "actionType": "NAVIGATION",
+                    "properties": {
+                      "data": [
+                        {
+                          "key": "id",
+                          "value": "{{item.id}}"
+                        }
+                      ],
+                      "name": "HOUSEHOLD",
+                      "type": "FORM"
+                    }
+                  }
+                ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "min",
+                  "size": "large",
+                  "type": "tertiary"
+                }
+              }
+            ],
+            "format": "row",
+            "properties": {
+              "mainAxisAlignment": "end"
+            }
+          },
+          {
+            "data": [
+              {
+                "key": "Household head name",
+                "value": "{{contextData.0.headIndividual.IndividualModel.name.givenName}}"
+              },
+              {
+                "key": "Village",
+                "value": "{{contextData.0.household.HouseholdModel.address.locality.code}}"
+              },
+              {
+                "key": "Member Count",
+                "value": "{{contextData.0.household.HouseholdModel.memberCount}}"
+              }
+            ],
+            "format": "labelPairList"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "format": "text",
+                      "value": "{{ individual.0.name.givenName }}"
+                    },
+                    {
+                      "format": "button",
+                      "label": "Edit",
+                      "onAction": [
+                        {
+                          "actionType": "NAVIGATION",
+                          "properties": {
+                            "data": [
+                              {
+                                "key": "id",
+                                "value": "{{item.id}}"
+                              }
+                            ],
+                            "name": "editBeneficiary",
+                            "type": "TEMPLATE"
+                          }
+                        }
+                      ],
+                      "properties": {
+                        "mainAxisAlignment": "center",
+                        "mainAxisSize": "min",
+                        "size": "large",
+                        "type": "tertiary"
+                      }
+                    }
+                  ],
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  }
+                },
+                {
+                  "format": "text",
+                  "value": "{{individual.0.gender }} | {{fn:formatDate(individual.0.dateOfBirth, age)}}"
+                },
+                {
+                  "format": "tag",
+                  "label": "{{fn:checkEligibilityForAgeAndSideEffect(individual.0.dateOfBirth)}}",
+                  "type": ""
+                },
+                {
+                  "children": [
+                    {
+                      "format": "button",
+                      "icon": "add",
+                      "label": "Add Child",
+                      "properties": {
+                        "mainAxisAlignment": "center",
+                        "mainAxisSize": "min",
+                        "size": "medium",
+                        "type": "tertiary"
+                      }
+                    }
+                  ],
+                  "format": "row"
+                },
+                {
+                  "format": "button",
+                  "icon": "add",
+                  "label": "Delivery",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "selectedIndividualClientReferenceId",
+                            "value": "{{individual.0.clientReferenceId}}"
+                          }
+                        ],
+                        "name": "CHECKLIST",
+                        "type": "FORM"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "medium",
+                    "type": "primary"
+                  }
+                }
+              ],
+              "format": "card",
+              "type": "secondary"
+            },
+            "dataSource": "members",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": "{{ context.household.empty }}"
+          },
+          {
+            "format": "button",
+            "label": "Add Member",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "HouseholdClientReferenceId",
+                      "value": "{{household.HouseholdModel.clientReferenceId}}"
+                    }
+                  ],
+                  "name": "ADD_MEMBER",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "min",
+              "size": "large",
+              "type": "tertiary"
+            }
+          }
+        ],
+        "format": "card",
+        "type": "primary"
+      }
+    ],
+    "description": "Overview of beneficiary",
+    "flow": "householdOverview",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "Back",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "Household Overview",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "clientReferenceId",
+              "operation": "equals",
+              "value": "{{navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "household",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "REGISTRATION-DELIVERY",
+    "navigateTo": null,
+    "order": 1,
+    "page": "householdOverview",
+    "project": "CMP-2025-11-04-009678",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [
+        {
+          "equalsFrom": "{{context.household.clientReferenceId}}",
+          "field": "clientReferenceId"
+        }
+      ],
+      "relations": [
+        {
+          "entity": "HouseholdModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "household"
+        },
+        {
+          "entity": "HouseholdMemberModel",
+          "filters": [
+            {
+              "equals": true,
+              "field": "isHeadOfHousehold"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "headOfHousehold"
+        },
+        {
+          "entity": "IndividualModel",
+          "match": {
+            "equalsFrom": "headOfHousehold.individualClientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "headIndividual"
+        },
+        {
+          "entity": "HouseholdMemberModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "members",
+          "relations": [
+            {
+              "entity": "IndividualModel",
+              "match": {
+                "equalsFrom": "individualClientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "individual"
+            },
+            {
+              "entity": "ProjectBeneficiaryModel",
+              "match": {
+                "equalsFrom": "individual.clientReferenceId",
+                "field": "beneficiaryClientReferenceId"
+              },
+              "name": "projectBeneficiary"
+            },
+            {
+              "entity": "TaskModel",
+              "match": {
+                "equalsFrom": "projectBeneficiary.clientReferenceId",
+                "field": "projectBeneficiaryClientReferenceId"
+              },
+              "name": "task"
+            },
+            {
+              "entity": "ReferralModel",
+              "match": {
+                "equalsFrom": "projectBeneficiary.clientReferenceId",
+                "field": "projectBeneficiaryClientReferenceId"
+              },
+              "name": "referral"
+            }
+          ]
+        }
+      ],
+      "rootEntity": "HouseholdModel",
+      "searchConfig": {
+        "primary": "household",
+        "select": [
+          "household",
+          "individual",
+          "householdMember",
+          "projectBeneficiary",
+          "task"
+        ]
+      },
+      "wrapperName": "HouseholdWrapper"
+    }
+  },
+  "id": "c90cf307-03cf-4eef-b39b-285c55bd9036",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "householdOverview.CMP-2025-11-04-009678.householdOverview"
+}

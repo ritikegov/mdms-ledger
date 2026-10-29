@@ -1,0 +1,216 @@
+{
+  "auditDetails": {
+    "createdBy": "b2be1420-4656-407a-9176-5486a964c326",
+    "createdTime": 1763115969876,
+    "lastModifiedBy": "f4e90853-80b7-47cc-91e7-f8cd5ec00e20",
+    "lastModifiedTime": 1768982486473
+  },
+  "data": {
+    "entity": "ComplaintModel",
+    "labelFields": [
+      {
+        "fieldKey": "inboxComplaintNumber",
+        "jsonPath": "{{item.PgrServiceModel.serviceRequestId}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintInbox"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_INBOX_COMPLAINT_NUMBER"
+      },
+      {
+        "fieldKey": "complaintNumber",
+        "jsonPath": "{{0.PgrServiceModel.serviceRequestId}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintView"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_VIEW_COMPLAINTS_NUMBER"
+      },
+      {
+        "fieldKey": "inboxComplaintType",
+        "jsonPath": "{{item.PgrServiceModel.serviceCode}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintInbox"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_INBOX_COMPLAINT_TYPE"
+      },
+      {
+        "fieldKey": "viewComplaintType",
+        "jsonPath": "{{0.PgrServiceModel.serviceCode}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintView"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_VIEW_COMPLAINTS_TYPE"
+      },
+      {
+        "fieldKey": "complaintDate",
+        "jsonPath": "{{fn:formatDate(item.PgrServiceModel.auditDetails.createdTime, dateTime, dd MMM yyyy)}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintInbox"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_INBOX_COMPLAINT_DATE"
+      },
+      {
+        "fieldKey": "complaintDate",
+        "jsonPath": "{{fn:formatDate(0.PgrServiceModel.auditDetails.createdTime, 'date', dd MMM yyyy)}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintView"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_VIEW_COMPLAINTS_DATE"
+      },
+      {
+        "fieldKey": "complaintArea",
+        "jsonPath": "{{item.PgrServiceModel.address.locality.code}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintInbox"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_INBOX_COMPLAINT_AREA"
+      },
+      {
+        "fieldKey": "viewComplaintArea",
+        "jsonPath": "{{0.PgrServiceModel.address.locality.code}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintView"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_VIEW_COMPLAINTS_AREA"
+      },
+      {
+        "fieldKey": "complaintStatus",
+        "jsonPath": "{{item.PgrServiceModel.applicationStatus}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintInbox"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_INBOX_COMPLAINT_STATUS"
+      },
+      {
+        "fieldKey": "viewComplaintStatus",
+        "jsonPath": "{{0.PgrServiceModel.applicationStatus}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintView"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_VIEW_COMPLAINT_STATUS"
+      },
+      {
+        "fieldKey": "viewComplaintescription",
+        "jsonPath": "{{0.PgrServiceModel.description}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintView"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_VIEW_COMPLAINT_DESCRIPTION"
+      },
+      {
+        "fieldKey": "complaintStatus",
+        "jsonPath": "{{item.PgrServiceModel.user.mobileNumber}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintInbox"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_INBOX_COMPLAINANT_CONTACT"
+      },
+      {
+        "fieldKey": "viewComplaintStatus",
+        "jsonPath": "{{0.PgrServiceModel.user.mobileNumber}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "COMPLAINTS": {
+              "enabledPages": [
+                "complaintView"
+              ]
+            }
+          }
+        ],
+        "name": "COMPLAINT_VIEW_COMPLAINANT_CONTACT"
+      }
+    ],
+    "modules": [
+      "COMPLAINTS"
+    ]
+  },
+  "id": "0c1c59b7-f187-4671-a2a7-76fa76b1f019",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.LabelFieldPairConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "ComplaintModel"
+}

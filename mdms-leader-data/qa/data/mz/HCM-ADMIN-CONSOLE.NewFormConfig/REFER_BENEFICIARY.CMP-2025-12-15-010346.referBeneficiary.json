@@ -1,0 +1,257 @@
+{
+  "auditDetails": {
+    "createdBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "createdTime": 1765777480636,
+    "lastModifiedBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "lastModifiedTime": 1765777480636
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "administrativeArea",
+            "format": "locality",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "REFER_BENEFICIARY_LABEL_ADMINISTRATIVE_UNIT",
+            "mandatory": true,
+            "order": 2,
+            "readOnly": true,
+            "required": true,
+            "required.message": "REFER_BENEFICIARY_ADMINISTRATIVE_UNIT_REQUIRED",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "REFER_BENEFICIARY_ADMINISTRATIVE_UNIT_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "evaluationFacility",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "REFER_BENEFICIARY_LABEL_REFERRED_TO",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "schemaCode": "HCM.FACILITY_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "value": ""
+          },
+          {
+            "autoFillCondition": [
+              {
+                "expression": "true==true",
+                "value": "{{loggedInUserUuid}}"
+              }
+            ],
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "referredBy",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "REFER_BENEFICIARY_LABEL_REFERRED_BY",
+            "mandatory": true,
+            "order": 3,
+            "readOnly": true,
+            "required": true,
+            "required.message": "REFER_BENEFICIARY_REFERRED_BY_REQUIRED",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "REFER_BENEFICIARY_REFERRED_BY_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "referralReason",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "HFREFERRAL_REFERRAL_DETAILS_referralReason_LABEL",
+            "mandatory": false,
+            "order": 5,
+            "readOnly": false,
+            "required": true,
+            "required.message": "HFREFERRAL_REFERRAL_DETAILS_referralReason_REQUIRED_ERROR",
+            "schemaCode": "HCM.REFERRAL_REASONS",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "HFREFERRAL_REFERRAL_DETAILS_referralReason_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "REFER_BENEFICIARY_SCREEN_DESCRIPTION",
+    "flow": "REFER_BENEFICIARY",
+    "footer": [
+      {
+        "format": "button",
+        "label": "REFER_BENEFICIARY_SUBMIT_BUTTON",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "acknowledgement",
+              "type": "screen"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "REFER_BENEFICIARY_SCREEN_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "name": "acknowledgement",
+      "type": "screen"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "referralBeneficaryCreate",
+          "data": [
+            {
+              "key": "selectedIndividualClientReferenceId",
+              "value": "{{contextData.navigation.selectedIndividualClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{ contextData.navigation.HouseholdClientReferenceId }}"
+            },
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "selectedIndividualClientReferenceId",
+              "value": "{{contextData.navigation.selectedIndividualClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{ contextData.navigation.HouseholdClientReferenceId }}"
+            },
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            }
+          ],
+          "entity": "REFERRAL",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create stock."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "selectedIndividualClientReferenceId",
+              "value": "{{contextData.navigation.selectedIndividualClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{ contextData.navigation.HouseholdClientReferenceId }}"
+            },
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            }
+          ],
+          "name": "referralSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "referBeneficiary",
+    "project": "CMP-2025-12-15-010346",
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "b5ca3cf6-b815-43df-b53f-21b24d6e2822",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "REFER_BENEFICIARY.CMP-2025-12-15-010346.referBeneficiary"
+}

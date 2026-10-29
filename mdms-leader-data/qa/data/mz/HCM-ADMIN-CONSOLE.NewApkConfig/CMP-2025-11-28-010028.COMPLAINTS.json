@@ -1,0 +1,1248 @@
+{
+  "auditDetails": {
+    "createdBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "createdTime": 1764321652852,
+    "lastModifiedBy": "9ee75415-aa90-44d3-913a-747c4619bf23",
+    "lastModifiedTime": 1764324398219
+  },
+  "data": {
+    "active": true,
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "defaultValue": "Sync data to generate complaint number",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_NUMBER",
+                    "value": "{{0.PgrServiceModel.serviceRequestId}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_TYPE",
+                    "value": "{{0.PgrServiceModel.serviceCode}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_DATE",
+                    "value": "{{fn:formatDate(0.PgrServiceModel.auditDetails.createdTime, dateTime, dd MMM yyyy)}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINTS_AREA",
+                    "value": "{{0.PgrServiceModel.address.locality.code}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINANT_CONTACT",
+                    "value": "{{0.PgrServiceModel.user.mobileNumber}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINT_STATUS",
+                    "value": "{{0.PgrServiceModel.applicationStatus}}"
+                  },
+                  {
+                    "defaultValue": "NA",
+                    "key": "COMPLAINT_VIEW_COMPLAINT_DESCRIPTION",
+                    "value": "{{0.PgrServiceModel.description}}"
+                  }
+                ],
+                "fieldName": "complaintsLabelPair",
+                "format": "labelPairList",
+                "mandatory": true,
+                "type": "template"
+              }
+            ],
+            "fieldName": "listOfComplaints",
+            "format": "card",
+            "type": "template"
+          }
+        ],
+        "footer": [
+          {
+            "fieldName": "close",
+            "format": "button",
+            "label": "COMPLAINT_VIEW_ACTION_LABEL",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "name": "complaintInbox",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "Back",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": { }
+              }
+            ]
+          }
+        ],
+        "heading": "COMPLAINT_VIEW_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientReferenceId",
+                  "operation": "equals",
+                  "value": "{{navigation.clientReferenceId}}"
+                }
+              ],
+              "name": "pgrService",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "complaintView",
+        "navigateTo": null,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "relations": [ ],
+          "rootEntity": "PgrServiceModel",
+          "searchConfig": {
+            "primary": "pgrService",
+            "select": [
+              "pgrService"
+            ]
+          },
+          "wrapperName": "ComplaintWrapper"
+        }
+      },
+      {
+        "body": [
+          {
+            "description": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_DESCRIPTION",
+            "fieldName": "complaintSuccess",
+            "format": "panelCard",
+            "heading": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_LABEL",
+            "label": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_LABEL",
+            "mandatory": true,
+            "primaryAction": {
+              "fieldName": "backToComplaints",
+              "format": "button",
+              "hidden": false,
+              "label": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_ACTION_LABEL",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "complaintInbox",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "COMPLAINT_ACKNOWLEDGEMENT_SUCCESS_PANEL_CARD_ACTION_LABEL",
+            "properties": {
+              "type": "success"
+            },
+            "type": "template"
+          }
+        ],
+        "footer": [ ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "Back",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "name": "complaintInbox",
+                  "type": "TEMPLATE"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "complaintAcknowledgement",
+        "navigateTo": null,
+        "screenType": "TEMPLATE"
+      },
+      {
+        "body": [
+          {
+            "child": {
+              "children": [
+                {
+                  "data": [
+                    {
+                      "code": "ComplaintModel.COMPLAINT_INBOX_COMPLAINT_NUMBER",
+                      "fieldKey": "inboxComplaintNumber",
+                      "jsonPath": "{{item.PgrServiceModel.serviceRequestId}}",
+                      "key": "COMPLAINT_INBOX_COMPLAINT_NUMBER",
+                      "mandatory": "false",
+                      "name": "COMPLAINT_INBOX_COMPLAINT_NUMBER",
+                      "value": "{{item.PgrServiceModel.serviceRequestId}}"
+                    },
+                    {
+                      "code": "ComplaintModel.COMPLAINT_INBOX_COMPLAINT_TYPE",
+                      "fieldKey": "inboxComplaintType",
+                      "jsonPath": "{{item.PgrServiceModel.serviceCode}}",
+                      "key": "COMPLAINT_INBOX_COMPLAINT_TYPE",
+                      "mandatory": "false",
+                      "name": "COMPLAINT_INBOX_COMPLAINT_TYPE",
+                      "value": "{{item.PgrServiceModel.serviceCode}}"
+                    },
+                    {
+                      "code": "ComplaintModel.COMPLAINT_INBOX_COMPLAINT_DATE",
+                      "fieldKey": "complaintDate",
+                      "jsonPath": "{{fn:formatDate(item.PgrServiceModel.auditDetails.createdTime, dateTime, dd MMM yyyy)}}",
+                      "key": "COMPLAINT_INBOX_COMPLAINT_DATE",
+                      "mandatory": "false",
+                      "name": "COMPLAINT_INBOX_COMPLAINT_DATE",
+                      "value": "{{fn:formatDate(item.PgrServiceModel.auditDetails.createdTime, dateTime, dd MMM yyyy)}}"
+                    },
+                    {
+                      "code": "ComplaintModel.COMPLAINT_INBOX_COMPLAINT_AREA",
+                      "fieldKey": "complaintArea",
+                      "jsonPath": "{{item.PgrServiceModel.address.locality.code}}",
+                      "key": "COMPLAINT_INBOX_COMPLAINT_AREA",
+                      "mandatory": "false",
+                      "name": "COMPLAINT_INBOX_COMPLAINT_AREA",
+                      "value": "{{item.PgrServiceModel.address.locality.code}}"
+                    },
+                    {
+                      "code": "ComplaintModel.COMPLAINT_INBOX_COMPLAINT_STATUS",
+                      "fieldKey": "complaintStatus",
+                      "jsonPath": "{{item.PgrServiceModel.applicationStatus}}",
+                      "key": "COMPLAINT_INBOX_COMPLAINT_STATUS",
+                      "mandatory": "false",
+                      "name": "COMPLAINT_INBOX_COMPLAINT_STATUS",
+                      "value": "{{item.PgrServiceModel.applicationStatus}}"
+                    }
+                  ],
+                  "fieldName": "labelPairComplaint",
+                  "format": "labelPairList",
+                  "mandatory": true,
+                  "type": "template"
+                },
+                {
+                  "fieldName": "viewDetails",
+                  "format": "button",
+                  "hidden": true,
+                  "label": "COMPLAINT_DETAILS_VIEW_ACTION_LABEL",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "clientReferenceId",
+                            "value": "{{ item.PgrServiceModel.clientReferenceId }}"
+                          }
+                        ],
+                        "name": "complaintView",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "large",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "complaintCard",
+              "format": "card",
+              "type": "template"
+            },
+            "data": "ComplaintWrapper",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": false,
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "type": "template",
+            "visibilityCondition": "{{ context.ComplaintWrapper.empty }}"
+          }
+        ],
+        "description": "COMPLAINT_INBOX_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "fileComplaint",
+            "format": "button",
+            "label": "COMPLAINT_INBOX_PRIMARY_ACTION",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "COMPLAINT_CREATE",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "COMPLAINT_INBOX_BACK",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "COMPLAINT_INBOX_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "tenantId",
+                  "operation": "equals",
+                  "value": "{{singleton.selectedProject.tenantId}}"
+                }
+              ],
+              "name": "pgrService",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "complaintInbox",
+        "navigateTo": null,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "relations": [ ],
+          "rootEntity": "PgrServiceModel",
+          "searchConfig": {
+            "primary": "pgrService",
+            "select": [
+              "pgrService"
+            ]
+          },
+          "wrapperName": "ComplaintWrapper"
+        }
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "COMPLAINT_CREATE",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "complaintRegistration",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create household."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "complaintClientReferenceId",
+                  "value": "{{contextData.entities.PgrServiceModel.clientReferenceId}}"
+                }
+              ],
+              "name": "complaintAcknowledgement",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_3031B6F1-EB62-42E8-BB0F-AEA6D853220C",
+            "description": "COMPLAINT_DETAILS_DESCRIPTION",
+            "label": "COMPLAINT_DETAILS_HEADING",
+            "navigateTo": {
+              "name": "ComplaintsAcknowledgement",
+              "type": "template"
+            },
+            "order": 4,
+            "page": "complaintDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "COMPLAINTS_RAISED_FOR_MYSELF",
+                    "name": "COMPLAINTFLOW_RAISED_FOR_MYSELF"
+                  },
+                  {
+                    "code": "COMPLAINTS_RAISED_FOR_ANOTHER_USER",
+                    "name": "COMPLAINTFLOW_RAISED_FOR_ANOTHER_USER"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "COMPLAINTS_RAISED_FOR_MYSELF",
+                    "name": "COMPLAINTFLOW_RAISED_FOR_MYSELF"
+                  },
+                  {
+                    "code": "COMPLAINTS_RAISED_FOR_ANOTHER_USER",
+                    "name": "COMPLAINTFLOW_RAISED_FOR_ANOTHER_USER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "complaintRaisedFor",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_DETAILS_complaintRaisedFor_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "required.message": "COMPLAINT_DETAILS_complaintRaisedFor_REQUIRED_ERROR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "COMPLAINT_DETAILS_complaintRaisedFor_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "complaintDetails.complaintRaisedFor==COMPLAINTS_RAISED_FOR_MYSELF",
+                    "value": "{{loggedInUserName}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "name",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_DETAILS_name_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "required": true,
+                "required.message": "COMPLAINT_DETAILS_name_REQUIRED_ERROR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "COMPLAINT_DETAILS_name_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "complaintDetails.complaintRaisedFor==COMPLAINTS_RAISED_FOR_MYSELF",
+                    "value": "{{loggedInUserMobileNumber}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "contactNumber",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_DETAILS_contactNumber_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "prefixText": "+91",
+                "readOnly": false,
+                "required": true,
+                "required.message": "COMPLAINT_DETAILS_contactNumber_REQUIRED_ERROR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "COMPLAINT_DETAILS_contactNumber_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "supervisorName",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_DETAILS_supervisorName_LABEL",
+                "mandatory": false,
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "supervisorContactNumber",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_DETAILS_supervisorContactNumber_LABEL",
+                "mandatory": false,
+                "order": 6,
+                "prefixText": "+91",
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "complaintDescription",
+                "format": "textarea",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_DETAILS_complaintDescription_LABEL",
+                "mandatory": true,
+                "order": 7,
+                "readOnly": false,
+                "required": true,
+                "required.message": "COMPLAINT_DETAILS_complaintDescription_REQUIRED_ERROR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "COMPLAINT_DETAILS_complaintDescription_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": false,
+                "id": "a3f73347-6ee5-43c4-8987-da82b444705a",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764323575856",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_C16E0143-888A-4349-AC43-12902D3AD0F3",
+                "mandatory": false,
+                "order": 7,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "date",
+                "helpText": "",
+                "hidden": false,
+                "id": "8bd90453-9217-4f6b-a2f5-786112c71b9f",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764323669889",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_887A1395-0553-419C-A493-944617FC0F51",
+                "mandatory": false,
+                "order": 8,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "dob",
+                "helpText": "",
+                "hidden": false,
+                "id": "0a8276d7-66d7-41d6-abde-c50ff6750719",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764323705614",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_38F67148-AB0E-4118-A724-E8BF32653FB4",
+                "mandatory": false,
+                "order": 9,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "id": "d401b641-df18-4246-85a1-3d155646f4c6",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764323714631",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_B3AB9722-4EEE-453F-B327-6E00EC1AC655",
+                "mandatory": false,
+                "order": 10,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "idPopulator",
+                "helpText": "",
+                "hidden": false,
+                "id": "db93f47f-c314-4965-a2e3-4608b810016e",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764323730297",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_5743E419-F0B0-4358-B570-B2357F22B8BD",
+                "mandatory": false,
+                "order": 11,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "image",
+                "helpText": "",
+                "hidden": false,
+                "id": "598274bb-58bc-43b8-ae5a-841254900ea5",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764323997053",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_4112054B-F648-4BE5-95B1-77422461BCCB",
+                "mandatory": false,
+                "order": 12,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "object",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "id": "693d7936-f4e9-4f21-991e-7b04b8bb3426",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324011649",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_2D4B4E5A-F519-44A6-9376-ACBADA8954AE",
+                "mandatory": false,
+                "order": 13,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "id": "ce69f9c2-5dae-41d6-be2f-769a8904835b",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324144037",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_B0F5B5E2-5188-46B5-A19D-0AE7EB735583",
+                "mandatory": false,
+                "order": 14,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": false,
+                "id": "4c3306ee-d79b-4364-80b1-ed18c593e13a",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324154543",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_A61676E8-3C75-47E8-B367-09984B065AF8",
+                "mandatory": false,
+                "order": 15,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "id": "87e3e26f-e167-4bdc-bfc5-73bf2108d50e",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324162909",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_19B4EC53-DEAD-490D-936D-74D398F6621D",
+                "mandatory": false,
+                "order": 16,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "id": "5617761d-40ca-46dd-9702-df62723ab6b9",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324173394",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_F57C34AC-2740-440C-A75B-F0F93B65363E",
+                "mandatory": false,
+                "order": 17,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "id": "96465be7-6d1f-41fa-a304-d783ed4f7761",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324181231",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_3031B6F1-EB62-42E8-BB0F-AEA6D853220C",
+                "mandatory": false,
+                "order": 18,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": false,
+                "id": "c57b08af-1164-4030-bed4-2a67f1ccc54f",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324253456",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_3FECF613-5763-4E0E-8EDA-0FC07DF003E2",
+                "mandatory": false,
+                "order": 19,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "id": "97d50c26-f72f-420e-bfb2-5b06c71470ea",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324349878",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_C6A992C3-5CD4-47ED-ACE8-330365F91A3C",
+                "mandatory": false,
+                "order": 20,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "format": "textarea",
+                "helpText": "",
+                "hidden": false,
+                "id": "ddf926d8-9a12-4c35-bcfd-d399e56cf9aa",
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "jsonPath": "field_1764324394906",
+                "label": "CMP-2025-11-28-010028_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTDETAILS_A7089ECD-189B-476D-A9A2-E9EF6E362838",
+                "mandatory": false,
+                "order": 21,
+                "readOnly": false,
+                "required": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "LOCATION_DETAILS_ACTION_LABEL",
+            "description": "LOCATION_DETAILS_DESCRIPTION",
+            "label": "LOCATION_DETAILS_HEADING",
+            "order": 3,
+            "page": "locationDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "administrativeArea",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_DETAILS_administrativeArea_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": true,
+                "required": true,
+                "required.message": "COMPLAINT_DETAILS_administrativeArea_REQUIRED_ERROR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "COMPLAINT_DETAILS_administrativeArea_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "addressLine1",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "LOCATION_DETAILS_addressLine1_LABEL",
+                "mandatory": false,
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "addressLine2",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "LOCATION_DETAILS_addressLine2_LABEL",
+                "mandatory": false,
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "landmark",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "LOCATION_DETAILS_landmark_LABEL",
+                "mandatory": false,
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "pincode",
+                "format": "text",
+                "helpText": "",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "LOCATION_DETAILS_pincode_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "PERMANENT",
+                    "name": "PERMANENT"
+                  },
+                  {
+                    "code": "CORRESPONDENCE",
+                    "name": "CORRESPONDENCE"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "OTHER"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "PERMANENT",
+                    "name": "PERMANENT"
+                  },
+                  {
+                    "code": "CORRESPONDENCE",
+                    "name": "CORRESPONDENCE"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "typeOfAddress",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "LOCATION_DETAILS_typeOfAddress_LABEL",
+                "mandatory": false,
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "COMPLAINT_TYPE_ACTION_LABEL",
+            "description": "APPONE_COMPLAINTTYPE_DESCRIPTION",
+            "label": "COMPLAINT_TYPE_HEADING",
+            "order": 1,
+            "page": "complaintType",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [ ],
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "complaintType",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": true,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_TYPE_complaintType_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "required": true,
+                "required.message": "COMPLAINT_TYPE_complaintType_REQUIRED_ERROR",
+                "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "COMPLAINT_TYPE_complaintType_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "otherReason",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "COMPLAINT_TYPE_otherReason_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "required.message": "COMPLAINT_TYPE_otherReason_REQUIRED_ERROR",
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "COMPLAINT_TYPE_otherReason_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "complaintType.complaintType==Other"
+                    }
+                  ]
+                }
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "project": "CMP-2025-11-28-010028",
+        "screenType": "FORM",
+        "summary": false,
+        "version": 1
+      }
+    ],
+    "initialPage": "complaintInbox",
+    "isSelected": true,
+    "name": "COMPLAINTS",
+    "order": 5,
+    "project": "CMP-2025-11-28-010028",
+    "version": 1
+  },
+  "id": "23f64460-05b6-4588-bffb-f44921d26ab6",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.NewApkConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "CMP-2025-11-28-010028.COMPLAINTS"
+}
