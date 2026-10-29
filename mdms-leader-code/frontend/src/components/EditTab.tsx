@@ -114,6 +114,12 @@ export function EditTab(props: Props) {
     return true;
   };
 
+  /**
+   * Used by Validate and before every publish, in this order:
+   * 1. the backend fetches the schema from MDMS and checks your version against it;
+   * 2. only if that passes, the server is checked: for a new record, that its unique identifier
+   *    is not taken; for an existing one, that nobody changed it since you loaded it.
+   */
   const validate = async () => {
     if (parsed.error) {
       setProblems([{ pointer: '', keyword: 'syntax', message: describeJsonError(right, parsed.error) + '. Use Beautify once it parses.' }]);
@@ -121,14 +127,22 @@ export function EditTab(props: Props) {
     }
     setBusy(true);
     setNotice(null);
+    setProblems(null);
     try {
-      const unchanged = await refreshFromServer();
       const r = await api.validate(props.tenantId, props.schemaCode, props.uniqueIdentifier ?? undefined, right);
       setProblems(r.problems);
-      if (r.valid && unchanged) {
-        setNotice({ tone: 'ok', text: `Valid, and compared with the current server version. Unique identifier: ${r.uniqueIdentifier}` });
+      if (!r.valid) {
+        setNotice({ tone: 'bad', text: r.problems.some((p) => p.keyword === 'exists')
+          ? `Your version matches the ${props.schemaCode} schema, but a record with this unique identifier is already on ${props.env}.`
+          : `Your version does not match the ${props.schemaCode} schema on ${props.env}. Fix the problems below; `
+            + 'the check against the server version runs once it does.' });
+        return false;
       }
-      return r.valid && unchanged;
+      if (!(await refreshFromServer())) return false;
+      setNotice({ tone: 'ok', text: `Matches the ${props.schemaCode} schema, and `
+        + (isNew ? `no record with this unique identifier is on ${props.env}.` : `nobody changed it on ${props.env} since you loaded it.`)
+        + ` Unique identifier: ${r.uniqueIdentifier}` });
+      return true;
     } catch (e) {
       setNotice({ tone: 'bad', text: (e as Error).message });
       return false;

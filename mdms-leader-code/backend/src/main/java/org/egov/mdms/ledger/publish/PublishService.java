@@ -2,6 +2,7 @@ package org.egov.mdms.ledger.publish;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Locale;
 
 import org.egov.mdms.ledger.access.AccessService;
@@ -91,9 +92,23 @@ public class PublishService {
         this.lockTtl = lockTtl;
     }
 
-    /** Validation only, for the preview. existingUniqueIdentifier is null for a new record. */
+    /**
+     * Validation only, for the preview, in the same order as publish: the schema is fetched from
+     * MDMS and the data checked against it first; only data that passes is checked against the
+     * server (for a new record, that its unique identifier is not taken yet).
+     * existingUniqueIdentifier is null for a new record.
+     */
     public RecordValidator.Result validate(String tenantId, String schemaCode, JsonNode data, String existingUniqueIdentifier) {
-        return validator.validate(schemaDefinition(schemaCode), tenantId, data, existingUniqueIdentifier);
+        RecordValidator.Result result = validator.validate(schemaDefinition(schemaCode), tenantId, data, existingUniqueIdentifier);
+        if (!result.valid() || existingUniqueIdentifier != null) {
+            return result;
+        }
+        JsonNode existing = mdmsClient.searchRecord(tenantId, schemaCode, result.uniqueIdentifier());
+        if (existing == null) {
+            return result;
+        }
+        return new RecordValidator.Result(List.of(new RecordValidator.Problem("", "exists",
+                alreadyExists(existing, result.uniqueIdentifier()))), result.uniqueIdentifier());
     }
 
     public Result publish(Request req) {
@@ -153,10 +168,7 @@ public class PublishService {
         if (req.action() == Action.CREATE) {
             if (current != null) {
                 // The table key includes inactive rows, so MDMS's own duplicate check (active only) is not enough.
-                throw new PublishException.Conflict(current.path("isActive").asBoolean(true)
-                        ? "A record with unique identifier \"" + uniqueIdentifier + "\" already exists. Open it and update it instead."
-                        : "An inactive record with unique identifier \"" + uniqueIdentifier + "\" exists. Reactivate it instead of creating a new one.",
-                        current);
+                throw new PublishException.Conflict(alreadyExists(current, uniqueIdentifier), current);
             }
             mdms.set("data", data);
             mdms.put("isActive", true);
@@ -273,6 +285,12 @@ public class PublishService {
             throw new PublishException.NotFound("Schema " + schemaCode + " does not exist on " + properties.clusterEnvName());
         }
         return schema.path("definition");
+    }
+
+    private static String alreadyExists(JsonNode current, String uniqueIdentifier) {
+        return current.path("isActive").asBoolean(true)
+                ? "A record with unique identifier \"" + uniqueIdentifier + "\" already exists. Open it and update it instead."
+                : "An inactive record with unique identifier \"" + uniqueIdentifier + "\" exists. Reactivate it instead of creating a new one.";
     }
 
     private static long lastModified(JsonNode row) {

@@ -146,6 +146,20 @@ class PublishServiceTest {
     }
 
     @Test
+    void validateChecksTheSchemaBeforeLookingForAnExistingRecord() {
+        seed("TAKEN", "{\"code\":\"TAKEN\",\"name\":\"x\"}", true);
+
+        RecordValidator.Result invalid = publish.validate("dev", SCHEMA, data("{\"code\":\"TAKEN\"}"), null);
+        assertThat(invalid.problems()).extracting(RecordValidator.Problem::keyword).containsExactly("required");
+        verify(mdms, never()).searchRecord(anyString(), anyString(), anyString());
+
+        RecordValidator.Result duplicate = publish.validate("dev", SCHEMA, data("{\"code\":\"TAKEN\",\"name\":\"y\"}"), null);
+        assertThat(duplicate.problems()).extracting(RecordValidator.Problem::keyword).containsExactly("exists");
+
+        assertThat(publish.validate("dev", SCHEMA, data("{\"code\":\"FREE\",\"name\":\"y\"}"), null).valid()).isTrue();
+    }
+
+    @Test
     void someoneElsesLockBlocksAndAnExpiredOneIsTakenOver() {
         seed("CO-DELIVERY", "{\"code\":\"CO-DELIVERY\",\"name\":\"Old\"}", true);
         String key = "dev/dev/" + SCHEMA + "/CO-DELIVERY";
