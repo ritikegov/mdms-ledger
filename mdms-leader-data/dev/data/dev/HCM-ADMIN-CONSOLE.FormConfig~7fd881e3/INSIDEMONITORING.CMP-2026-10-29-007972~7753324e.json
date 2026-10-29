@@ -1,0 +1,1417 @@
+{
+  "auditDetails": {
+    "createdBy": "05475c6f-4c5f-4b60-94d6-b89804cee889",
+    "createdTime": 1793258052240,
+    "lastModifiedBy": "05475c6f-4c5f-4b60-94d6-b89804cee889",
+    "lastModifiedTime": 1793258052240
+  },
+  "data": {
+    "active": true,
+    "disabled": false,
+    "flows": [
+      {
+        "category": "Monitoring",
+        "disabled": false,
+        "includeSummary": true,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "insideHouseholdEntry",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "polioInsideHousehold",
+              "data": [ ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "IHM_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "IHM_ERROR_CREATE_RECORD"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                }
+              ],
+              "name": "insideMonitoringSummary",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "IHM_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 1,
+        "pages": [
+          {
+            "actionLabel": "IHM_NEXT",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "IHM_FIRST_HOUSEHOLD_LOCATION_DESC",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "IHM_FIRST_HOUSEHOLD_LOCATION_LABEL",
+            "navigateTo": {
+              "name": "monitoringDetails",
+              "type": "form"
+            },
+            "order": 1,
+            "page": "firstHouseholdLocation",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_gpsFirstHousehold_ERROR",
+                "fieldName": "gpsFirstHousehold",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_GPS_FIRST_HOUSEHOLD_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          },
+          {
+            "actionLabel": "IHM_NEXT",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "IHM_MONITORING_DETAILS_DESC",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "IHM_MONITORING_DETAILS_LABEL",
+            "navigateTo": {
+              "name": "closeout",
+              "type": "form"
+            },
+            "order": 2,
+            "page": "monitoringDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "WHO_HQ",
+                    "name": "IHM_ENUM_WHO_HQ"
+                  },
+                  {
+                    "code": "WHO_REGION",
+                    "name": "IHM_ENUM_WHO_REGION"
+                  },
+                  {
+                    "code": "WHO_COUNTRY",
+                    "name": "IHM_ENUM_WHO_COUNTRY"
+                  },
+                  {
+                    "code": "WHO_HUB",
+                    "name": "IHM_ENUM_WHO_HUB"
+                  },
+                  {
+                    "code": "WHO_SUB_NATIONAL",
+                    "name": "IHM_ENUM_WHO_SUB_NATIONAL"
+                  },
+                  {
+                    "code": "WHO_ZONAL",
+                    "name": "IHM_ENUM_WHO_ZONAL"
+                  },
+                  {
+                    "code": "UNICEF_HQ",
+                    "name": "IHM_ENUM_UNICEF_HQ"
+                  },
+                  {
+                    "code": "UNICEF_REGION",
+                    "name": "IHM_ENUM_UNICEF_REGION"
+                  },
+                  {
+                    "code": "UNICEF_COUNTRY",
+                    "name": "IHM_ENUM_UNICEF_COUNTRY"
+                  },
+                  {
+                    "code": "UNICEF_SUB_NATIONAL",
+                    "name": "IHM_ENUM_UNICEF_SUB_NATIONAL"
+                  },
+                  {
+                    "code": "CDC_HQ",
+                    "name": "IHM_ENUM_CDC_HQ"
+                  },
+                  {
+                    "code": "CDC_COUNTRY",
+                    "name": "IHM_ENUM_CDC_COUNTRY"
+                  },
+                  {
+                    "code": "BMGF",
+                    "name": "IHM_ENUM_BMGF"
+                  },
+                  {
+                    "code": "ROTARY",
+                    "name": "IHM_ENUM_ROTARY"
+                  },
+                  {
+                    "code": "MOH_NATIONAL",
+                    "name": "IHM_ENUM_MOH_NATIONAL"
+                  },
+                  {
+                    "code": "MOH_STATE",
+                    "name": "IHM_ENUM_MOH_STATE"
+                  },
+                  {
+                    "code": "MOH_LGA",
+                    "name": "IHM_ENUM_MOH_LGA"
+                  },
+                  {
+                    "code": "NPHCDA",
+                    "name": "IHM_ENUM_NPHCDA"
+                  },
+                  {
+                    "code": "SPHCDA",
+                    "name": "IHM_ENUM_SPHCDA"
+                  },
+                  {
+                    "code": "LPHCDA",
+                    "name": "IHM_ENUM_LPHCDA"
+                  },
+                  {
+                    "code": "PARTNER",
+                    "name": "IHM_ENUM_PARTNER"
+                  },
+                  {
+                    "code": "VOLUNTEER",
+                    "name": "IHM_ENUM_VOLUNTEER"
+                  },
+                  {
+                    "code": "STUDENT",
+                    "name": "IHM_ENUM_STUDENT"
+                  },
+                  {
+                    "code": "OTHERS",
+                    "name": "IHM_ENUM_OTHERS"
+                  }
+                ],
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_monitorDesignation_ERROR",
+                "fieldName": "monitorDesignation",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_MONITOR_DESIGNATION_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "designationOther",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_DESIGNATION_OTHER_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "monitoringDetails.monitorDesignation=='OTHERS'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "IN_PROCESS",
+                    "name": "IHM_ENUM_IN_PROCESS"
+                  },
+                  {
+                    "code": "END_PROCESS",
+                    "name": "IHM_ENUM_END_PROCESS"
+                  }
+                ],
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_monitoringType_ERROR",
+                "fieldName": "monitoringType",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_MONITORING_TYPE_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_monitoringDate_ERROR",
+                "fieldName": "monitoringDate",
+                "format": "date",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_MONITORING_DATE_LABEL",
+                "order": 4,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "settlementArea",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_SETTLEMENT_AREA_LABEL",
+                "order": 5,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserName}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_monitorName_ERROR",
+                "fieldName": "monitorName",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_MONITOR_NAME_LABEL",
+                "order": 8,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserMobileNumber}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "monitorPhone",
+                "format": "phone",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_MONITOR_PHONE_LABEL",
+                "order": 9,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "IHM_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "IHM_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_teamVisited_ERROR",
+                "fieldName": "teamVisited",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_TEAM_VISITED_LABEL",
+                "order": 10,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "IHM_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "IHM_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "houseMarked",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_HOUSE_MARKED_LABEL",
+                "order": 11,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "monitoringDetails.teamVisited=='YES'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_childrenPresent_ERROR",
+                "fieldName": "childrenPresent",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_CHILDREN_PRESENT_LABEL",
+                "order": 12,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_childrenVaccinated_ERROR",
+                "fieldName": "childrenVaccinated",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_CHILDREN_VACCINATED_LABEL",
+                "order": 13,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "HOUSE",
+                    "name": "IHM_ENUM_HOUSE"
+                  },
+                  {
+                    "code": "HEALTH_FACILITY",
+                    "name": "IHM_ENUM_HEALTH_FACILITY"
+                  },
+                  {
+                    "code": "SCHOOL",
+                    "name": "IHM_ENUM_SCHOOL"
+                  },
+                  {
+                    "code": "MARKET",
+                    "name": "IHM_ENUM_MARKET"
+                  },
+                  {
+                    "code": "FARM",
+                    "name": "IHM_ENUM_FARM"
+                  },
+                  {
+                    "code": "RELIGIOUS_CENTER",
+                    "name": "IHM_ENUM_RELIGIOUS_CENTER"
+                  },
+                  {
+                    "code": "TRANSIT_POINT",
+                    "name": "IHM_ENUM_TRANSIT_POINT"
+                  },
+                  {
+                    "code": "COMMUNITY_CENTER",
+                    "name": "IHM_ENUM_COMMUNITY_CENTER"
+                  },
+                  {
+                    "code": "PLAYGROUND",
+                    "name": "IHM_ENUM_PLAYGROUND"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "IHM_ENUM_OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "vaccinationLocation",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_VACCINATION_LOCATION_LABEL",
+                "order": 14,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_missedAbsent_ERROR",
+                "fieldName": "missedAbsent",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_MISSED_ABSENT_LABEL",
+                "order": 15,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_missedRefusal_ERROR",
+                "fieldName": "missedRefusal",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_MISSED_REFUSAL_LABEL",
+                "order": 16,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_missedNotVisited_ERROR",
+                "fieldName": "missedNotVisited",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_MISSED_NOT_VISITED_LABEL",
+                "order": 17,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_missedNotRevisited_ERROR",
+                "fieldName": "missedNotRevisited",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_MISSED_NOT_REVISITED_LABEL",
+                "order": 18,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_missedAsleep_ERROR",
+                "fieldName": "missedAsleep",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_MISSED_ASLEEP_LABEL",
+                "order": 19,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_missedRoutine_ERROR",
+                "fieldName": "missedRoutine",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_MISSED_ROUTINE_LABEL",
+                "order": 20,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_missedOther_ERROR",
+                "fieldName": "missedOther",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_MISSED_OTHER_LABEL",
+                "order": 21,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0"
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "IHM_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "IHM_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_caregiverInformed_ERROR",
+                "fieldName": "caregiverInformed",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_CAREGIVER_INFORMED_LABEL",
+                "order": 22,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "TV",
+                    "name": "IHM_ENUM_TV"
+                  },
+                  {
+                    "code": "RADIO",
+                    "name": "IHM_ENUM_RADIO"
+                  },
+                  {
+                    "code": "MOB_VAN",
+                    "name": "IHM_ENUM_MOB_VAN"
+                  },
+                  {
+                    "code": "HEALTH_WORKER",
+                    "name": "IHM_ENUM_HEALTH_WORKER"
+                  },
+                  {
+                    "code": "VOLUNTEER_CHW",
+                    "name": "IHM_ENUM_VOLUNTEER_CHW"
+                  },
+                  {
+                    "code": "RELIGIOUS_LEADER",
+                    "name": "IHM_ENUM_RELIGIOUS_LEADER"
+                  },
+                  {
+                    "code": "COMMUNITY_LEADER",
+                    "name": "IHM_ENUM_COMMUNITY_LEADER"
+                  },
+                  {
+                    "code": "SOCIAL_MEDIA",
+                    "name": "IHM_ENUM_SOCIAL_MEDIA"
+                  },
+                  {
+                    "code": "SCHOOL",
+                    "name": "IHM_ENUM_SCHOOL_SOURCE"
+                  },
+                  {
+                    "code": "IEC_MATERIALS",
+                    "name": "IHM_ENUM_IEC_MATERIALS"
+                  },
+                  {
+                    "code": "SOCIAL_MOBILIZER",
+                    "name": "IHM_ENUM_SOCIAL_MOBILIZER"
+                  },
+                  {
+                    "code": "NEIGHBOUR",
+                    "name": "IHM_ENUM_NEIGHBOUR"
+                  },
+                  {
+                    "code": "NEWSPAPER",
+                    "name": "IHM_ENUM_NEWSPAPER"
+                  },
+                  {
+                    "code": "OTHERS",
+                    "name": "IHM_ENUM_OTHERS_SOURCE"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "campaignInfoSource",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": true,
+                "label": "IHM_CAMPAIGN_INFO_SOURCE_LABEL",
+                "order": 23,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "monitoringDetails.caregiverInformed=='YES'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "infoSourceOther",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_INFO_SOURCE_OTHER_LABEL",
+                "order": 24,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "contains(monitoringDetails.campaignInfoSource, 'OTHERS')",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "IHM_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "IHM_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_afpLimbWeakness_ERROR",
+                "fieldName": "afpLimbWeakness",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_AFP_LIMB_WEAKNESS_LABEL",
+                "order": 25,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_afpSuddenWeakness_ERROR",
+                "fieldName": "afpSuddenWeakness",
+                "format": "numeric",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isEditable": true,
+                "isMultiSelect": false,
+                "label": "IHM_AFP_CASE_COUNT_LABEL",
+                "order": 26,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MIN_ZERO",
+                    "type": "min",
+                    "value": 0
+                  }
+                ],
+                "value": "0",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "monitoringDetails.afpLimbWeakness=='YES'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_caregiverName_ERROR",
+                "fieldName": "caregiverName",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_CAREGIVER_NAME_LABEL",
+                "order": 27,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_caregiverPhone_ERROR",
+                "fieldName": "caregiverPhone",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_CAREGIVER_PHONE_LABEL",
+                "lengthRange": {
+                  "errorMessage": "IHM_PHONE_LENGTH_ERROR",
+                  "maxLength": 8,
+                  "minLength": 8
+                },
+                "order": 28,
+                "pattern": "^\\d+$",
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_PHONE_NO_LEADING_ZERO",
+                    "type": "pattern",
+                    "value": "^[1-9]\\d*$"
+                  },
+                  {
+                    "message": "IHM_PHONE_LENGTH_ERROR",
+                    "type": "minLength",
+                    "value": 8
+                  },
+                  {
+                    "message": "IHM_PHONE_LENGTH_ERROR",
+                    "type": "maxLength",
+                    "value": 8
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          },
+          {
+            "actionLabel": "IHM_SUBMIT",
+            "autoEnable": null,
+            "charCount": null,
+            "description": "IHM_CLOSEOUT_DESC",
+            "endDate": null,
+            "helpText": null,
+            "hidden": null,
+            "includeInForm": null,
+            "includeInSummary": null,
+            "innerLabel": null,
+            "isMultiSelect": null,
+            "label": "IHM_CLOSEOUT_LABEL",
+            "order": 3,
+            "page": "closeout",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "IHM_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "IHM_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_poorlyCoveredAreas_ERROR",
+                "fieldName": "poorlyCoveredAreas",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_POORLY_COVERED_AREAS_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "INSIDEMONITORING_INSIDEHOUSEHOLDENTRY_finalComments_ERROR",
+                "fieldName": "finalComments",
+                "format": "textArea",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_FINAL_COMMENTS_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "IHM_VALIDATION_MAX_500",
+                    "type": "maxLength",
+                    "value": 500
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "gpsLastHousehold",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "IHM_GPS_LAST_HOUSEHOLD_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "readOnly": null,
+            "required": null,
+            "startDate": null,
+            "systemDate": null,
+            "tooltip": null,
+            "type": "object",
+            "validations": null,
+            "value": null
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1,
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MONITOR_NAME",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.monitorName}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MONITORING_DATE",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.monitoringDate}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_SETTLEMENT_AREA",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.settlementArea}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MONITOR_DESIGNATION",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.monitorDesignation}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_CHILDREN_PRESENT",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.childrenPresent}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_CHILDREN_VACCINATED",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.childrenVaccinated}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MISSED_ABSENT",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.missedAbsent}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MISSED_REFUSAL",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.missedRefusal}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MISSED_NOT_VISITED",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.missedNotVisited}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MISSED_NOT_REVISITED",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.missedNotRevisited}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MISSED_ASLEEP",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.missedAsleep}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MISSED_ROUTINE",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.missedRoutine}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_MISSED_OTHER",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.missedOther}}"
+                  },
+                  {
+                    "isActive": true,
+                    "isMultiSelect": true,
+                    "key": "IHM_CAMPAIGN_INFO_SOURCE_LABEL",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.campaignInfoSource}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_POORLY_COVERED",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.poorlyCoveredAreas}}"
+                  },
+                  {
+                    "isActive": true,
+                    "key": "IHM_SUMMARY_FINAL_COMMENTS",
+                    "value": "{{contextData.0.session.UserActionModel.additionalFields.fields.finalComments}}"
+                  }
+                ],
+                "fieldName": "sessionSummary",
+                "format": "labelPairList",
+                "type": "template",
+                "valueLocalizationPrefix": "IHM_ENUM_"
+              }
+            ],
+            "fieldName": "summaryCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "canPop": false,
+        "category": "Monitoring",
+        "description": "IHM_SUMMARY_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "addAnotherSession",
+            "format": "button",
+            "label": "IHM_ADD_ANOTHER_SESSION",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "name": "insideHouseholdEntry",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "secondary"
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "backToHome",
+            "format": "button",
+            "label": "IHM_BACK_TO_HOME",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [ ],
+        "heading": "IHM_SUMMARY_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientReferenceId",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "name": "session",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "insideMonitoringSummary",
+        "order": 2,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "LOCATION_CAPTURE",
+              "field": "action"
+            },
+            {
+              "equals": "POLIO_INSIDE_MONITORING",
+              "field": "additionalFields.fields.form"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "session"
+            }
+          ],
+          "rootEntity": "UserActionModel",
+          "searchConfig": {
+            "primary": "userAction",
+            "select": [
+              "userAction"
+            ]
+          },
+          "wrapperName": "InsideMonitoringWrapper"
+        }
+      }
+    ],
+    "initialPage": "insideHouseholdEntry",
+    "isSelected": true,
+    "name": "INSIDEMONITORING",
+    "order": 7,
+    "project": "CMP-2026-10-29-007972",
+    "version": 1
+  },
+  "id": "ffff4467-dcfc-493e-b2bc-16854f78f591",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "dev",
+  "uniqueIdentifier": "INSIDEMONITORING.CMP-2026-10-29-007972"
+}
