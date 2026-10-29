@@ -118,7 +118,16 @@ public class RecordService {
         if (!sha.matches("[0-9a-f]{7,40}")) {
             throw new IllegalArgumentException("Not a commit id: " + sha);
         }
-        return parse(repository.show(sha, path(key)));
+        String path = path(key);
+        String content = repository.show(sha, path);
+        if (content == null) {
+            // The file may have had another name then (renamed by a file-name scheme change).
+            String oldPath = repository.history(path, 200).stream()
+                    .filter(h -> h.sha().startsWith(sha) && !h.path().equals(path))
+                    .map(HistoryEntry::path).findFirst().orElse(null);
+            content = oldPath == null ? null : repository.show(sha, oldPath);
+        }
+        return parse(content);
     }
 
     public String path(Key key) {

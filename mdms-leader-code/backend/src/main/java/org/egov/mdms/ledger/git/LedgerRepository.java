@@ -49,8 +49,9 @@ public class LedgerRepository {
      * One commit touching a file. note is what the person wrote when publishing; trailers carry
      * the audit fields (Published-By, Cluster-Env, ...).
      */
+    /** path is the file's env-relative path at that commit; it differs from today's after a rename. */
     public record HistoryEntry(String sha, String authorName, String authorEmail, Instant date, String subject,
-                               String note, Map<String, String> trailers) {
+                               String note, Map<String, String> trailers, String path) {
     }
 
     /** A held record lock: a ref on the remote pointing at a commit that names the holder. */
@@ -254,20 +255,24 @@ public class LedgerRepository {
         return result.ok() ? result.stdout() : null;
     }
 
-    /** Commits that changed a file, newest first. */
+    /** Commits that changed a file, newest first, following it across renames (e.g. a file-name scheme change). */
     public List<HistoryEntry> history(String envRelativePath, int limit) {
-        GitCli.Result result = cli.git(workDir, "log", "-n", String.valueOf(limit),
-                "--format=%H%x1f%an%x1f%ae%x1f%aI%x1f%s%x1f%(trailers:only,unfold)%x1f%b%x1e",
-                "HEAD", "--", properties.envDataDir() + "/" + envRelativePath);
+        String prefix = properties.envDataDir() + "/";
+        GitCli.Result result = cli.git(workDir, "log", "--follow", "--name-only", "-n", String.valueOf(limit),
+                "--format=%x1e%H%x1f%an%x1f%ae%x1f%aI%x1f%s%x1f%(trailers:only,unfold)%x1f%b%x1f",
+                "HEAD", "--", prefix + envRelativePath);
         List<HistoryEntry> entries = new ArrayList<>();
         if (!result.ok()) {
             return entries;
         }
         for (String record : result.stdout().split("\u001e")) {
             String[] f = record.strip().split("\u001f", -1);
-            if (f.length < 7) {
+            if (f.length < 8) {
                 continue;
             }
+            // --name-only prints the file's name at that commit after the formatted fields.
+            String name = f[7].strip();
+            String path = name.startsWith(prefix) ? name.substring(prefix.length()) : envRelativePath;
             Map<String, String> trailers = new LinkedHashMap<>();
             for (String line : f[5].split("\n")) {
                 int colon = line.indexOf(':');
@@ -276,7 +281,7 @@ public class LedgerRepository {
                 }
             }
             entries.add(new HistoryEntry(f[0], f[1], f[2], OffsetDateTime.parse(f[3]).toInstant(), f[4],
-                    noteWithoutTrailers(f[6]), trailers));
+                    noteWithoutTrailers(f[6]), trailers, path));
         }
         return entries;
     }

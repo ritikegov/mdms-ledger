@@ -38,6 +38,7 @@ class SyncServiceTest {
 
     private final GitCli cli = new GitCli("ssh");
     private final MdmsClient mdms = mock(MdmsClient.class);
+    private final SnapshotLayout layout = new SnapshotLayout();
     private Path remote;
     private LedgerRepository repository;
     private SyncService sync;
@@ -51,7 +52,7 @@ class SyncServiceTest {
                 new LedgerProperties.Git(remote.toString(), "main", tmp.resolve("work/repo").toString(),
                         "mdms-leader-data", null, tmp.resolve("kh").toString()));
         repository = new LedgerRepository(props, cli);
-        sync = new SyncService(props, mdms, repository, new SnapshotLayout(), mock(AccessService.class));
+        sync = new SyncService(props, mdms, repository, layout, mock(AccessService.class));
 
         when(mdms.searchSchemas("pb")).thenReturn(List.of(
                 node("{\"tenantId\":\"pb\",\"code\":\"tenant.tenants\",\"definition\":{}}"),
@@ -72,8 +73,8 @@ class SyncServiceTest {
         assertThat(job.state()).isEqualTo(SyncJob.State.SUCCEEDED);
         assertThat(job.tenants()).containsExactly("pb", "pb.amritsar");
         assertThat(job.added()).isEqualTo(5);
-        assertThat(remoteFile("mdms-leader-data/qa/data/pb.amritsar/common.Dept/ENG.json")).contains("\"id\": \"d2\"");
-        assertThat(remoteFile("mdms-leader-data/qa/schemas/pb/common.Dept.json")).contains("x-unique");
+        assertThat(remoteFile(dataPath("pb.amritsar", "common.Dept", "ENG"))).contains("\"id\": \"d2\"");
+        assertThat(remoteFile("mdms-leader-data/qa/" + layout.schemaPath("pb", "common.Dept"))).contains("x-unique");
 
         String log = git("log", "-1", "--format=%an <%ae>|%cn|%s%n%b");
         assertThat(log).startsWith("Alice <alice@example.org>|Alice|sync(qa): initial import of 2 schemas, 3 records");
@@ -103,7 +104,7 @@ class SyncServiceTest {
         assertThat(job.modified()).isEqualTo(1);
         assertThat(job.removed()).isEqualTo(1);
         assertThat(git("log", "-1", "--format=%s")).startsWith("sync(qa): 0 added, 1 modified, 1 removed");
-        assertThat(remoteFile("mdms-leader-data/qa/data/pb/common.Dept/HR.json")).contains("People Ops");
+        assertThat(remoteFile(dataPath("pb", "common.Dept", "HR"))).contains("People Ops");
     }
 
     @Test
@@ -150,6 +151,48 @@ class SyncServiceTest {
         assertThat(job.state()).isEqualTo(SyncJob.State.FAILED);
         assertThat(job.message()).contains("MDMS not reachable");
         assertThat(cli.git(remote, "rev-parse", "--verify", "--quiet", "main").ok()).isFalse();
+    }
+
+    @Test
+    void recordsDifferingOnlyInCaseGetFilesThatDoNotClashOnMacOrWindows() {
+        when(mdms.searchData("pb.amritsar", null)).thenReturn(List.of(
+                row("d2", "pb.amritsar", "common.Dept", "ENG", "{\"code\":\"ENG\"}"),
+                row("d3", "pb.amritsar", "common.Dept", "eng", "{\"code\":\"eng\"}"),
+                row("d4", "pb.amritsar", "common.Dept", "Eng", "{\"code\":\"Eng\"}")));
+
+        SyncJob job = runSync();
+
+        assertThat(job.state()).isEqualTo(SyncJob.State.SUCCEEDED);
+        List<String> files = List.of(git("ls-tree", "-r", "--name-only", "main").split("\n"));
+        assertThat(files.stream().map(f -> f.toLowerCase(java.util.Locale.ROOT)).distinct()).hasSameSizeAs(files);
+        assertThat(remoteFile(dataPath("pb.amritsar", "common.Dept", "eng"))).contains("\"id\": \"d3\"");
+        assertThat(remoteFile(dataPath("pb.amritsar", "common.Dept", "Eng"))).contains("\"id\": \"d4\"");
+    }
+
+    @Test
+    void historyFollowsARecordAcrossAFileNameChange() throws Exception {
+        // A ledger written with the old file names (original case, no suffix).
+        Path other = cloneElsewhere("other");
+        Path legacy = other.resolve("mdms-leader-data/qa/data/pb/common.Dept/HR.json");
+        Files.createDirectories(legacy.getParent());
+        Files.writeString(legacy, layout.toCanonicalJson(
+                row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"Human Resources\"}")));
+        commitAndPush(other, "old layout");
+        String oldSha = git("rev-parse", "main").trim();
+
+        runSync();
+
+        String path = layout.dataPath("pb", "common.Dept", "HR");
+        List<LedgerRepository.HistoryEntry> history = repository.history(path, 10);
+        assertThat(history).extracting(LedgerRepository.HistoryEntry::sha).contains(oldSha);
+        LedgerRepository.HistoryEntry old = history.stream().filter(h -> h.sha().equals(oldSha)).findFirst().orElseThrow();
+        assertThat(old.path()).isEqualTo("data/pb/common.Dept/HR.json");
+        assertThat(repository.show(oldSha, old.path())).contains("Human Resources");
+        assertThat(history.get(0).path()).isEqualTo(path);
+    }
+
+    private String dataPath(String tenant, String schema, String uid) {
+        return "mdms-leader-data/qa/" + layout.dataPath(tenant, schema, uid);
     }
 
     private SyncJob runSync() {

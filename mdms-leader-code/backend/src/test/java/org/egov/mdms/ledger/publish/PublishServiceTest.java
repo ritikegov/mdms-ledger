@@ -90,7 +90,7 @@ class PublishServiceTest {
 
         assertThat(result.status()).isEqualTo(Status.PUBLISHED);
         assertThat(table.get("CO-DELIVERY").path("data").path("name").asText()).isEqualTo("New");
-        String file = git("show", "main:mdms-leader-data/dev/data/dev/HCM.Types/CO-DELIVERY.json");
+        String file = git("show", "main:mdms-leader-data/dev/" + new SnapshotLayout().dataPath("dev", "HCM.Types", "CO-DELIVERY"));
         assertThat(file).contains("\"name\": \"New\"").contains("\"lastModifiedBy\": \"github:alice-gh\"");
         String log = git("log", "-1", "--format=%an|%s%n%b");
         assertThat(log).startsWith("Alice|update(dev): HCM.Types CO-DELIVERY @ dev")

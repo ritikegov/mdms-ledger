@@ -17,6 +17,13 @@ mdms-ledger/                    (this repo)
     │   └── data/{tenantId}/{schemaCode}/{uniqueIdentifier}.json
 ```
 
+File names are made safe for Linux, macOS and Windows. MDMS treats case as significant, but macOS and Windows do not, so a name with a capital letter ends in a short hash of the exact value, e.g. `HCM-ADMIN-CONSOLE.baseTimeOut~a78e7864/`. This means `baseTimeout` and `baseTimeOut` never share a file. All-lowercase names stay as they are. The real values are always inside the file.
+
+**Cloning on Windows:** some paths are longer than 200 characters, so turn on long paths first:
+```bash
+git clone -c core.longpaths=true git@github.com:<owner>/mdms-ledger.git
+```
+
 ## Prerequisites
 
 - Docker with Compose v2.

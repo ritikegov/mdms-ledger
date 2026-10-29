@@ -4,6 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
+import java.util.regex.Pattern;
 
 import org.springframework.stereotype.Component;
 
@@ -30,6 +31,11 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 public class SnapshotLayout {
 
     private static final int MAX_SEGMENT_LENGTH = 180;
+    private static final int CASE_SUFFIX_LENGTH = 8;
+    // segment() percent-encodes every '~' in a value, so a bare '~' is always a suffix added here.
+    private static final Pattern CASE_SUFFIX = Pattern.compile("~[0-9a-f]{" + CASE_SUFFIX_LENGTH + "}$");
+    private static final Pattern WINDOWS_DEVICE_NAME =
+            Pattern.compile("(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\\..*)?");
 
     private final ObjectMapper canonicalMapper = JsonMapper.builder()
             .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
@@ -65,7 +71,12 @@ public class SnapshotLayout {
 
     /**
      * Makes a value safe as one path segment on every OS: keeps [A-Za-z0-9._-], percent-encodes
-     * everything else, never starts with '.', and caps very long values with a hash suffix.
+     * everything else, never starts or ends with '.', and caps very long values with a hash suffix.
+     * <p>
+     * macOS and Windows file systems ignore case, but MDMS does not ("baseTimeout" and "baseTimeOut"
+     * are two records). So any name with a capital letter gets a short hash of the exact value
+     * ({@code baseTimeOut~3fa9c21b}); case variants then never share a file. All-lowercase names are
+     * left as they are. Windows device names (con, nul, com1...) get their first letter encoded.
      * The real value is always stored inside the file, so the name only needs to be unique.
      */
     public static String segment(String value) {
@@ -74,25 +85,40 @@ public class SnapshotLayout {
         }
         StringBuilder out = new StringBuilder();
         byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
+        boolean upperCase = false;
         for (int i = 0; i < bytes.length; i++) {
             int b = bytes[i] & 0xff;
             boolean safe = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')
-                    || b == '-' || b == '_' || (b == '.' && i > 0);
+                    || b == '-' || b == '_' || (b == '.' && i > 0 && i < bytes.length - 1);
             if (safe) {
                 out.append((char) b);
+                upperCase |= b >= 'A' && b <= 'Z';
             } else {
                 out.append('%').append(String.format("%02X", b));
             }
         }
+        if (WINDOWS_DEVICE_NAME.matcher(out).matches()) {
+            out.replace(0, 1, String.format("%%%02X", (int) out.charAt(0)));
+        }
         if (out.length() > MAX_SEGMENT_LENGTH) {
             return out.substring(0, MAX_SEGMENT_LENGTH - 17) + "~" + sha256(value).substring(0, 16);
+        }
+        if (upperCase) {
+            if (out.length() + CASE_SUFFIX_LENGTH + 1 > MAX_SEGMENT_LENGTH) {
+                return out.substring(0, MAX_SEGMENT_LENGTH - 17) + "~" + sha256(value).substring(0, 16);
+            }
+            return out + "~" + sha256(value).substring(0, CASE_SUFFIX_LENGTH);
         }
         return out.toString();
     }
 
-    /** Reverses {@link #segment}; long names that were shortened with a hash cannot be reversed and are returned as-is. */
+    /**
+     * Reverses {@link #segment}, dropping the case suffix; long names that were shortened with a hash
+     * cannot be reversed and are returned as-is.
+     */
     public static String decodeSegment(String segment) {
         String name = segment.endsWith(".json") ? segment.substring(0, segment.length() - 5) : segment;
+        name = CASE_SUFFIX.matcher(name).replaceFirst("");
         java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
         for (int i = 0; i < name.length(); i++) {
             char c = name.charAt(i);

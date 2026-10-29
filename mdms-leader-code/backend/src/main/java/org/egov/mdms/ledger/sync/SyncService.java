@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -172,7 +173,8 @@ public class SyncService {
     }
 
     private void write(Path envDir, String relativePath, JsonNode content, String ownerId, Map<String, String> owners) {
-        String previous = owners.putIfAbsent(relativePath, ownerId);
+        // Case-insensitive, as on macOS and Windows: a clash there would overwrite one record with the other.
+        String previous = owners.putIfAbsent(relativePath.toLowerCase(Locale.ROOT), ownerId);
         if (previous != null) {
             throw new GitException("Two MDMS records map to the same file " + relativePath + " (" + previous + ", " + ownerId + ")");
         }
