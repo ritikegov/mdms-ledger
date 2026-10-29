@@ -2,26 +2,11 @@
   "auditDetails": {
     "createdBy": "f4e90853-80b7-47cc-91e7-f8cd5ec00e20",
     "createdTime": 1771232313881,
-    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
-    "lastModifiedTime": 1789711662519
+    "lastModifiedBy": "4142df51-48f0-400b-bf77-33115e180143",
+    "lastModifiedTime": 1793191086470
   },
   "data": {
     "content": [
-      {
-        "bindTo": "properties.popupConfig.title",
-        "conditionalField": [ ],
-        "defaultValue": "",
-        "fieldType": "text",
-        "id": "popupTitle",
-        "isPopupProperty": true,
-        "label": "popupTitle",
-        "maxLength": 30,
-        "order": 32,
-        "showFieldOnToggle": false,
-        "visibilityEnabledFor": [
-          "actionPopup"
-        ]
-      },
       {
         "disableForRequired": true,
         "fieldType": "fieldTypeDropdown",
@@ -51,7 +36,6 @@
         "id": "label",
         "isMandatory": true,
         "label": "label",
-        "maxLength": 30,
         "order": 2,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -82,7 +66,7 @@
           "infoCard",
           "dropdownTemplate",
           "evaluationFacility",
-          "healthFacility"
+          "multiSelectDropdown"
         ]
       },
       {
@@ -90,7 +74,6 @@
         "conditionalField": [
           {
             "bindTo": "helpText",
-            "maxLength": 60,
             "type": "textarea"
           }
         ],
@@ -112,18 +95,15 @@
           "mobileNumber",
           "locality",
           "evaluationFacility",
-          "healthFacility"
+          "multiSelectDropdown"
         ]
       },
       {
         "bindTo": "required",
         "conditionalField": [
           {
-            "bindTo": "errorMessage",
-            "defaultValue": "APPCONFIG_ERRORMESSAGE_PLACEHOLDER",
-            "innerLabel": "APPCONFIG_ERRORMESSAGE_PLACEHOLDER",
+            "bindTo": "required.message",
             "label": "APPCONFIG_ERRORMESSAGE",
-            "maxLength": 60,
             "type": "text"
           }
         ],
@@ -148,7 +128,8 @@
           "text",
           "administrativeArea",
           "radio",
-          "searchableDropdown"
+          "searchableDropdown",
+          "multiSelectDropdown"
         ]
       },
       {
@@ -218,8 +199,6 @@
         "id": "minSearchChars",
         "isLocalisable": false,
         "label": "minSearchChars",
-        "max": 5,
-        "min": 1,
         "order": 7,
         "showFieldOnToggle": true,
         "visibilityEnabledFor": [
@@ -234,8 +213,6 @@
         "id": "proximityRadius",
         "isLocalisable": false,
         "label": "proximityRadius",
-        "max": 100,
-        "min": 1,
         "order": 7,
         "showFieldOnToggle": true,
         "visibilityEnabledFor": [
@@ -279,7 +256,6 @@
         "conditionalField": [
           {
             "bindTo": "tooltip",
-            "maxLength": 60,
             "type": "text"
           }
         ],
@@ -300,7 +276,8 @@
           "number",
           "mobileNumber",
           "latLng",
-          "locality"
+          "locality",
+          "multiSelectDropdown"
         ]
       },
       {
@@ -375,6 +352,16 @@
                 "masterName": "SEARCH_HOUSEHOLD_FILTERS",
                 "moduleName": "HCM",
                 "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS"
+              },
+              {
+                "masterName": "GroupVaccinationLocations",
+                "moduleName": "common-masters",
+                "schemaCode": "common-masters.GroupVaccinationLocations"
+              },
+              {
+                "masterName": "GroupVaccinationLocationsCLF",
+                "moduleName": "common-masters",
+                "schemaCode": "common-masters.GroupVaccinationLocationsCLF"
               }
             ],
             "type": "dropdown"
@@ -396,7 +383,8 @@
           "idPopulator",
           "select",
           "radio",
-          "searchableDropdown"
+          "searchableDropdown",
+          "multiSelectDropdown"
         ]
       },
       {
@@ -444,7 +432,6 @@
         "fieldType": "labelPairList",
         "id": "labelPairList",
         "label": "labelPairList",
-        "maxLength": 30,
         "order": 15,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -458,7 +445,6 @@
         "fieldType": "table",
         "id": "table",
         "label": "table",
-        "maxLength": 30,
         "order": 15,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -473,7 +459,6 @@
         "id": "panelTitle",
         "isLocalisable": true,
         "label": "panelTitle",
-        "maxLength": 30,
         "order": 16,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -487,7 +472,6 @@
         "fieldType": "text",
         "id": "menuCardTitle",
         "label": "menuCardTitle",
-        "maxLength": 30,
         "order": 17,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -501,7 +485,6 @@
         "fieldType": "text",
         "id": "menuCardDescription",
         "label": "menuCardDescription",
-        "maxLength": 60,
         "order": 18,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -515,7 +498,6 @@
         "fieldType": "text",
         "id": "infoDescription",
         "label": "infoDescription",
-        "maxLength": 60,
         "order": 16,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -529,7 +511,6 @@
         "fieldType": "text",
         "id": "panelDescription",
         "label": "panelDescription",
-        "maxLength": 60,
         "order": 16,
         "showFieldOnToggle": false,
         "visibilityEnabledFor": [
@@ -542,7 +523,6 @@
           {
             "bindTo": "value",
             "isLocalisable": false,
-            "maxLength": 32,
             "type": "number"
           }
         ],
@@ -555,7 +535,8 @@
         "showFieldOnToggle": true,
         "visibilityEnabledFor": [
           "numeric",
-          "number"
+          "number",
+          "mobileNumber"
         ]
       },
       {
@@ -563,7 +544,6 @@
         "conditionalField": [
           {
             "bindTo": "innerLabel",
-            "maxLength": 30,
             "type": "text"
           }
         ],
@@ -589,12 +569,85 @@
         "order": 10,
         "showFieldOnToggle": true,
         "visibilityEnabledFor": [
-          "dropdown"
+          ""
+        ]
+      },
+      {
+        "bindTo": "properties.popupConfig.title",
+        "conditionalField": [ ],
+        "defaultValue": "",
+        "fieldType": "text",
+        "id": "popupTitle",
+        "isPopupProperty": true,
+        "label": "popupTitle",
+        "order": 32,
+        "showFieldOnToggle": false,
+        "visibilityEnabledFor": [
+          "actionPopup"
+        ]
+      },
+      {
+        "bindTo": "popupTimer.enabled",
+        "children": [
+          {
+            "bindTo": "popupTimer.minutes",
+            "description": "FIELD_DRAWER_HINT_POPUPTIMER_MINUTES",
+            "fieldType": "number",
+            "id": "minutes",
+            "isLocalisable": false,
+            "label": "minutes",
+            "max": 4,
+            "min": 0,
+            "validationMessage": "FIELD_DRAWER_ERROR_POPUPTIMER_MINUTES"
+          },
+          {
+            "bindTo": "popupTimer.seconds",
+            "description": "FIELD_DRAWER_HINT_POPUPTIMER_SECONDS",
+            "fieldType": "number",
+            "id": "seconds",
+            "isLocalisable": false,
+            "label": "seconds",
+            "max": 59,
+            "min": 0,
+            "validationMessage": "FIELD_DRAWER_ERROR_POPUPTIMER_SECONDS"
+          }
+        ],
+        "defaultValue": true,
+        "fieldType": "group",
+        "id": "popupTimer",
+        "label": "popupTimer",
+        "order": 33,
+        "showFieldOnToggle": true,
+        "validationExpression": "popupTimer[\"enabled\"] === false || (Number(popupTimer[\"minutes\"]) || 0) * 60 + (Number(popupTimer[\"seconds\"]) || 0) >= 30",
+        "validationMessage": "FIELD_DRAWER_ERROR_POPUPTIMER_MINIMUM",
+        "visibilityEnabledFor": [
+          "latLng"
+        ],
+        "visibilityEnabledForFields": [
+          "gpsStart",
+          "gpsChild",
+          "gpsReferral",
+          "gpsFinal",
+          "gpsFirstHousehold",
+          "gpsLastHousehold",
+          "latLng"
         ]
       }
     ],
     "label": "NewPanelConfig",
     "validation": [
+      {
+        "description": "APPCONFIG_AGE_DYNAMIC_INFO_TEXT",
+        "fieldType": "infoCard",
+        "id": "deliveryStrategyAgeInfo",
+        "label": "APPCONFIG_AGE_DYNAMIC_INFO_TITLE",
+        "order": 1,
+        "visibilityEnabledFor": [ ],
+        "visibilityEnabledForFields": [
+          "ageBand",
+          "childDob"
+        ]
+      },
       {
         "bindTo": "pattern",
         "conditionalField": [
@@ -602,13 +655,11 @@
             "bindTo": "pattern",
             "isLocalisable": false,
             "label": "APPCONFIG_CUSTOM_PATTERN",
-            "maxLength": 500,
             "type": "text"
           },
           {
             "bindTo": "pattern.message",
             "label": "APPCONFIG_ERRORMESSAGE",
-            "maxLength": 60,
             "type": "text"
           }
         ],
@@ -644,7 +695,6 @@
             "defaultValue": 1,
             "isLocalisable": false,
             "label": "APPCONFIG_NUMBER_SCAN_LIMIT",
-            "min": 1,
             "type": "number",
             "validation": {
               "pattern": "^(0|[1-9]\\d*)$"
@@ -653,7 +703,6 @@
           {
             "bindTo": "scanLimit.message",
             "label": "APPCONFIG_ERRORMESSAGE",
-            "maxLength": 60,
             "options": [ ],
             "type": "text"
           }
@@ -682,6 +731,9 @@
         "label": "dependencyFieldWrapper",
         "order": 2,
         "showFieldOnToggle": true,
+        "visibilityDisabledForFields": [
+          "ageBand"
+        ],
         "visibilityEnabledFor": [
           "checkbox",
           "numeric",
@@ -697,7 +749,8 @@
           "latLng",
           "radio",
           "administrativeArea",
-          "searchableDropdown"
+          "searchableDropdown",
+          "multiSelectDropdown"
         ]
       },
       {
@@ -730,13 +783,11 @@
             "bindTo": "pattern",
             "isLocalisable": false,
             "label": "APPCONFIG_CUSTOM_PATTERN",
-            "maxLength": 500,
             "type": "text"
           },
           {
             "bindTo": "pattern.message",
             "label": "APPCONFIG_ERRORMESSAGE",
-            "maxLength": 60,
             "type": "text"
           }
         ],
@@ -771,8 +822,7 @@
             "fieldType": "text",
             "id": "errorMessage",
             "isLocalisable": true,
-            "label": "errorMessage",
-            "maxLength": 60
+            "label": "errorMessage"
           }
         ],
         "fieldType": "group",
@@ -782,42 +832,8 @@
         "validationExpression": "range.min <= range.max",
         "validationMessage": "APPCONFIG_MIN_LESS_EQUAL_MAX",
         "visibilityEnabledFor": [
+          "numeric",
           "number"
-        ]
-      },
-      {
-        "children": [
-          {
-            "bindTo": "range.min",
-            "fieldType": "number",
-            "id": "min",
-            "isLocalisable": false,
-            "label": "MinimumNumber"
-          },
-          {
-            "bindTo": "range.max",
-            "fieldType": "number",
-            "id": "max",
-            "isLocalisable": false,
-            "label": "MaximumNumber"
-          },
-          {
-            "bindTo": "range.errorMessage",
-            "fieldType": "text",
-            "id": "errorMessage",
-            "isLocalisable": true,
-            "label": "errorMessage",
-            "maxLength": 60
-          }
-        ],
-        "fieldType": "group",
-        "id": "numericRange",
-        "label": "numericRange",
-        "order": 4,
-        "validationExpression": "range.min <= range.max",
-        "validationMessage": "APPCONFIG_MIN_LESS_EQUAL_MAX",
-        "visibilityEnabledFor": [
-          "numeric"
         ]
       },
       {
@@ -841,8 +857,7 @@
             "fieldType": "text",
             "id": "errorMessage",
             "isLocalisable": true,
-            "label": "errorMessage",
-            "maxLength": 60
+            "label": "errorMessage"
           }
         ],
         "fieldType": "group",
@@ -855,20 +870,6 @@
           "text",
           "number",
           "mobileNumber"
-        ]
-      },
-      {
-        "bindTo": "systemDate",
-        "conditionalField": [ ],
-        "defaultValue": false,
-        "disableForRequired": false,
-        "fieldType": "toggle",
-        "label": "systemDate",
-        "order": 6,
-        "showFieldOnToggle": false,
-        "tabOrder": 1,
-        "visibilityEnabledFor": [
-          "date"
         ]
       },
       {
@@ -892,14 +893,27 @@
             "fieldType": "text",
             "id": "errorMessage",
             "isLocalisable": true,
-            "label": "errorMessage",
-            "maxLength": 60
+            "label": "errorMessage"
+          },
+          {
+            "bindTo": "systemDate",
+            "conditionalField": [ ],
+            "defaultValue": false,
+            "disableForRequired": false,
+            "fieldType": "toggle",
+            "label": "systemDate",
+            "order": 9,
+            "showFieldOnToggle": false,
+            "tabOrder": 1,
+            "visibilityEnabledFor": [
+              "date"
+            ]
           }
         ],
         "fieldType": "group",
         "id": "range",
         "label": "dateRange",
-        "order": 7,
+        "order": 6,
         "validationExpression": "dateRange.startDate <= dateRange.endDate",
         "validationMessage": "APPCONFIG_MIN_DATE_LESS_EQUAL_MAX",
         "visibilityEnabledFor": [
@@ -927,8 +941,7 @@
             "fieldType": "text",
             "id": "errorMessage",
             "isLocalisable": true,
-            "label": "errorMessage",
-            "maxLength": 60
+            "label": "errorMessage"
           }
         ],
         "fieldType": "group",
@@ -937,6 +950,9 @@
         "order": 4,
         "validationExpression": "ageRange.minAge <= ageRange.maxAge",
         "validationMessage": "APPCONFIG_MIN_AGE_LESS_EQUAL_MAX_AGE",
+        "visibilityDisabledForFields": [
+          "childDob"
+        ],
         "visibilityEnabledFor": [
           "dob"
         ]
