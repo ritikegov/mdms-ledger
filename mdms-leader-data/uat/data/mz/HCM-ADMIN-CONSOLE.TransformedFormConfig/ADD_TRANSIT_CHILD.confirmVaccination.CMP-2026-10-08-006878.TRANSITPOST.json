@@ -1,0 +1,160 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1791438166163,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1791438166163
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "twoDropsAdministered",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": true,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_TWO_DROPS_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": true,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": true
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "fingerMarked",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": true,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_FINGER_MARKED_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": true,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "conditions": null,
+    "description": "GV_CONFIRM_VACCINATION_DESC",
+    "flow": "ADD_TRANSIT_CHILD",
+    "footer": [
+      {
+        "format": "button",
+        "label": "GV_ACTION_CONFIRM_VACCINATION",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "GV_CONFIRM_VACCINATION_LABEL",
+    "module": "TRANSITPOST",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "groupVacChild",
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_RECORD_DATA"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            },
+            {
+              "key": "SessionType",
+              "value": "TRANSIT"
+            },
+            {
+              "key": "TransitLocationType",
+              "value": "{{navigation.TransitLocationType}}"
+            }
+          ],
+          "name": "transitVaccinationSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 2,
+    "page": "confirmVaccination",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-08-006878",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": true,
+    "type": "object",
+    "version": 1
+  },
+  "id": "3850ab5c-330b-4777-8a2b-4190d84fd49a",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "ADD_TRANSIT_CHILD.confirmVaccination.CMP-2026-10-08-006878.TRANSITPOST"
+}

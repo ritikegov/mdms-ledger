@@ -1,0 +1,295 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1783342799526,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1783342809635
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_CREATE_RECORDS_FOR_STOCK_RECEIVED_AT_THE_WAREHOUSE_DESCRIPTION",
+            "fieldName": "stockReceiptHeading",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_RECEIPT_HEADING",
+            "icon": "FileUpload",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "incomingTransactions",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "FileUpload"
+            },
+            "type": "template"
+          },
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_CREATE_RECORDS_FOR_STOCK_SENT_OUT_FROM_THE_WAREHOUSE_DESCRIPTION",
+            "fieldName": "stockIssuedHeading",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_ISSUED_HEADING",
+            "icon": "FileDownload",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "returnOrIssueSelection",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "FileDownload"
+            },
+            "type": "template"
+          },
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_RECORD_THE_LIST_OF_RESOURCES_DAMAGED_DURING_CAMPAIGN_OPERATIONS_DESCRIPTION",
+            "fieldName": "stockDamagedHeading",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_DAMAGED_HEADING",
+            "icon": "Store",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "DAMAGED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Store"
+            },
+            "type": "template",
+            "visible": "{{fn:hasRole('WAREHOUSE_MANAGER')}} == false"
+          },
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_RECORD_THE_LIST_OF_RESOURCES_LOST_DURING_CAMPAIGN_OPERATIONS_DESCRIPTION",
+            "fieldName": "stockLossHeading",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_LOSS_HEADING",
+            "icon": "Store",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "LOSS"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Store"
+            },
+            "type": "template"
+          },
+          {
+            "description": "INVENTORY_RECORD_LESS_EXCESS_DESCRIPTION",
+            "fieldName": "lessExcessHeading",
+            "format": "menu_card",
+            "heading": "INVENTORY_RECORD_LESS_EXCESS_HEADING",
+            "hidden": true,
+            "icon": "Store",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "LESS_EXCESS"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "RECEIVED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDLESSEXCESS",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Store"
+            },
+            "type": "template",
+            "visible": "{{fn:hasRole('DISTRIBUTOR')}} == true"
+          }
+        ]
+      }
+    ],
+    "flow": "manageStock",
+    "footer": [
+      {
+        "fieldName": "footerButtonLabel",
+        "format": "button",
+        "label": "APP_CONFIG_INVENTORY_manageStock_VIEW_TRANSACTIONS_FOOTER_BUTTON_LABEL",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "viewTransaction",
+              "navigationMode": "popUntilAndPush",
+              "popUntilPageName": "viewTransaction",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "APP_CONFIG_INVENTORY_manageStock_BACK_BUTTON_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "HOME",
+              "type": "HOME"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "APP_CONFIG_INVENTORY_manageStock_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "awaitResults": true,
+          "data": [
+            {
+              "key": "projectId",
+              "operation": "equals",
+              "value": "{{singleton.selectedProject.id}}"
+            }
+          ],
+          "name": "projectFacility",
+          "skipAccumulatedFilters": true,
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 1,
+    "page": "manageStock",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-07-06-006469",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "FacilityModel",
+          "match": {
+            "equalsFrom": "facilityId",
+            "field": "id"
+          },
+          "name": "facility"
+        },
+        {
+          "entity": "ProductVariantModel",
+          "match": {
+            "equalsFrom": "resource",
+            "field": "id"
+          },
+          "name": "productVariant"
+        }
+      ],
+      "rootEntity": "ProjectFacilityModel",
+      "searchConfig": {
+        "primary": "projectFacility",
+        "select": [
+          "projectFacility",
+          "productVariant",
+          "stock"
+        ]
+      },
+      "wrapperName": "InventoryWrapper"
+    }
+  },
+  "id": "0dd4cf97-ceb0-415b-836f-fb5edd90e139",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "manageStock.manageStock.CMP-2026-07-06-006469.INVENTORY"
+}

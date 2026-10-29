@@ -1,0 +1,348 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1782621479271,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1782621928151
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "REGISTRATION_HOUSEHOLD_dateOfRegistration_ERROR",
+            "fieldName": "dateOfRegistration",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "HCM_REGISTRATION_DATE_LABEL",
+            "mandatory": true,
+            "order": 1,
+            "readOnly": true,
+            "required": true,
+            "required.message": "HCM_VALIDATION_REQUIRED_FIELD",
+            "schemaCode": null,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "HCM_VALIDATION_REQUIRED_FIELD",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "REGISTRATION_HOUSEHOLD_childrenCount_ERROR",
+            "fieldName": "childrenCount",
+            "format": "numeric",
+            "helpText": "",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "HCM_REGISTRATION_CHILDREN_COUNT_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "range": {
+              "errorMessage": "HCM_VALIDATION_MIN_CHILDREN_1",
+              "min": "1"
+            },
+            "readOnly": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "HCM_VALIDATION_MIN_CHILDREN_1",
+                "type": "min",
+                "value": "1"
+              }
+            ],
+            "value": "1"
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "memberCount",
+            "format": "numeric",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "HCM_REGISTRATION_MEMBER_COUNT_LABEL",
+            "mandatory": true,
+            "order": 3,
+            "range": {
+              "errorMessage": "HCM_VALIDATION_MAX_MEMBERS_500",
+              "max": "500",
+              "min": "1"
+            },
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "HCM_VALIDATION_MIN_MEMBERS_1",
+                "type": "min",
+                "value": "1"
+              },
+              {
+                "message": "HCM_VALIDATION_MAX_MEMBERS_500",
+                "type": "max",
+                "value": "500"
+              }
+            ],
+            "value": "2"
+          }
+        ]
+      }
+    ],
+    "description": "HCM_REGISTRATION_HOUSEHOLD_DETAILS_DESCRIPTION",
+    "flow": "HOUSEHOLD",
+    "footer": [
+      {
+        "format": "button",
+        "label": "HCM_REGISTRATION_SAVE_HOUSEHOLD_BUTTON",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "beneficiaryDetails",
+              "type": "form"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "HCM_REGISTRATION_HOUSEHOLD_DETAILS_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "name": "beneficiaryDetails",
+      "type": "form"
+    },
+    "onAction": [
+      {
+        "actions": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "beneficiaryRegistration",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "UPDATE_EVENT",
+            "properties": {
+              "entity": "HouseholdModel, TaskModel",
+              "modify": [
+                {
+                  "key": "TaskModel.status",
+                  "value": "NOT_ADMINISTERED"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_UPDATE_MISSED_CHILDREN"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{contextData.entities.HouseholdModel.clientReferenceId}}"
+                }
+              ],
+              "name": "householdOverview",
+              "navigationMode": "popUntilAndPush",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "popUntilPageName": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "condition": {
+          "expression": "isEdit==true && isClosedHousehold==true",
+          "type": "custom"
+        }
+      },
+      {
+        "actions": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "beneficiaryRegistration",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "UPDATE_EVENT",
+            "properties": {
+              "entity": "HouseholdModel",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_UPDATE_HOUSEHOLD"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{contextData.entities.HouseholdModel.clientReferenceId}}"
+                }
+              ],
+              "name": "householdOverview",
+              "navigationMode": "popUntilAndPush",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "popUntilPageName": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "condition": {
+          "expression": "isEdit==true",
+          "type": "custom"
+        }
+      },
+      {
+        "actions": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "beneficiaryRegistration",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_CREATE_HOUSEHOLD"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{contextData.entities.HouseholdModel.clientReferenceId}}"
+                }
+              ],
+              "name": "householdOverview",
+              "navigationMode": "popUntilAndPush",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "popUntilPageName": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "condition": {
+          "expression": "DEFAULT"
+        }
+      }
+    ],
+    "order": 3,
+    "page": "householdDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-28-006340",
+    "showTabView": false,
+    "submitCondition": {
+      "expression": [
+        {
+          "condition": "isEdit == true"
+        }
+      ]
+    },
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "1c4ef186-5a25-41e7-98fa-9e1896eec35e",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "HOUSEHOLD.householdDetails.CMP-2026-06-28-006340.REGISTRATION"
+}

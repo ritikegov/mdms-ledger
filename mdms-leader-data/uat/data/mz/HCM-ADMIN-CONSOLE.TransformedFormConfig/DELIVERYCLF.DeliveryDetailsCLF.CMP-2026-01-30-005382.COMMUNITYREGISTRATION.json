@@ -1,0 +1,258 @@
+{
+  "auditDetails": {
+    "createdBy": "1daaff78-62f0-4bd0-9213-c1db80523c1d",
+    "createdTime": 1769761376465,
+    "lastModifiedBy": "1daaff78-62f0-4bd0-9213-c1db80523c1d",
+    "lastModifiedTime": 1769761376465
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dateOfRegistration",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_dateOfDelivery_CLF",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": true,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "SP1",
+                "name": "SP1_CLF"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2_CLF"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1_CLF"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2_CLF"
+              }
+            ],
+            "enums": [
+              {
+                "code": "SP1",
+                "name": "SP1_CLF"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2_CLF"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1_CLF"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2_CLF"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "resourceCard",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_resource_CLF",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "deliveryComment",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_deliveryComments_CLF",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "scanner",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_scanner_CLF",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "description": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION_CLF",
+    "flow": "DELIVERYCLF",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_HEADING_CLF",
+    "module": "COMMUNITYREGISTRATION",
+    "navigateTo": {
+      "name": "household-acknowledgement",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "delivery",
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "cycleIndex",
+              "value": "{{navigation.cycleIndex}}"
+            },
+            {
+              "key": "doseIndex",
+              "value": "{{navigation.doseIndex}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config._CLF"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household._CLF"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "deliverySuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed._CLF"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "DeliveryDetailsCLF",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-01-30-005382",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "50c0cbeb-cafd-4771-903d-15a22c8e30ab",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "DELIVERYCLF.DeliveryDetailsCLF.CMP-2026-01-30-005382.COMMUNITYREGISTRATION"
+}

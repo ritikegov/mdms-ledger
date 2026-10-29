@@ -1,0 +1,1472 @@
+{
+  "auditDetails": {
+    "createdBy": "8e912e4d-acc0-425f-b7ec-6a9d3207bdad",
+    "createdTime": 1772781123306,
+    "lastModifiedBy": "8e912e4d-acc0-425f-b7ec-6a9d3207bdad",
+    "lastModifiedTime": 1772781123306
+  },
+  "data": {
+    "active": true,
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_CREATE_RECORDS_FOR_STOCK_RECEIVED_AT_THE_WAREHOUSE_DESCRIPTION",
+            "fieldName": "stockReceivedMenuCard",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_RECEIPT_HEADING",
+            "icon": "FileUpload",
+            "label": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_RECEIPT_HEADING",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "RECEIPT"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "RECEIVED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "FileUpload"
+            },
+            "type": "template"
+          },
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_CREATE_RECORDS_FOR_STOCK_SENT_OUT_FROM_THE_WAREHOUSE_DESCRIPTION",
+            "fieldName": "stockIssuedMenuCard",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_ISSUED_HEADING",
+            "icon": "FileDownload",
+            "label": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_ISSUED_HEADING",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "ISSUED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "FileDownload"
+            },
+            "type": "template"
+          },
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_CREATE_RECORDS_FOR_STOCK_RETURNED_TO_THE_WAREHOUSE_DESCRIPTION",
+            "fieldName": "stockReturnedMenuCard",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_RETURNED_HEADING",
+            "icon": "Restore",
+            "label": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_RETURNED_HEADING",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "RETURNED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "RECEIVED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Restore"
+            },
+            "type": "template"
+          },
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_RECORD_THE_LIST_OF_RESOURCES_DAMAGED_DURING_CAMPAIGN_OPERATIONS_DESCRIPTION",
+            "fieldName": "stockDamagedMenuCard",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_DAMAGED_HEADING",
+            "icon": "Store",
+            "label": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_DAMAGED_HEADING",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "DAMAGED"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Store"
+            },
+            "type": "template"
+          },
+          {
+            "description": "APP_CONFIG_INVENTORY_manageStock_RECORD_THE_LIST_OF_RESOURCES_LOST_DURING_CAMPAIGN_OPERATIONS_DESCRIPTION",
+            "fieldName": "stockLostMenuCard",
+            "format": "menu_card",
+            "heading": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_LOSS_HEADING",
+            "icon": "Store",
+            "label": "APP_CONFIG_INVENTORY_manageStock_RECORD_STOCK_LOSS_HEADING",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "stockEntryType",
+                      "value": "LOSS"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "DISPATCHED"
+                    },
+                    {
+                      "key": "primaryRole",
+                      "value": "SENDER"
+                    },
+                    {
+                      "key": "secondaryRole",
+                      "value": "RECEIVER"
+                    },
+                    {
+                      "key": "mrnNumber",
+                      "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                    }
+                  ],
+                  "name": "RECORDSTOCK",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Store"
+            },
+            "type": "template"
+          }
+        ],
+        "category": "INVENTORY",
+        "footer": [
+          {
+            "format": "button",
+            "label": "APP_CONFIG_INVENTORY_manageStock_VIEW_TRANSACTIONS_FOOTER_BUTTON_LABEL",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "viewTransaction",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "APP_CONFIG_INVENTORY_manageStock_BACK_BUTTON_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": { }
+              }
+            ]
+          }
+        ],
+        "heading": "APP_CONFIG_INVENTORY_manageStock_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "awaitResults": true,
+              "data": [
+                {
+                  "key": "projectId",
+                  "operation": "equals",
+                  "value": "{{singleton.selectedProject.id}}"
+                }
+              ],
+              "name": "projectFacility",
+              "skipAccumulatedFilters": true,
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "manageStock",
+        "navigateTo": null,
+        "order": 1,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "groupByType": true,
+          "relations": [
+            {
+              "entity": "FacilityModel",
+              "match": {
+                "equalsFrom": "facilityId",
+                "field": "id"
+              },
+              "name": "facility"
+            },
+            {
+              "entity": "ProductVariantModel",
+              "match": {
+                "equalsFrom": "resource",
+                "field": "id"
+              },
+              "name": "productVariant"
+            }
+          ],
+          "rootEntity": "ProjectFacilityModel",
+          "searchConfig": {
+            "primary": "projectFacility",
+            "select": [
+              "projectFacility",
+              "productVariant"
+            ]
+          },
+          "wrapperName": "InventoryWrapper"
+        }
+      },
+      {
+        "category": "INVENTORY",
+        "disabled": false,
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "projectId",
+                  "operation": "equals",
+                  "value": "{{singleton.selectedProject.id}}"
+                }
+              ],
+              "name": "projectFacility",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "isSelected": true,
+        "name": "RECORDSTOCK",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "stock",
+              "data": [
+                {
+                  "key": "stockEntryType",
+                  "value": "{{navigation.stockEntryType}}"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "{{navigation.transactionType}}"
+                },
+                {
+                  "key": "primaryRole",
+                  "value": "{{navigation.primaryRole}}"
+                },
+                {
+                  "key": "secondaryRole",
+                  "value": "{{navigation.secondaryRole}}"
+                },
+                {
+                  "key": "secondaryType",
+                  "value": "{{fn:getSecondaryType(stockDetails.facilityFromWhich)}}"
+                },
+                {
+                  "key": "mrnNumber",
+                  "value": "{{navigation.mrnNumber}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "STOCK",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create stock."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "mrnNumber",
+                  "navigationMode": "popUntilAndPush",
+                  "popUntilPageName": "manageStock",
+                  "value": "{{navigation.mrnNumber}}"
+                }
+              ],
+              "name": "stockSuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 2,
+        "pages": [
+          {
+            "actionLabel": "APP_CONFIG_INVENTORY_stockProductDetails_ACTION_BUTTON_LABEL_1",
+            "description": "APP_CONFIG_INVENTORY_stockProductDetails_SCREEN_DESCRIPTION",
+            "label": "APP_CONFIG_INVENTORY_stockProductDetails_SCREEN_HEADING",
+            "multiEntityConfig": {
+              "sourceFieldKey": "productdetail",
+              "sourcePageKey": "stockDetails"
+            },
+            "navigateTo": {
+              "name": "stock-acknowledgement",
+              "type": "template"
+            },
+            "order": 3,
+            "page": "stockProductDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "wayBillNumber",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_WAYBILL_NUMBER_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_WAYBILL_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "batchNumber",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_BATCH_NUMBER_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_BATCH_NUMBER_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "expiryDate",
+                "format": "date",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_SELECT_THE_EXPIRY_DATE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_EXPIRY_DATE_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_EXPIRY_DATE_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "quantitySent",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_QUANTITY_SENT_BY_THE_WAREHOUSE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_SENT_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_SENT_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantitySent",
+                    "type": "min",
+                    "value": 1
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantitySent_number",
+                    "type": "pattern",
+                    "value": "^\\d+$"
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.stockEntryType == 'ISSUED'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "quantityLost",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_QUANTITY_LOST_BY_THE_WAREHOUSE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_LOST_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_LOST_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityLost",
+                    "type": "min",
+                    "value": 1
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityLost_number",
+                    "type": "pattern",
+                    "value": "^\\d+$"
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.stockEntryType == 'LOSS'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "quantityDamaged",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_QUANTITY_DAMAGED_BY_THE_WAREHOUSE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_DAMAGED_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_DAMAGED_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityDamaged",
+                    "type": "min",
+                    "value": 1
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityDamaged_number",
+                    "type": "pattern",
+                    "value": "^\\d+$"
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.stockEntryType == 'DAMAGED'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "quantityReturned",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_QUANTITY_RETURNED_BY_THE_WAREHOUSE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_RETURNED_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityReturned",
+                    "type": "min",
+                    "value": 1
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityReturned_number",
+                    "type": "pattern",
+                    "value": "^\\d+$"
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.stockEntryType == 'RETURNED'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "quantityReceived",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_ACTUAL_QUANTITY_RECEIVED_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_RECEIVED_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_RECEIVED_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityReceived",
+                    "type": "min",
+                    "value": 1
+                  },
+                  {
+                    "message": "QUANTITYRECIEVED_NOT_LESS_THAN_0_quantityReceived_number",
+                    "type": "pattern",
+                    "value": "^\\d+$"
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.stockEntryType == 'RECEIPT'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "comment",
+                "format": "textArea",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_COMMENT_LABEL",
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "stockProductDetails.quantitySent!=stockProductDetails.quantityReceived"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "scanResource",
+                "format": "scanner",
+                "helpText": "Scan Resource",
+                "hidden": false,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_SCAN_RESOURCE_LABEL",
+                "order": 6,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "",
+                    "type": "isGS1",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "APP_CONFIG_INVENTORY_STOCKDETAILS_ACTION_BUTTON_LABEL",
+            "description": "APP_CONFIG_INVENTORY_STOCKDETAILS_SCREEN_DESCRIPTION",
+            "label": "APP_CONFIG_INVENTORY_stockDetails_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stockProductDetails",
+              "type": "form"
+            },
+            "order": 2,
+            "page": "stockDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "productdetail",
+                "format": "custom",
+                "helpText": "APP_CONFIG_INVENTORY_productDetails_SELECT_MULTIPLE_PRODUCTS_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": true,
+                "label": "APP_CONFIG_INVENTORY_productDetails_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_productDetails_PRODUCT_SELECTION_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "facilityFromWhich",
+                "format": "custom",
+                "helpText": "APP_CONFIG_INVENTORY_stockDetails_SELECT_THE_FACILITY_FROM_WHICH_THE_STOCK_IS_BEING_RECEIVED_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_facilityFromWhich_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "HCM.FACILITY_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockDetails_facilityFromWhich_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "Facility_from_and_to_must_be_different",
+                    "type": "notEqualTo",
+                    "value": "warehouseDetails.facilityToWhich"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "deliveryTeam",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_deliveryTeamCode_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "BUS",
+                    "name": "Bus"
+                  },
+                  {
+                    "code": "TRUCK",
+                    "name": "Truck"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "transportType",
+                "format": "dropdown",
+                "helpText": "APP_CONFIG_INVENTORY_stockDetails_SELECT_THE_TYPE_OF_TRANSPORT_USED_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_transportType_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "vehicleNumber",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockDetails_ENTER_THE_VEHICLE_NUMBER_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_vehicleNumber_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "APP_CONFIG_INVENTORY_warehouseDetails_ACTION_BUTTON_LABEL_1",
+            "description": "APP_CONFIG_INVENTORY_warehouseDetails_SCREEN_DESCRIPTION",
+            "label": "APP_CONFIG_INVENTORY_warehouseDetails_WAREHOUSE_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stockDetails",
+              "type": "form"
+            },
+            "order": 1,
+            "page": "warehouseDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dateOfEntry",
+                "format": "date",
+                "helpText": "APP_CONFIG_INVENTORY_warehouseDetails_ENTER_THE_DATE_ON_WHICH_THE_STOCK_WAS_RECEIVED_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_dateOfReceipt_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": true,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_warehouseDetails_dateOfReceipt_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "administrativeArea",
+                "format": "locality",
+                "helpText": "APP_CONFIG_INVENTORY_warehouseDetails_SELECT_THE_ADMINISTRATIVE_AREA_OF_THE_WAREHOUSE_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_administrativeArea_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_warehouseDetails_administrativeArea_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "facilityToWhich",
+                "format": "custom",
+                "helpText": "APP_CONFIG_INVENTORY_warehouseDetails_SELECT_THE_FACILITY_TO_WHICH_THE_STOCK_IS_BEING_SENT_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_facilityToWhich_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_warehouseDetails_facilityToWhich_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "teamCode",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": false,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_teamCode_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1,
+        "wrapperConfig": {
+          "filters": [ ],
+          "groupByType": true,
+          "relations": [
+            {
+              "entity": "FacilityModel",
+              "match": {
+                "equalsFrom": "facilityId",
+                "field": "id"
+              },
+              "name": "facility"
+            },
+            {
+              "entity": "ProductVariantModel",
+              "match": {
+                "equalsFrom": "resource",
+                "field": "id"
+              },
+              "name": "productVariant"
+            }
+          ],
+          "rootEntity": "ProjectFacilityModel",
+          "searchConfig": {
+            "primary": "projectFacility",
+            "select": [
+              "projectFacility",
+              "productVariant",
+              "stock"
+            ]
+          },
+          "wrapperName": "InventoryWrapper"
+        }
+      },
+      {
+        "body": [
+          {
+            "description": "INVENTORY_STOCK_SUCCESS_MRN_DESCRIPTION {{navigation.mrnNumber}}",
+            "format": "panelCard",
+            "label": "INVENTORY_STOCK_SUCCESS_LABEL",
+            "mandatory": true,
+            "primaryAction": {
+              "format": "button",
+              "hidden": false,
+              "label": "INVENTORY_VIEW_TRANSACTION_LABEL",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "selectedStock",
+                        "value": "{{navigation.mrnNumber}}"
+                      }
+                    ],
+                    "name": "viewTransactionDetails",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "type": "template"
+            },
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "format": "button",
+              "hidden": false,
+              "label": "INVENTORY_CREATE_NEW_TRANSACTION_LABEL",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "manageStock",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "manageStock",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "type": "template"
+            },
+            "type": "template"
+          }
+        ],
+        "category": "INVENTORY",
+        "description": "",
+        "heading": "",
+        "name": "stockSuccess",
+        "order": 3,
+        "screenType": "TEMPLATE"
+      },
+      {
+        "body": [
+          {
+            "child": {
+              "children": [
+                {
+                  "data": [
+                    {
+                      "key": "RESOURCE",
+                      "value": "{{item.additionalFields.fields.sku}}"
+                    },
+                    {
+                      "key": "INVENTORY_TRANSACTION_TYPE_LABEL",
+                      "value": "{{item.transactionType}}"
+                    },
+                    {
+                      "key": "{{fn:getSecondPagePartyLabel(item.additionalFields.fields)}}",
+                      "value": "{{fn:getSecondPageParty(item.additionalFields.fields, item.senderId, item.receiverId)}}"
+                    },
+                    {
+                      "key": "MRN_NUMBER",
+                      "value": "{{item.additionalFields.fields.mrnNumber}}"
+                    },
+                    {
+                      "key": "WAYBILL_NUMBER",
+                      "value": "{{item.waybillNumber}}"
+                    },
+                    {
+                      "key": "BATCH_NUMBER",
+                      "value": "{{item.additionalFields.fields.batchNumber}}"
+                    },
+                    {
+                      "key": "STOCK_EXPIRY",
+                      "value": "{{fn:formatDate(item.additionalFields.fields.expiryDate, 'date', dd MMM yyyy)}}"
+                    },
+                    {
+                      "key": "QUANTITY_RECEIVED",
+                      "value": "{{item.quantity}}"
+                    },
+                    {
+                      "key": "COMMENTS",
+                      "value": "{{item.additionalFields.fields.comments}}"
+                    }
+                  ],
+                  "fieldName": "stockFieldPair",
+                  "format": "labelPairList",
+                  "mandatory": true,
+                  "type": "template"
+                }
+              ],
+              "fieldName": "stockCard",
+              "format": "card",
+              "type": "template"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "stockItems",
+            "format": "listView",
+            "type": "template"
+          }
+        ],
+        "category": "INVENTORY",
+        "footer": [ ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "APP_CONFIG_INVENTORY_viewTransactionDetails_BACK_TO_TRANSACTIONS",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "viewTransaction",
+                  "type": "TEMPLATE"
+                }
+              }
+            ]
+          }
+        ],
+        "heading": "APP_CONFIG_INVENTORY_viewTransactionDetails_TRANSACTION_DETAILS_SCREEN_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "additionalFields",
+                  "operation": "contains",
+                  "value": "{{navigation.selectedStock}}"
+                }
+              ],
+              "name": "stock",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "viewTransactionDetails",
+        "navigateTo": null,
+        "order": 4,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "groupByType": true,
+          "relations": [
+            {
+              "entity": "StockModel",
+              "name": "stock"
+            }
+          ],
+          "rootEntity": "StockModel",
+          "searchConfig": {
+            "primary": "stock",
+            "select": [
+              "stock"
+            ]
+          },
+          "wrapperName": "ViewStockWrapper"
+        }
+      },
+      {
+        "body": [
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "fieldName": "mrnTag",
+                      "format": "tag",
+                      "label": "MRN - {{item.groupKey}}",
+                      "mandatory": true,
+                      "properties": {
+                        "icon": "Info",
+                        "tagType": "monochrome"
+                      },
+                      "type": "template",
+                      "validations": [ ]
+                    },
+                    {
+                      "fieldName": "dateOfEntry",
+                      "format": "textTemplate",
+                      "mandatory": true,
+                      "type": "template",
+                      "value": "{{fn:formatDate(item.items[0].dateOfEntry, 'date', dd MMM yyyy)}}"
+                    }
+                  ],
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  },
+                  "type": "template"
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "fieldName": "sender",
+                          "format": "textTemplate",
+                          "type": "template",
+                          "value": "{{fn:getFirstPagePartyLabel(item.items[0].additionalFields.fields)}}"
+                        },
+                        {
+                          "fieldName": "senderId",
+                          "format": "textTemplate",
+                          "type": "template",
+                          "value": "{{fn:getFirstPageParty(item.items[0].additionalFields.fields, item.items[0].senderId, item.items[0].receiverId)}}"
+                        }
+                      ],
+                      "fieldName": "senderColumn",
+                      "format": "column",
+                      "properties": {
+                        "mainAxisAlignment": "spaceBetween",
+                        "mainAxisSize": "min"
+                      },
+                      "type": "template"
+                    },
+                    {
+                      "fieldName": "qrPopup",
+                      "format": "actionPopup",
+                      "label": "INVENTORY_VIEW_QR_LABEL",
+                      "properties": {
+                        "mainAxisAlignment": "start",
+                        "mainAxisSize": "min",
+                        "popupConfig": {
+                          "barrierDismissible": true,
+                          "body": [
+                            {
+                              "backgroundColor": "white",
+                              "data": "{{item.items[0].additionalFields.fields.mrnNumber}}",
+                              "dataModuleColor": "black",
+                              "errorCorrectionLevel": "M",
+                              "fieldName": "qrViewInventory",
+                              "format": "qr_view",
+                              "padding": 16,
+                              "size": "medium",
+                              "type": "template"
+                            }
+                          ],
+                          "footerActions": [ ],
+                          "showCloseButton": true,
+                          "title": "INVENTORY_QR_CODE_TITLE",
+                          "titleIcon": "qr",
+                          "type": "default"
+                        },
+                        "size": "medium",
+                        "type": "tertiary"
+                      },
+                      "suffixIcon": "qr",
+                      "type": "template"
+                    }
+                  ],
+                  "fieldName": "senderRow",
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  },
+                  "type": "template"
+                },
+                {
+                  "child": {
+                    "fieldName": "productVariant",
+                    "format": "textTemplate",
+                    "mandatory": true,
+                    "type": "template",
+                    "value": "{{item.additionalFields.fields.sku}}: {{item.quantity}}"
+                  },
+                  "dataSource": "item.items",
+                  "fieldName": "groupedItems",
+                  "format": "listView",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "viewTransactionButton",
+                  "format": "button",
+                  "label": "APP_CONFIG_INVENTORY_viewTransaction_SELECT_TRANSACTION",
+                  "mandatory": true,
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "selectedStock",
+                            "value": "{{item.groupKey}}"
+                          }
+                        ],
+                        "name": "viewTransactionDetails",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "large",
+                    "type": "primary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "stockCard",
+              "format": "card",
+              "type": "template"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": false,
+            "type": "template"
+          }
+        ],
+        "category": "INVENTORY",
+        "footer": [ ],
+        "header": [
+          {
+            "format": "backLink",
+            "label": "APP_CONFIG_INVENTORY_viewTransaction_BACK",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": { }
+              }
+            ]
+          }
+        ],
+        "heading": "APP_CONFIG_INVENTORY_viewTransaction_SELECT_THE_MRN_NUMBER",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientCreatedBy",
+                  "operation": "equals",
+                  "value": "{{singleton.loggedInUserUuid}}"
+                }
+              ],
+              "name": "stock",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "viewTransaction",
+        "navigateTo": null,
+        "order": 5,
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "groupBy": "additionalFields.fields.mrnNumber",
+          "groupByType": true,
+          "relations": [
+            {
+              "entity": "StockModel",
+              "match": {
+                "equalsFrom": "{{singleton.loggedInUserUuid}}",
+                "field": "clientAuditDetails.createdBy"
+              },
+              "name": "stock"
+            }
+          ],
+          "rootEntity": "StockModel",
+          "searchConfig": {
+            "primary": "stock",
+            "select": [
+              "stock"
+            ]
+          },
+          "wrapperName": "ViewStockWrapper"
+        }
+      }
+    ],
+    "initialPage": "manageStock",
+    "isSelected": true,
+    "name": "INVENTORY",
+    "order": 5,
+    "project": "CMP-2026-03-06-005856",
+    "version": 1
+  },
+  "id": "f4f138a6-0c28-4ebd-93ce-66069d68178c",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "INVENTORY.CMP-2026-03-06-005856"
+}

@@ -1,0 +1,251 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1773118319619,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1773118319619
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ACTION1",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_GIVE_TABLET",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "schemaCode": null,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ACTION2",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_WRITE_CODE",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "schemaCode": null,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ACTION3",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_SPAQ",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "schemaCode": null,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "description": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SCREEN_DESCRIPTION",
+    "flow": "DELIVERY",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SUBMIT_LABEL",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SCREEN_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "name": "household-acknowledgement",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "delivery",
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "cycleIndex",
+              "value": "{{navigation.cycleIndex}}"
+            },
+            {
+              "key": "doseIndex",
+              "value": "{{navigation.doseIndex}}"
+            },
+            {
+              "key": "deliveryStrategy",
+              "value": "{{navigation.deliveryStrategy}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actions": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "indirectBulkDelivery",
+              "data": [
+                {
+                  "key": "ProjectBeneficiaryClientReferenceId",
+                  "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+                },
+                {
+                  "key": "cycleIndex",
+                  "value": "{{navigation.cycleIndex}}"
+                },
+                {
+                  "key": "deliveryStrategy",
+                  "value": "{{navigation.deliveryStrategy}}"
+                },
+                {
+                  "key": "futureDoses",
+                  "value": "{{navigation.futureDoses}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config for bulk delivery."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "TaskModel",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create bulk tasks."
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "condition": {
+          "expression": "doseIndex == 1"
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "deliverySuccess",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "popUntilPageName": "householdOverview",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 2,
+    "page": "DeliveryChecklist",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-03-10-005884",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "cb40b855-80a4-4633-a32f-1915e56457be",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "DELIVERY.DeliveryChecklist.CMP-2026-03-10-005884.REGISTRATION"
+}

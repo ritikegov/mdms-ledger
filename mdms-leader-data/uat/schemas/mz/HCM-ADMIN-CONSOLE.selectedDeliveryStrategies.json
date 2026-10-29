@@ -1,0 +1,135 @@
+{
+  "auditDetails": {
+    "createdBy": "961ad45f-5a9c-44df-affa-ced9831ffdeb",
+    "createdTime": 1790310031798,
+    "lastModifiedBy": "961ad45f-5a9c-44df-affa-ced9831ffdeb",
+    "lastModifiedTime": 1790310031798
+  },
+  "code": "HCM-ADMIN-CONSOLE.selectedDeliveryStrategies",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "campaignNumber": {
+        "type": "string"
+      },
+      "deliveryDates": {
+        "properties": {
+          "endDate": {
+            "type": "number"
+          },
+          "startDate": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "projectType": {
+        "type": "string"
+      },
+      "strategies": {
+        "items": {
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "conditions": {
+              "items": {
+                "properties": {
+                  "attributes": {
+                    "items": {
+                      "properties": {
+                        "attribute": {
+                          "type": "string"
+                        },
+                        "fromValue": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        },
+                        "operator": {
+                          "type": "string"
+                        },
+                        "toValue": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "attribute",
+                        "operator"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "order": {
+                    "type": "number"
+                  },
+                  "resources": {
+                    "items": {
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "productVariantId": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "productVariantId"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "deliveryId": {
+              "type": "number"
+            },
+            "deliveryStrategy": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "campaignNumber",
+      "projectType",
+      "strategies"
+    ],
+    "type": "object",
+    "x-unique": [
+      "projectType",
+      "campaignNumber"
+    ]
+  },
+  "description": "Delivery strategies chosen for a campaign, with the delivery conditions and resources configured for each. One record per campaign.",
+  "id": "3d46bb13-2372-44b3-b026-d97364792313",
+  "isActive": true,
+  "tenantId": "mz"
+}

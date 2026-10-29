@@ -1,0 +1,217 @@
+{
+  "auditDetails": {
+    "createdBy": "8e912e4d-acc0-425f-b7ec-6a9d3207bdad",
+    "createdTime": 1772527236761,
+    "lastModifiedBy": "8e912e4d-acc0-425f-b7ec-6a9d3207bdad",
+    "lastModifiedTime": 1772527257422
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "REFERRAL_INBOX_NAME",
+                    "value": "{{HFReferralModel.0.name}}"
+                  },
+                  {
+                    "key": "REFERRAL_INBOX_REFERRAL_SYMPTOM",
+                    "value": "{{HFReferralModel.0.symptom}}"
+                  },
+                  {
+                    "key": "REFERRAL_INBOX_REFERRAL_STATUS",
+                    "value": "{{fn:computeReferralStatus(HFReferralModel.0.symptom, HFReferralModel.0.additionalFields.fields)}}"
+                  }
+                ],
+                "fieldName": "labelList",
+                "format": "labelPairList",
+                "mandatory": true,
+                "type": "template"
+              }
+            ],
+            "fieldName": "templateCard",
+            "format": "card",
+            "properties": {
+              "cardType": "primary",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "REFERRAL_OVERVIEW_DESCRIPTION",
+    "flow": "referralOverview",
+    "footer": [
+      {
+        "fieldName": "actionButton",
+        "format": "button",
+        "label": "HF_REFERRAL_GO_BACK",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "referralInbox",
+              "navigationMode": "popUntil",
+              "popUntilPageName": "referralInbox",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "secondary"
+        },
+        "type": "template",
+        "visible": "{{fn:computeReferralButtonLabel(HFReferralModel.0.symptom, HFReferralModel.0.additionalFields.fields)}}==HF_REFERRAL_GO_BACK"
+      },
+      {
+        "fieldName": "actionButton",
+        "format": "button",
+        "label": "HF_REFERRAL_CONTINUE",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "REVERSE_TRANSFORM",
+            "properties": {
+              "configName": "referralCreation",
+              "entityTypes": [
+                "HFReferralModel"
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientReferenceId",
+                  "value": "{{HFReferralModel.0.clientReferenceId}}"
+                },
+                {
+                  "key": "referralSymptom",
+                  "value": "{{HFReferralModel.0.symptom}}"
+                },
+                {
+                  "key": "isEdit",
+                  "value": "true"
+                },
+                {
+                  "key": "rowVersion",
+                  "value": "{{HFReferralModel.0.rowVersion}}"
+                },
+                {
+                  "key": "nameOfChild",
+                  "value": "{{HFReferralModel.0.name}}"
+                },
+                {
+                  "key": "beneficiaryId",
+                  "value": "{{HFReferralModel.0.beneficiaryId}}"
+                },
+                {
+                  "key": "referralCode",
+                  "value": "{{HFReferralModel.0.referralCode}}"
+                },
+                {
+                  "key": "ageInMonths",
+                  "value": "{{HFReferralModel.0.additionalFields.fields.ageInMonths}}"
+                },
+                {
+                  "key": "gender",
+                  "value": "{{HFReferralModel.0.additionalFields.fields.gender}}"
+                },
+                {
+                  "key": "referralReason",
+                  "value": "{{HFReferralModel.0.symptom}}"
+                },
+                {
+                  "key": "startPage",
+                  "value": "referralDetails"
+                }
+              ],
+              "name": "REFERRAL_CREATE",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template",
+        "visible": "{{fn:computeReferralButtonLabel(HFReferralModel.0.symptom, HFReferralModel.0.additionalFields.fields)}}==HF_REFERRAL_CONTINUE"
+      }
+    ],
+    "header": [
+      {
+        "fieldName": "backLink",
+        "format": "backLink",
+        "label": "REFERRAL_OVERVIEW_BACK_BUTTON_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "referralInbox",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "REFERRAL_OVERVIEW_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "clientReferenceId",
+              "operation": "equals",
+              "value": "{{navigation.clientReferenceId}}"
+            }
+          ],
+          "name": "hFReferral",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "HFREFERRAL",
+    "navigateTo": null,
+    "order": 3,
+    "page": "referralOverview",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-03-03-005839",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupByType": true,
+      "relations": [ ],
+      "rootEntity": "HFReferralModel",
+      "searchConfig": {
+        "primary": "hFReferral",
+        "select": [
+          "hFReferral"
+        ]
+      },
+      "wrapperName": "hFReferral"
+    }
+  },
+  "id": "85f96d31-ccf3-4342-a1d0-9e28712976a5",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "referralOverview.referralOverview.CMP-2026-03-03-005839.HFREFERRAL"
+}

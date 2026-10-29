@@ -1,0 +1,131 @@
+{
+  "auditDetails": {
+    "createdBy": "4bf9290b-5979-4916-a63c-98e1a97f3f66",
+    "createdTime": 1770618017466,
+    "lastModifiedBy": "4bf9290b-5979-4916-a63c-98e1a97f3f66",
+    "lastModifiedTime": 1770618029305
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "REFERRAL_INBOX_NAME",
+                    "value": "{{contextData.0.HFReferralModel.name}}"
+                  },
+                  {
+                    "key": "REFERRAL_INBOX_REFERRAL_SYMPTOM",
+                    "value": "{{contextData.0.HFReferralModel.symptom}}"
+                  }
+                ],
+                "fieldName": "labelList",
+                "format": "labelPairList",
+                "mandatory": true,
+                "type": "template"
+              }
+            ],
+            "fieldName": "templateCard",
+            "format": "card",
+            "properties": {
+              "cardType": "primary",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "REFERRAL_OVERVIEW_DESCRIPTION",
+    "flow": "referralOverview",
+    "footer": [
+      {
+        "fieldName": "backButton",
+        "format": "button",
+        "label": "REFERRAL_OVERVIEW_PRIMARY_ACTION_LABEL",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "referralInbox",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "fieldName": "backLink",
+        "format": "backLink",
+        "label": "REFERRAL_OVERVIEW_BACK_BUTTON_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "referralInbox",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "REFERRAL_OVERVIEW_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "clientReferenceId",
+              "operation": "equals",
+              "value": "{{navigation.clientReferenceId}}"
+            }
+          ],
+          "name": "hFReferral",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "HFREFERRAL",
+    "navigateTo": null,
+    "order": 4,
+    "page": "referralOverview",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-02-09-005665",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "relations": [ ],
+      "rootEntity": "HFReferralModel",
+      "searchConfig": {
+        "primary": "hFReferral",
+        "select": [
+          "hFReferral"
+        ]
+      },
+      "wrapperName": "hFReferral"
+    }
+  },
+  "id": "42e70f3f-8b11-4dc8-80b3-2d625757042f",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "referralOverview.referralOverview.CMP-2026-02-09-005665.HFREFERRAL"
+}

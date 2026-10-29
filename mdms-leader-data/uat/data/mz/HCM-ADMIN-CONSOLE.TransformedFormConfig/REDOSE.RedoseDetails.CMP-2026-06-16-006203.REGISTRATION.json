@@ -1,0 +1,289 @@
+{
+  "auditDetails": {
+    "createdBy": "d2314122-e795-462a-bef3-eea940559369",
+    "createdTime": 1781592369035,
+    "lastModifiedBy": "d2314122-e795-462a-bef3-eea940559369",
+    "lastModifiedTime": 1781592369035
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dateOfRedose",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "REDOSE_DATE_OF_ADMINISTRATION",
+            "mandatory": true,
+            "order": 1,
+            "readOnly": true,
+            "schemaCode": null,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "SP1",
+                "name": "SP1"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2"
+              }
+            ],
+            "enums": [
+              {
+                "code": "SP1",
+                "name": "SP1"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "resourceCard",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "REDOSE_RESOURCE_DELIVERED",
+            "mandatory": true,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "VOMITTING",
+                "name": "REDOSE_REASON_VOMITTING"
+              },
+              {
+                "code": "OTHERS",
+                "name": "REDOSE_REASON_OTHERS"
+              }
+            ],
+            "enums": [
+              {
+                "code": "VOMITTING",
+                "name": "REDOSE_REASON_VOMITTING"
+              },
+              {
+                "code": "OTHERS",
+                "name": "REDOSE_REASON_OTHERS"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "reasonForRedose",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "REDOSE_REASON",
+            "mandatory": true,
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "REDOSE_REASON_REQUIRED",
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "REDOSE_REASON_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "redoseComments",
+            "format": "textArea",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "REDOSE_COMMENTS",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": [
+                {
+                  "condition": "RedoseDetails.reasonForRedose==OTHERS"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "description": "REDOSE_DETAILS_SCREEN_DESCRIPTION",
+    "flow": "REDOSE",
+    "footer": [
+      {
+        "format": "button",
+        "label": "REDOSE_SUBMIT_BUTTON_LABEL",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "REDOSE_DETAILS_SCREEN_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": null,
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "redose",
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "cycleIndex",
+              "value": "{{navigation.cycleIndex}}"
+            },
+            {
+              "key": "lastDeliveredTaskClientReferenceId",
+              "value": "{{navigation.lastDeliveredTaskClientReferenceId}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch redose config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "TASK",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create redose task."
+              }
+            }
+          ],
+          "status": "VISITED"
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "redoseSuccess",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "popUntilPageName": "householdOverview",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "RedoseDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-16-006203",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "4c2a2d0b-9906-424d-8dc8-3db84d0e73a8",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "REDOSE.RedoseDetails.CMP-2026-06-16-006203.REGISTRATION"
+}

@@ -1,0 +1,231 @@
+{
+  "auditDetails": {
+    "createdBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "createdTime": 1701764083245,
+    "lastModifiedBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "lastModifiedTime": 1701764083245
+  },
+  "code": "Workbench.UISchema",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "addAPI": {
+        "properties": {
+          "requestBody": {
+            "type": "string"
+          },
+          "requestJson": {
+            "type": "string"
+          },
+          "responseJson": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "custom": {
+        "items": {
+          "properties": {
+            "dataSource": {
+              "properties": {
+                "API": {
+                  "type": "string"
+                },
+                "customFunction": {
+                  "type": "string"
+                },
+                "dependentPath": {
+                  "items": {
+                    "properties": {
+                      "depdendentKey": {
+                        "type": "string"
+                      },
+                      "dependencyFor": {
+                        "enum": [
+                          "ALL",
+                          "REQ_BODY",
+                          "REQ_PARAM"
+                        ],
+                        "type": "string"
+                      },
+                      "fieldPath": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "fieldPath",
+                      "dependencyFor",
+                      "depdendentKey"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "requestBody": {
+                  "default": "{}",
+                  "type": "string"
+                },
+                "requestParams": {
+                  "default": "{}",
+                  "type": "string"
+                },
+                "responseFieldPath": {
+                  "type": "string"
+                },
+                "responseJSON": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "API",
+                "requestParams",
+                "requestBody",
+                "responseJSON"
+              ],
+              "type": "object"
+            },
+            "fieldPath": {
+              "type": "string"
+            },
+            "prefix": {
+              "default": "",
+              "type": "string"
+            },
+            "suffix": {
+              "default": "",
+              "type": "string"
+            },
+            "ui:widget": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fieldPath"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "localisation": {
+        "properties": {
+          "localisableFields": {
+            "items": {
+              "properties": {
+                "fieldPath": {
+                  "type": "string"
+                },
+                "module": {
+                  "default": "rainmaker-mdms",
+                  "type": "string"
+                },
+                "prefix": {
+                  "type": "string"
+                },
+                "suffix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fieldPath",
+                "module"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "order": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "schemaCode": {
+        "type": "string"
+      },
+      "search": {
+        "properties": {
+          "searchableFields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "searchAPI": {
+        "properties": {
+          "requestBody": {
+            "type": "string"
+          },
+          "requestJson": {
+            "type": "string"
+          },
+          "responseJson": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "searchResult": {
+        "properties": {
+          "displayFields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "updateAPI": {
+        "properties": {
+          "requestBody": {
+            "type": "string"
+          },
+          "requestJson": {
+            "type": "string"
+          },
+          "responseJson": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "schemaCode"
+    ],
+    "type": "object",
+    "x-ref-schema": [ ],
+    "x-unique": [
+      "schemaCode"
+    ]
+  },
+  "description": "Workbench.UISchema",
+  "id": "f01ce0db-1e6c-4f15-beb9-e2fd7c7c2aab",
+  "isActive": true,
+  "tenantId": "mz"
+}

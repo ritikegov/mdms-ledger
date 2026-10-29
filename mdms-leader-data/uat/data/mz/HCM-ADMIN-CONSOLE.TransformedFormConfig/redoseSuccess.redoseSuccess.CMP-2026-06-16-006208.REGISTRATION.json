@@ -1,0 +1,117 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1781599776741,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1781599776741
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "REDOSE_SUCCESSFUL_PANEL_CARD_DESC",
+            "fieldName": "successCard",
+            "format": "panelCard",
+            "heading": "REDOSE_SUCCESSFUL_PANEL_CARD_HEADING",
+            "label": "REDOSE_SUCCESSFUL_PANEL_CARD_HEADING",
+            "mandatory": true,
+            "primaryAction": {
+              "fieldName": "viewHouseholdButton",
+              "format": "button",
+              "hidden": false,
+              "label": "VIEW_HOUSEHOLD_DETAILS",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "HouseholdClientReferenceId",
+                        "value": "{{navigation.HouseholdClientReferenceId}}"
+                      }
+                    ],
+                    "name": "householdOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "VIEW_HOUSEHOLD_DETAILS",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "goBack",
+              "format": "button",
+              "hidden": false,
+              "label": "GO_BACK",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "searchBeneficiary",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "GO_BACK",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "redoseSuccess",
+    "footer": [ ],
+    "header": [
+      {
+        "fieldName": "redoseBack",
+        "format": "backLink",
+        "label": "REDOSE_BACK",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{navigation.HouseholdClientReferenceId}}"
+                }
+              ],
+              "name": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "module": "REGISTRATION",
+    "navigateTo": null,
+    "order": 13,
+    "page": "redoseSuccess",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-16-006208",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1
+  },
+  "id": "aa56c17a-b2ee-4414-9f23-4fa5e01fce73",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "redoseSuccess.redoseSuccess.CMP-2026-06-16-006208.REGISTRATION"
+}

@@ -1,0 +1,140 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1782467490081,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1782467490081
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "gpsFirstHousehold",
+            "format": "latLng",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "IHM_GPS_FIRST_HOUSEHOLD_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "IHM_VALIDATION_REQUIRED",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "IHM_VALIDATION_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "IHM_FIRST_HOUSEHOLD_LOCATION_DESC",
+    "flow": "insideHouseholdEntry",
+    "footer": [
+      {
+        "format": "button",
+        "label": "IHM_NEXT",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "monitoringDetails",
+              "type": "form"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "IHM_FIRST_HOUSEHOLD_LOCATION_LABEL",
+    "module": "INSIDEMONITORING",
+    "navigateTo": {
+      "name": "monitoringDetails",
+      "type": "form"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "polioInsideHousehold",
+          "data": [ ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "IHM_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "IHM_ERROR_CREATE_RECORD"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+            }
+          ],
+          "name": "insideMonitoringSummary",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "IHM_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "firstHouseholdLocation",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-26-006310",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "d1015fff-8679-4025-981c-5b52d4eccd6d",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "insideHouseholdEntry.firstHouseholdLocation.CMP-2026-06-26-006310.INSIDEMONITORING"
+}

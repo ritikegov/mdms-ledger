@@ -1,0 +1,40 @@
+{
+  "auditDetails": {
+    "createdBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "createdTime": 1701844179210,
+    "lastModifiedBy": "caad2332-b4f7-44b1-bf95-3b772502f210",
+    "lastModifiedTime": 1704456000560
+  },
+  "data": {
+    "addAPI": {
+      "requestBody": "{\"ProjectStaff\":{}}",
+      "requestJson": "ProjectStaff",
+      "responseJson": "ProjectStaff.id",
+      "url": "/project/staff/v1/_create"
+    },
+    "custom": [
+      {
+        "dataSource": {
+          "API": "/project/v1/_search",
+          "customFunction": "(data)=>{return data?.Project.map(obj=>({label:`${obj?.name}/${obj?.address?.boundaryType}/${obj?.address?.boundary}`,value:obj.id})); }",
+          "requestBody": "{\"Projects\":  [{\"tenantId\": \"mz\", \"startDate\": 1686853800000}]}",
+          "requestParams": "{\"limit\":100,\"offset\":0,\"tenantId\":\"mz\"}",
+          "responseFieldPath": "projectId",
+          "responseJSON": "Project"
+        },
+        "fieldPath": "projectId",
+        "prefix": " ",
+        "suffix": ""
+      }
+    ],
+    "order": [
+      "order"
+    ],
+    "schemaCode": "Health.ProjectStaff"
+  },
+  "id": "8869c02b-1809-49e6-a2dc-beb1cd9768d8",
+  "isActive": true,
+  "schemaCode": "Workbench.UISchema",
+  "tenantId": "mz",
+  "uniqueIdentifier": "Health.ProjectStaff"
+}

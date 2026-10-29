@@ -1,0 +1,74 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1782377443323,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1782377443323
+  },
+  "code": "airflow-configs.campaign-report-config",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "campaignEndDate": {
+        "type": "string"
+      },
+      "campaignIdentifier": {
+        "type": "string"
+      },
+      "campaignStartDate": {
+        "type": "string"
+      },
+      "outputPvcName": {
+        "type": "string"
+      },
+      "reportEndTime": {
+        "type": "string"
+      },
+      "reportName": {
+        "type": "string"
+      },
+      "reportStartTime": {
+        "type": "string"
+      },
+      "triggerFrequency": {
+        "enum": [
+          "ONCE",
+          "HOURLY",
+          "DAILY",
+          "WEEKLY",
+          "MONTHLY",
+          "YEARLY",
+          "CONTINUOUS",
+          "END_OF_CAMPAIGN",
+          "CUSTOM"
+        ],
+        "type": "string"
+      },
+      "triggerTime": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "campaignIdentifier",
+      "campaignStartDate",
+      "campaignEndDate",
+      "reportName",
+      "triggerTime",
+      "triggerFrequency",
+      "reportStartTime",
+      "reportEndTime"
+    ],
+    "title": "Generated schema for Root",
+    "type": "object",
+    "x-unique": [
+      "campaignIdentifier",
+      "reportName",
+      "triggerTime",
+      "triggerFrequency"
+    ]
+  },
+  "description": " Config to schedule report generation for campaigns ",
+  "id": "46f52027-dfd6-4e55-8d89-f53d45a7e4c2",
+  "isActive": true,
+  "tenantId": "mz"
+}

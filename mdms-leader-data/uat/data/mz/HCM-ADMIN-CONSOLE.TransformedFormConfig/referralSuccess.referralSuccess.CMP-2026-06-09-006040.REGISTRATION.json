@@ -1,0 +1,125 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1780948447375,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1780948447375
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "ID-{{navigation.selectedIndividualIdentifierId}}",
+            "fieldName": "successCard",
+            "format": "panelCard",
+            "heading": "REFERRAL_SUCCESSFUL_PANEL_CARD_HEADING",
+            "label": "REFERRAL_SUCCESSFUL_PANEL_CARD_HEADING",
+            "mandatory": true,
+            "primaryAction": {
+              "fieldName": "viewHouseholdButton",
+              "format": "button",
+              "hidden": false,
+              "label": "REFERRAL_VIEW_HOUSEHOLD_DETAILS",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "selectedIndividualClientReferenceId",
+                        "value": "{{navigation.selectedIndividualClientReferenceId}}"
+                      },
+                      {
+                        "key": "selectedIndividualIdentifierId",
+                        "value": "{{navigation.selectedIndividualIdentifierId}}"
+                      },
+                      {
+                        "key": "HouseholdClientReferenceId",
+                        "value": "{{ navigation.HouseholdClientReferenceId }}"
+                      }
+                    ],
+                    "name": "householdOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "REFERRAL_VIEW_HOUSEHOLD_DETAILS",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "goBack",
+              "format": "button",
+              "hidden": false,
+              "label": "GO_BACK",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "searchBeneficiary",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "GO_BACK",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "referralSuccess",
+    "footer": [ ],
+    "header": [
+      {
+        "fieldName": "referralBack",
+        "format": "backLink",
+        "label": "REFERRAL_BACK",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{navigation.clientReferenceId}}"
+                }
+              ],
+              "name": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "module": "REGISTRATION",
+    "navigateTo": null,
+    "order": 7,
+    "page": "referralSuccess",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-09-006040",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1
+  },
+  "id": "496d8abd-a7e9-4c4d-8fe2-120a94f2b9c5",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "referralSuccess.referralSuccess.CMP-2026-06-09-006040.REGISTRATION"
+}

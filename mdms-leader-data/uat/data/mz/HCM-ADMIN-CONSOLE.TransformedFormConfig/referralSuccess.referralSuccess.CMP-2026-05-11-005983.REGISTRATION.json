@@ -1,0 +1,125 @@
+{
+  "auditDetails": {
+    "createdBy": "d2314122-e795-462a-bef3-eea940559369",
+    "createdTime": 1778508706144,
+    "lastModifiedBy": "d2314122-e795-462a-bef3-eea940559369",
+    "lastModifiedTime": 1778508717969
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "ID-{{navigation.selectedIndividualIdentifierId}}",
+            "fieldName": "successCard",
+            "format": "panelCard",
+            "heading": "HCM_REFERRAL_SUCCESS_HEADING",
+            "label": "HCM_REFERRAL_SUCCESS_HEADING",
+            "mandatory": true,
+            "primaryAction": {
+              "fieldName": "viewHouseholdButton",
+              "format": "button",
+              "hidden": false,
+              "label": "HCM_REFERRAL_SUCCESS_VIEW_HOUSEHOLD_BUTTON",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "selectedIndividualClientReferenceId",
+                        "value": "{{navigation.selectedIndividualClientReferenceId}}"
+                      },
+                      {
+                        "key": "selectedIndividualIdentifierId",
+                        "value": "{{navigation.selectedIndividualIdentifierId}}"
+                      },
+                      {
+                        "key": "HouseholdClientReferenceId",
+                        "value": "{{ navigation.HouseholdClientReferenceId }}"
+                      }
+                    ],
+                    "name": "householdOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "HCM_REFERRAL_SUCCESS_VIEW_HOUSEHOLD_BUTTON",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "goBack",
+              "format": "button",
+              "hidden": false,
+              "label": "HCM_REFERRAL_SUCCESS_GO_BACK_BUTTON",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "searchBeneficiary",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "HCM_REFERRAL_SUCCESS_GO_BACK_BUTTON",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "referralSuccess",
+    "footer": [ ],
+    "header": [
+      {
+        "fieldName": "referralBack",
+        "format": "backLink",
+        "label": "HCM_COMMON_BACK_LABEL",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "HouseholdClientReferenceId",
+                  "value": "{{navigation.clientReferenceId}}"
+                }
+              ],
+              "name": "searchBeneficiary",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "module": "REGISTRATION",
+    "navigateTo": null,
+    "order": 7,
+    "page": "referralSuccess",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-05-11-005983",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1
+  },
+  "id": "2b1b3f6b-ac35-4f35-a032-e8d090dd06c9",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "referralSuccess.referralSuccess.CMP-2026-05-11-005983.REGISTRATION"
+}

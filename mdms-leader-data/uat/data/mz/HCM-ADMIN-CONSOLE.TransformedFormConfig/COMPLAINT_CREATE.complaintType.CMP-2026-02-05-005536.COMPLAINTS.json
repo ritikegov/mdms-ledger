@@ -1,0 +1,181 @@
+{
+  "auditDetails": {
+    "createdBy": "4bf9290b-5979-4916-a63c-98e1a97f3f66",
+    "createdTime": 1770281604025,
+    "lastModifiedBy": "4bf9290b-5979-4916-a63c-98e1a97f3f66",
+    "lastModifiedTime": 1770281730645
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "",
+            "fieldName": "complaintType",
+            "format": "radio",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "COMPLAINT_TYPE_complaintType_LABEL",
+            "mandatory": true,
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "COMPLAINT_TYPE_complaintType_REQUIRED_ERROR",
+            "schemaCode": "RAINMAKER-PGR.ServiceDefs",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "COMPLAINT_TYPE_complaintType_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "otherReason",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "COMPLAINT_TYPE_otherReason_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "COMPLAINT_TYPE_otherReason_REQUIRED_ERROR",
+            "schemaCode": "",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "COMPLAINT_TYPE_otherReason_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": [
+                {
+                  "condition": "complaintType.complaintType==Other"
+                }
+              ]
+            }
+          },
+          {
+            "active": true,
+            "deleteFlag": true,
+            "fieldName": "device_not_behaving_as_expected_cmp-2026-02-05-005536_complaint_create_complainttype_3",
+            "format": "checkbox",
+            "id": "eeb473d8-6f94-44de-9548-0c87ae056fa6",
+            "jsonPath": "field_1770281718463",
+            "label": "CMP-2026-02-05-005536_COMPLAINT_CREATE_COMPLAINT_CREATE.COMPLAINTTYPE_79F57BC3-44D0-4026-A995-56E523FE66B4",
+            "order": 3,
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_COMPLAINTTYPE_DESCRIPTION",
+    "flow": "COMPLAINT_CREATE",
+    "footer": [
+      {
+        "format": "button",
+        "label": "COMPLAINT_TYPE_ACTION_LABEL",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "COMPLAINT_TYPE_HEADING",
+    "module": "COMPLAINTS",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "complaintRegistration",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "complaintClientReferenceId",
+              "value": "{{contextData.entities.PgrServiceModel.clientReferenceId}}"
+            }
+          ],
+          "name": "complaintAcknowledgement",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "popUntilPageName": "complaintInbox",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "complaintType",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-02-05-005536",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "f3db1125-6e37-4480-a4fa-ceeda24dc65f",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "COMPLAINT_CREATE.complaintType.CMP-2026-02-05-005536.COMPLAINTS"
+}

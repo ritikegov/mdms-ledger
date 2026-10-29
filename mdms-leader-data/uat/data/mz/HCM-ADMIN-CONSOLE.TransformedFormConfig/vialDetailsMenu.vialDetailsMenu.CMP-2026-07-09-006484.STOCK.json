@@ -1,0 +1,123 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1783600215772,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1783600500321
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "POLIO_STOCK_RECORD_ISSUED_VIAL_DESCRIPTION",
+            "fieldName": "issuedMenuCard",
+            "format": "menu_card",
+            "heading": "POLIO_STOCK_RECORD_ISSUED_VIAL_HEADING",
+            "icon": "FileUpload",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "issuedVials",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "FileUpload"
+            },
+            "schemaCode": null,
+            "type": "template"
+          },
+          {
+            "description": "POLIO_STOCK_RECORD_RETURNED_VIAL_DESCRIPTION",
+            "fieldName": "returnedMenuCard",
+            "format": "menu_card",
+            "heading": "POLIO_STOCK_RECORD_RETURNED_VIAL_HEADING",
+            "icon": "Restore",
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "maxReturnable",
+                      "value": "{{fn:computeMaxReturnable()}}"
+                    }
+                  ],
+                  "name": "returnedVials",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "icon": "Restore"
+            },
+            "schemaCode": null,
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "vialDetailsMenu_vialDetailsMenu_PAGE_DESCRIPTION",
+    "flow": "vialDetailsMenu",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "POLIO_STOCK_BACK_BUTTON_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "HOME",
+              "type": "HOME"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "POLIO_STOCK_VIAL_DETAILS_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "awaitResults": true,
+          "data": [
+            {
+              "key": "projectId",
+              "value": "{{singleton.selectedProject.id}}"
+            }
+          ],
+          "name": "userAction"
+        }
+      }
+    ],
+    "module": "STOCK",
+    "navigateTo": null,
+    "order": 1,
+    "page": "vialDetailsMenu",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-07-09-006484",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "rootEntity": "UserActionModel",
+      "searchConfig": {
+        "primary": "userAction",
+        "select": [
+          "userAction"
+        ]
+      }
+    }
+  },
+  "id": "f5e3bbe5-ac6e-4e2f-8564-43f6e1cdb736",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "vialDetailsMenu.vialDetailsMenu.CMP-2026-07-09-006484.STOCK"
+}

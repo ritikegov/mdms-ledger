@@ -1,0 +1,1433 @@
+{
+  "auditDetails": {
+    "createdBy": "d2314122-e795-462a-bef3-eea940559369",
+    "createdTime": 1770873055061,
+    "lastModifiedBy": "d2314122-e795-462a-bef3-eea940559369",
+    "lastModifiedTime": 1770873055061
+  },
+  "data": {
+    "active": true,
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "fieldName": "searchBar",
+            "format": "searchBar",
+            "label": "REFERRAL_INBOX_SEARCHBAR_LABEL",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "SEARCH_EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "name",
+                      "operation": "contains",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "hFReferral",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+                }
+              }
+            ],
+            "type": "template"
+          },
+          {
+            "description": "REFERRAL_INBOX_INFO_CARD_DESCRIPTION",
+            "fieldName": "matchNotFound",
+            "format": "infoCard",
+            "hidden": false,
+            "label": "REFERRAL_INBOX_INFO_CARD_HEADING",
+            "type": "template"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "fieldName": "referralName",
+                      "format": "textTemplate",
+                      "type": "template",
+                      "value": "{{ contextData.0.HFReferralModel.name }}"
+                    },
+                    {
+                      "fieldName": "openButton",
+                      "format": "button",
+                      "label": "Open",
+                      "onAction": [
+                        {
+                          "actionType": "NAVIGATION",
+                          "properties": {
+                            "data": [
+                              {
+                                "key": "clientReferenceId",
+                                "value": "{{ contextData.0.HFReferralModel.clientReferenceId }}"
+                              }
+                            ],
+                            "name": "referralOverview",
+                            "type": "TEMPLATE"
+                          }
+                        }
+                      ],
+                      "properties": {
+                        "size": "medium",
+                        "type": "secondary"
+                      },
+                      "type": "template"
+                    }
+                  ],
+                  "fieldName": "rowtemplate",
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  },
+                  "type": "template"
+                },
+                {
+                  "fieldName": "dateOfEvaluation",
+                  "format": "textTemplate",
+                  "type": "template",
+                  "value": "HF_REFERRAL_INBOX_DATE_OF_EVALUATION {{ fn:formatDate(contextData.0.HFReferralModel.additionalFields.fields.dateOfEvaluation, 'date', dd MMM yyyy) }}"
+                }
+              ],
+              "fieldName": "templateCard",
+              "format": "card"
+            },
+            "data": "hFReferral",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": false,
+            "type": "template"
+          }
+        ],
+        "description": "REFERRAL_INBOX_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "createReferral",
+            "format": "button",
+            "label": "REFERRAL_INBOX_PRIMARY_ACTION_LABEL",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "REFERRAL_CREATE",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLinkNavigation",
+            "format": "backLink",
+            "label": "REFERRAL_INBOX_BACK_BUTTON_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "REFERRAL_INBOX_HEADING",
+        "initActions": [ ],
+        "name": "referralInbox",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "relations": [ ],
+          "rootEntity": "HFReferralModel",
+          "searchConfig": {
+            "primary": "hFReferral",
+            "select": [
+              "hFReferral"
+            ]
+          },
+          "wrapperName": "hFReferral"
+        }
+      },
+      {
+        "disabled": false,
+        "isSelected": true,
+        "name": "REFERRAL_CREATE",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "referralCreation",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create household."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "referralAcknowledgement",
+              "navigationMode": "popUntilAndPush",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Navigation failed."
+                  }
+                }
+              ],
+              "popUntilPageName": "referralInbox",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "pages": [
+          {
+            "actionLabel": "HFREFERRAL_FACILITY_DETAILS_ACTION_LABEL",
+            "description": "HFREFERRAL_FACILITY_DETAILS_DESCRIPTION",
+            "label": "HFREFERRAL_FACILITY_DETAILS_HEADING",
+            "navigateTo": {
+              "name": "referralDetails",
+              "type": "form"
+            },
+            "order": 2,
+            "page": "facilityDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "administrativeArea",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_FACILITY_DETAILS_administrativeArea_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_FACILITY_DETAILS_administrativeArea_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dateOfEvaluation",
+                "format": "date",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_FACILITY_DETAILS_dateOfEvaluation_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": true,
+                "schemaCode": "",
+                "systemDate": true,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_FACILITY_DETAILS_dateOfEvaluation_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "evaluationFacility",
+                "format": "custom",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_FACILITY_DETAILS_evaluationFacility_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_FACILITY_DETAILS_evaluationFacility_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "hfCoordinator",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_FACILITY_DETAILS_hfCoordinator_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "HFREFERRAL_REFERRAL_DETAILS_ACTION_LABEL",
+            "conditionalNavigateTo": [
+              {
+                "condition": "referralDetails.referralReason==DRUG_SE_CC",
+                "navigateTo": {
+                  "name": "sideEffectFromCurrentCycle",
+                  "type": "form"
+                }
+              },
+              {
+                "condition": "referralDetails.referralReason==DRUG_SE_PC",
+                "navigateTo": {
+                  "name": "sideEffectFromPreviousCycle",
+                  "type": "form"
+                }
+              },
+              {
+                "condition": "referralDetails.referralReason==FEVER",
+                "navigateTo": {
+                  "name": "sideEffectFever",
+                  "type": "form"
+                }
+              },
+              {
+                "condition": "referralDetails.referralReason==SICK",
+                "navigateTo": {
+                  "name": "sideEffectSick",
+                  "type": "form"
+                }
+              }
+            ],
+            "description": "HFREFERRAL_REFERRAL_DETAILS_DESCRIPTION",
+            "label": "HFREFERRAL_REFERRAL_DETAILS_HEADING",
+            "navigateTo": {
+              "name": "ReferralReconAcknowledgement",
+              "type": "template"
+            },
+            "order": 3,
+            "page": "referralDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "referralCycle",
+                "format": "custom",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_REFERRAL_DETAILS_referralCycle_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_REFERRAL_DETAILS_referralCycle_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "nameOfChild",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_REFERRAL_DETAILS_nameOfChild_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_REFERRAL_DETAILS_nameOfChild_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "beneficiaryId",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_REFERRAL_DETAILS_beneficiaryId_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "referralCode",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_REFERRAL_DETAILS_referralCode_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "ageInMonths",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_REFERRAL_DETAILS_ageInMonths_LABEL",
+                "mandatory": true,
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_REFERRAL_DETAILS_ageInMonths_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "HFREFERRAL_REFERRAL_DETAILS_ageInMonths_VALIDATION",
+                    "type": "min",
+                    "value": 3
+                  },
+                  {
+                    "message": "HFREFERRAL_REFERRAL_DETAILS_ageInMonths_VALIDATION",
+                    "type": "max",
+                    "value": 59
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "FEMALE",
+                    "name": "FEMALE"
+                  },
+                  {
+                    "code": "MALE",
+                    "name": "MALE"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "gender",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_REFERRAL_DETAILS_gender_LABEL",
+                "mandatory": true,
+                "order": 6,
+                "readOnly": false,
+                "schemaCode": "common-masters.GenderType",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_REFERRAL_DETAILS_gender_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "referralReason",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_REFERRAL_DETAILS_referralReason_LABEL",
+                "mandatory": true,
+                "order": 7,
+                "readOnly": false,
+                "schemaCode": "HCM.REFERRAL_REASONS",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_REFERRAL_DETAILS_referralReason_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_ACTION_LABEL",
+            "description": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_DESCRIPTION",
+            "label": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_HEADING",
+            "navigateTo": {
+              "name": "ReferralReconAcknowledgement",
+              "type": "template"
+            },
+            "order": 4.1,
+            "page": "sideEffectFromCurrentCycle",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SIDE_EFFECTQ1_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SIDE_EFFECTQ1_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sideEffectQ1",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_sideEffectQ1_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_sideEffectQ1_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SIDE_EFFECTQ2_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SIDE_EFFECTQ2_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sideEffectQ2",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_sideEffectQ2_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_sideEffectQ2_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SIDE_EFFECTQ3_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SIDE_EFFECTQ3_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sideEffectQ3",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_sideEffectQ3_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMCURRENTCYCLE_sideEffectQ3_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_ACTION_LABEL",
+            "description": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_DESCRIPTION",
+            "label": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_HEADING",
+            "navigateTo": {
+              "name": "ReferralReconAcknowledgement",
+              "type": "template"
+            },
+            "order": 4.2,
+            "page": "sideEffectFromPreviousCycle",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SIDE_EFFECT_PREQ1_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SIDE_EFFECT_PREQ1_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sideEffectPQ1",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_sideEffectPQ1_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_sideEffectPQ1_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SIDE_EFFECT_PREQ2_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SIDE_EFFECT_PREQ2_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sideEffectPQ2",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_sideEffectPQ2_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_sideEffectPQ2_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SIDE_EFFECT_PREQ3_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SIDE_EFFECT_PREQ3_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sideEffectPQ3",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_sideEffectPQ3_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMPREVIOUSCYCLE_sideEffectPQ3_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "HFREFERRAL_SIDEEFFECTFROMFEVER_ACTION_LABEL",
+            "description": "HFREFERRAL_SIDEEFFECTFROMFEVER_DESCRIPTION",
+            "label": "HFREFERRAL_SIDEEFFECTFROMFEVER_HEADING",
+            "navigateTo": {
+              "name": "ReferralReconAcknowledgement",
+              "type": "template"
+            },
+            "order": 4.3,
+            "page": "sideEffectFever",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "FEVERQ1_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "FEVERQ1_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "feverQ1",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ1_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ1_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "POSITIVE",
+                    "name": "FEVERQ2_POSITIVE"
+                  },
+                  {
+                    "code": "NEGATIVE",
+                    "name": "FEVERQ2_NEGATIVE"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "feverQ2",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ2_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ2_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "sideEffectFever.feverQ1==YES"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "FEVERQ3_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "FEVERQ2_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "feverQ3",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ3_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ3_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "sideEffectFever.feverQ2==NEGATIVE"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "FEVERQ4_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "FEVERQ4_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "feverQ4",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ4_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ4_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "sideEffectFever.feverQ2==POSITIVE"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "FEVERQ5_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "FEVERQ5_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "feverQ5",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ5_LABEL",
+                "mandatory": true,
+                "order": 5,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ5_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "sideEffectFever.feverQ2==POSITIVE"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "feverQ6",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ6_LABEL",
+                "order": 6,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMFEVER_feverQ6_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "sideEffectFever.feverQ5==YES"
+                    }
+                  ]
+                }
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "HFREFERRAL_SIDEEFFECTFROMSICK_ACTION_LABEL",
+            "description": "HFREFERRAL_SIDEEFFECTFROMSICK_DESCRIPTION",
+            "label": "HFREFERRAL_SIDEEFFECTFROMSICK_HEADING",
+            "navigateTo": {
+              "name": "ReferralReconAcknowledgement",
+              "type": "template"
+            },
+            "order": 4.4,
+            "page": "sideEffectSick",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SICKQ1_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SICKQ1_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sickQ1",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ1_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ1_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sickQ4",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ4_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ4_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "sideEffectSick.sickQ1==YES"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SICKQ2_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SICKQ2_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sickQ2",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ2_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ2_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sickQ5",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ5_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ5_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "sideEffectSick.sickQ2==YES"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "SICKQ3_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "SICKQ3_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "sickQ3",
+                "format": "radio",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ3_LABEL",
+                "mandatory": true,
+                "order": 5,
+                "readOnly": false,
+                "schemaCode": "",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HFREFERRAL_SIDEEFFECTFROMSICK_sickQ3_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "project": "MR-DN",
+        "screenType": "FORM",
+        "version": 1,
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "description": "REFERRAL_ACKNOWLEDGEMENT_PANEL_CARD_DESCRIPTION",
+            "fieldName": "referralSuccess",
+            "format": "panelCard",
+            "heading": "REFERRAL_ACKNOWLEDGEMENT_PANEL_CARD_LABEL",
+            "label": "REFERRAL_ACKNOWLEDGEMENT_PANEL_CARD_LABEL",
+            "mandatory": true,
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "back",
+              "format": "button",
+              "label": "REFERRAL_ACKNOWLEDGEMENT_PANEL_CARD_ACTION_LABEL",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "referralInbox",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "type": "template"
+            },
+            "type": "template"
+          }
+        ],
+        "description": "",
+        "header": [ ],
+        "heading": "",
+        "name": "referralAcknowledgement",
+        "screenType": "TEMPLATE"
+      },
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "REFERRAL_INBOX_NAME",
+                    "value": "{{contextData.0.HFReferralModel.name}}"
+                  },
+                  {
+                    "key": "REFERRAL_INBOX_REFERRAL_SYMPTOM",
+                    "value": "{{contextData.0.HFReferralModel.symptom}}"
+                  }
+                ],
+                "fieldName": "labelList",
+                "format": "labelPairList",
+                "mandatory": true,
+                "type": "template"
+              }
+            ],
+            "fieldName": "templateCard",
+            "format": "card",
+            "properties": {
+              "cardType": "primary",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "description": "REFERRAL_OVERVIEW_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "backButton",
+            "format": "button",
+            "label": "REFERRAL_OVERVIEW_PRIMARY_ACTION_LABEL",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "referralInbox",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "REFERRAL_OVERVIEW_BACK_BUTTON_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "referralInbox",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "REFERRAL_OVERVIEW_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientReferenceId",
+                  "operation": "equals",
+                  "value": "{{navigation.clientReferenceId}}"
+                }
+              ],
+              "name": "hFReferral",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "referralOverview",
+        "screenType": "TEMPLATE",
+        "wrapperConfig": {
+          "filters": [ ],
+          "relations": [ ],
+          "rootEntity": "HFReferralModel",
+          "searchConfig": {
+            "primary": "hFReferral",
+            "select": [
+              "hFReferral"
+            ]
+          },
+          "wrapperName": "hFReferral"
+        }
+      }
+    ],
+    "initialPage": "referralInbox",
+    "isSelected": true,
+    "name": "HFREFERRAL",
+    "order": 3,
+    "project": "CMP-2026-02-12-005710",
+    "version": 1
+  },
+  "id": "43254c4c-18b4-4c5c-a16c-b94e006f9141",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "HFREFERRAL.CMP-2026-02-12-005710"
+}

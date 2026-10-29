@@ -1,0 +1,329 @@
+{
+  "auditDetails": {
+    "createdBy": "0f388e8c-03fc-42ee-b0ff-cd703b8763d1",
+    "createdTime": 1777025058027,
+    "lastModifiedBy": "0f388e8c-03fc-42ee-b0ff-cd703b8763d1",
+    "lastModifiedTime": 1777025058027
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "dateOfRegistration",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_dateOfDelivery",
+            "mandatory": true,
+            "order": 1,
+            "readOnly": true,
+            "schemaCode": null,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "SP1",
+                "name": "SP1"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2"
+              }
+            ],
+            "enums": [
+              {
+                "code": "SP1",
+                "name": "SP1"
+              },
+              {
+                "code": "SP2",
+                "name": "SP2"
+              },
+              {
+                "code": "AQ1",
+                "name": "AQ1"
+              },
+              {
+                "code": "AQ2",
+                "name": "AQ2"
+              }
+            ],
+            "errorMessage": "",
+            "fieldName": "resourceCard",
+            "format": "custom",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_resource",
+            "mandatory": true,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "REGISTRATION_RESOURCE_CARD_SELECTION_REQUIRED",
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "REGISTRATION_RESOURCE_CARD_SELECTION_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": null,
+            "errorMessage": "",
+            "fieldName": "deliveryComment",
+            "format": "dropdown",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_deliveryComments",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "scanner",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_REGISTRATION_DELIVERYDETAILS_label_scanner",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "schemaCode": null,
+            "showLabel": false,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_DESCRIPTION",
+    "flow": "DELIVERY",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_REGISTRATION_DELIVERYDETAILS_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "DeliveryChecklist",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_REGISTRATION_DELIVERYDETAILS_SCREEN_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "name": "DeliveryChecklist",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "delivery",
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "cycleIndex",
+              "value": "{{navigation.cycleIndex}}"
+            },
+            {
+              "key": "doseIndex",
+              "value": "{{navigation.doseIndex}}"
+            },
+            {
+              "key": "deliveryStrategy",
+              "value": "{{navigation.deliveryStrategy}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actions": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "indirectBulkDelivery",
+              "data": [
+                {
+                  "key": "ProjectBeneficiaryClientReferenceId",
+                  "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+                },
+                {
+                  "key": "cycleIndex",
+                  "value": "{{navigation.cycleIndex}}"
+                },
+                {
+                  "key": "deliveryStrategy",
+                  "value": "{{navigation.deliveryStrategy}}"
+                },
+                {
+                  "key": "futureDoses",
+                  "value": "{{navigation.futureDoses}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config for bulk delivery."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "TaskModel",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create bulk tasks."
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "condition": {
+          "expression": "doseIndex == 1"
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "deliverySuccess",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "popUntilPageName": "householdOverview",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "DeliveryDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-04-24-005965",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "0226f3ed-f567-4d0c-bd3e-1cb9391178ae",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "DELIVERY.DeliveryDetails.CMP-2026-04-24-005965.REGISTRATION"
+}

@@ -1,0 +1,122 @@
+{
+  "auditDetails": {
+    "createdBy": "e1c370db-8f61-4460-8bea-3b85c7373124",
+    "createdTime": 1790750491232,
+    "lastModifiedBy": "e1c370db-8f61-4460-8bea-3b85c7373124",
+    "lastModifiedTime": 1790750491232
+  },
+  "data": {
+    "entity": "SessionSummaryGV",
+    "labelFields": [
+      {
+        "fieldKey": "gvSummaryLocationType",
+        "jsonPath": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionsList"
+              ]
+            },
+            "TRANSITPOST": {
+              "enabledPages": [
+                "transitSessionsList"
+              ]
+            }
+          }
+        ],
+        "name": "GV_SUMMARY_LOCATION_TYPE"
+      },
+      {
+        "fieldKey": "gvSummarySessionDate",
+        "jsonPath": "{{fn:formatDate(item.UserActionModel.clientAuditDetails.createdTime, 'date', 'dd MMM yyyy')}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionsList"
+              ]
+            },
+            "TRANSITPOST": {
+              "enabledPages": [
+                "transitSessionsList"
+              ]
+            }
+          }
+        ],
+        "name": "GV_SUMMARY_SESSION_DATE"
+      },
+      {
+        "fieldKey": "gvMetricVaccinatedToday",
+        "jsonPath": "{{item.children.length}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionsList"
+              ]
+            },
+            "TRANSITPOST": {
+              "enabledPages": [
+                "transitSessionsList"
+              ]
+            }
+          }
+        ],
+        "name": "GV_METRIC_VACCINATED_TODAY"
+      },
+      {
+        "fieldKey": "gvMetricVaccinatedByGender",
+        "jsonPath": "{{item.malesChildren.length}}M | {{item.femaleChildren.length}}F",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionsList"
+              ]
+            },
+            "TRANSITPOST": {
+              "enabledPages": [
+                "transitSessionsList"
+              ]
+            }
+          }
+        ],
+        "name": "GV_METRIC_VACCINATED_BY_GENDER"
+      },
+      {
+        "fieldKey": "gvMetricChildrenReferred",
+        "jsonPath": "{{item.referrals.length}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionsList"
+              ]
+            },
+            "TRANSITPOST": {
+              "enabledPages": [
+                "transitSessionsList"
+              ]
+            }
+          }
+        ],
+        "name": "GV_METRIC_CHILDREN_REFERRED"
+      }
+    ],
+    "modules": [
+      "TRANSITPOST",
+      "CLF"
+    ]
+  },
+  "id": "a1524d90-88a8-4f7a-bb3a-7ec2a7af8a3d",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.LabelFieldPairConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "SessionSummaryGV"
+}

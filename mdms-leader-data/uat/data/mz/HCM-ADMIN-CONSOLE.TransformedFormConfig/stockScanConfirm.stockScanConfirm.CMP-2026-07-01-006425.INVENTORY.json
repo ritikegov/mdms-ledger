@@ -1,0 +1,288 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1782898358704,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1782898371989
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "INVENTORY_SCAN_RECEIVER_MISMATCH_DESCRIPTION",
+            "fieldName": "receiverMismatchLabel",
+            "format": "infoCard",
+            "label": "INVENTORY_SCAN_RECEIVER_MISMATCH_LABEL",
+            "type": "template",
+            "visible": "{{navigation.receiverId}} != {{fn:getUserFacilityId()}}"
+          },
+          {
+            "description": "INVENTORY_SCAN_ALREADY_RECEIVED_DESCRIPTION",
+            "fieldName": "alreadyReceivedLabel",
+            "format": "infoCard",
+            "label": "INVENTORY_SCAN_ALREADY_RECEIVED_LABEL",
+            "type": "template",
+            "visible": "{{fn:hasResults('StockModel')}} == true"
+          },
+          {
+            "children": [
+              {
+                "data": [
+                  {
+                    "key": "INVENTORY_SENDER_LABEL",
+                    "value": "{{fn:getFacilityName(navigation.senderId)}}"
+                  },
+                  {
+                    "key": "INVENTORY_QUANTITY_LABEL",
+                    "value": "{{navigation.quantity}}"
+                  },
+                  {
+                    "key": "INVENTORY_SKU_LABEL",
+                    "value": "{{navigation.sku}}"
+                  },
+                  {
+                    "key": "INVENTORY_BATCH_LABEL",
+                    "value": "{{navigation.batchNumber}}"
+                  },
+                  {
+                    "key": "INVENTORY_EXPIRY_LABEL",
+                    "value": "{{navigation.expiryDate}}"
+                  },
+                  {
+                    "key": "INVENTORY_WAYBILL_LABEL",
+                    "value": "{{navigation.waybillNumber}}"
+                  }
+                ],
+                "fieldName": "labelPairList",
+                "format": "labelPairList",
+                "type": "template"
+              }
+            ],
+            "fieldName": "card",
+            "format": "card",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "INVENTORY_SCAN_CONFIRM_DESCRIPTION",
+    "flow": "stockScanConfirm",
+    "footer": [
+      {
+        "fieldName": "confirmReceiveLabel",
+        "format": "button",
+        "hidden": "{{fn:isEmpty(navigation.receiverId)}} == false && {{navigation.receiverId}} != {{fn:getUserFacilityId()}} || {{fn:hasResults('StockModel')}} == true",
+        "label": "INVENTORY_SCAN_CONFIRM_RECEIVE_LABEL",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "stockScanReceipt",
+              "data": [
+                {
+                  "key": "stockEntryType",
+                  "value": "RECEIPT"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "RECEIVED"
+                },
+                {
+                  "key": "primaryRole",
+                  "value": "RECEIVER"
+                },
+                {
+                  "key": "secondaryRole",
+                  "value": "SENDER"
+                },
+                {
+                  "key": "mrnNumber",
+                  "value": "{{fn:generateUniqueMaterialNoteNumber()}}"
+                },
+                {
+                  "key": "senderFacilityId",
+                  "value": "{{navigation.senderId}}"
+                },
+                {
+                  "key": "productVariantId",
+                  "value": "{{navigation.productVariantId}}"
+                },
+                {
+                  "key": "userFacilityId",
+                  "value": "{{fn:getUserFacilityId()}}"
+                },
+                {
+                  "key": "userFacilityType",
+                  "value": "{{fn:getUserFacilityType()}}"
+                },
+                {
+                  "key": "sku",
+                  "value": "{{navigation.sku}}"
+                },
+                {
+                  "key": "quantity",
+                  "value": "{{navigation.quantity}}"
+                },
+                {
+                  "key": "waybillNumber",
+                  "value": "{{navigation.waybillNumber}}"
+                },
+                {
+                  "key": "batchNumber",
+                  "value": "{{navigation.batchNumber}}"
+                },
+                {
+                  "key": "expiryDate",
+                  "value": "{{navigation.expiryDate}}"
+                },
+                {
+                  "key": "comments",
+                  "value": "{{navigation.comments}}"
+                },
+                {
+                  "key": "dispatchClientReferenceId",
+                  "value": "{{navigation.clientReferenceId}}"
+                }
+              ],
+              "forceCreate": true,
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to fetch config."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "STOCK",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to create receipt."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "UPDATE_STOCK_BALANCE",
+            "properties": {
+              "entity": "STOCK",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "Failed to update stock balance."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "SHOW_TOAST",
+            "properties": {
+              "message": "INVENTORY_STOCK_RECEIVED_SUCCESS",
+              "type": "success"
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "manageStock",
+              "navigationMode": "popUntilAndReplace",
+              "popUntilPageName": "manageStock",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "CORE_COMMON_BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": { }
+          }
+        ]
+      }
+    ],
+    "heading": "INVENTORY_SCAN_CONFIRM_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "awaitResults": true,
+          "data": [
+            {
+              "key": "receiverId",
+              "operation": "equals",
+              "value": "{{fn:getUserFacilityId()}}"
+            },
+            {
+              "key": "transactionType",
+              "operation": "equals",
+              "value": "RECEIVED"
+            },
+            {
+              "key": "additionalFields",
+              "operation": "matches",
+              "value": "{{navigation.clientReferenceId}}"
+            }
+          ],
+          "name": "stock",
+          "skipAccumulatedFilters": true,
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 3,
+    "page": "stockScanConfirm",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-07-01-006425",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "StockModel",
+          "name": "stock"
+        }
+      ],
+      "rootEntity": "StockModel",
+      "searchConfig": {
+        "primary": "stock",
+        "select": [
+          "stock"
+        ]
+      },
+      "wrapperName": "StockScanConfirmWrapper"
+    }
+  },
+  "id": "ce3c7202-3623-435e-8352-a256d38e3a31",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "stockScanConfirm.stockScanConfirm.CMP-2026-07-01-006425.INVENTORY"
+}

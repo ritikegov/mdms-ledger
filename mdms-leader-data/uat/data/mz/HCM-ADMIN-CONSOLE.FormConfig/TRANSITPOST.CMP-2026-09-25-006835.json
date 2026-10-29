@@ -1,0 +1,2289 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1790338593435,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1790338681275
+  },
+  "data": {
+    "active": true,
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "description": "GV_VACCINATION_SUCCESS_MESSAGE",
+            "format": "panelCard",
+            "label": "GV_VACCINATION_SUCCESS_HEADING",
+            "primaryAction": {
+              "fieldName": "recordAnother",
+              "format": "button",
+              "label": "GV_SUCCESS_RECORD_ANOTHER",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "TRANSIT"
+                      },
+                      {
+                        "key": "TransitLocationType",
+                        "value": "{{navigation.TransitLocationType}}"
+                      }
+                    ],
+                    "name": "ADD_TRANSIT_CHILD",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "GV_SUCCESS_RECORD_ANOTHER",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "backToDashboard",
+              "format": "button",
+              "label": "GV_SUCCESS_BACK_TO_DASHBOARD",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [ ],
+                    "name": "transitSessionsList",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "transitSessionsList",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "GV_SUCCESS_BACK_TO_DASHBOARD",
+            "type": "template"
+          }
+        ],
+        "footer": [ ],
+        "header": [ ],
+        "initActions": [ ],
+        "isSuccessorErrorScreen": true,
+        "name": "transitVaccinationSuccess",
+        "navigateTo": null,
+        "order": 5,
+        "preventScreenCapture": false,
+        "screenType": "TEMPLATE",
+        "submitCondition": null
+      },
+      {
+        "body": [
+          {
+            "description": "GV_REFERRAL_SUCCESS_MESSAGE",
+            "format": "panelCard",
+            "label": "GV_REFERRAL_SUCCESS_HEADING",
+            "primaryAction": {
+              "fieldName": "recordAnotherReferral",
+              "format": "button",
+              "label": "GV_SUCCESS_RECORD_ANOTHER_REFERRAL",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      }
+                    ],
+                    "name": "ADD_TRANSIT_REFERRAL",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "GV_SUCCESS_RECORD_ANOTHER_REFERRAL",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "backToDashboard",
+              "format": "button",
+              "label": "GV_SUCCESS_BACK_TO_DASHBOARD",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [ ],
+                    "name": "transitSessionsList",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "transitSessionsList",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "GV_SUCCESS_BACK_TO_DASHBOARD",
+            "type": "template"
+          }
+        ],
+        "footer": [ ],
+        "header": [ ],
+        "initActions": [ ],
+        "isSuccessorErrorScreen": true,
+        "name": "transitReferralSuccess",
+        "navigateTo": null,
+        "order": 7,
+        "preventScreenCapture": false,
+        "screenType": "TEMPLATE",
+        "submitCondition": null
+      },
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "fieldName": "sessionLocationName",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "headingL"
+                },
+                "type": "template",
+                "value": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}"
+              },
+              {
+                "fieldName": "sessionSubtitle",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "style": "captionS"
+                },
+                "type": "template",
+                "value": "{{contextData.0.UserActionModel.additionalFields.fields.transitLocationType}} · {{fn:formatDate(contextData.0.UserActionModel.timestamp, 'date', 'dd MMM yyyy')}}"
+              }
+            ],
+            "fieldName": "sessionCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "schemaCode": null,
+            "type": "template"
+          },
+          {
+            "children": [
+              {
+                "fieldName": "vaccinatedLabel",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "bodyS"
+                },
+                "type": "template",
+                "value": "GV_METRIC_VACCINATED_TODAY"
+              },
+              {
+                "fieldName": "vaccinatedCount",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "headingXl"
+                },
+                "type": "template",
+                "value": "{{contextData.0.children.length}}"
+              },
+              {
+                "fieldName": "vaccinatedSplit",
+                "format": "textTemplate",
+                "properties": {
+                  "style": "captionS"
+                },
+                "type": "template",
+                "value": "{{contextData.0.malesChildren.length}} male | {{contextData.0.femaleChildren.length}} female"
+              }
+            ],
+            "fieldName": "vaccinatedTile",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "schemaCode": null,
+            "type": "template"
+          },
+          {
+            "children": [
+              {
+                "fieldName": "referredLabel",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "bodyS"
+                },
+                "type": "template",
+                "value": "GV_METRIC_CHILDREN_REFERRED"
+              },
+              {
+                "fieldName": "referredCount",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "style": "headingXl"
+                },
+                "type": "template",
+                "value": "{{contextData.0.referrals.length}}"
+              }
+            ],
+            "fieldName": "referredTile",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "schemaCode": null,
+            "type": "template"
+          }
+        ],
+        "description": "GV_SESSION_OVERVIEW_TODAY",
+        "footer": [
+          {
+            "fieldName": "addVaccination",
+            "format": "button",
+            "label": "GV_ADD_VACCINATION_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                    },
+                    {
+                      "key": "SessionType",
+                      "value": "TRANSIT"
+                    },
+                    {
+                      "key": "TransitLocationType",
+                      "value": "{{contextData.0.UserActionModel.additionalFields.fields.transitLocationType}}"
+                    }
+                  ],
+                  "name": "ADD_TRANSIT_CHILD",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "addReferral",
+            "format": "button",
+            "label": "GV_ADD_REFERRAL_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                    }
+                  ],
+                  "name": "ADD_TRANSIT_REFERRAL",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "secondary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "GV_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "transitSessionsList",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "GV_SESSION_OVERVIEW_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "resourceTag",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "name": "session",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "isSuccessorErrorScreen": false,
+        "name": "transitSessionOverview",
+        "navigateTo": null,
+        "order": 3,
+        "preventScreenCapture": false,
+        "screenType": "TEMPLATE",
+        "submitCondition": null,
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "TRANSIT",
+              "field": "additionalFields.fields.sessionType"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "children",
+              "relations": [
+                {
+                  "entity": "UserActionModel",
+                  "match": {
+                    "equalsFrom": "clientReferenceId",
+                    "field": "clientReferenceId"
+                  },
+                  "name": "child"
+                }
+              ]
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "MALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "malesChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "FEMALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "femaleChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_REFERRAL",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "referrals"
+            }
+          ],
+          "rootEntity": "UserActionModel",
+          "searchConfig": {
+            "primary": "userAction",
+            "select": [
+              "userAction"
+            ]
+          },
+          "wrapperName": "TransitSessionWrapper"
+        }
+      },
+      {
+        "body": [
+          {
+            "description": "GV_SESSIONS_EMPTY_DESCRIPTION",
+            "fieldName": "emptyState",
+            "format": "infoCard",
+            "label": "GV_SESSIONS_EMPTY_MESSAGE",
+            "schemaCode": null,
+            "type": "template",
+            "visible": "{{fn:isEmpty(contextData)}}"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "fieldName": "sessionLocationName",
+                  "format": "textTemplate",
+                  "mandatory": true,
+                  "properties": {
+                    "bottomGap": 4,
+                    "style": "headingL"
+                  },
+                  "type": "template",
+                  "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
+                },
+                {
+                  "fieldName": "sessionSubtitle",
+                  "format": "textTemplate",
+                  "mandatory": true,
+                  "properties": {
+                    "bottomGap": 12
+                  },
+                  "type": "template",
+                  "value": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}"
+                },
+                {
+                  "fieldName": "vaccinatedInline",
+                  "format": "textTemplate",
+                  "properties": {
+                    "bottomGap": 4
+                  },
+                  "type": "template",
+                  "value": "{{item.children.length}} vaccinated · {{item.malesChildren.length}}M | {{item.femaleChildren.length}}F"
+                },
+                {
+                  "fieldName": "referredInline",
+                  "format": "textTemplate",
+                  "properties": {
+                    "bottomGap": 12
+                  },
+                  "type": "template",
+                  "value": "{{item.referrals.length}} referred"
+                },
+                {
+                  "fieldName": "resumeSession",
+                  "format": "button",
+                  "label": "GV_RESUME_SESSION_BUTTON",
+                  "mandatory": true,
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "SessionClientReferenceId",
+                            "value": "{{item.UserActionModel.clientReferenceId}}"
+                          },
+                          {
+                            "key": "SessionType",
+                            "value": "TRANSIT"
+                          }
+                        ],
+                        "name": "transitSessionOverview",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "medium",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "sessionCard",
+              "format": "card",
+              "properties": {
+                "cardType": "secondary",
+                "spacing": 0,
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "fieldName": "listViewSessions",
+            "format": "listView",
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "schemaCode": null,
+            "type": "template"
+          }
+        ],
+        "description": "GV_TRANSIT_SESSIONS_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "startSession",
+            "format": "button",
+            "label": "GV_START_SESSION_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "name": "transitSessionSetup",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "GV_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "GV_TRANSIT_SESSIONS_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "tenantId",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.selectedProject.tenantId}}"
+                },
+                {
+                  "key": "projectId",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.selectedProject.id}}"
+                },
+                {
+                  "key": "boundaryCode",
+                  "operation": "equals",
+                  "root": "userAction",
+                  "value": "{{singleton.boundary.code}}"
+                }
+              ],
+              "name": "sessions",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "isSuccessorErrorScreen": false,
+        "name": "transitSessionsList",
+        "navigateTo": null,
+        "order": 1,
+        "preventScreenCapture": false,
+        "screenType": "TEMPLATE",
+        "submitCondition": null,
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "TRANSIT",
+              "field": "additionalFields.fields.sessionType"
+            }
+          ],
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "children"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "MALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "malesChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_CHILD",
+                  "field": "additionalFields.fields.formType"
+                },
+                {
+                  "equals": "FEMALE",
+                  "field": "additionalFields.fields.childSex"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "femaleChildren"
+            },
+            {
+              "entity": "UserActionModel",
+              "filters": [
+                {
+                  "equals": "GROUP_VAC_REFERRAL",
+                  "field": "additionalFields.fields.formType"
+                }
+              ],
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "resourceTag"
+              },
+              "name": "referrals"
+            }
+          ],
+          "rootEntity": "UserActionModel",
+          "searchConfig": {
+            "orderBy": {
+              "field": "clientCreatedTime",
+              "order": "DESC"
+            },
+            "primary": "userAction",
+            "select": [
+              "userAction"
+            ]
+          },
+          "wrapperName": "TransitSessionsListWrapper"
+        }
+      },
+      {
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "ADD_TRANSIT_CHILD",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "groupVacChild",
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "TRANSIT"
+                },
+                {
+                  "key": "TransitLocationType",
+                  "value": "{{navigation.TransitLocationType}}"
+                }
+              ],
+              "name": "transitVaccinationSuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 1,
+        "pages": [
+          {
+            "actionLabel": "GV_ACTION_CONTINUE",
+            "body": null,
+            "conditions": null,
+            "description": "GV_CHILD_STEP_1_OF_2",
+            "flow": "ADD_TRANSIT_CHILD",
+            "footer": [
+              {
+                "format": "button",
+                "label": "GV_ACTION_CONTINUE",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "GV_CHILD_DETAILS_LABEL",
+            "label": "GV_CHILD_DETAILS_LABEL",
+            "module": "TRANSITPOST",
+            "onAction": [
+              {
+                "actionType": "FETCH_TRANSFORMER_CONFIG",
+                "properties": {
+                  "configName": "groupVacChild",
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{navigation.SessionClientReferenceId}}"
+                    }
+                  ],
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_FETCH_CONFIG"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "CREATE_EVENT",
+                "properties": {
+                  "entity": "USERACTION",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_RECORD_DATA"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{navigation.SessionClientReferenceId}}"
+                    },
+                    {
+                      "key": "SessionType",
+                      "value": "TRANSIT"
+                    },
+                    {
+                      "key": "TransitLocationType",
+                      "value": "{{navigation.TransitLocationType}}"
+                    }
+                  ],
+                  "name": "transitVaccinationSuccess",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_NAVIGATION"
+                      }
+                    }
+                  ],
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "order": 1,
+            "page": "childDetails",
+            "preventScreenCapture": false,
+            "project": "CMP-2026-09-25-006835",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "gpsChild",
+                "format": "latLng",
+                "helpText": "GV_GPS_START_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_CAPTURED_LABEL",
+                "mandatory": false,
+                "order": 1,
+                "readOnly": true,
+                "required": true,
+                "required.message": "GV_VALIDATION_GPS_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_GPS_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "childName",
+                "format": "text",
+                "helpText": "GV_CHILD_NAME_HELPTEXT",
+                "hidden": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_CHILD_NAME_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_200",
+                  "maxLength": "200"
+                },
+                "mandatory": false,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_GV_CHILD_NAME_LABEL_REQUIRED_MESSAGE",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HCM_GV_CHILD_NAME_LABEL_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": null,
+                "errorMessage": "",
+                "fieldName": "childSex",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": true,
+                "isMultiSelect": false,
+                "label": "GV_CHILD_SEX_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "required": true,
+                "required.message": "GV_CHILD_SEX_LABEL_VALIDATION_REQUIRED",
+                "schemaCode": "common-masters.GenderType",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_CHILD_SEX_LABEL_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "0_11_MONTHS",
+                    "name": "GV_ENUM_AGE_0_11_MONTHS"
+                  },
+                  {
+                    "code": "12_59_MONTHS",
+                    "name": "GV_ENUM_AGE_12_59_MONTHS"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "0_11_MONTHS",
+                    "name": "GV_ENUM_AGE_0_11_MONTHS"
+                  },
+                  {
+                    "code": "12_59_MONTHS",
+                    "name": "GV_ENUM_AGE_12_59_MONTHS"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "ageBand",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_AGE_BAND_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "required": true,
+                "required.message": "GV_AGE_BAND_LABEL_VALIDATION_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_AGE_BAND_LABEL_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "CHAD",
+                    "name": "GV_ENUM_CHAD"
+                  },
+                  {
+                    "code": "NIGERIA",
+                    "name": "GV_ENUM_NIGERIA"
+                  },
+                  {
+                    "code": "CAMEROON",
+                    "name": "GV_ENUM_CAMEROON"
+                  },
+                  {
+                    "code": "CAR",
+                    "name": "GV_ENUM_CAR"
+                  },
+                  {
+                    "code": "SUDAN",
+                    "name": "GV_ENUM_SUDAN"
+                  },
+                  {
+                    "code": "NIGER",
+                    "name": "GV_ENUM_NIGER"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "GV_ENUM_OTHER"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "CHAD",
+                    "name": "GV_ENUM_CHAD"
+                  },
+                  {
+                    "code": "NIGERIA",
+                    "name": "GV_ENUM_NIGERIA"
+                  },
+                  {
+                    "code": "CAMEROON",
+                    "name": "GV_ENUM_CAMEROON"
+                  },
+                  {
+                    "code": "CAR",
+                    "name": "GV_ENUM_CAR"
+                  },
+                  {
+                    "code": "SUDAN",
+                    "name": "GV_ENUM_SUDAN"
+                  },
+                  {
+                    "code": "NIGER",
+                    "name": "GV_ENUM_NIGER"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "GV_ENUM_OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "nationality",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_NATIONALITY_LABEL",
+                "mandatory": false,
+                "order": 5,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.TransitLocationType=='BORDER_CROSSING'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "ENTERING",
+                    "name": "GV_ENUM_ENTERING"
+                  },
+                  {
+                    "code": "EXITING",
+                    "name": "GV_ENUM_EXITING"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "ENTERING",
+                    "name": "GV_ENUM_ENTERING"
+                  },
+                  {
+                    "code": "EXITING",
+                    "name": "GV_ENUM_EXITING"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "directionOfTravel",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_DIRECTION_OF_TRAVEL_LABEL",
+                "mandatory": false,
+                "order": 6,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.TransitLocationType=='BORDER_CROSSING'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "YES",
+                    "name": "GV_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "GV_ENUM_NO"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "GV_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "GV_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "opvPrior",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_OPV_PRIOR_LABEL",
+                "mandatory": false,
+                "order": 7,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.TransitLocationType=='BORDER_CROSSING'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "YES",
+                    "name": "GV_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "GV_ENUM_NO"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "YES",
+                    "name": "GV_ENUM_YES"
+                  },
+                  {
+                    "code": "NO",
+                    "name": "GV_ENUM_NO"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "ipvPrior",
+                "format": "select",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_IPV_PRIOR_LABEL",
+                "mandatory": false,
+                "order": 8,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "navigation.TransitLocationType=='BORDER_CROSSING'",
+                      "type": "custom"
+                    }
+                  ]
+                }
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": true,
+            "type": "object",
+            "version": 1
+          },
+          {
+            "actionLabel": "GV_ACTION_CONFIRM_VACCINATION",
+            "body": null,
+            "conditionalNavigateTo": null,
+            "conditions": null,
+            "description": "GV_CONFIRM_VACCINATION_DESC",
+            "flow": "ADD_TRANSIT_CHILD",
+            "footer": [
+              {
+                "format": "button",
+                "label": "GV_ACTION_CONFIRM_VACCINATION",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "GV_CONFIRM_VACCINATION_LABEL",
+            "label": "GV_CONFIRM_VACCINATION_LABEL",
+            "module": "TRANSITPOST",
+            "onAction": [
+              {
+                "actionType": "FETCH_TRANSFORMER_CONFIG",
+                "properties": {
+                  "configName": "groupVacChild",
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{navigation.SessionClientReferenceId}}"
+                    }
+                  ],
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_FETCH_CONFIG"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "CREATE_EVENT",
+                "properties": {
+                  "entity": "USERACTION",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_RECORD_DATA"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{navigation.SessionClientReferenceId}}"
+                    },
+                    {
+                      "key": "SessionType",
+                      "value": "TRANSIT"
+                    },
+                    {
+                      "key": "TransitLocationType",
+                      "value": "{{navigation.TransitLocationType}}"
+                    }
+                  ],
+                  "name": "transitVaccinationSuccess",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_NAVIGATION"
+                      }
+                    }
+                  ],
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "order": 2,
+            "page": "confirmVaccination",
+            "preventScreenCapture": false,
+            "project": "CMP-2026-09-25-006835",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "twoDropsAdministered",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_TWO_DROPS_LABEL",
+                "mandatory": false,
+                "order": 1,
+                "readOnly": true,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [ ],
+                "value": true
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "fingerMarked",
+                "format": "checkbox",
+                "helpText": "",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_FINGER_MARKED_LABEL",
+                "mandatory": false,
+                "order": 2,
+                "readOnly": true,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "boolean",
+                "validations": [ ],
+                "value": true
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": true,
+            "type": "object",
+            "version": 1
+          }
+        ],
+        "project": "CMP-2026-09-25-006835",
+        "screenType": "FORM",
+        "scrollListener": { },
+        "summary": true,
+        "version": 2,
+        "wrapperConfig": { }
+      },
+      {
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "ADD_TRANSIT_REFERRAL",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "groupVacReferral",
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{navigation.SessionClientReferenceId}}"
+                }
+              ],
+              "name": "transitReferralSuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 1,
+        "pages": [
+          {
+            "actionLabel": "GV_ACTION_CONFIRM_REFERRAL",
+            "body": null,
+            "conditionalNavigateTo": null,
+            "conditions": null,
+            "description": "GV_REFERRAL_PAGE_DESCRIPTION",
+            "flow": "ADD_TRANSIT_REFERRAL",
+            "footer": [
+              {
+                "format": "button",
+                "label": "GV_ACTION_CONFIRM_REFERRAL",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "GV_REFERRAL_PAGE_LABEL",
+            "label": "GV_REFERRAL_PAGE_LABEL",
+            "module": "TRANSITPOST",
+            "onAction": [
+              {
+                "actionType": "FETCH_TRANSFORMER_CONFIG",
+                "properties": {
+                  "configName": "groupVacReferral",
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{navigation.SessionClientReferenceId}}"
+                    }
+                  ],
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_FETCH_CONFIG"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "CREATE_EVENT",
+                "properties": {
+                  "entity": "USERACTION",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_RECORD_DATA"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{navigation.SessionClientReferenceId}}"
+                    }
+                  ],
+                  "name": "transitReferralSuccess",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_NAVIGATION"
+                      }
+                    }
+                  ],
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "order": 1,
+            "page": "referralDetails",
+            "preventScreenCapture": false,
+            "project": "CMP-2026-09-25-006835",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "GV_REFERRAL_CONTACT_PERSON_LABEL_REQUIRED_ERROR",
+                "fieldName": "contactPerson",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_REFERRAL_CONTACT_PERSON_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_200",
+                  "maxLength": "200"
+                },
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "required": true,
+                "required.message": "GV_VALIDATION_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_REFERRAL_CONTACT_PERSON_LABEL_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "contactNumber",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_REFERRAL_CONTACT_NUMBER_LABEL",
+                "lengthRange": {
+                  "errorMessage": "MOBILE_LENGTH_10_DIGIT_ERROR",
+                  "maxLength": 10,
+                  "minLength": 10
+                },
+                "mandatory": true,
+                "order": 2,
+                "pattern": "^[1-9]\\d*$",
+                "pattern.message": "HCM_VALIDATION_MOBILE_NO_LEADING_ZERO",
+                "prefixText": "+91",
+                "readOnly": false,
+                "schemaCode": null,
+                "showCountryCodeDropdown": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HCM_VALIDATION_MOBILE_NO_LEADING_ZERO",
+                    "type": "pattern",
+                    "value": "^[1-9]\\d*$"
+                  },
+                  {
+                    "message": "MOBILE_LENGTH_10_DIGIT_ERROR",
+                    "type": "minLength",
+                    "value": 10
+                  },
+                  {
+                    "message": "MOBILE_LENGTH_10_DIGIT_ERROR",
+                    "type": "maxLength",
+                    "value": 10
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "address",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_REFERRAL_ADDRESS_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_300",
+                  "maxLength": "300"
+                },
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_MAX_300",
+                    "type": "maxLength",
+                    "value": "300"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "GV_REFERRAL_REASON_LABEL_REQUIRED_ERROR",
+                "fieldName": "referralReason",
+                "format": "textArea",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_REFERRAL_REASON_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_500",
+                  "maxLength": "500"
+                },
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "required": true,
+                "required.message": "GV_VALIDATION_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_REFERRAL_REASON_LABEL_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_MAX_500",
+                    "type": "maxLength",
+                    "value": "500"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "GV_LOCATION_CAPTURED_LABEL_REQUIRED_ERROR",
+                "fieldName": "gpsReferral",
+                "format": "latLng",
+                "helpText": "GV_GPS_START_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_CAPTURED_LABEL",
+                "mandatory": false,
+                "order": 5,
+                "readOnly": true,
+                "required": true,
+                "required.message": "GV_VALIDATION_GPS_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_LOCATION_CAPTURED_LABEL_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "countryCodeMode": "FIXED",
+                "deleteFlag": true,
+                "errorMessage": "",
+                "fieldName": "fix_cmp-2026-09-25-006835_add_transit_referral_referraldetails_6",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": false,
+                "id": "6476f9be-7328-45ce-826f-9a034af43ae6",
+                "infoText": "",
+                "innerLabel": "",
+                "jsonPath": "field_1790338654604",
+                "label": "CMP-2026-09-25-006835_ADD_TRANSIT_REFERRAL_ADD_TRANSIT_REFERRAL.REFERRALDETAILS_6490D6B4-5BF7-42EE-A071-C678A6B24696",
+                "mandatory": false,
+                "order": 6,
+                "prefixText": "+251",
+                "readOnly": false,
+                "required": false,
+                "schemaCode": null,
+                "showCountryCodeDropdown": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "active": true,
+                "countryCodeMode": "DYNAMIC",
+                "deleteFlag": true,
+                "errorMessage": "",
+                "fieldName": "dy_cmp-2026-09-25-006835_add_transit_referral_referraldetails_7",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": false,
+                "id": "83a8321c-c717-49d6-b643-616577b40b8c",
+                "infoText": "",
+                "innerLabel": "",
+                "jsonPath": "field_1790338668979",
+                "label": "CMP-2026-09-25-006835_ADD_TRANSIT_REFERRAL_ADD_TRANSIT_REFERRAL.REFERRALDETAILS_71788672-399F-4038-9260-A71B53BE4423",
+                "mandatory": false,
+                "order": 7,
+                "prefixText": "67888",
+                "readOnly": false,
+                "required": false,
+                "schemaCode": null,
+                "showCountryCodeDropdown": true,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": false,
+            "type": "object",
+            "version": 1
+          }
+        ],
+        "project": "CMP-2026-09-25-006835",
+        "screenType": "FORM",
+        "scrollListener": { },
+        "summary": false,
+        "version": 2,
+        "wrapperConfig": { }
+      },
+      {
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "transitSessionSetup",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "transitSession",
+              "data": [ ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "USERACTION",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "TRANSIT"
+                }
+              ],
+              "name": "transitSessionOverview",
+              "navigationMode": "popUntilAndPush",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "GV_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "popUntilPageName": "transitSessionsList",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 1,
+        "pages": [
+          {
+            "actionLabel": "GV_ACTION_START_SESSION",
+            "body": null,
+            "conditionalNavigateTo": null,
+            "conditions": null,
+            "description": "GV_TRANSIT_SESSION_SETUP_DESC",
+            "flow": "transitSessionSetup",
+            "footer": [
+              {
+                "format": "button",
+                "label": "GV_ACTION_START_SESSION",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "GV_TRANSIT_SESSION_SETUP_LABEL",
+            "label": "GV_TRANSIT_SESSION_SETUP_LABEL",
+            "module": "TRANSITPOST",
+            "onAction": [
+              {
+                "actionType": "FETCH_TRANSFORMER_CONFIG",
+                "properties": {
+                  "configName": "transitSession",
+                  "data": [ ],
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_FETCH_CONFIG"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "CREATE_EVENT",
+                "properties": {
+                  "entity": "USERACTION",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_RECORD_DATA"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "SessionClientReferenceId",
+                      "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                    },
+                    {
+                      "key": "SessionType",
+                      "value": "TRANSIT"
+                    }
+                  ],
+                  "name": "transitSessionOverview",
+                  "navigationMode": "popUntilAndPush",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "GV_ERROR_NAVIGATION"
+                      }
+                    }
+                  ],
+                  "popUntilPageName": "transitSessionsList",
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "order": 1,
+            "page": "sessionSetup",
+            "preventScreenCapture": false,
+            "project": "CMP-2026-09-25-006835",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sessionDate",
+                "format": "date",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_SESSION_DATE_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": true,
+                "schemaCode": null,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "gpsStart",
+                "format": "latLng",
+                "helpText": "GV_GPS_START_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_LOCATION_CAPTURED_LABEL",
+                "mandatory": false,
+                "order": 2,
+                "readOnly": true,
+                "required": true,
+                "required.message": "GV_VALIDATION_GPS_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_GPS_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "sessionArea",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_SESSION_AREA_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": true,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "BUS_STATION",
+                    "name": "GV_ENUM_BUS_STATION"
+                  },
+                  {
+                    "code": "BORDER_CROSSING",
+                    "name": "GV_ENUM_BORDER_CROSSING"
+                  },
+                  {
+                    "code": "CHECKPOINT",
+                    "name": "GV_ENUM_CHECKPOINT"
+                  },
+                  {
+                    "code": "FERRY_TERMINAL",
+                    "name": "GV_ENUM_FERRY_TERMINAL"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "GV_ENUM_OTHER"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "BUS_STATION",
+                    "name": "GV_ENUM_BUS_STATION"
+                  },
+                  {
+                    "code": "BORDER_CROSSING",
+                    "name": "GV_ENUM_BORDER_CROSSING"
+                  },
+                  {
+                    "code": "CHECKPOINT",
+                    "name": "GV_ENUM_CHECKPOINT"
+                  },
+                  {
+                    "code": "FERRY_TERMINAL",
+                    "name": "GV_ENUM_FERRY_TERMINAL"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "GV_ENUM_OTHER"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "transitLocationType",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_TRANSIT_LOCATION_TYPE_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "required": true,
+                "required.message": "GV_VALIDATION_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "locationName",
+                "format": "text",
+                "helpText": "GV_TRANSIT_SITE_LANDMARK_HELPTEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_TRANSIT_SITE_LANDMARK_LABEL",
+                "lengthRange": {
+                  "errorMessage": "GV_VALIDATION_MAX_200",
+                  "maxLength": "200"
+                },
+                "mandatory": true,
+                "order": 5,
+                "readOnly": false,
+                "required": true,
+                "required.message": "GV_VALIDATION_REQUIRED",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "GV_VALIDATION_REQUIRED",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "GV_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserName}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "workerName",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_WORKER_NAME_LABEL",
+                "mandatory": false,
+                "order": 6,
+                "readOnly": true,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "autoFillCondition": [
+                  {
+                    "expression": "true==true",
+                    "value": "{{loggedInUserMobileNumber}}"
+                  }
+                ],
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "workerPhone",
+                "format": "mobileNumber",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "GV_WORKER_PHONE_LABEL",
+                "mandatory": false,
+                "order": 7,
+                "readOnly": true,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": false,
+            "type": "object",
+            "version": 1
+          }
+        ],
+        "project": "CMP-2026-09-25-006835",
+        "screenType": "FORM",
+        "scrollListener": { },
+        "summary": false,
+        "version": 2,
+        "wrapperConfig": { }
+      }
+    ],
+    "initialPage": "transitSessionsList",
+    "isSelected": true,
+    "name": "TRANSITPOST",
+    "order": 2,
+    "project": "CMP-2026-09-25-006835",
+    "version": 2
+  },
+  "id": "2f50fb76-5d6d-4ffc-8548-d2fc5a3af72d",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "TRANSITPOST.CMP-2026-09-25-006835"
+}

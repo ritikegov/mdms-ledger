@@ -1,0 +1,297 @@
+{
+  "auditDetails": {
+    "createdBy": "db842ca9-25c5-4419-a72f-459443d38feb",
+    "createdTime": 1756888758288,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1780030525978
+  },
+  "data": {
+    "form": [
+      {
+        "body": [
+          {
+            "disable": false,
+            "inline": true,
+            "isMandatory": true,
+            "key": "SelectEmployeeId",
+            "label": "HR_EMP_ID_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "name": "SelectEmployeeId",
+              "validation": {
+                "ValidationRequired": true,
+                "required": true
+              }
+            },
+            "type": "text"
+          },
+          {
+            "disable": false,
+            "inline": true,
+            "isMandatory": true,
+            "key": "employeePassword",
+            "label": "HR_EMP_PASSWORD_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_APPLICANT_PASSWORD_INVALID",
+              "name": "employeePassword",
+              "validation": {
+                "ValidationRequired": true,
+                "required": true,
+                "type": "password"
+              }
+            },
+            "type": "password"
+          },
+          {
+            "disable": false,
+            "inline": true,
+            "isMandatory": true,
+            "key": "employeeConfirmPassword",
+            "label": "HR_EMP_CONFIRM_PASSWORD_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_APPLICANT_CONFIRM_PASSWORD_INVALID",
+              "name": "employeeConfirmPassword",
+              "validation": {
+                "ValidationRequired": true,
+                "required": true,
+                "type": "password"
+              }
+            },
+            "type": "password"
+          }
+        ],
+        "head": "HR_LOGIN_DETAILS_HEADER"
+      },
+      {
+        "body": [
+          {
+            "disable": false,
+            "inline": false,
+            "isMandatory": true,
+            "key": "SelectEmployeeName",
+            "label": "HR_EMP_NAME_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "name": "SelectEmployeeName",
+              "required": true
+            },
+            "type": "text"
+          },
+          {
+            "disable": false,
+            "isMandatory": true,
+            "key": "SelectEmployeePhoneNumber",
+            "label": "HR_MOB_NO_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_MOBILE_ERROR",
+              "hideSpan": true,
+              "maxLength": 10,
+              "name": "SelectEmployeePhoneNumber",
+              "prefix": "+91",
+              "validation": {
+                "required": true
+              }
+            },
+            "type": "mobileNumber"
+          },
+          {
+            "disable": false,
+            "isMandatory": true,
+            "key": "genders",
+            "label": "HR_GENDER_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "mdmsConfig": {
+                "localePrefix": "COMMON_GENDER",
+                "masterName": "GenderType",
+                "moduleName": "common-masters"
+              },
+              "mdmsv2": true,
+              "name": "gender",
+              "optionsKey": "name",
+              "required": true,
+              "styles": {
+                "maxWidth": "37.5rem"
+              }
+            },
+            "type": "radio"
+          },
+          {
+            "disable": false,
+            "inline": true,
+            "isMandatory": true,
+            "key": "SelectDateofBirthEmployment",
+            "label": "HR_BIRTH_DATE_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "name": "SelectDateofBirthEmployment",
+              "required": true,
+              "validation": {
+                "max": "currentDate"
+              }
+            },
+            "preProcess": {
+              "updateDependent": [
+                "populators.validation.max"
+              ]
+            },
+            "type": "date"
+          },
+          {
+            "disable": false,
+            "inline": false,
+            "isMandatory": false,
+            "key": "SelectEmployeeEmailId",
+            "label": "HR_EMAIL_LABEL",
+            "populators": {
+              "error": "EMAIL_VALIDATION",
+              "name": "SelectEmployeeEmailId",
+              "required": false,
+              "validation": {
+                "pattern": "^(?=^.{1,64}$)((([^<>()\\[\\]\\\\.,;:\\s$*@'\"]+(\\.[^<>()\\[\\]\\\\.,;:\\s@'\"]+)*)|(\".+\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,})))$"
+              }
+            },
+            "type": "text"
+          },
+          {
+            "disable": false,
+            "inline": false,
+            "isMandatory": false,
+            "label": "HR_CORRESPONDENCE_ADDRESS_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "name": "SelectEmployeeCorrespondenceAddress",
+              "required": false
+            },
+            "type": "text"
+          }
+        ],
+        "head": "HR_PERSONAL_DETAILS_HEADER"
+      },
+      {
+        "body": [
+          {
+            "disable": false,
+            "isMandatory": true,
+            "key": "SelectEmployeeType",
+            "label": "HR_EMPLOYMENT_TYPE_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "mdmsConfig": {
+                "localePrefix": "EGOV_HRMS_EMPLOYEETYPE",
+                "masterName": "EmployeeType",
+                "moduleName": "egov-hrms"
+              },
+              "mdmsv2": true,
+              "name": "SelectEmployeeType",
+              "optionsKey": "name",
+              "required": true
+            },
+            "type": "dropdown"
+          },
+          {
+            "disable": false,
+            "inline": true,
+            "isMandatory": true,
+            "key": "SelectDateofEmployment",
+            "label": "HR_APPOINTMENT_DATE_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "name": "SelectDateofEmployment",
+              "required": true,
+              "validation": {
+                "max": "currentDate"
+              }
+            },
+            "preProcess": {
+              "updateDependent": [
+                "populators.validation.max"
+              ]
+            },
+            "type": "date"
+          },
+          {
+            "disable": false,
+            "isMandatory": true,
+            "key": "SelectEmployeeDepartment",
+            "label": "HR_EMPLOYMENT_DEPARTMENT_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "mdmsConfig": {
+                "localePrefix": "COMMON_MASTERS_DEPARTMENT",
+                "masterName": "Department",
+                "moduleName": "common-masters"
+              },
+              "mdmsv2": true,
+              "name": "SelectEmployeeDepartment",
+              "optionsKey": "name",
+              "required": true
+            },
+            "type": "dropdown"
+          },
+          {
+            "disable": false,
+            "isMandatory": true,
+            "key": "SelectEmployeeDesignation",
+            "label": "HR_EMPLOYMENT_DESIGNATION_LABEL",
+            "populators": {
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "mdmsConfig": {
+                "localePrefix": "COMMON_MASTERS_DESIGNATION",
+                "masterName": "Designation",
+                "moduleName": "common-masters"
+              },
+              "mdmsv2": true,
+              "name": "SelectEmployeeDesignation",
+              "optionsKey": "name",
+              "required": true
+            },
+            "type": "dropdown"
+          },
+          {
+            "disable": false,
+            "isMandatory": true,
+            "key": "RolesAssigned",
+            "label": "HRMS_ROLES",
+            "populators": {
+              "addSelectAllCheck": true,
+              "allowMultiselect": true,
+              "chipsKey": "name",
+              "disablePortal": true,
+              "error": "CORE_COMMON_REQUIRED_ERRMSG",
+              "isDropdownWithChip": true,
+              "isSearchable": true,
+              "mdmsConfig": {
+                "localePrefix": "ACCESSCONTROL_ROLES_ROLES",
+                "masterName": "roles",
+                "moduleName": "ACCESSCONTROL-ROLES"
+              },
+              "mdmsv2": true,
+              "name": "RolesAssigned",
+              "optionsKey": "name",
+              "required": true
+            },
+            "type": "dropdown"
+          },
+          {
+            "component": "Jurisdictions",
+            "isMandatory": true,
+            "key": "Jurisdictions",
+            "populators": {
+              "name": "Jurisdictions"
+            },
+            "type": "component",
+            "withoutLabel": true
+          }
+        ],
+        "head": "HR_NEW_EMPLOYEE_FORM_HEADER"
+      }
+    ],
+    "id": "egov-hrms.CreateEmployeeConfig"
+  },
+  "id": "24838414-681a-4251-abe8-2c00ad19aaf7",
+  "isActive": true,
+  "schemaCode": "egov-hrms.CreateEmployeeConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "egov-hrms.CreateEmployeeConfig"
+}

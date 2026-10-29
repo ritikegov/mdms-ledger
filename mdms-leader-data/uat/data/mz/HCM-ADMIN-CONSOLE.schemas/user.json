@@ -1,0 +1,298 @@
+{
+  "auditDetails": {
+    "createdBy": "b2be1420-4656-407a-9176-5486a964c326",
+    "createdTime": 1752561094770,
+    "lastModifiedBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
+    "lastModifiedTime": 1780049953190
+  },
+  "data": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "enumProperties": [
+        {
+          "color": "#93c47d",
+          "description": "Employement Type",
+          "enum": [
+            "Temporary",
+            "Permanent"
+          ],
+          "errorMessage": "Employment Type is missing or invalid.",
+          "freezeColumnIfFilled": true,
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_EMPLOYMENT_TYPE",
+          "orderNumber": 4,
+          "uniqueKey": "userEmployementType"
+        },
+        {
+          "color": "#93c47d",
+          "description": "User Usage",
+          "enum": [
+            "Active",
+            "Inactive"
+          ],
+          "errorMessage": "User usage is missing or invalid.",
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_USAGE",
+          "orderNumber": 5,
+          "uniqueKey": "userUsage"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Payment Provider",
+          "enum": [
+            "BANK",
+            "MTN"
+          ],
+          "errorMessage": "Payment Provider must be BANK or MTN.",
+          "isRequired": false,
+          "name": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+          "orderNumber": 9,
+          "uniqueKey": "userPaymentProvider"
+        }
+      ],
+      "stringProperties": [
+        {
+          "color": "#93c47d",
+          "description": "User Name",
+          "errorMessage": "Name must be alphanumeric, can include spaces and hyphens, and be between 2 to 128 characters.",
+          "freezeColumnIfFilled": true,
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_NAME",
+          "orderNumber": 1,
+          "pattern": "^[A-Za-z0-9 \\-]{2,128}$",
+          "type": "string",
+          "uniqueKey": "userPrefferedName"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Phone Number",
+          "errorMessage": "Phone Number must be 10 digits.",
+          "freezeColumnIfFilled": true,
+          "isRequired": true,
+          "isUnique": true,
+          "name": "HCM_ADMIN_CONSOLE_USER_PHONE_NUMBER",
+          "orderNumber": 2,
+          "pattern": "^[6-9][0-9]{9}$",
+          "type": "string",
+          "uniqueKey": "userPhoneNumber"
+        },
+        {
+          "color": "#93c47d",
+          "description": "User Role",
+          "errorMessage": "At least one user role is required.",
+          "freezeColumnIfFilled": true,
+          "freezeTillData": true,
+          "hideColumn": true,
+          "multiSelectDetails": {
+            "enum": [
+              "DISTRIBUTOR",
+              "HEALTH_FACILITY_WORKER",
+              "WAREHOUSE_MANAGER",
+              "NATIONAL_SUPERVISOR",
+              "DISTRICT_SUPERVISOR",
+              "TEAM_SUPERVISOR",
+              "PROVINCIAL_SUPERVISOR",
+              "DASHBOARD_VIEWER",
+              "PROXIMITY_SUPERVISOR",
+              "CAMPAIGN_SUPERVISOR",
+              "PAYMENT_EDITOR",
+              "PAYMENT_REVIEWER",
+              "PAYMENT_APPROVER",
+              "FIELD_SUPPORT"
+            ],
+            "maxSelections": 5,
+            "minSelections": 1
+          },
+          "name": "HCM_ADMIN_CONSOLE_USER_ROLE",
+          "orderNumber": 3,
+          "prefix": "ACCESSCONTROL_ROLES_ROLES_",
+          "uniqueKey": "userRoles"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Boundary Code (Mandatory)",
+          "errorMessage": "Boundary Code is required and must be a valid string.",
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+          "orderNumber": 6,
+          "type": "string",
+          "uniqueKey": "boundaryCodes"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Worker Registry ID",
+          "freezeColumn": true,
+          "hideColumn": false,
+          "isUpdate": false,
+          "name": "HCM_ADMIN_CONSOLE_USER_WORKER_ID",
+          "orderNumber": 8,
+          "type": "string",
+          "uniqueKey": "userWorkerId"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Payee Phone Number",
+          "errorMessage": "Payee Phone Number must be a valid string.",
+          "isRequired": false,
+          "name": "HCM_ADMIN_CONSOLE_USER_PAYEE_PHONE_NUMBER",
+          "orderNumber": 10,
+          "requiredIf": {
+            "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+            "values": [
+              "MTN"
+            ]
+          },
+          "type": "string",
+          "uniqueKey": "userPayeePhoneNumber"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Payee Name",
+          "errorMessage": "Payee Name must be alphanumeric (spaces allowed) and max 100 characters.",
+          "isRequired": false,
+          "maxLength": 100,
+          "name": "HCM_ADMIN_CONSOLE_USER_PAYEE_NAME",
+          "orderNumber": 11,
+          "pattern": "^[A-Za-z0-9 ]{1,100}$",
+          "requiredIf": {
+            "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+            "values": [
+              "BANK",
+              "MTN"
+            ]
+          },
+          "type": "string",
+          "uniqueKey": "userPayeeName"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Bank Account",
+          "errorMessage": "Bank Account must be exactly 10 digits when provider is BANK.",
+          "isRequired": false,
+          "name": "HCM_ADMIN_CONSOLE_USER_BANK_ACCOUNT",
+          "orderNumber": 12,
+          "pattern": "^[0-9]{10}$",
+          "requiredIf": {
+            "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+            "values": [
+              "BANK"
+            ]
+          },
+          "type": "string",
+          "uniqueKey": "userBankAccount"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Bank Code",
+          "errorMessage": "Bank Code must be blank, 3 digits, or 9 digits when provider is BANK.",
+          "isRequired": false,
+          "name": "HCM_ADMIN_CONSOLE_USER_BANK_CODE",
+          "orderNumber": 13,
+          "pattern": "^$|^[0-9]{3}$|^[0-9]{9}$",
+          "requiredIf": {
+            "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+            "values": [
+              "BANK"
+            ]
+          },
+          "type": "string",
+          "uniqueKey": "userBankCode"
+        },
+        {
+          "color": "#93c47d",
+          "description": "Beneficiary Code",
+          "errorMessage": "Beneficiary Code must be alphanumeric and max 35 characters.",
+          "isRequired": false,
+          "maxLength": 35,
+          "name": "HCM_ADMIN_CONSOLE_USER_BENEFICIARY_CODE",
+          "orderNumber": 14,
+          "pattern": "^[A-Za-z0-9]{1,35}$",
+          "requiredIf": {
+            "column": "HCM_ADMIN_CONSOLE_USER_PAYMENT_PROVIDER",
+            "values": [
+              "BANK"
+            ]
+          },
+          "type": "string",
+          "uniqueKey": "userBeneficiaryCode"
+        },
+        {
+          "color": "#93c47d",
+          "description": "user name",
+          "errorMessage": "Username must be 3–30 characters long, start with a letter, and contain only letters, numbers, dots (.), underscores (_), or hyphens (-).",
+          "freezeColumn": false,
+          "freezeColumnIfFilled": true,
+          "freezeTillData": true,
+          "isUnique": true,
+          "name": "UserName",
+          "orderNumber": 6,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9._-]{2,29}$",
+          "type": "string",
+          "uniqueKey": "userUserName"
+        },
+        {
+          "color": "#ffff00",
+          "description": "password",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "minLength": 8,
+          "name": "Password",
+          "orderNumber": 15,
+          "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$",
+          "showInProcessed": true,
+          "type": "string",
+          "uniqueKey": "userPassword"
+        },
+        {
+          "color": "#ffff00",
+          "description": "status",
+          "freezeColumn": true,
+          "hideColumn": false,
+          "isUpdate": true,
+          "name": "#status#",
+          "orderNumber": 16,
+          "showInProcessed": true,
+          "type": "string"
+        },
+        {
+          "color": "#ffff00",
+          "description": "error details",
+          "freezeColumn": true,
+          "hideColumn": false,
+          "isUpdate": true,
+          "name": "#errorDetails#",
+          "orderNumber": 17,
+          "showInProcessed": true,
+          "type": "string"
+        },
+        {
+          "color": "#ffff00",
+          "description": "uuid",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "isUpdate": true,
+          "name": "UserService Uuids",
+          "orderNumber": 18,
+          "type": "string",
+          "uniqueKey": "userServiceUuids"
+        },
+        {
+          "color": "#93C47D",
+          "description": "Boundary Name",
+          "hideColumn": true,
+          "isRequired": false,
+          "name": "HCM_ADMIN_CONSOLE_BOUNDARY_NAME",
+          "orderNumber": 7,
+          "type": "string",
+          "uniqueKey": "boundaryName"
+        }
+      ]
+    },
+    "title": "user"
+  },
+  "id": "b51a9ce7-ac92-417c-baf2-6e3cd0fc7f4e",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.schemas",
+  "tenantId": "mz",
+  "uniqueIdentifier": "user"
+}

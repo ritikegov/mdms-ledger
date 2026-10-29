@@ -1,0 +1,292 @@
+{
+  "auditDetails": {
+    "createdBy": "961ad45f-5a9c-44df-affa-ced9831ffdeb",
+    "createdTime": 1782651219959,
+    "lastModifiedBy": "961ad45f-5a9c-44df-affa-ced9831ffdeb",
+    "lastModifiedTime": 1782651219959
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "INVENTORY_RECORDSTOCK_dateOfEntry_ERROR",
+            "fieldName": "dateOfEntry",
+            "format": "date",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": true,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt_mandatory_message",
+            "systemDate": true,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_dateOfReceipt_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "INVENTORY_RECORDSTOCK_administrativeArea_ERROR",
+            "fieldName": "administrativeArea",
+            "format": "locality",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea_mandatory_message",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_administrativeArea_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "INVENTORY_RECORDSTOCK_facilityToWhich_ERROR",
+            "fieldName": "facilityToWhich",
+            "format": "custom",
+            "helpText": "MANAGESTOCK_WAREHOUSE_label_facilityToWhich_HELPTEXT_LABEL",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "INVENTORY_RECORDSTOCK_teamCode_ERROR",
+            "fieldName": "teamCode",
+            "format": "scanner",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APP_CONFIG_INVENTORY_warehouseDetails_teamCode_LABEL",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": [
+                {
+                  "condition": "warehouseDetails.facilityToWhich==DELIVERY_TEAM"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "description": "APPONE_MANAGESTOCK_WAREHOUSE_SCREEN_DESCRIPTION",
+    "flow": "RECORDSTOCK",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_MANAGESTOCK_WAREHOUSE_ACTION_BUTTON_LABEL_1",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "stockDetails",
+              "type": "form"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_MANAGESTOCK_WAREHOUSE_SCREEN_HEADING",
+    "module": "INVENTORY",
+    "navigateTo": {
+      "name": "stockDetails",
+      "type": "form"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "stock",
+          "data": [
+            {
+              "key": "stockEntryType",
+              "value": "{{navigation.stockEntryType}}"
+            },
+            {
+              "key": "transactionType",
+              "value": "{{navigation.transactionType}}"
+            },
+            {
+              "key": "primaryRole",
+              "value": "{{navigation.primaryRole}}"
+            },
+            {
+              "key": "secondaryRole",
+              "value": "{{navigation.secondaryRole}}"
+            },
+            {
+              "key": "senderPartyType",
+              "value": "{{fn:getSecondaryType(formData.stockDetails.facilityFromWhich)}}"
+            },
+            {
+              "key": "secondaryType",
+              "value": "{{fn:getSecondaryType(formData.stockDetails.facilityFromWhich)}}"
+            },
+            {
+              "key": "receiverPartyType",
+              "value": "{{fn:getSecondaryType(formData.warehouseDetails.facilityToWhich)}}"
+            },
+            {
+              "key": "mrnNumber",
+              "value": "{{navigation.mrnNumber}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "INVENTORY_RECORDSTOCK_MESSAGE"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "STOCK",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create stock."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "UPDATE_STOCK_BALANCE",
+        "properties": {
+          "entity": "STOCK",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to update stock balance."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "mrnNumber",
+              "value": "{{navigation.mrnNumber}}"
+            }
+          ],
+          "name": "stockSuccess",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "INVENTORY_STOCKSUCCESS_MESSAGE"
+              }
+            }
+          ],
+          "popUntilPageName": "manageStock",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "warehouseDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-28-006361",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "e8e5edc8-9a48-4624-812e-8e1312ebe847",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "RECORDSTOCK.warehouseDetails.CMP-2026-06-28-006361.INVENTORY"
+}

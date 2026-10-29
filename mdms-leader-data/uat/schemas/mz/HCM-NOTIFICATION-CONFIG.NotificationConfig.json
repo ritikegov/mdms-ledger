@@ -1,0 +1,126 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1782282799030,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1782282799030
+  },
+  "code": "HCM-NOTIFICATION-CONFIG.NotificationConfig",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "campaignType": {
+        "type": "string"
+      },
+      "emailEnabled": {
+        "type": "boolean"
+      },
+      "eventNotifications": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "eventType": {
+              "type": "string"
+            },
+            "placeholders": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "recipientRoles": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "recipientType": {
+              "type": "string"
+            },
+            "scheduledNotifications": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "cancelConditions": {
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "type": "object"
+                  },
+                  "delayHours": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "delayType": {
+                    "enum": [
+                      "BEFORE_START",
+                      "AFTER_EVENT"
+                    ],
+                    "type": "string"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "sendTime": {
+                    "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$",
+                    "type": "string"
+                  },
+                  "templateCode": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "templateCode",
+                  "enabled"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "senderRoles": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "eventType",
+            "enabled"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "locale": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "smsEnabled": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "campaignType",
+      "smsEnabled",
+      "locale",
+      "eventNotifications"
+    ],
+    "title": "HCM Notification Config Schema",
+    "type": "object",
+    "x-unique": [
+      "campaignType"
+    ]
+  },
+  "description": "Schema for HCM Notification Configuration",
+  "id": "e04d2863-60fe-47d6-a50d-06722a50c6bf",
+  "isActive": true,
+  "tenantId": "mz"
+}

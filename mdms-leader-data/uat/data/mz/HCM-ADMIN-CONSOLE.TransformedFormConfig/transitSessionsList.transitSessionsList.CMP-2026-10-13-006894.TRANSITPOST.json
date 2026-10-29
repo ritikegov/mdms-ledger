@@ -1,0 +1,348 @@
+{
+  "auditDetails": {
+    "createdBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "createdTime": 1791881778160,
+    "lastModifiedBy": "8ca0fd96-d0d8-4c1d-b209-4aa5518f78e7",
+    "lastModifiedTime": 1791881805895
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "GV_SESSIONS_EMPTY_DESCRIPTION",
+            "fieldName": "emptyState",
+            "format": "infoCard",
+            "label": "GV_SESSIONS_EMPTY_MESSAGE",
+            "type": "template",
+            "visible": "{{fn:isEmpty(contextData)}}"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "fieldName": "sessionLocationName",
+                  "format": "textTemplate",
+                  "properties": {
+                    "bottomGap": 8,
+                    "style": "headingL"
+                  },
+                  "type": "template",
+                  "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
+                },
+                {
+                  "fieldName": "lastUsedChip",
+                  "format": "tag",
+                  "label": "GV_SESSION_LAST_USED_ON",
+                  "labelArgs": [
+                    "{{fn:formatDate(item.lastActivityTs, 'date', 'dd MMM yyyy HH:mm')}}"
+                  ],
+                  "properties": {
+                    "bottomGap": 12,
+                    "icon": "Schedule",
+                    "tagType": "monochrome"
+                  },
+                  "type": "template"
+                },
+                {
+                  "data": [
+                    {
+                      "key": "GV_SUMMARY_LOCATION_TYPE",
+                      "value": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}"
+                    },
+                    {
+                      "key": "GV_SUMMARY_SESSION_DATE",
+                      "value": "{{fn:formatDate(item.UserActionModel.clientAuditDetails.createdTime, 'date', 'dd MMM yyyy')}}"
+                    },
+                    {
+                      "key": "GV_METRIC_VACCINATED_TODAY",
+                      "value": "{{item.children.length}}"
+                    },
+                    {
+                      "key": "GV_METRIC_VACCINATED_BY_GENDER",
+                      "value": "{{item.malesChildren.length}}M | {{item.femaleChildren.length}}F"
+                    },
+                    {
+                      "key": "GV_METRIC_CHILDREN_REFERRED",
+                      "value": "{{item.referrals.length}}"
+                    }
+                  ],
+                  "fieldName": "sessionSummary",
+                  "format": "labelPairList",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "resumeSession",
+                  "format": "button",
+                  "label": "GV_RESUME_SESSION_BUTTON",
+                  "mandatory": true,
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "SessionClientReferenceId",
+                            "value": "{{item.UserActionModel.clientReferenceId}}"
+                          },
+                          {
+                            "key": "SessionType",
+                            "value": "TRANSIT"
+                          }
+                        ],
+                        "name": "transitSessionOverview",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "medium",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "sessionCard",
+              "format": "card",
+              "properties": {
+                "cardType": "secondary",
+                "spacing": 0,
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "fieldName": "listViewSessions",
+            "format": "listView",
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "GV_TRANSIT_SESSIONS_DESCRIPTION",
+    "flow": "transitSessionsList",
+    "footer": [
+      {
+        "fieldName": "startSession",
+        "format": "button",
+        "label": "GV_START_SESSION_BUTTON",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "transitSessionSetup",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "fieldName": "backLink",
+        "format": "backLink",
+        "label": "GV_BACK_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "HOME",
+              "type": "HOME"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "GV_TRANSIT_SESSIONS_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "tenantId",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{singleton.selectedProject.tenantId}}"
+            },
+            {
+              "key": "projectId",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{singleton.selectedProject.id}}"
+            },
+            {
+              "key": "boundaryCode",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{singleton.boundary.code}}"
+            }
+          ],
+          "name": "sessions",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "isSuccessorErrorScreen": false,
+    "module": "TRANSITPOST",
+    "navigateTo": null,
+    "order": 1,
+    "page": "transitSessionsList",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-13-006894",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "computed": {
+        "_maxActivityTs": {
+          "condition": {
+            "else": "{{_maxReferralTs}}",
+            "if": {
+              "left": "{{_maxChildTs}}",
+              "operator": "gt",
+              "right": "{{_maxReferralTs}}"
+            },
+            "then": "{{_maxChildTs}}"
+          },
+          "fallback": 0,
+          "order": 3
+        },
+        "_maxChildTs": {
+          "from": "children",
+          "order": 1,
+          "reduce": {
+            "fallback": 0,
+            "field": "clientAuditDetails.createdTime",
+            "operation": "max"
+          }
+        },
+        "_maxReferralTs": {
+          "from": "referrals",
+          "order": 2,
+          "reduce": {
+            "fallback": 0,
+            "field": "clientAuditDetails.createdTime",
+            "operation": "max"
+          }
+        },
+        "lastActivityTs": {
+          "condition": {
+            "else": "{{UserActionModel.clientAuditDetails.createdTime}}",
+            "if": {
+              "left": "{{_maxActivityTs}}",
+              "operator": "gt",
+              "right": 0
+            },
+            "then": "{{_maxActivityTs}}"
+          },
+          "fallback": "{{UserActionModel.clientAuditDetails.createdTime}}",
+          "order": 4
+        }
+      },
+      "filters": [
+        {
+          "equals": "TRANSIT",
+          "field": "additionalFields.fields.sessionType"
+        }
+      ],
+      "relations": [
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "children"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "MALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "malesChildren"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "FEMALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "femaleChildren"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_REFERRAL",
+              "field": "additionalFields.fields.formType"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "referrals"
+        }
+      ],
+      "rootEntity": "UserActionModel",
+      "searchConfig": {
+        "orderBy": {
+          "field": "clientCreatedTime",
+          "order": "DESC"
+        },
+        "primary": "userAction",
+        "select": [
+          "userAction"
+        ]
+      },
+      "wrapperName": "TransitSessionsListWrapper"
+    }
+  },
+  "id": "8e70c3f8-dbe3-4b70-8c1c-8514d0a5e03d",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "transitSessionsList.transitSessionsList.CMP-2026-10-13-006894.TRANSITPOST"
+}

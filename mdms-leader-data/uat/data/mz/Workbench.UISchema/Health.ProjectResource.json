@@ -1,0 +1,50 @@
+{
+  "auditDetails": {
+    "createdBy": "6920b276-0532-4fdc-82b0-1ad101dddbc2",
+    "createdTime": 1702543896328,
+    "lastModifiedBy": "caad2332-b4f7-44b1-bf95-3b772502f210",
+    "lastModifiedTime": 1704455728284
+  },
+  "data": {
+    "addAPI": {
+      "requestBody": "{\"ProjectResource\":{}}",
+      "requestJson": "ProjectResource",
+      "responseJson": "ProjectResource.id",
+      "url": "/project/resource/v1/_create"
+    },
+    "custom": [
+      {
+        "dataSource": {
+          "API": "/project/v1/_search",
+          "customFunction": "(data)=>{return data?.Project.map(obj=>({label:`${obj?.name}/${obj?.address?.boundaryType}/${obj?.address?.boundary}`,value:obj.id})); }",
+          "requestBody": "{\"Projects\":  [{\"tenantId\": \"mz\", \"startDate\": 1686853800000}]}",
+          "requestParams": "{\"limit\":100,\"offset\":0,\"tenantId\":\"mz\"}",
+          "responseFieldPath": "id",
+          "responseJSON": "Project"
+        },
+        "fieldPath": "projectId",
+        "prefix": " ",
+        "suffix": ""
+      },
+      {
+        "dataSource": {
+          "API": "/product/variant/v1/_search",
+          "customFunction": "(data)=>{ return data?.ProductVariant.map(obj=>obj.id); }",
+          "requestBody": "{\"ProductVariant\":{}}",
+          "requestParams": "{\"limit\":100,\"offset\":0,\"tenantId\":\"mz\"}",
+          "responseFieldPath": "productVariantId",
+          "responseJSON": "ProductVariant"
+        },
+        "fieldPath": "resource.productVariantId",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "schemaCode": "Health.ProjectResource"
+  },
+  "id": "1aed9555-6ae4-4f6b-89b7-2d87ea532563",
+  "isActive": true,
+  "schemaCode": "Workbench.UISchema",
+  "tenantId": "mz",
+  "uniqueIdentifier": "Health.ProjectResource"
+}

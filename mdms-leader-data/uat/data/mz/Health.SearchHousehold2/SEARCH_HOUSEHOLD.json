@@ -1,0 +1,143 @@
+{
+  "auditDetails": {
+    "createdBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "createdTime": 1701855595437,
+    "lastModifiedBy": "03dc723f-7f45-4c34-89fd-f0c997cf8326",
+    "lastModifiedTime": 1701855595437
+  },
+  "data": {
+    "actionLabel": "HCM_ADD_HOUSEHOLD",
+    "actionLink": "workbench-ui/employee/workbench/mdms-add-v2?moduleName=Health&masterName=Household",
+    "actionRole": "SYSTEM_ADMINISTRATOR",
+    "additionalSections": { },
+    "apiDetails": {
+      "filterFormJsonPath": "requestBody.Household",
+      "masterName": "commonUiConfig",
+      "minParametersForSearchForm": 0,
+      "moduleName": "SearchDefaultConfig",
+      "requestBody": {
+        "Household": {
+          "tenantId": "mz"
+        }
+      },
+      "requestParam": {
+        "includeDeleted": true,
+        "limit": 1,
+        "offset": 0,
+        "tenantId": "mz"
+      },
+      "searchFormJsonPath": "requestBody.Household",
+      "serviceName": "/household/v1/_search",
+      "tableFormJsonPath": "requestParam"
+    },
+    "label": "SEARCH_HOUSEHOLD",
+    "sections": {
+      "search": {
+        "children": { },
+        "label": "",
+        "show": true,
+        "uiConfig": {
+          "defaultValues": {
+            "boundaryCode": "",
+            "clientReferenceId": "",
+            "id": ""
+          },
+          "fields": [
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "CLIENT_ID",
+              "label": "CLIENT_ID",
+              "populators": {
+                "error": "HOUSEHOLD_CLIENT_ID_ERR_MSG",
+                "name": "id",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,100}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "CLIENT_REF_ID",
+              "label": "CLIENT_REF_ID",
+              "populators": {
+                "error": "HOUSEHOLD_CLIENT_REFF_ID_ERR_MSG",
+                "name": "clientReferenceId",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,100}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "disable": false,
+              "isMandatory": false,
+              "key": "BOUNDARY_CODE",
+              "label": "BOUNDARY_CODE",
+              "populators": {
+                "error": "HOUSEHOLD_BOUNDARY_CODE_ERR_MSG",
+                "name": "boundaryCode",
+                "validation": {
+                  "pattern": "^[^\\$<>?\\\\~!@$%^()+={}\\[\\]*:;“”‘’]{1,100}$"
+                }
+              },
+              "preProcess": {
+                "convertStringToRegEx": [
+                  "populators.validation.pattern"
+                ]
+              },
+              "type": "text"
+            }
+          ],
+          "formClassName": "custom-both-clear-search",
+          "headerStyle": null,
+          "minReqFields": 0,
+          "primaryLabel": "ES_COMMON_SEARCH",
+          "secondaryLabel": "ES_COMMON_CLEAR_SEARCH"
+        }
+      },
+      "searchResult": {
+        "children": { },
+        "label": "Household",
+        "show": true,
+        "uiConfig": {
+          "columns": [
+            {
+              "jsonPath": "id",
+              "label": "CLIENT_ID"
+            },
+            {
+              "jsonPath": "clientReferenceId",
+              "label": "CLIENT_REF_ID"
+            },
+            {
+              "jsonPath": "boundaryCode",
+              "label": "BOUNDARY_CODE"
+            }
+          ],
+          "enableColumnSort": true,
+          "enableGlobalSearch": false,
+          "resultsJsonPath": "Households"
+        }
+      }
+    },
+    "type": "search"
+  },
+  "id": "68036e28-b96e-498b-bd6e-13555589e9b2",
+  "isActive": true,
+  "schemaCode": "Health.SearchHousehold2",
+  "tenantId": "mz",
+  "uniqueIdentifier": "SEARCH_HOUSEHOLD"
+}

@@ -1,0 +1,232 @@
+{
+  "auditDetails": {
+    "createdBy": "d2314122-e795-462a-bef3-eea940559369",
+    "createdTime": 1769678935203,
+    "lastModifiedBy": "d2314122-e795-462a-bef3-eea940559369",
+    "lastModifiedTime": 1769678935203
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "fieldName": "mrnTag",
+                      "format": "tag",
+                      "label": "MRN - {{item.groupKey}}",
+                      "properties": {
+                        "icon": "Info",
+                        "tagType": "monochrome"
+                      },
+                      "type": "template"
+                    },
+                    {
+                      "fieldName": "dateOfEntry",
+                      "format": "textTemplate",
+                      "type": "template",
+                      "value": "{{fn:formatDate(item.items[0].dateOfEntry, 'date', dd MMM yyyy)}}"
+                    }
+                  ],
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  },
+                  "type": "template"
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "fieldName": "sender",
+                          "format": "textTemplate",
+                          "type": "template",
+                          "value": "{{fn:getFirstPagePartyLabel(item.items[0].additionalFields.fields)}}"
+                        },
+                        {
+                          "fieldName": "senderId",
+                          "format": "textTemplate",
+                          "type": "template",
+                          "value": "{{fn:getFirstPageParty(item.items[0].additionalFields.fields, item.items[0].senderId, item.items[0].receiverId)}}"
+                        }
+                      ],
+                      "fieldName": "senderColumn",
+                      "format": "column",
+                      "properties": {
+                        "mainAxisAlignment": "spaceBetween",
+                        "mainAxisSize": "min"
+                      },
+                      "type": "template"
+                    },
+                    {
+                      "fieldName": "qrPopup",
+                      "format": "actionPopup",
+                      "label": "INVENTORY_VIEW_QR_LABEL",
+                      "properties": {
+                        "mainAxisAlignment": "start",
+                        "mainAxisSize": "min",
+                        "popupConfig": {
+                          "barrierDismissible": true,
+                          "body": [
+                            {
+                              "backgroundColor": "white",
+                              "data": "{{item.items[0].additionalFields.fields.mrnNumber}}",
+                              "dataModuleColor": "black",
+                              "errorCorrectionLevel": "M",
+                              "fieldName": "qrViewInventory",
+                              "format": "qr_view",
+                              "padding": 16,
+                              "size": "medium",
+                              "type": "template"
+                            }
+                          ],
+                          "footerActions": [ ],
+                          "showCloseButton": true,
+                          "title": "INVENTORY_QR_CODE_TITLE",
+                          "titleIcon": "qr",
+                          "type": "default"
+                        },
+                        "size": "medium",
+                        "type": "tertiary"
+                      },
+                      "suffixIcon": "qr",
+                      "type": "template"
+                    }
+                  ],
+                  "fieldName": "senderRow",
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  },
+                  "type": "template"
+                },
+                {
+                  "child": {
+                    "fieldName": "productVariant",
+                    "format": "textTemplate",
+                    "type": "template",
+                    "value": "{{item.additionalFields.fields.sku}}: {{item.quantity}}"
+                  },
+                  "dataSource": "item.items",
+                  "fieldName": "groupedItems",
+                  "format": "listView",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "viewTransactionButton",
+                  "format": "button",
+                  "label": "APP_CONFIG_INVENTORY_viewTransaction_SELECT_TRANSACTION",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "selectedStock",
+                            "value": "{{item.groupKey}}"
+                          }
+                        ],
+                        "name": "viewTransactionDetails",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "large",
+                    "type": "primary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "stockCard",
+              "format": "card",
+              "type": "template"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": false,
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "viewTransaction",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "APP_CONFIG_INVENTORY_viewTransaction_BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": { }
+          }
+        ]
+      }
+    ],
+    "heading": "APP_CONFIG_INVENTORY_viewTransaction_SELECT_THE_MRN_NUMBER",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "clientCreatedBy",
+              "operation": "equals",
+              "value": "{{singleton.loggedInUserUuid}}"
+            }
+          ],
+          "name": "stock",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 5,
+    "page": "viewTransaction",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-01-29-005351",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupBy": "additionalFields.fields.mrnNumber",
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "StockModel",
+          "match": {
+            "equalsFrom": "{{singleton.loggedInUserUuid}}",
+            "field": "clientAuditDetails.createdBy"
+          },
+          "name": "stock"
+        }
+      ],
+      "rootEntity": "StockModel",
+      "searchConfig": {
+        "primary": "stock",
+        "select": [
+          "stock"
+        ]
+      },
+      "wrapperName": "ViewStockWrapper"
+    }
+  },
+  "id": "3395397b-5aeb-4f2c-b5ba-8b78720c8f74",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "viewTransaction.viewTransaction.CMP-2026-01-29-005351.INVENTORY"
+}

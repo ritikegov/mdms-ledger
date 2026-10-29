@@ -1,0 +1,188 @@
+{
+  "auditDetails": {
+    "createdBy": "f7ccc4a6-647f-46d7-bbc3-735aedc5de91",
+    "createdTime": 1769489736934,
+    "lastModifiedBy": "f7ccc4a6-647f-46d7-bbc3-735aedc5de91",
+    "lastModifiedTime": 1769489736934
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ACTION1",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_GIVE_TABLET",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ACTION2",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_WRITE_CODE",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ACTION3",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "APPONE_DELIVERYFLOW_DELIVERYDETAIL_ACTIONS_SPAQ",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "systemDate": true,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "description": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SCREEN_DESCRIPTION",
+    "flow": "DELIVERY",
+    "footer": [
+      {
+        "format": "button",
+        "label": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SUBMIT_LABEL",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "household-acknowledgement",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "APPONE_DELIVERYFLOW_DELIVERYDETAILS_ACTIONS_SCREEN_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": {
+      "name": "household-acknowledgement",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "delivery",
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "cycleIndex",
+              "value": "{{contextData.navigation.cycleIndex}}"
+            },
+            {
+              "key": "doseIndex",
+              "value": "{{contextData.navigation.doseIndex}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to fetch config."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "HOUSEHOLD, INDIVIDUAL, PROJECTBENEFICIARY, MEMBER",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create household."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "ProjectBeneficiaryClientReferenceId",
+              "value": "{{contextData.navigation.ProjectBeneficiaryClientReferenceId}}"
+            },
+            {
+              "key": "HouseholdClientReferenceId",
+              "value": "{{contextData.navigation.HouseholdClientReferenceId}}"
+            }
+          ],
+          "name": "deliverySuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 2,
+    "page": "DeliveryChecklist",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-01-27-005303",
+    "showTabView": false,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "f61083d7-5e9b-4eeb-b09e-bc0ebdd1bab4",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "DELIVERY.DeliveryChecklist.CMP-2026-01-27-005303.REGISTRATION"
+}

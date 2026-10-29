@@ -1,0 +1,671 @@
+{
+  "auditDetails": {
+    "createdBy": "6c541395-f4c5-4b57-901f-d02471432aed",
+    "createdTime": 1791785933468,
+    "lastModifiedBy": "6c541395-f4c5-4b57-901f-d02471432aed",
+    "lastModifiedTime": 1791786866789
+  },
+  "data": {
+    "active": true,
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "description": "HCM_CLOSE_HOUSEHOLD_SUCCESS_DESCRIPTION",
+            "fieldName": "closeHouseholdSuccess",
+            "format": "panelCard",
+            "heading": "HCM_CLOSE_HOUSEHOLD_SUCCESS_HEADING",
+            "label": "HCM_CLOSE_HOUSEHOLD_SUCCESS_HEADING",
+            "mandatory": true,
+            "primaryAction": {
+              "fieldName": "GoHome",
+              "format": "button",
+              "hidden": false,
+              "label": "HCM_CLOSE_HOUSEHOLD_SUCCESS_GO_BACK_BUTTON",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "name": "Home",
+                    "type": "HOME"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "HCM_CLOSE_HOUSEHOLD_SUCCESS_GO_BACK_BUTTON",
+            "properties": {
+              "type": "success"
+            },
+            "type": "template"
+          }
+        ],
+        "footer": [ ],
+        "header": [ ],
+        "initActions": [ ],
+        "isSuccessorErrorScreen": true,
+        "name": "closeHouseholdSuccess",
+        "navigateTo": null,
+        "order": 2,
+        "preventScreenCapture": false,
+        "screenType": "TEMPLATE",
+        "submitCondition": null
+      },
+      {
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "closeHouseholdRegistration",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "closeHouseholdRegistration",
+              "data": [ ],
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "HOUSEHOLD, INDIVIDUAL, MEMBER, PROJECTBENEFICIARY",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_CREATE_STOCK"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "closeHouseholdSuccess",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "HCM_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 1,
+        "pages": [
+          {
+            "actionLabel": "HCM_COMMON_NEXT_BUTTON",
+            "body": null,
+            "conditionalNavigateTo": null,
+            "conditions": null,
+            "description": "HCM_CLOSE_HOUSEHOLD_DETAILS_DESCRIPTION",
+            "flow": "closeHouseholdRegistration",
+            "footer": [
+              {
+                "format": "button",
+                "label": "HCM_COMMON_NEXT_BUTTON",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "HCM_CLOSE_HOUSEHOLD_MISSED_CHILDREN_LABEL",
+            "label": "HCM_CLOSE_HOUSEHOLD_MISSED_CHILDREN_LABEL",
+            "module": "MISSEDCHILDREN",
+            "onAction": [
+              {
+                "actionType": "FETCH_TRANSFORMER_CONFIG",
+                "properties": {
+                  "configName": "closeHouseholdRegistration",
+                  "data": [ ],
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "HCM_ERROR_FETCH_CONFIG"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "CREATE_EVENT",
+                "properties": {
+                  "entity": "HOUSEHOLD, INDIVIDUAL, MEMBER, PROJECTBENEFICIARY",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "HCM_ERROR_CREATE_STOCK"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [ ],
+                  "name": "closeHouseholdSuccess",
+                  "onError": [
+                    {
+                      "actionType": "SHOW_TOAST",
+                      "properties": {
+                        "message": "HCM_ERROR_NAVIGATION"
+                      }
+                    }
+                  ],
+                  "type": "TEMPLATE"
+                }
+              }
+            ],
+            "order": 1,
+            "page": "closeHouseholdDetails",
+            "preventScreenCapture": false,
+            "project": "CMP-2026-10-12-006882",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_administrativeArea_ERROR",
+                "fieldName": "administrativeArea",
+                "format": "locality",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_CLOSE_HOUSEHOLD_VILLAGE_NAME_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_VALIDATION_REQUIRED_NOT_EMPTY",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_administrativeArea_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_latLng_ERROR",
+                "fieldName": "latLng",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_CLOSE_HOUSEHOLD_GPS_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_VALIDATION_REQUIRED_NOT_EMPTY",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_latLng_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [ ],
+                "enums": [ ],
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_headName_ERROR",
+                "fieldName": "headName",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_CLOSE_HOUSEHOLD_HEAD_NAME_LABEL",
+                "lengthRange": {
+                  "errorMessage": "HCM_VALIDATION_LENGTH_2_TO_200",
+                  "maxLength": "200",
+                  "minLength": "2"
+                },
+                "mandatory": true,
+                "order": 3,
+                "pattern": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$",
+                "pattern.message": "HCM_VALIDATION_NO_SPECIAL_CHARACTERS",
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_VALIDATION_REQUIRED_FIELD_DOT",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_headName_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "HCM_VALIDATION_NO_SPECIAL_CHARACTERS",
+                    "type": "pattern",
+                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
+                  },
+                  {
+                    "message": "HCM_VALIDATION_LENGTH_2_TO_200",
+                    "type": "minLength",
+                    "value": "2"
+                  },
+                  {
+                    "message": "HCM_VALIDATION_LENGTH_2_TO_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "scanner",
+                "format": "scanner",
+                "helpText": "",
+                "hidden": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_CLOSE_HOUSEHOLD_SCAN_VOUCHER_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "ABSENT",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_ABSENT"
+                  },
+                  {
+                    "code": "REFUSAL",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_REFUSAL"
+                  },
+                  {
+                    "code": "NOT_VISITED",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_NOT_VISITED"
+                  },
+                  {
+                    "code": "HOUSE_NOT_REVISITED",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_HOUSE_NOT_REVISITED"
+                  },
+                  {
+                    "code": "ASLEEP",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_ASLEEP"
+                  },
+                  {
+                    "code": "CHILD_VACCINATED_IN_ROUTINE",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_CHILD_VACCINATED_ROUTINE"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "HCM_COMMON_OTHER"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "ABSENT",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_ABSENT"
+                  },
+                  {
+                    "code": "REFUSAL",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_REFUSAL"
+                  },
+                  {
+                    "code": "NOT_VISITED",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_NOT_VISITED"
+                  },
+                  {
+                    "code": "HOUSE_NOT_REVISITED",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_HOUSE_NOT_REVISITED"
+                  },
+                  {
+                    "code": "ASLEEP",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_ASLEEP"
+                  },
+                  {
+                    "code": "CHILD_VACCINATED_IN_ROUTINE",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REASON_CHILD_VACCINATED_ROUTINE"
+                  },
+                  {
+                    "code": "OTHER",
+                    "name": "HCM_COMMON_OTHER"
+                  }
+                ],
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_reasonNotVaccinated_ERROR",
+                "fieldName": "reasonNotVaccinated",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_CLOSE_HOUSEHOLD_REASON_NOT_VACCINATED_LABEL",
+                "mandatory": true,
+                "order": 5,
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_VALIDATION_REQUIRED_NOT_EMPTY",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_reasonNotVaccinated_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "PLAY_AREAS",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_PLAY_AREAS"
+                  },
+                  {
+                    "code": "MARKET",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_MARKET"
+                  },
+                  {
+                    "code": "SCHOOL",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_SCHOOL"
+                  },
+                  {
+                    "code": "FARM",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_FARM"
+                  },
+                  {
+                    "code": "SOCIAL_EVENT",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_SOCIAL_EVENT"
+                  },
+                  {
+                    "code": "TRAVELLING",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_TRAVELLING"
+                  },
+                  {
+                    "code": "PARENT_NOT_AT_HOME",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_PARENT_NOT_HOME"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "PLAY_AREAS",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_PLAY_AREAS"
+                  },
+                  {
+                    "code": "MARKET",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_MARKET"
+                  },
+                  {
+                    "code": "SCHOOL",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_SCHOOL"
+                  },
+                  {
+                    "code": "FARM",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_FARM"
+                  },
+                  {
+                    "code": "SOCIAL_EVENT",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_SOCIAL_EVENT"
+                  },
+                  {
+                    "code": "TRAVELLING",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_TRAVELLING"
+                  },
+                  {
+                    "code": "PARENT_NOT_AT_HOME",
+                    "name": "HCM_CLOSE_HOUSEHOLD_WHERE_PARENT_NOT_HOME"
+                  }
+                ],
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_whereWasChild_ERROR",
+                "fieldName": "whereWasChild",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_CLOSE_HOUSEHOLD_WHERE_WAS_CHILD_LABEL",
+                "mandatory": true,
+                "order": 6,
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_VALIDATION_REQUIRED_NOT_EMPTY",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_whereWasChild_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "closeHouseholdDetails.reasonNotVaccinated=='ABSENT'"
+                    }
+                  ]
+                }
+              },
+              {
+                "deleteFlag": false,
+                "dropDownOptions": [
+                  {
+                    "code": "RELIGIOUS_BELIEFS",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_RELIGIOUS"
+                  },
+                  {
+                    "code": "VACCINE_SIDE_EFFECTS",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_SIDE_EFFECTS"
+                  },
+                  {
+                    "code": "TOO_MANY_DOSES",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_TOO_MANY"
+                  },
+                  {
+                    "code": "CHILD_WAS_SICK",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_CHILD_SICK"
+                  },
+                  {
+                    "code": "NOT_DECISION_MAKER",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_NOT_DECISION_MAKER"
+                  },
+                  {
+                    "code": "AFRICA_IS_POLIO_FREE",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_AFRICA_POLIO_FREE"
+                  },
+                  {
+                    "code": "CONCERNS_ABOUT_NOPV",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_CONCERNS_NOPV"
+                  },
+                  {
+                    "code": "CONCERNS_ABOUT_COVID19",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_CONCERNS_COVID"
+                  }
+                ],
+                "enums": [
+                  {
+                    "code": "RELIGIOUS_BELIEFS",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_RELIGIOUS"
+                  },
+                  {
+                    "code": "VACCINE_SIDE_EFFECTS",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_SIDE_EFFECTS"
+                  },
+                  {
+                    "code": "TOO_MANY_DOSES",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_TOO_MANY"
+                  },
+                  {
+                    "code": "CHILD_WAS_SICK",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_CHILD_SICK"
+                  },
+                  {
+                    "code": "NOT_DECISION_MAKER",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_NOT_DECISION_MAKER"
+                  },
+                  {
+                    "code": "AFRICA_IS_POLIO_FREE",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_AFRICA_POLIO_FREE"
+                  },
+                  {
+                    "code": "CONCERNS_ABOUT_NOPV",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_CONCERNS_NOPV"
+                  },
+                  {
+                    "code": "CONCERNS_ABOUT_COVID19",
+                    "name": "HCM_CLOSE_HOUSEHOLD_REFUSAL_CONCERNS_COVID"
+                  }
+                ],
+                "errorMessage": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_reasonForRefusal_ERROR",
+                "fieldName": "reasonForRefusal",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_CLOSE_HOUSEHOLD_REASON_REFUSAL_LABEL",
+                "mandatory": true,
+                "order": 7,
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_VALIDATION_REQUIRED_NOT_EMPTY",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "CLOSEHOUSEHOLD_CLOSEHOUSEHOLDREGISTRATION_reasonForRefusal_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "closeHouseholdDetails.reasonNotVaccinated=='REFUSAL'"
+                    }
+                  ]
+                }
+              },
+              {
+                "active": true,
+                "deleteFlag": true,
+                "errorMessage": "",
+                "fieldName": "gps_collection_cmp-2026-10-12-006882_closehouseholdregistration_closehouseholddetails_8",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "id": "8a43cb8d-2860-4ef4-8e77-b98fd0583875",
+                "infoText": "",
+                "innerLabel": "",
+                "jsonPath": "field_1791786849891",
+                "label": "CMP-2026-10-12-006882_CLOSEHOUSEHOLDREGISTRATION_CLOSEHOUSEHOLDREGISTRATION.CLOSEHOUSEHOLDDETAILS_E701B947-E731-4AD9-BA50-0C57380A4697",
+                "mandatory": false,
+                "order": 8,
+                "readOnly": false,
+                "required": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": true,
+            "type": "object",
+            "version": 1
+          }
+        ],
+        "project": "CMP-2026-10-12-006882",
+        "screenType": "FORM",
+        "scrollListener": { },
+        "summary": true,
+        "version": 2,
+        "wrapperConfig": { }
+      }
+    ],
+    "initialPage": "closeHouseholdRegistration",
+    "isSelected": true,
+    "name": "MISSEDCHILDREN",
+    "order": 4,
+    "project": "CMP-2026-10-12-006882",
+    "version": 2
+  },
+  "id": "33d62f62-89cb-400f-af52-f8b7fdaf2469",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "MISSEDCHILDREN.CMP-2026-10-12-006882"
+}

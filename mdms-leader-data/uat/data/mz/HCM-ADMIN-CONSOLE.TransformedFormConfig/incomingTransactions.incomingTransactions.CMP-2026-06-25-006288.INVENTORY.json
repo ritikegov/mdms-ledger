@@ -1,0 +1,261 @@
+{
+  "auditDetails": {
+    "createdBy": "22a9b0f2-5f76-4e75-8be5-f254a0fe0a94",
+    "createdTime": 1782369174842,
+    "lastModifiedBy": "22a9b0f2-5f76-4e75-8be5-f254a0fe0a94",
+    "lastModifiedTime": 1782369174842
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "INVENTORY_NO_INCOMING_TRANSACTIONS_DESCRIPTION",
+            "format": "infoCard",
+            "hidden": "{{fn:hasResults('StockModel')}} == true",
+            "label": "INVENTORY_NO_INCOMING_TRANSACTIONS_LABEL"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "format": "tag",
+                      "label": "MRN {{item.groupKey}}",
+                      "type": ""
+                    },
+                    {
+                      "format": "textTemplate",
+                      "value": "{{fn:formatDate(item.items[0].dateOfEntry, 'date', dd MMM yyyy)}}"
+                    }
+                  ],
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "format": "textTemplate",
+                          "value": "APP_CONFIG_INVENTORY_SENDER_LABEL"
+                        },
+                        {
+                          "format": "textTemplate",
+                          "value": "{{fn:getFacilityName(item.items[0].senderId)}}"
+                        }
+                      ],
+                      "format": "column",
+                      "properties": {
+                        "mainAxisAlignment": "spaceBetween",
+                        "mainAxisSize": "min"
+                      }
+                    },
+                    {
+                      "format": "textTemplate",
+                      "value": "{{item.items[0].transactionType}}"
+                    }
+                  ],
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  }
+                },
+                {
+                  "child": {
+                    "format": "textTemplate",
+                    "value": "{{item.additionalFields.fields.sku}}: {{item.quantity}}"
+                  },
+                  "dataSource": "item.items",
+                  "fieldName": "groupedItems",
+                  "format": "listView"
+                },
+                {
+                  "format": "button",
+                  "label": "INVENTORY_SELECT_LABEL",
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "stockEntryType",
+                            "value": "RECEIPT"
+                          },
+                          {
+                            "key": "transactionType",
+                            "value": "RECEIVED"
+                          },
+                          {
+                            "key": "primaryRole",
+                            "value": "RECEIVER"
+                          },
+                          {
+                            "key": "secondaryRole",
+                            "value": "SENDER"
+                          },
+                          {
+                            "key": "mrnNumber",
+                            "value": "{{item.items[0].additionalFields.fields.mrnNumber}}"
+                          },
+                          {
+                            "key": "isEdit",
+                            "value": "true"
+                          },
+                          {
+                            "key": "prefillFromScan",
+                            "value": "true"
+                          },
+                          {
+                            "key": "senderFacilityId",
+                            "value": "{{item.items[0].senderId}}"
+                          },
+                          {
+                            "key": "quantity",
+                            "value": "{{item.items[0].quantity}}"
+                          },
+                          {
+                            "key": "wayBillNumber",
+                            "value": "{{item.items[0].wayBillNumber}}"
+                          },
+                          {
+                            "key": "productVariantId",
+                            "value": "{{item.items[0].productVariantId}}"
+                          },
+                          {
+                            "key": "sku",
+                            "value": "{{item.items[0].additionalFields.fields.sku}}"
+                          },
+                          {
+                            "key": "batchNumber",
+                            "value": "{{item.items[0].additionalFields.fields.batchNumber}}"
+                          },
+                          {
+                            "key": "comment",
+                            "value": "{{item.items[0].additionalFields.fields.comments}}"
+                          },
+                          {
+                            "key": "clientReferenceId",
+                            "value": "{{item.items[0].clientReferenceId}}"
+                          }
+                        ],
+                        "name": "stockReceiptDetails",
+                        "type": "FORM"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "medium",
+                    "type": "primary"
+                  },
+                  "visible": "{{item.items[0].transactionType == 'DISPATCHED'}}"
+                }
+              ],
+              "format": "card"
+            },
+            "dataSource": "StockModel",
+            "fieldName": "incomingList",
+            "format": "listView",
+            "hidden": "{{fn:hasResults('StockModel')}} == false",
+            "properties": {
+              "spacing": "spacer4"
+            }
+          }
+        ]
+      }
+    ],
+    "description": "INVENTORY_INCOMING_TRANSACTIONS_DESCRIPTION",
+    "flow": "incomingTransactions",
+    "footer": [ ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "CORE_COMMON_BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": { }
+          }
+        ]
+      }
+    ],
+    "heading": "INVENTORY_INCOMING_TRANSACTIONS_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "awaitResults": true,
+          "data": [
+            {
+              "key": "receiverId",
+              "operation": "equals",
+              "value": "{{fn:getUserFacilityId()}}"
+            },
+            {
+              "key": "auditCreatedBy",
+              "operation": "notEquals",
+              "value": "{{singleton.loggedInUserUuid}}"
+            },
+            {
+              "key": "productVariantId",
+              "operation": "in",
+              "value": "{{fn:getProjectProductVariantIds()}}"
+            },
+            {
+              "key": "additionalFields",
+              "operation": "contains",
+              "value": "IN_TRANSIT"
+            }
+          ],
+          "name": "stock",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "module": "INVENTORY",
+    "navigateTo": null,
+    "order": 8,
+    "page": "incomingTransactions",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-06-25-006288",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "groupBy": "additionalFields.fields.mrnNumber",
+      "groupByType": true,
+      "relations": [
+        {
+          "entity": "StockModel",
+          "name": "stock"
+        }
+      ],
+      "rootEntity": "StockModel",
+      "searchConfig": {
+        "orderBy": {
+          "field": "clientCreatedTime",
+          "order": "DESC"
+        },
+        "primary": "stock",
+        "select": [
+          "stock"
+        ]
+      },
+      "wrapperName": "IncomingStockWrapper"
+    }
+  },
+  "id": "d2ec9495-9874-44e4-a497-ab548013766d",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "incomingTransactions.incomingTransactions.CMP-2026-06-25-006288.INVENTORY"
+}

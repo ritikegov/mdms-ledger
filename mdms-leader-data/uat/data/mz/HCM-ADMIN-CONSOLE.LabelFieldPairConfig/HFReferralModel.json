@@ -1,0 +1,66 @@
+{
+  "auditDetails": {
+    "createdBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
+    "createdTime": 1766989591205,
+    "lastModifiedBy": "0efe1027-d8bd-4e1e-97d4-0039ee5d3b6b",
+    "lastModifiedTime": 1788849570000
+  },
+  "data": {
+    "entity": "HFReferralModel",
+    "labelFields": [
+      {
+        "fieldKey": "referralName",
+        "jsonPath": "{{HFReferralModel.0.name}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "HFREFERRAL": {
+              "enabledPages": [
+                "referralOverview"
+              ]
+            }
+          }
+        ],
+        "name": "REFERRAL_INBOX_NAME"
+      },
+      {
+        "fieldKey": "refrralSymptom",
+        "jsonPath": "{{HFReferralModel.0.symptom}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "HFREFERRAL": {
+              "enabledPages": [
+                "referralOverview"
+              ]
+            }
+          }
+        ],
+        "name": "REFERRAL_INBOX_REFERRAL_SYMPTOM"
+      },
+      {
+        "fieldKey": "referralStatus",
+        "jsonPath": "{{fn:computeReferralStatus(HFReferralModel.0.symptom, HFReferralModel.0.additionalFields.fields)}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "HFREFERRAL": {
+              "enabledPages": [
+                "referralOverview"
+              ]
+            }
+          }
+        ],
+        "name": "REFERRAL_INBOX_REFERRAL_STATUS"
+      }
+    ],
+    "modules": [
+      "HFREFERRAL"
+    ]
+  },
+  "id": "9d126145-2378-42ab-b3dd-09f77041bd51",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.LabelFieldPairConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "HFReferralModel"
+}

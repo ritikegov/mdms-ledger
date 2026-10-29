@@ -1,0 +1,326 @@
+{
+  "auditDetails": {
+    "createdBy": "961ad45f-5a9c-44df-affa-ced9831ffdeb",
+    "createdTime": 1790335588027,
+    "lastModifiedBy": "961ad45f-5a9c-44df-affa-ced9831ffdeb",
+    "lastModifiedTime": 1790335588027
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "children": [
+              {
+                "fieldName": "sessionLocationName",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "headingL"
+                },
+                "type": "template",
+                "value": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}"
+              },
+              {
+                "fieldName": "sessionSubtitle",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "style": "captionS"
+                },
+                "type": "template",
+                "value": "{{contextData.0.UserActionModel.additionalFields.fields.clfLocationType}} · {{fn:formatDate(contextData.0.UserActionModel.timestamp, 'date', 'dd MMM yyyy')}}"
+              }
+            ],
+            "fieldName": "sessionCard",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "children": [
+              {
+                "fieldName": "vaccinatedLabel",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "bodyS"
+                },
+                "type": "template",
+                "value": "GV_METRIC_VACCINATED_TODAY"
+              },
+              {
+                "fieldName": "vaccinatedCount",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "headingXl"
+                },
+                "type": "template",
+                "value": "{{contextData.0.children.length}}"
+              },
+              {
+                "fieldName": "vaccinatedSplit",
+                "format": "textTemplate",
+                "properties": {
+                  "style": "captionS"
+                },
+                "type": "template",
+                "value": "{{contextData.0.malesChildren.length}} male | {{contextData.0.femaleChildren.length}} female"
+              }
+            ],
+            "fieldName": "vaccinatedTile",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          },
+          {
+            "children": [
+              {
+                "fieldName": "referredLabel",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "bottomGap": 4,
+                  "style": "bodyS"
+                },
+                "type": "template",
+                "value": "GV_METRIC_CHILDREN_REFERRED"
+              },
+              {
+                "fieldName": "referredCount",
+                "format": "textTemplate",
+                "mandatory": true,
+                "properties": {
+                  "style": "headingXl"
+                },
+                "type": "template",
+                "value": "{{contextData.0.referrals.length}}"
+              }
+            ],
+            "fieldName": "referredTile",
+            "format": "card",
+            "properties": {
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "GV_SESSION_OVERVIEW_TODAY",
+    "flow": "clfSessionOverview",
+    "footer": [
+      {
+        "fieldName": "addVaccination",
+        "format": "button",
+        "label": "GV_ADD_VACCINATION_BUTTON",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                },
+                {
+                  "key": "SessionType",
+                  "value": "CLF"
+                }
+              ],
+              "name": "ADD_CLF_CHILD",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      },
+      {
+        "fieldName": "addReferral",
+        "format": "button",
+        "label": "GV_ADD_REFERRAL_BUTTON",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "SessionClientReferenceId",
+                  "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                }
+              ],
+              "name": "ADD_CLF_REFERRAL",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "secondary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "fieldName": "backLink",
+        "format": "backLink",
+        "label": "GV_BACK_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "clfSessionsList",
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "GV_SESSION_OVERVIEW_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "resourceTag",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            }
+          ],
+          "name": "session",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "isSuccessorErrorScreen": false,
+    "module": "CLF",
+    "navigateTo": null,
+    "order": 3,
+    "page": "clfSessionOverview",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-09-25-006833",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [
+        {
+          "equals": "CLF",
+          "field": "additionalFields.fields.sessionType"
+        }
+      ],
+      "relations": [
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "children",
+          "relations": [
+            {
+              "entity": "UserActionModel",
+              "match": {
+                "equalsFrom": "clientReferenceId",
+                "field": "clientReferenceId"
+              },
+              "name": "child"
+            }
+          ]
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "MALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "malesChildren"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "FEMALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "femaleChildren"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_REFERRAL",
+              "field": "additionalFields.fields.formType"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "referrals"
+        }
+      ],
+      "rootEntity": "UserActionModel",
+      "searchConfig": {
+        "primary": "userAction",
+        "select": [
+          "userAction"
+        ]
+      },
+      "wrapperName": "ClfSessionWrapper"
+    }
+  },
+  "id": "86e72a17-4261-42ed-b471-d2180fd9f053",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "clfSessionOverview.clfSessionOverview.CMP-2026-09-25-006833.CLF"
+}

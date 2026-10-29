@@ -1,0 +1,590 @@
+{
+  "auditDetails": {
+    "createdBy": "d2314122-e795-462a-bef3-eea940559369",
+    "createdTime": 1769521735235,
+    "lastModifiedBy": "d2314122-e795-462a-bef3-eea940559369",
+    "lastModifiedTime": 1769521735235
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "fieldName": "proximitySearch",
+            "format": "proximitySearch",
+            "label": "PROXIMITY_SEARCH_REGISTRATION",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "",
+                      "operation": "within",
+                      "value": 5
+                    }
+                  ],
+                  "name": "address",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                }
+              }
+            ],
+            "type": "template",
+            "validations": [
+              {
+                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+                "key": "proximityRadius",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "fieldName": "searchBar",
+            "format": "searchBar",
+            "label": "NAME_OF_INDIVIDUAL",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "SEARCH_EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "givenName",
+                      "operation": "contains",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "name",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+                }
+              }
+            ],
+            "type": "template",
+            "validation": [
+              {
+                "error": "",
+                "key": "minSearchChars",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "fieldName": "filterPopUp",
+            "format": "actionPopup",
+            "icon": "FilterAlt",
+            "label": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_LABEL",
+            "properties": {
+              "icon": "FilterAlt",
+              "mainAxisAlignment": "start",
+              "mainAxisSize": "min",
+              "popupConfig": {
+                "barrierDismissible": true,
+                "body": [
+                  {
+                    "enums": [
+                      {
+                        "code": "ADMINISTRATION_SUCCESS",
+                        "name": "REGISTRATION_ADMINISTRATION_SUCCESS"
+                      },
+                      {
+                        "code": "BENEFICIARY_REFERRED",
+                        "name": "REGISTRATION_BENEFICIARY_REFERRED"
+                      },
+                      {
+                        "code": "INELIGIBLE",
+                        "name": "REGISTRATION_INELIGIBLE"
+                      },
+                      {
+                        "code": "CLOSED_HOUSEHOLD",
+                        "name": "REGISTRATION_CLOSED_HOUSEHOLD"
+                      },
+                      {
+                        "code": "NOT_ADMINISTERED",
+                        "name": "REGISTRATION_NOT_ADMINISTERED"
+                      }
+                    ],
+                    "fieldName": "selectedStatus",
+                    "format": "selectionCard",
+                    "type": "template"
+                  }
+                ],
+                "footerActions": [
+                  {
+                    "fieldName": "clearFilter",
+                    "format": "button",
+                    "label": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_CLEAR_LABEL",
+                    "onAction": [
+                      {
+                        "actionType": "CLEAR_STATE",
+                        "properties": {
+                          "filterKeys": [
+                            "status",
+                            "projectBeneficiary",
+                            "projectId"
+                          ],
+                          "name": "task",
+                          "triggerSearch": true,
+                          "widgetKeys": [
+                            "selectedStatus"
+                          ]
+                        }
+                      }
+                    ],
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "size": "large",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  },
+                  {
+                    "fieldName": "saveFilter",
+                    "format": "button",
+                    "label": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_FILTER_LABEL",
+                    "onAction": [
+                      {
+                        "actionType": "CLOSE_POPUP",
+                        "properties": {
+                          "parentScreenKey": "searchBeneficiary"
+                        }
+                      },
+                      {
+                        "actions": [
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "status",
+                                  "operation": "in",
+                                  "value": "{{selectedStatus}}"
+                                }
+                              ],
+                              "name": "task"
+                            }
+                          }
+                        ],
+                        "condition": {
+                          "expression": "selectedStatus == ADMINISTRATION_SUCCESS || selectedStatus == CLOSED_HOUSEHOLD || selectedStatus == ADMINISTRATION_FAILED"
+                        }
+                      },
+                      {
+                        "actions": [
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "projectId",
+                                  "operation": "notEqual",
+                                  "value": "{{singleton.selectedProject.id}}"
+                                }
+                              ],
+                              "name": "projectBeneficiary"
+                            }
+                          }
+                        ],
+                        "condition": {
+                          "expression": "selectedStatus == NOT_REGISTERED"
+                        }
+                      },
+                      {
+                        "actions": [
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "projectId",
+                                  "operation": "equals",
+                                  "root": "projectBeneficiary",
+                                  "value": "{{singleton.selectedProject.id}}"
+                                },
+                                {
+                                  "key": "status",
+                                  "operation": "notIn",
+                                  "root": "task",
+                                  "value": [
+                                    "ADMINISTRATION_SUCCESS",
+                                    "ADMINISTRATION_FAILED",
+                                    "CLOSED_HOUSEHOLD"
+                                  ]
+                                }
+                              ],
+                              "filterLogic": "and"
+                            }
+                          }
+                        ],
+                        "condition": {
+                          "expression": "selectedStatus == NOT_ADMINISTERED"
+                        }
+                      }
+                    ],
+                    "properties": {
+                      "mainAxisSize": "max",
+                      "size": "large",
+                      "type": "primary"
+                    },
+                    "type": "template"
+                  }
+                ],
+                "showCloseButton": true,
+                "title": "REGISTRATION_SEARCH_BENEFICIARY_FILTER_TITLE_LABEL",
+                "titleIcon": "filter",
+                "type": "default"
+              },
+              "size": "medium",
+              "type": "tertiary"
+            },
+            "suffixIcon": "FilterAlt",
+            "type": "template"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "fieldName": "headOfHousehold",
+                      "format": "textTemplate",
+                      "type": "template",
+                      "value": "{{ headIndividual.0.name.givenName }}"
+                    },
+                    {
+                      "fieldName": "openMemberCard",
+                      "format": "button",
+                      "label": "OPEN",
+                      "onAction": [
+                        {
+                          "actions": [
+                            {
+                              "actionType": "NAVIGATION",
+                              "properties": {
+                                "data": [
+                                  {
+                                    "key": "HouseholdClientReferenceId",
+                                    "value": "{{ contextData.HouseholdModel.clientReferenceId }}"
+                                  }
+                                ],
+                                "name": "householdOverview",
+                                "type": "TEMPLATE"
+                              }
+                            }
+                          ],
+                          "condition": {
+                            "expression": "{{tasks.0.status}} != CLOSED_HOUSEHOLD"
+                          }
+                        },
+                        {
+                          "actions": [
+                            {
+                              "actionType": "REVERSE_TRANSFORM",
+                              "properties": {
+                                "configName": "beneficiaryRegistration",
+                                "entityTypes": [
+                                  "HouseholdModel",
+                                  "TaskModel"
+                                ]
+                              }
+                            },
+                            {
+                              "actionType": "NAVIGATION",
+                              "properties": {
+                                "data": [
+                                  {
+                                    "key": "HouseholdClientReferenceId",
+                                    "value": "{{ contextData.HouseholdModel.clientReferenceId }}"
+                                  },
+                                  {
+                                    "key": "isEdit",
+                                    "value": "true"
+                                  },
+                                  {
+                                    "key": "isClosedHousehold",
+                                    "value": "true"
+                                  }
+                                ],
+                                "name": "HOUSEHOLD",
+                                "type": "FORM"
+                              }
+                            }
+                          ],
+                          "condition": {
+                            "expression": "{{tasks.0.status}} == CLOSED_HOUSEHOLD"
+                          }
+                        }
+                      ],
+                      "properties": {
+                        "size": "medium",
+                        "type": "secondary"
+                      },
+                      "type": "template"
+                    }
+                  ],
+                  "fieldName": "detailsRow",
+                  "format": "row",
+                  "properties": {
+                    "mainAxisAlignment": "spaceBetween",
+                    "mainAxisSize": "max"
+                  },
+                  "type": "template"
+                },
+                {
+                  "data": {
+                    "columns": [
+                      {
+                        "cellValue": "{{item.name.givenName}}",
+                        "header": "BENEFICIARY",
+                        "hidden": false,
+                        "isActive": true
+                      },
+                      {
+                        "cellValue": "{{fn:formatDate(item.dateOfBirth, 'age')}}",
+                        "header": "AGE_OF_BENEFICIARY",
+                        "hidden": false,
+                        "isActive": true
+                      },
+                      {
+                        "cellValue": "{{item.gender}}",
+                        "header": "GENDER",
+                        "hidden": false,
+                        "isActive": true
+                      }
+                    ],
+                    "rows": "{{currentItem.individuals}}",
+                    "source": "individuals"
+                  },
+                  "fieldName": "memberTable",
+                  "format": "table",
+                  "type": "template"
+                }
+              ],
+              "fieldName": "memberCard",
+              "format": "card",
+              "type": "template"
+            },
+            "data": "members",
+            "fieldName": "listView",
+            "format": "listView",
+            "hidden": false,
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "REGISTRATION_SEARCH_BENEFICIARY_DESC",
+    "flow": "searchBeneficiary",
+    "footer": [
+      {
+        "fieldName": "registerBeneficiary",
+        "format": "button",
+        "label": "REGISTER_BENEFICIARY",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "nameOfIndividual",
+                  "value": "{{searchBar.value}}"
+                }
+              ],
+              "name": "HOUSEHOLD",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      },
+      {
+        "fieldName": "qrScanner",
+        "format": "qrScanner",
+        "isGS1": false,
+        "label": "SCAN_BENEFICIARY",
+        "onAction": [
+          {
+            "actionType": "OPEN_SCANNER",
+            "properties": {
+              "fieldName": "beneficiaryTag",
+              "isGS1": false,
+              "onSuccess": [
+                {
+                  "actionType": "SEARCH_EVENT",
+                  "properties": {
+                    "awaitResults": true,
+                    "data": [
+                      {
+                        "key": "tag",
+                        "operation": "equals",
+                        "value": "{{beneficiaryTag}}"
+                      }
+                    ],
+                    "name": "projectBeneficiary",
+                    "type": "SEARCH_EVENT"
+                  }
+                }
+              ],
+              "scanLimit": 1,
+              "scanType": "qr",
+              "singleValue": true
+            }
+          }
+        ],
+        "properties": {
+          "icon": "QrCodeScanner",
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "secondary"
+        },
+        "scanLimit": 1,
+        "scanLimit.message": "SCANLIMIT_ERROR_MESSAGE",
+        "showLabel": false,
+        "type": "template",
+        "validations": [
+          {
+            "message": "SCANLIMIT_ERROR_MESSAGE",
+            "type": "scanLimit",
+            "value": 1
+          },
+          {
+            "type": "isGS1",
+            "value": false
+          }
+        ]
+      }
+    ],
+    "header": [
+      {
+        "format": "backLink",
+        "label": "BACK",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "HOME",
+              "type": "HOME"
+            }
+          }
+        ]
+      }
+    ],
+    "heading": "REGISTRATION_SEARCH_BENEFICIARY_HEADING",
+    "module": "REGISTRATION",
+    "navigateTo": null,
+    "order": 1,
+    "page": "searchBeneficiary",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-01-27-005304",
+    "screenType": "TEMPLATE",
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [ ],
+      "relations": [
+        {
+          "entity": "HouseholdMemberModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "members"
+        },
+        {
+          "entity": "HouseholdMemberModel",
+          "filters": [
+            {
+              "equals": true,
+              "field": "isHeadOfHousehold"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "householdClientReferenceId"
+          },
+          "name": "headOfHousehold"
+        },
+        {
+          "entity": "IndividualModel",
+          "match": {
+            "equalsFrom": "headOfHousehold.individualClientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "headIndividual"
+        },
+        {
+          "entity": "IndividualModel",
+          "match": {
+            "field": "clientReferenceId",
+            "inFrom": "members.individualClientReferenceId"
+          },
+          "name": "individuals"
+        },
+        {
+          "entity": "ProjectBeneficiaryModel",
+          "match": {
+            "field": "beneficiaryClientReferenceId",
+            "inFrom": "individuals.clientReferenceId"
+          },
+          "name": "projectBeneficiaries"
+        },
+        {
+          "entity": "TaskModel",
+          "match": {
+            "field": "projectBeneficiaryClientReferenceId",
+            "inFrom": "projectBeneficiaries.clientReferenceId"
+          },
+          "name": "tasks"
+        },
+        {
+          "entity": "SideEffectModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "sideEffects"
+        },
+        {
+          "entity": "ReferralModel",
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "clientReferenceId"
+          },
+          "name": "referrals"
+        }
+      ],
+      "rootEntity": "HouseholdModel",
+      "searchConfig": {
+        "pagination": {
+          "limit": 5,
+          "maxItems": 15
+        },
+        "primary": "household",
+        "select": [
+          "household",
+          "individual",
+          "householdMember",
+          "projectBeneficiary",
+          "task"
+        ]
+      },
+      "wrapperName": "HouseholdWrapper"
+    }
+  },
+  "id": "d98546e3-9aa2-4645-a0aa-ea22ffc61074",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "searchBeneficiary.searchBeneficiary.CMP-2026-01-27-005304.REGISTRATION"
+}

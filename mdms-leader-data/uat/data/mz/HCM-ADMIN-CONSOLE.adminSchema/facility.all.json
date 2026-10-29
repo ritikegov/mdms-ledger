@@ -1,0 +1,103 @@
+{
+  "auditDetails": {
+    "createdBy": "8b110055-330f-4e7b-b4c0-f618f29b9d47",
+    "createdTime": 1717754388464,
+    "lastModifiedBy": "6cb73e04-9dcb-4dd7-8ceb-e6f836c7c4e7",
+    "lastModifiedTime": 1733808543017
+  },
+  "data": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "campaignType": "all",
+    "properties": {
+      "enumProperties": [
+        {
+          "description": "Facility type",
+          "enum": [
+            "Warehouse",
+            "Health Facility",
+            "Storing Resource"
+          ],
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_FACILITY_TYPE",
+          "orderNumber": 2
+        },
+        {
+          "description": "Facility status",
+          "enum": [
+            "Temporary",
+            "Permanent"
+          ],
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_FACILITY_STATUS",
+          "orderNumber": 3
+        },
+        {
+          "description": "Facility usage",
+          "enum": [
+            "Active",
+            "Inactive"
+          ],
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_FACILITY_USAGE",
+          "orderNumber": 6
+        }
+      ],
+      "numberProperties": [
+        {
+          "description": "Capacity",
+          "errorMessage": "HCM_ADMIN_CONSOLE_FACILITY_CAPACITY_ERROR",
+          "isRequired": true,
+          "maximum": 100000000,
+          "minimum": 1,
+          "name": "HCM_ADMIN_CONSOLE_FACILITY_CAPACITY",
+          "orderNumber": 4,
+          "type": "number"
+        }
+      ],
+      "stringProperties": [
+        {
+          "description": "Facility Name",
+          "isRequired": true,
+          "isUnique": true,
+          "maxLength": 2000,
+          "minLength": 1,
+          "name": "HCM_ADMIN_CONSOLE_FACILITY_NAME",
+          "orderNumber": 1,
+          "type": "string"
+        },
+        {
+          "description": "Boundary Code",
+          "errorMessage": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY_ERROR",
+          "isRequired": true,
+          "name": "HCM_ADMIN_CONSOLE_BOUNDARY_CODE_MANDATORY",
+          "orderNumber": 5,
+          "type": "string"
+        },
+        {
+          "description": "status",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "isUpdate": true,
+          "name": "#status#",
+          "orderNumber": 7,
+          "type": "string"
+        },
+        {
+          "description": "error details",
+          "freezeColumn": true,
+          "hideColumn": true,
+          "isUpdate": true,
+          "name": "#errorDetails#",
+          "orderNumber": 8,
+          "type": "string"
+        }
+      ]
+    },
+    "title": "facility"
+  },
+  "id": "b0b867d7-93cd-43e8-b61b-292e8a185e35",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.adminSchema",
+  "tenantId": "mz",
+  "uniqueIdentifier": "facility.all"
+}

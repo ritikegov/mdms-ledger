@@ -1,0 +1,354 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1782970506604,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1782970506604
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "LESS",
+                "name": "Less"
+              },
+              {
+                "code": "EXCESS",
+                "name": "Excess"
+              }
+            ],
+            "enums": [
+              {
+                "code": "LESS",
+                "name": "Less"
+              },
+              {
+                "code": "EXCESS",
+                "name": "Excess"
+              }
+            ],
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_recordType_ERROR",
+            "fieldName": "recordType",
+            "format": "dropdown",
+            "helpText": "INVENTORY_RECORD_TYPE_HELP_TEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "INVENTORY_WHAT_ARE_YOU_RECORDING_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "required": true,
+            "required.message": "INVENTORY_RECORD_TYPE_REQUIRED_MESSAGE",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "INVENTORY_RECORD_TYPE_REQUIRED_MESSAGE",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_productVariant_ERROR",
+            "fieldName": "productVariant",
+            "format": "custom",
+            "helpText": "INVENTORY_PRODUCT_VARIANT_HELP_TEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "APPONE_INVENTORY_PRODUCTDETAILS_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "INVENTORY_PRODUCT_VARIANT_REQUIRED_MESSAGE",
+            "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "INVENTORY_PRODUCT_VARIANT_REQUIRED_MESSAGE",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_facilityFromWhich_ERROR",
+            "fieldName": "facilityFromWhich",
+            "format": "custom",
+            "helpText": "Select the facility from which the stock is being received",
+            "hidden": false,
+            "includeInForm": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityFromWhich",
+            "mandatory": false,
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+            "schemaCode": "HCM.FACILITY_OPTIONS_POPULATOR",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "dynamic",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityToWhich_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [ ],
+            "enums": [ ],
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_deliveryTeam_ERROR",
+            "fieldName": "deliveryTeam",
+            "format": "scanner",
+            "helpText": "Scan Team Code",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "APPONE_MANAGESTOCK_WAREHOUSE_label_deliveryTeamCode",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "required": true,
+            "required.message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityFromWhich_mandatory_message",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "APPONE_MANAGESTOCK_WAREHOUSE_label_facilityFromWhich_mandatory_message",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": "",
+            "visibilityCondition": {
+              "expression": [
+                {
+                  "condition": "lessExcessDetails.facilityFromWhich==DELIVERY_TEAM"
+                }
+              ]
+            }
+          },
+          {
+            "deleteFlag": false,
+            "enums": null,
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_quantity_ERROR",
+            "fieldName": "quantity",
+            "format": "text",
+            "helpText": "INVENTORY_QUANTITY_HELP_TEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "INVENTORY_QUANTITY_LABEL",
+            "mandatory": false,
+            "order": 5,
+            "readOnly": false,
+            "regex": "^[0-9]+$",
+            "regex.message": "INVENTORY_RECORDLESSEXCESS_quantity_REGEX_ERROR",
+            "required": true,
+            "required.message": "INVENTORY_QUANTITY_REQUIRED_MESSAGE",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "INVENTORY_QUANTITY_REQUIRED_MESSAGE",
+                "type": "required",
+                "value": true
+              },
+              {
+                "message": "INVENTORY_RECORDLESSEXCESS_quantity_REGEX_ERROR",
+                "type": "regex",
+                "value": "^[0-9]+$"
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "enums": null,
+            "errorMessage": "INVENTORY_RECORDLESSEXCESS_reasonForLessExcess_ERROR",
+            "fieldName": "reasonForLessExcess",
+            "format": "text",
+            "helpText": "INVENTORY_REASON_FOR_LESS_EXCESS_HELP_TEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "INVENTORY_REASON_FOR_LESS_EXCESS_LABEL",
+            "mandatory": false,
+            "order": 6,
+            "readOnly": false,
+            "required": true,
+            "required.message": "INVENTORY_REASON_REQUIRED_MESSAGE",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "INVENTORY_REASON_REQUIRED_MESSAGE",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "description": "INVENTORY_LESS_EXCESS_DETAILS_DESCRIPTION",
+    "flow": "RECORDLESSEXCESS",
+    "footer": [
+      {
+        "format": "button",
+        "label": "CORE_COMMON_SUBMIT",
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "name": "stock-acknowledgement",
+              "type": "template"
+            }
+          }
+        ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "INVENTORY_LESS_EXCESS_DETAILS_HEADING",
+    "module": "INVENTORY",
+    "navigateTo": {
+      "name": "stock-acknowledgement",
+      "type": "template"
+    },
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "stockLessExcess",
+          "data": [
+            {
+              "key": "stockEntryType",
+              "value": "{{formData.lessExcessDetails.recordType}}"
+            },
+            {
+              "key": "mrnNumber",
+              "value": "{{navigation.mrnNumber}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "INVENTORY_RECORDLESSEXCESS_MESSAGE"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "STOCK",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to create stock."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "UPDATE_STOCK_BALANCE",
+        "properties": {
+          "entity": "STOCK",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Failed to update stock balance."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "mrnNumber",
+              "value": "{{navigation.mrnNumber}}"
+            }
+          ],
+          "name": "stockSuccess",
+          "navigationMode": "popUntilAndPush",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "Navigation failed."
+              }
+            }
+          ],
+          "popUntilPageName": "manageStock",
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 2,
+    "page": "lessExcessDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-07-02-006445",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "9549e9c6-c530-42d0-88f3-b790da820a4b",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "RECORDLESSEXCESS.lessExcessDetails.CMP-2026-07-02-006445.INVENTORY"
+}

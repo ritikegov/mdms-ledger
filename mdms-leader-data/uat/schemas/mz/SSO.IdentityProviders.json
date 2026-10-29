@@ -1,0 +1,253 @@
+{
+  "auditDetails": {
+    "createdBy": "8b110055-330f-4e7b-b4c0-f618f29b9d47",
+    "createdTime": 1781251342990,
+    "lastModifiedBy": "8b110055-330f-4e7b-b4c0-f618f29b9d47",
+    "lastModifiedTime": 1781251342990
+  },
+  "code": "SSO.IdentityProviders",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "Unified config per SSO/OIDC provider — backend JWT validation, MS Graph enrichment, frontend UI, and role mapping.",
+    "properties": {
+      "active": {
+        "description": "When false, provider is skipped entirely. Defaults to true.",
+        "type": "boolean"
+      },
+      "audiences": {
+        "description": "Allowed audience (aud) values for token validation",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "decryptionPurpose": {
+        "description": "MDMS encryption purpose used for decrypting user data. Defaults to UserSelf.",
+        "type": "string"
+      },
+      "defaultBoundaryHierarchyType": {
+        "description": "Default boundary hierarchy type",
+        "type": "string"
+      },
+      "defaultDepartmentCode": {
+        "description": "Default department code for employee creation",
+        "type": "string"
+      },
+      "defaultDesignationCode": {
+        "description": "Fallback DIGIT designation code when no designationMappings match",
+        "type": "string"
+      },
+      "defaultDob": {
+        "description": "Default date-of-birth epoch millis when not available from IdP",
+        "type": "integer"
+      },
+      "defaultEmployeeStatus": {
+        "description": "Default employment status assigned on user creation. Defaults to EMPLOYED.",
+        "type": "string"
+      },
+      "defaultRoleCodes": {
+        "description": "Comma-separated DIGIT role codes assigned when no JWT roles match",
+        "type": "string"
+      },
+      "designationClaimKey": {
+        "description": "JWT claim key that contains the user's designation value",
+        "type": "string"
+      },
+      "designationMappings": {
+        "description": "Maps SSO designation claim values to DIGIT designation codes",
+        "items": {
+          "properties": {
+            "digitDesignationCode": {
+              "description": "DIGIT designation code to assign",
+              "minLength": 1,
+              "type": "string"
+            },
+            "idpDesignation": {
+              "description": "Designation value as it appears in the JWT token",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "idpDesignation",
+            "digitDesignationCode"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "graphAppResourceId": {
+        "description": "Id of app in provider",
+        "type": "string"
+      },
+      "graphAppRoleAssignmentUrl": {
+        "description": "Url to check this user have access to app(e.g. https://graph.microsoft.com/v1.0/users/%s/appRoleAssignments)",
+        "type": "string"
+      },
+      "graphClientId": {
+        "description": "App registration client ID for MS Graph",
+        "type": "string"
+      },
+      "graphMethodsUrl": {
+        "description": "MS Graph endpoint for MFA methods lookup",
+        "type": "string"
+      },
+      "graphScope": {
+        "description": "Scope for MS Graph token request",
+        "type": "string"
+      },
+      "graphServiceType": {
+        "description": "Graph enrichment service type. Use 'azure' for MS Graph, 'none' to skip.",
+        "enum": [
+          "azure",
+          "none"
+        ],
+        "type": "string"
+      },
+      "graphTenantId": {
+        "description": "Azure tenant ID for MS Graph token acquisition",
+        "type": "string"
+      },
+      "graphTokenUrl": {
+        "description": "Token endpoint for MS Graph client credentials flow",
+        "type": "string"
+      },
+      "graphUsersUrl": {
+        "description": "MS Graph endpoint for user profile lookup (e.g. https://graph.microsoft.com/v1.0/users/%s)",
+        "type": "string"
+      },
+      "id": {
+        "description": "Unique provider identifier (e.g. oidc-azure, oidc-google)",
+        "minLength": 1,
+        "type": "string"
+      },
+      "idpUserValidatorType": {
+        "description": "IdpUserValidator service for checking is user valid or not",
+        "enum": [
+          "azure",
+          "none"
+        ],
+        "type": "string"
+      },
+      "issuerAliases": {
+        "description": "Alternate issuer values emitted by this provider (e.g. v1 vs v2 Azure issuer)",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "issuerUri": {
+        "description": "OIDC issuer URL used for token validation",
+        "type": "string"
+      },
+      "jwkSetUri": {
+        "description": "JWKS endpoint for signature verification",
+        "type": "string"
+      },
+      "providerType": {
+        "description": "Provider type. Use 'microsoft' for MS Graph used for validate access token.",
+        "enum": [
+          "microsoft",
+          "google"
+        ],
+        "type": "string"
+      },
+      "roleClaimKey": {
+        "description": "JWT claim key that contains the user's roles. Defaults to 'roles'.",
+        "type": "string"
+      },
+      "roleMappings": {
+        "description": "Maps SSO provider roles to DIGIT role codes",
+        "items": {
+          "properties": {
+            "digitRoles": {
+              "description": "DIGIT role codes to assign for this SSO role",
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "ssoRole": {
+              "description": "Role name as it appears in the JWT token",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ssoRole",
+            "digitRoles"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "rolePrefix": {
+        "description": "Prefix stripped from JWT role values before mapping. Defaults to 'ROLE_'.",
+        "type": "string"
+      },
+      "tenantId": {
+        "description": "DIGIT tenant this provider belongs to (e.g. tg, gg)",
+        "type": "string"
+      },
+      "ui": {
+        "description": "Frontend login button / flow configuration.",
+        "properties": {
+          "authStrategy": {
+            "enum": [
+              "MSAL",
+              "OIDC_POPUP"
+            ],
+            "type": "string"
+          },
+          "authority": {
+            "description": "OIDC authority URL used by MSAL",
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "description": "Provider identifier used by frontend (e.g. MICROSOFT, GOOGLE)",
+            "type": "string"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tenantId": {
+            "description": "Azure tenant ID used by frontend login",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "userType": {
+        "description": "Default DIGIT user type assigned on SSO login (e.g. EMPLOYEE)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "issuerUri"
+    ],
+    "title": "SSO Provider Configuration",
+    "type": "object",
+    "x-unique": [
+      "id"
+    ]
+  },
+  "description": "OIDC/SSO provider config for egov-user (tg, gg). No defaultPassword in data; use env SSO_DEFAULT_PASSWORD_<TENANT>_<PROVIDER>.",
+  "id": "40424a02-8567-4c12-bce8-fc9b38e0ce6c",
+  "isActive": true,
+  "tenantId": "mz"
+}
