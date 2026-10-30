@@ -1,0 +1,322 @@
+{
+  "auditDetails": {
+    "createdBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "createdTime": 1793270967374,
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedTime": 1793270967374
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "fieldName": "sessionSearch",
+            "format": "searchBar",
+            "label": "GV_SESSION_SEARCH_PLACEHOLDER",
+            "minSearchChars": 2,
+            "onAction": [
+              {
+                "actionType": "SEARCH_EVENT",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "additionalFields",
+                      "operation": "matches",
+                      "root": "userAction",
+                      "value": "field.value"
+                    }
+                  ],
+                  "name": "sessionName",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
+                }
+              }
+            ],
+            "proximity": {
+              "radius": 100,
+              "root": "userAction",
+              "searchName": "sessionProximity"
+            },
+            "type": "template",
+            "validations": [
+              {
+                "type": "minSearchChars",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "description": "GV_CLF_SESSIONS_EMPTY_DESCRIPTION",
+            "fieldName": "emptyState",
+            "format": "noResultCard",
+            "label": "GV_CLF_SESSIONS_EMPTY_MESSAGE",
+            "schemaCode": null,
+            "showOnEmptySearch": true,
+            "type": "template"
+          },
+          {
+            "child": {
+              "children": [
+                {
+                  "fieldName": "sessionLocationName",
+                  "format": "textTemplate",
+                  "properties": {
+                    "bottomGap": 4,
+                    "isFieldValue": false,
+                    "style": "headingXl",
+                    "textStyle": {
+                      "color": "#0B4B66",
+                      "fontFamily": "Roboto",
+                      "fontSize": "18px",
+                      "fontWeight": 700,
+                      "lineHeight": 1.14
+                    }
+                  },
+                  "type": "template",
+                  "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
+                },
+                {
+                  "data": [
+                    {
+                      "key": "GV_SUMMARY_LOCATION_TYPE",
+                      "value": "{{item.UserActionModel.additionalFields.fields.clfLocationType}}"
+                    },
+                    {
+                      "key": "GV_SUMMARY_LOCATION_AREA",
+                      "value": "{{item.UserActionModel.boundaryCode}}"
+                    }
+                  ],
+                  "fieldName": "sessionSummary",
+                  "format": "labelPairList",
+                  "type": "template"
+                },
+                {
+                  "fieldName": "resumeSession",
+                  "format": "button",
+                  "label": "GV_CLF_SELECT_SESSION_BUTTON",
+                  "mandatory": true,
+                  "onAction": [
+                    {
+                      "actionType": "NAVIGATION",
+                      "properties": {
+                        "data": [
+                          {
+                            "key": "SessionClientReferenceId",
+                            "value": "{{item.UserActionModel.clientReferenceId}}"
+                          },
+                          {
+                            "key": "SessionType",
+                            "value": "CLF"
+                          }
+                        ],
+                        "name": "clfSessionOverview",
+                        "type": "TEMPLATE"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "mainAxisAlignment": "center",
+                    "mainAxisSize": "max",
+                    "size": "medium",
+                    "type": "secondary"
+                  },
+                  "type": "template"
+                }
+              ],
+              "fieldName": "sessionCard",
+              "format": "card",
+              "properties": {
+                "cardType": "secondary",
+                "spacing": 0,
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "fieldName": "listViewSessions",
+            "format": "listView",
+            "properties": {
+              "spacing": "spacer4"
+            },
+            "schemaCode": null,
+            "showLoader": true,
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "description": "GV_CLF_SESSIONS_DESCRIPTION",
+    "flow": "clfSessionsList",
+    "footer": [
+      {
+        "disabled": "{{searchBar}} == null || {{searchBar}} == ''",
+        "fieldName": "startSession",
+        "format": "button",
+        "label": "GV_CLF_START_SESSION_BUTTON",
+        "mandatory": true,
+        "onAction": [
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [
+                {
+                  "key": "locationName",
+                  "value": "{{searchBar}}"
+                }
+              ],
+              "name": "clfSessionSetup",
+              "type": "FORM"
+            }
+          }
+        ],
+        "properties": {
+          "icon": "AddCircle",
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "prefixIcon": "AddCircle",
+          "size": "large",
+          "type": "primary"
+        },
+        "type": "template"
+      }
+    ],
+    "header": [
+      {
+        "fieldName": "backLink",
+        "format": "backLink",
+        "label": "GV_BACK_LABEL",
+        "onAction": [
+          {
+            "actionType": "BACK_NAVIGATION",
+            "properties": {
+              "name": "HOME",
+              "type": "HOME"
+            }
+          }
+        ],
+        "type": "template"
+      }
+    ],
+    "heading": "GV_CLF_SESSIONS_HEADING",
+    "initActions": [
+      {
+        "actionType": "SEARCH_EVENT",
+        "properties": {
+          "data": [
+            {
+              "key": "tenantId",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{singleton.selectedProject.tenantId}}"
+            },
+            {
+              "key": "projectId",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{singleton.selectedProject.id}}"
+            },
+            {
+              "key": "boundaryCode",
+              "operation": "equals",
+              "root": "userAction",
+              "value": "{{singleton.boundary.code}}"
+            }
+          ],
+          "name": "sessions",
+          "type": "SEARCH_EVENT"
+        }
+      }
+    ],
+    "isSuccessorErrorScreen": false,
+    "module": "OUTSIDEHOUSEHOLD",
+    "navigateTo": null,
+    "order": 1,
+    "page": "clfSessionsList",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-10-29-011250",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1,
+    "wrapperConfig": {
+      "filters": [
+        {
+          "equals": "CLF",
+          "field": "additionalFields.fields.sessionType"
+        },
+        {
+          "contains": "{{searchBar}}",
+          "field": "additionalFields.fields.locationName",
+          "minChars": 2
+        }
+      ],
+      "relations": [
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "children"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "MALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "malesChildren"
+        },
+        {
+          "entity": "UserActionModel",
+          "filters": [
+            {
+              "equals": "GROUP_VAC_CHILD",
+              "field": "additionalFields.fields.formType"
+            },
+            {
+              "equals": "FEMALE",
+              "field": "additionalFields.fields.childSex"
+            }
+          ],
+          "match": {
+            "equalsFrom": "clientReferenceId",
+            "field": "resourceTag"
+          },
+          "name": "femaleChildren"
+        }
+      ],
+      "rootEntity": "UserActionModel",
+      "searchConfig": {
+        "orderBy": {
+          "field": "__distance",
+          "order": "ASC"
+        },
+        "primary": "userAction",
+        "select": [
+          "userAction"
+        ]
+      },
+      "wrapperName": "ClfSessionsListWrapper"
+    }
+  },
+  "id": "e964cc97-7d5b-4974-a6e1-8dcd041fbabd",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "clfSessionsList.clfSessionsList.CMP-2026-10-29-011250.OUTSIDEHOUSEHOLD"
+}
