@@ -1,0 +1,278 @@
+{
+  "auditDetails": {
+    "createdBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "createdTime": 1793612304490,
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedTime": 1793612304490
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "childName",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_CHILD_NAME_LABEL",
+            "lengthRange": {
+              "errorMessage": "GV_VALIDATION_MAX_200",
+              "maxLength": "200"
+            },
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "required": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "textCapitalization": "words",
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "GV_VALIDATION_MAX_200",
+                "type": "maxLength",
+                "value": "200"
+              }
+            ],
+            "value": ""
+          },
+          {
+            "ageRange": {
+              "errorMessage": "GV_VALIDATION_INVALID_AGE",
+              "maxAge": "{{maxAgeMonths}}",
+              "minAge": "{{minAgeMonths}}"
+            },
+            "deleteFlag": false,
+            "errorMessage": "GV_CHILD_DOB_OR_AGE_LABEL_REQUIRED_ERROR",
+            "fieldName": "childDob",
+            "format": "dob",
+            "helpText": "",
+            "hidden": false,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "GV_CHILD_DOB_LABEL",
+            "isMdms": false,
+            "label": "GV_CHILD_DOB_OR_AGE_LABEL",
+            "mandatory": true,
+            "order": 2,
+            "readOnly": false,
+            "required": true,
+            "required.message": "GV_CHILD_DOB_LABEL_REQUIRED_ERROR",
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "GV_CHILD_DOB_LABEL_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              },
+              {
+                "message": "GV_VALIDATION_INVALID_AGE",
+                "type": "minAge",
+                "value": "{{minAgeMonths}}"
+              },
+              {
+                "message": "GV_VALIDATION_INVALID_AGE",
+                "type": "maxAge",
+                "value": "{{maxAgeMonths}}"
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "dropDownOptions": [
+              {
+                "code": "MALE",
+                "name": "GV_ENUM_MALE"
+              },
+              {
+                "code": "FEMALE",
+                "name": "GV_ENUM_FEMALE"
+              }
+            ],
+            "enums": null,
+            "errorMessage": "GV_CHILD_SEX_LABEL_REQUIRED_ERROR",
+            "fieldName": "childSex",
+            "format": "select",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": true,
+            "isMultiSelect": false,
+            "label": "GV_CHILD_SEX_LABEL",
+            "mandatory": true,
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "GV_CHILD_SEX_LABEL_REQUIRED_ERROR",
+            "schemaCode": "common-masters.GenderType",
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "GV_CHILD_SEX_LABEL_REQUIRED_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "ageBandVaccine",
+            "format": "text",
+            "helpText": "",
+            "hidden": true,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_VACCINE_LABEL",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": true,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditions": null,
+    "description": "GV_CHILD_STEP_1_OF_2",
+    "flow": "ADD_CLF_CHILD",
+    "footer": [
+      {
+        "format": "button",
+        "label": "GV_ACTION_VACCINATE",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "GV_CHILD_DETAILS_LABEL",
+    "module": "OUTSIDEHOUSEHOLD",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "groupVacChild",
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            },
+            {
+              "key": "latitude",
+              "value": "{{navigation.latitude}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{navigation.longitude}}"
+            },
+            {
+              "key": "locationAccuracy",
+              "value": "{{navigation.locationAccuracy}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_RECORD_DATA"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "category": "COMMUNAL_LIVING_FACILITY",
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            },
+            {
+              "key": "SessionType",
+              "value": "CLF"
+            },
+            {
+              "key": "latitude",
+              "value": "{{navigation.latitude}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{navigation.longitude}}"
+            },
+            {
+              "key": "locationAccuracy",
+              "value": "{{navigation.locationAccuracy}}"
+            }
+          ],
+          "name": "clfVaccinationSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "childDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-11-02-011307",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "af349399-0540-4685-ac3d-886d6eb01939",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "ADD_CLF_CHILD.childDetails.CMP-2026-11-02-011307.OUTSIDEHOUSEHOLD"
+}
