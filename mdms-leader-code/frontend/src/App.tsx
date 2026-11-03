@@ -4,6 +4,7 @@ import { envColor } from './util';
 import { Header } from './components/Header';
 import { Sidebar, type Selection } from './components/Sidebar';
 import { RecordPanel } from './components/RecordPanel';
+import { SidebarResizer, useSidebarWidth } from './components/SidebarResizer';
 import type { Notice } from './components/EditTab';
 
 export function App() {
@@ -13,6 +14,7 @@ export function App() {
   const [schemas, setSchemas] = useState<SchemaSummary[] | null>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [recordsVersion, setRecordsVersion] = useState(0);
+  const [sidebarWidth, setSidebarWidth] = useSidebarWidth();
   // Result of the last publish; cleared when another record is opened.
   const [published, setPublished] = useState<Notice | null>(null);
   // Your version has edits that are not published yet.
@@ -80,9 +82,10 @@ export function App() {
       <div className="env-band" />
       <Header status={status} sync={sync} onSync={startSync}
         onRecheckAccess={() => api.checkAccess().then(loadStatus)} />
-      <div className="body">
+      <div className="body" style={{ '--sidebar-w': `${sidebarWidth}px` } as React.CSSProperties}>
         <Sidebar env={status?.clusterEnv ?? ''} schemas={schemas} selection={selection} recordsVersion={recordsVersion}
           onSelect={select} onSync={startSync} />
+        <SidebarResizer width={sidebarWidth} onResize={setSidebarWidth} />
         <main className="main">
           {statusError && <div className="tab-body" style={{ flex: 'none' }}><div className="notice bad"><p>{statusError}</p></div></div>}
           {sync?.state === 'FAILED' && (

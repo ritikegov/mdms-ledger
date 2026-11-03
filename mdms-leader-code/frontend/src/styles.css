@@ -63,8 +63,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--del); flex: none; }
 .dot.on { background: var(--add); }
 .topbar .spacer { flex: 1; }
-.body { display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+.body { display: grid; grid-template-columns: var(--sidebar-w, 300px) minmax(0, 1fr); min-height: 0; position: relative; }
 @media (max-width: 820px) { .body { grid-template-columns: 1fr; grid-template-rows: 40vh 1fr; } }
+
+/* Drag handle on the sidebar's right edge (positioned over the border, so it takes no grid column). */
+.sidebar-resizer {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--sidebar-w, 300px) - 4px); width: 8px;
+  cursor: col-resize; z-index: 5; touch-action: none; outline: none;
+}
+.sidebar-resizer::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px;
+  background: transparent; transition: background-color 120ms;
+}
+.sidebar-resizer:hover::after, .sidebar-resizer.active::after, .sidebar-resizer:focus-visible::after { background: var(--accent); }
+body.resizing { cursor: col-resize; user-select: none; }
+body.resizing iframe, body.resizing .monaco-editor { pointer-events: none; }
+@media (max-width: 820px) { .sidebar-resizer { display: none; } }
 
 /* ---- controls ---- */
 .btn {
