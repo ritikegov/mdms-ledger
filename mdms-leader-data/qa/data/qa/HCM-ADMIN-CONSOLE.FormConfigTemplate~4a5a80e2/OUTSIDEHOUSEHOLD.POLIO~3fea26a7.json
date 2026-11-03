@@ -2,8 +2,8 @@
   "auditDetails": {
     "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1791788949610,
-    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
-    "lastModifiedTime": 1793710548366
+    "lastModifiedBy": "github:naveenr-egov",
+    "lastModifiedTime": 1793715896430
   },
   "data": {
     "active": true,
@@ -267,7 +267,7 @@
                 "errorMessage": "GV_TRANSIT_SITE_LANDMARK_LABEL_REQUIRED_ERROR",
                 "fieldName": "locationName",
                 "format": "text",
-                "helpText": "GV_TRANSIT_SITE_LANDMARK_HELPTEXT",
+                "helpText": "",
                 "hidden": false,
                 "infoText": "",
                 "innerLabel": "",
@@ -298,6 +298,19 @@
                     "message": "GV_VALIDATION_MAX_200",
                     "type": "maxLength",
                     "value": "200"
+                  },
+                  {
+                    "message": "GV_LOCATION_NAME_SPECIAL_CHAR_ERROR",
+                    "type": "pattern",
+                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
+                  },
+                  {
+                    "message": "GV_LOCATION_NAME_EXISTS_ERROR",
+                    "type": "notIn",
+                    "value": {
+                      "from": "navigation.existingNamesByType",
+                      "scopeField": "transitLocationType"
+                    }
                   }
                 ],
                 "value": ""
@@ -1794,6 +1807,37 @@
                     "barrierDismissible": false,
                     "body": [
                       {
+                        "defaultValue": true,
+                        "fieldName": "siteProximity",
+                        "format": "proximitySearch",
+                        "label": "GV_TRANSIT_SESSIONS_NEARBY_SEARCH",
+                        "onAction": [
+                          {
+                            "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "",
+                                  "operation": "withinOrUnlocated",
+                                  "root": "facility",
+                                  "value": 5
+                                }
+                              ],
+                              "name": "siteProximity",
+                              "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                            }
+                          }
+                        ],
+                        "type": "template",
+                        "validations": [
+                          {
+                            "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+                            "key": "proximityRadius",
+                            "value": 5
+                          }
+                        ]
+                      },
+                      {
                         "enums": [
                           {
                             "code": "BUS_STATION",
@@ -1851,10 +1895,6 @@
                                 "siteArea"
                               ]
                             }
-                          },
-                          {
-                            "actionType": "CLOSE_POPUP",
-                            "properties": { }
                           }
                         ],
                         "properties": {
@@ -1914,10 +1954,6 @@
                             "siteArea"
                           ]
                         }
-                      },
-                      {
-                        "actionType": "CLOSE_POPUP",
-                        "properties": { }
                       }
                     ],
                     "showCloseButton": true,
@@ -1949,11 +1985,10 @@
               }
             ],
             "properties": {
-              "isFieldValue": false,
               "style": "bodyS"
             },
             "type": "template",
-            "visible": "{{fn:countLocatedSites(contextData)}} > 0"
+            "visible": "{{siteProximity}} == true && {{fn:countLocatedSites(contextData)}} > 0"
           },
           {
             "child": {
@@ -2051,39 +2086,6 @@
             "schemaCode": null,
             "showOnEmptySearch": true,
             "type": "template"
-          },
-          {
-            "defaultValue": true,
-            "fieldName": "siteProximity",
-            "format": "proximitySearch",
-            "hidden": true,
-            "hideSwitch": true,
-            "label": "",
-            "onAction": [
-              {
-                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
-                "properties": {
-                  "data": [
-                    {
-                      "key": "",
-                      "operation": "withinOrUnlocated",
-                      "root": "facility",
-                      "value": 5
-                    }
-                  ],
-                  "name": "siteProximity",
-                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
-                }
-              }
-            ],
-            "type": "template",
-            "validations": [
-              {
-                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
-                "key": "proximityRadius",
-                "value": 5
-              }
-            ]
           }
         ],
         "category": "TRANSITPOST",
@@ -2103,6 +2105,10 @@
                     {
                       "key": "locationName",
                       "value": "{{searchBar}}"
+                    },
+                    {
+                      "key": "existingNamesByType",
+                      "value": "{{fn:siteNamesByType(stateWrapper)}}"
                     }
                   ],
                   "name": "transitSessionSetup",
@@ -2302,6 +2308,37 @@
                     "barrierDismissible": false,
                     "body": [
                       {
+                        "defaultValue": true,
+                        "fieldName": "siteProximity",
+                        "format": "proximitySearch",
+                        "label": "GV_CLF_SESSIONS_NEARBY_SEARCH",
+                        "onAction": [
+                          {
+                            "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "",
+                                  "operation": "withinOrUnlocated",
+                                  "root": "facility",
+                                  "value": 5
+                                }
+                              ],
+                              "name": "siteProximity",
+                              "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                            }
+                          }
+                        ],
+                        "type": "template",
+                        "validations": [
+                          {
+                            "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+                            "key": "proximityRadius",
+                            "value": 5
+                          }
+                        ]
+                      },
+                      {
                         "enums": [
                           {
                             "code": "SCHOOL",
@@ -2359,10 +2396,6 @@
                                 "siteArea"
                               ]
                             }
-                          },
-                          {
-                            "actionType": "CLOSE_POPUP",
-                            "properties": { }
                           }
                         ],
                         "properties": {
@@ -2422,10 +2455,6 @@
                             "siteArea"
                           ]
                         }
-                      },
-                      {
-                        "actionType": "CLOSE_POPUP",
-                        "properties": { }
                       }
                     ],
                     "showCloseButton": true,
@@ -2457,11 +2486,10 @@
               }
             ],
             "properties": {
-              "isFieldValue": false,
               "style": "bodyS"
             },
             "type": "template",
-            "visible": "{{fn:countLocatedSites(contextData)}} > 0"
+            "visible": "{{siteProximity}} == true && {{fn:countLocatedSites(contextData)}} > 0"
           },
           {
             "child": {
@@ -2559,39 +2587,6 @@
             "schemaCode": null,
             "showOnEmptySearch": true,
             "type": "template"
-          },
-          {
-            "defaultValue": true,
-            "fieldName": "siteProximity",
-            "format": "proximitySearch",
-            "hidden": true,
-            "hideSwitch": true,
-            "label": "",
-            "onAction": [
-              {
-                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
-                "properties": {
-                  "data": [
-                    {
-                      "key": "",
-                      "operation": "withinOrUnlocated",
-                      "root": "facility",
-                      "value": 5
-                    }
-                  ],
-                  "name": "siteProximity",
-                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
-                }
-              }
-            ],
-            "type": "template",
-            "validations": [
-              {
-                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
-                "key": "proximityRadius",
-                "value": 5
-              }
-            ]
           }
         ],
         "category": "COMMUNAL_LIVING_FACILITY",
@@ -2611,6 +2606,10 @@
                     {
                       "key": "locationName",
                       "value": "{{searchBar}}"
+                    },
+                    {
+                      "key": "existingNamesByType",
+                      "value": "{{fn:siteNamesByType(stateWrapper)}}"
                     }
                   ],
                   "name": "clfSessionSetup",
@@ -3465,13 +3464,13 @@
                 "errorMessage": "GV_LOCATION_NAME_LABEL_REQUIRED_ERROR",
                 "fieldName": "locationName",
                 "format": "text",
-                "helpText": "GV_LOCATION_NAME_HELPTEXT",
+                "helpText": "",
                 "hidden": false,
                 "infoText": "",
                 "innerLabel": "",
                 "isMdms": false,
                 "isMultiSelect": false,
-                "label": "GV_LOCATION_NAME_LABEL",
+                "label": "GV_CLF_SITE_LANDMARK_LABEL",
                 "lengthRange": {
                   "errorMessage": "GV_VALIDATION_MAX_200",
                   "maxLength": "200"
@@ -3496,6 +3495,19 @@
                     "message": "GV_VALIDATION_MAX_200",
                     "type": "maxLength",
                     "value": "200"
+                  },
+                  {
+                    "message": "GV_LOCATION_NAME_SPECIAL_CHAR_ERROR",
+                    "type": "pattern",
+                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
+                  },
+                  {
+                    "message": "GV_LOCATION_NAME_EXISTS_ERROR",
+                    "type": "notIn",
+                    "value": {
+                      "from": "navigation.existingNamesByType",
+                      "scopeField": "clfLocationType"
+                    }
                   }
                 ],
                 "value": ""
