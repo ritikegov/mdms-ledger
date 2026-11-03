@@ -8,6 +8,14 @@ spring:
     name: mdms-ledger
   lifecycle:
     timeout-per-shutdown-phase: 90s
+  # Browsers must re-check the UI on every load (a cheap 304 when unchanged): the launcher swaps
+  # in new versions while people keep the tool open, and a cached index.html would keep running
+  # the old version.
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true
 
 # Every value comes from the developer's local .env (see ../.env.example).
 ledger:

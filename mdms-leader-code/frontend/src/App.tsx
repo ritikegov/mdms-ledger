@@ -15,6 +15,9 @@ export function App() {
   const [selection, setSelection] = useState<Selection | null>(null);
   const [recordsVersion, setRecordsVersion] = useState(0);
   const [sidebarWidth, setSidebarWidth] = useSidebarWidth();
+  // The build this page was loaded from, and whether a newer one is running now.
+  const loadedVersion = useRef<string | null>(null);
+  const [newVersion, setNewVersion] = useState(false);
   // Result of the last publish; cleared when another record is opened.
   const [published, setPublished] = useState<Notice | null>(null);
   // Your version has edits that are not published yet.
@@ -40,7 +43,15 @@ export function App() {
   }, []);
 
   const loadStatus = useCallback(() => {
-    api.status().then((s) => { setStatus(s); setSync(s.lastSync); setStatusError(null); })
+    api.status().then((s) => {
+      setStatus(s);
+      setSync(s.lastSync);
+      setStatusError(null);
+      if (s.toolVersion) {
+        loadedVersion.current ??= s.toolVersion;
+        if (s.toolVersion !== loadedVersion.current) setNewVersion(true);
+      }
+    })
       .catch((e) => setStatusError(e.message));
   }, []);
   const loadSchemas = useCallback(() => {
@@ -87,6 +98,17 @@ export function App() {
           onSelect={select} onSync={startSync} />
         <SidebarResizer width={sidebarWidth} onResize={setSidebarWidth} />
         <main className="main">
+          {newVersion && (
+            <div className="tab-body" style={{ flex: 'none' }}>
+              <div className="notice" role="status">
+                <p>A newer version of this tool is running. Reload the page to use it
+                  (publish or copy any unpublished edits first).</p>
+                <div className="row">
+                  <button type="button" className="btn small" onClick={() => window.location.reload()}>Reload</button>
+                </div>
+              </div>
+            </div>
+          )}
           {statusError && <div className="tab-body" style={{ flex: 'none' }}><div className="notice bad"><p>{statusError}</p></div></div>}
           {sync?.state === 'FAILED' && (
             <div className="tab-body" style={{ flex: 'none' }}><div className="notice bad"><p>Last sync failed: {sync.message}</p></div></div>

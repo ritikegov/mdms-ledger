@@ -28,6 +28,8 @@ export interface SyncJob {
 
 export interface Status {
   clusterEnv: string;
+  /** Which build of the tool is running; changes when the launcher swaps in new code. */
+  toolVersion?: string;
   dataFolder: string;
   mdms: { url: string; tenantId: string; authMode: 'localhost' | 'access-token'; reachable: boolean; error?: string };
   github: { repo: string; branch: string; ready: boolean; login: string | null; error: string | null };
