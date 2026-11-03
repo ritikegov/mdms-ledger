@@ -239,6 +239,116 @@ class SyncServiceTest {
         assertThat(history.get(0).path()).isEqualTo(path);
     }
 
+    // ---- One schema only.
+
+    @Test
+    void schemaSyncRecordsOnlyThatSchemaAndLeavesEverythingElseAlone() {
+        runSync();
+        String tenantFile = remoteFile(dataPath("pb", "tenant.tenants", "pb.amritsar"));
+        // On the server: HR renamed, ENG removed, a new FIN at pb.amritsar, and also a change to
+        // another schema (tenant.tenants) that this sync must not pick up.
+        stubSchema();
+        stubSchemaData("pb", "common.Dept", List.of(
+                row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"People Ops\"}"),
+                // Child-tenant rows MDMS repeats for the parent, and a stray row of another schema.
+                row("t1", "pb", "tenant.tenants", "pb.amritsar", "{\"code\":\"changed\"}")));
+        stubSchemaData("pb.amritsar", "common.Dept", List.of(
+                row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"People Ops\"}"),
+                row("d5", "pb.amritsar", "common.Dept", "FIN", "{\"code\":\"FIN\"}")));
+
+        SyncJob job = runSchemaSync("common.Dept");
+
+        assertThat(job.state()).isEqualTo(SyncJob.State.SUCCEEDED);
+        assertThat(job.records()).isEqualTo(2);
+        assertThat(List.of(job.added(), job.modified(), job.removed())).containsExactly(1, 1, 1);
+        assertThat(remoteFile(dataPath("pb", "common.Dept", "HR"))).contains("People Ops");
+        assertThat(remoteFile(dataPath("pb.amritsar", "common.Dept", "FIN"))).contains("\"id\": \"d5\"");
+        assertThat(cli.git(remote, "cat-file", "-e", "main:" + dataPath("pb.amritsar", "common.Dept", "ENG")).ok()).isFalse();
+        assertThat(remoteFile(dataPath("pb", "tenant.tenants", "pb.amritsar"))).isEqualTo(tenantFile);
+        assertThat(remoteFile("mdms-leader-data/qa/" + layout.schemaPath("pb", "tenant.tenants"))).isNotBlank();
+
+        String log = git("log", "-1", "--format=%s%n%b");
+        assertThat(log).startsWith("sync(qa): common.Dept - 1 added, 1 modified, 1 removed");
+        assertThat(log).contains("Sync-Scope: schema").contains("Schema-Code: common.Dept").contains("Synced-By: alice-gh");
+    }
+
+    @Test
+    void schemaSyncWithNothingNewMakesNoCommit() {
+        runSync();
+        stubSchema();
+        stubSchemaData("pb", "common.Dept", List.of(
+                row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"Human Resources\"}")));
+        stubSchemaData("pb.amritsar", "common.Dept", List.of(
+                row("d2", "pb.amritsar", "common.Dept", "ENG", "{\"code\":\"ENG\"}")));
+
+        SyncJob job = runSchemaSync("common.Dept");
+
+        assertThat(job.commitSha()).isNull();
+        assertThat(job.message()).startsWith("Already up to date");
+        assertThat(git("rev-list", "--count", "main").trim()).isEqualTo("1");
+    }
+
+    @Test
+    void schemaSyncMovesRecordsStillUnderTheOldFileNames() throws Exception {
+        Path other = cloneElsewhere("other");
+        Path legacy = other.resolve("mdms-leader-data/qa/data/pb/common.Dept/HR.json");
+        Files.createDirectories(legacy.getParent());
+        Files.writeString(legacy, layout.toCanonicalJson(
+                row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"Human Resources\"}")));
+        commitAndPush(other, "written by an older build");
+        stubSchema();
+        stubSchemaData("pb", "common.Dept", List.of(
+                row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"Human Resources\"}")));
+        stubSchemaData("pb.amritsar", "common.Dept", List.of());
+
+        runSchemaSync("common.Dept");
+
+        List<String> files = List.of(git("ls-tree", "-r", "--name-only", "main").split("\n"));
+        assertThat(files).contains(dataPath("pb", "common.Dept", "HR")).doesNotContain("mdms-leader-data/qa/data/pb/common.Dept/HR.json");
+    }
+
+    @Test
+    void schemaSyncIsRefusedWhileAFullSyncHoldsTheWorkspace() throws Exception {
+        java.util.concurrent.CountDownLatch holding = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CountDownLatch release = new java.util.concurrent.CountDownLatch(1);
+        Thread fullSync = new Thread(() -> repository.exclusively(java.time.Duration.ZERO, () -> {
+            holding.countDown();
+            try {
+                release.await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return null;
+        }));
+        fullSync.start();
+        holding.await();
+        try {
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> sync.runSchema(
+                    SyncJob.running("job", "qa", ALICE.githubLogin()), ALICE, "common.Dept", java.time.Duration.ZERO))
+                    .isInstanceOf(LedgerRepository.WorkspaceBusyException.class);
+        } finally {
+            release.countDown();
+            fullSync.join();
+        }
+    }
+
+    private void stubSchema() {
+        when(mdms.searchSchema("common.Dept")).thenReturn(node("{\"tenantId\":\"pb\",\"code\":\"common.Dept\",\"definition\":{\"x-unique\":[\"code\"]}}"));
+        when(mdms.searchSchema("tenant.tenants")).thenReturn(node("{\"tenantId\":\"pb\",\"code\":\"tenant.tenants\",\"definition\":{}}"));
+    }
+
+    @SuppressWarnings("unchecked")
+    private void stubSchemaData(String tenant, String schemaCode, List<JsonNode> rows) {
+        doAnswer(inv -> {
+            rows.forEach(inv.getArgument(2, Consumer.class));
+            return null;
+        }).when(mdms).forEachData(eq(tenant), eq(schemaCode), any());
+    }
+
+    private SyncJob runSchemaSync(String schemaCode) {
+        return sync.runSchema(SyncJob.running("job", "qa", ALICE.githubLogin()), ALICE, schemaCode, java.time.Duration.ofSeconds(5));
+    }
+
     /** MDMS returns these rows for a tenant, page by page as the real client does. */
     @SuppressWarnings("unchecked")
     private void stubData(String tenant, List<JsonNode> rows) {

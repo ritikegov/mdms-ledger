@@ -114,7 +114,7 @@ MDMS never deletes records, so nothing ever leaves the history.
 | MDMS saved it but the push to GitHub failed | MDMS is never rolled back. The commit is queued under your name and retried every minute, and the header shows how many are waiting. |
 | GitHub unreachable before you publish | Publishing is refused, because there is no lock without GitHub. MDMS is not touched. |
 | Creating a record whose unique identifier exists (even inactive) | Refused with "update it" or "reactivate it". MDMS's own check ignores inactive rows, and the database would reject the duplicate silently. |
-| Someone changed MDMS directly (kubectl, another UI) | The record shows **Server differs from ledger**. The next Sync records the change, with MDMS's `lastModifiedBy`. |
+| Someone changed MDMS directly (kubectl, another UI) | The record shows **Server differs from ledger** and a **Sync &lt;schema&gt; from MDMS** button. It records the server's current state of that one schema (definition and records at every tenant) in seconds, with MDMS's `lastModifiedBy`; nothing else is touched. Your unpublished edits stay on the right; if the server changed after you started, the conflict summary shows what differs. The full Sync also records it. |
 
 ## Audit trail
 

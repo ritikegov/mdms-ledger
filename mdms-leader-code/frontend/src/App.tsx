@@ -105,6 +105,10 @@ export function App() {
               tenantId={selection.tenantId}
               uniqueIdentifier={selection.uniqueIdentifier}
               onUnsavedChange={(u) => { unsaved.current = u; }}
+              onSchemaSynced={() => {
+                loadSchemas();
+                setRecordsVersion((v) => v + 1);
+              }}
               onPublished={(uid, result) => {
                 setPublished(result);
                 loadSchemas();

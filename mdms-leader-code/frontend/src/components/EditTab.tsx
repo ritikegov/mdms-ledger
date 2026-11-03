@@ -13,6 +13,12 @@ interface Props {
   uniqueIdentifier: string | null;
   definition: Row | null;
   view: RecordView | null;
+  /** Changes when the record is (re)loaded from scratch: the editor then restarts from the server. */
+  resetToken: number;
+  /** A newer view of the same record (fresher server copy, or the ledger after a sync); your version is kept. */
+  onViewUpdate: (view: RecordView) => void;
+  /** A schema sync committed something, so the schema and record lists may have changed. */
+  onSchemaSynced: () => void;
   /** Data restored from History, to start editing from an older version. */
   restored: { data: Row; label: string } | null;
   onPublished: (uniqueIdentifier: string, result: Notice) => void;
@@ -45,8 +51,10 @@ export function EditTab(props: Props) {
   const [notice, setNotice] = useState<Notice | null>(null);
   const [busy, setBusy] = useState(false);
   const [dialog, setDialog] = useState<Action | null>(null);
+  const [syncing, setSyncing] = useState(false);
 
-  // (Re)start from the server version whenever the record (or its loaded view) changes.
+  // (Re)start from the server version when the record is (re)loaded. Not on every view update:
+  // a schema sync or a Validate also brings a newer view, and must not throw away your edits.
   useEffect(() => {
     setBase(server);
     setTheirs(null);
@@ -54,7 +62,7 @@ export function EditTab(props: Props) {
     setNotice(null);
     setLeft(isNew ? '' : pretty(startingData ?? {}));
     setRight(isNew ? pretty(templateFor(props.definition)) : pretty(startingData ?? {}));
-  }, [props.view, isNew]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [props.resetToken, isNew]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The schema usually arrives just after a new record opens: fill in the template then,
   // unless the user has already typed something.
@@ -95,6 +103,7 @@ export function EditTab(props: Props) {
     const fresh = await api.record({
       kind: 'DATA', tenantId: props.tenantId, schemaCode: props.schemaCode, uniqueIdentifier: props.uniqueIdentifier!,
     });
+    props.onViewUpdate(fresh);
     const now = fresh.server;
     if (!now) {
       setNotice({ tone: 'bad', text: fresh.serverError
@@ -214,6 +223,67 @@ export function EditTab(props: Props) {
     }
   };
 
+  /**
+   * Records the server's current state of this schema in the ledger (definition and records at
+   * every tenant), without a full sync. Your version on the right is never touched while you have
+   * unpublished edits. If the server copy changed since you started, it goes on the left and the
+   * conflict summary shows what differs, as when publishing finds a newer version.
+   */
+  const syncSchema = async () => {
+    setSyncing(true);
+    setNotice({ tone: 'info', text: `Syncing ${props.schemaCode} from MDMS on ${props.env}…` });
+    try {
+      const job = await api.syncSchema(props.schemaCode);
+      props.onSchemaSynced();
+      let text = job.message + (job.commitSha ? ` Commit ${job.commitSha.slice(0, 8)}.` : '');
+      if (job.state === 'FAILED') {
+        setNotice({ tone: 'bad', text });
+        return;
+      }
+      if (!isNew) {
+        const fresh = await api.record({
+          kind: 'DATA', tenantId: props.tenantId, schemaCode: props.schemaCode, uniqueIdentifier: props.uniqueIdentifier!,
+        });
+        props.onViewUpdate(fresh);
+        const now = fresh.server;
+        const known = theirs ?? base;
+        const modified = (r: Row | null) => r?.auditDetails?.lastModifiedTime;
+        if (now && !unsaved) {
+          // Nothing of yours to keep: both sides follow the server.
+          setBase(now);
+          setTheirs(null);
+          setLeft(pretty(now.data));
+          setRight(pretty(now.data));
+        } else if (now) {
+          setLeft(pretty(now.data));
+          if (known && modified(now) !== modified(known)) {
+            setTheirs(now);
+            text += ' The server copy changed after you started editing: it is now on the left, and your edits are kept on the right.'
+              + ' Review the differences below before publishing.';
+          } else {
+            text += ' Your edits are kept on the right.';
+          }
+        } else if (!fresh.serverError) {
+          text += ` This record is no longer on ${props.env}; your edits are still on the right.`;
+        }
+      }
+      setNotice({ tone: 'ok', text });
+    } catch (e) {
+      setNotice({ tone: 'bad', text: `Could not sync ${props.schemaCode}: ${(e as Error).message}` });
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  const syncButton = (
+    <div className="row">
+      <button type="button" className="btn small" disabled={busy || syncing} onClick={syncSchema}
+        title={`Record the current ${props.schemaCode} data from MDMS in the ledger. Only this schema is synced; your edits are kept.`}>
+        {syncing ? 'Syncing…' : `Sync ${props.schemaCode} from MDMS`}
+      </button>
+    </div>
+  );
+
   const applyAutoMerge = () => {
     if (!theirs || !base || !parsed.value) return;
     setRight(pretty(autoMerge(base.data, theirs.data, parsed.value)));
@@ -231,13 +301,19 @@ export function EditTab(props: Props) {
         <div className="notice warn"><p>
           {props.view.serverError ? `MDMS could not be read: ${props.view.serverError}` : `This record is in the ledger but not on ${props.env}.`}
           {' '}Showing the ledger copy; publishing is disabled until the server copy can be loaded.
-        </p></div>
+        </p>
+        {!props.view.serverError && props.view.ledger && syncButton}
+        </div>
       )}
-      {props.view?.server && !props.view.inSync && props.view.ledger && !theirs && (
+      {props.view?.server && !props.view.inSync && (
         <div className="notice warn"><p>
-          The server copy differs from the last version in the ledger (changed outside this tool, or not synced yet).
-          The left side shows the server. Run Sync to record that change in the history.
-        </p></div>
+          {props.view.ledger
+            ? 'The server copy differs from the last version in the ledger (changed outside this tool, or not synced yet).'
+            : 'This record is on the server but not in the ledger yet.'}
+          {' '}The left side shows the server. Sync this schema to record it in the history; your version on the right is kept.
+        </p>
+        {syncButton}
+        </div>
       )}
       {pastedRecord && (
         <div className="notice"><p>You pasted a full MDMS record. Only its <code>data</code> is published.</p>

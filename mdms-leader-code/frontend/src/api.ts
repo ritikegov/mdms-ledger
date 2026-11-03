@@ -130,6 +130,8 @@ export const api = {
   checkAccess: () => call<unknown>('POST', '/api/access/check'),
   startSync: () => call<SyncJob>('POST', '/api/sync'),
   syncStatus: () => call<SyncJob | null>('GET', '/api/sync'),
+  /** Syncs one schema (its definition and records at every tenant) and waits for it. */
+  syncSchema: (schemaCode: string) => call<SyncJob>('POST', '/api/sync/schema', JSON.stringify({ schemaCode })),
   schemas: () => call<SchemaSummary[]>('GET', '/api/schemas'),
   records: (tenantId: string, schemaCode: string) => call<string[]>('GET', `/api/records?${qs({ tenantId, schemaCode })}`),
   record: (key: Key) => call<RecordView>('GET', `/api/record?${qs(key)}`),

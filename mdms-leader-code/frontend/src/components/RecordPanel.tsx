@@ -12,6 +12,8 @@ interface Props {
   uniqueIdentifier: string | null;
   onPublished: (uniqueIdentifier: string, result: Notice) => void;
   onUnsavedChange: (unsaved: boolean) => void;
+  /** A schema sync committed: the schema and record lists may have changed. */
+  onSchemaSynced: () => void;
 }
 
 type Tab = 'edit' | 'history';
@@ -23,6 +25,9 @@ export function RecordPanel(props: Props) {
   const [schema, setSchema] = useState<RecordView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [restored, setRestored] = useState<{ data: Row; label: string } | null>(null);
+  // Bumped by a full (re)load, which restarts the editor from the server. Plain view updates
+  // (after Validate or a schema sync) leave your version alone.
+  const [resetToken, setResetToken] = useState(0);
 
   const dataKey = useMemo<Key | null>(() => (isNew ? null
     : { kind: 'DATA', tenantId: props.tenantId, schemaCode: props.schemaCode, uniqueIdentifier: props.uniqueIdentifier! }),
@@ -33,7 +38,9 @@ export function RecordPanel(props: Props) {
 
   const load = useCallback(() => {
     setError(null);
-    if (dataKey) api.record(dataKey).then(setView).catch((e) => setError(e.message));
+    if (dataKey) {
+      api.record(dataKey).then((v) => { setView(v); setResetToken((t) => t + 1); }).catch((e) => setError(e.message));
+    }
   }, [props.tenantId, props.schemaCode, props.uniqueIdentifier]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -89,8 +96,11 @@ export function RecordPanel(props: Props) {
           uniqueIdentifier={props.uniqueIdentifier}
           definition={definition}
           view={view}
+          resetToken={resetToken}
           restored={restored}
           onReload={load}
+          onViewUpdate={setView}
+          onSchemaSynced={props.onSchemaSynced}
           onUnsavedChange={props.onUnsavedChange}
           onPublished={(uid, result) => { props.onPublished(uid, result); if (!isNew) load(); }}
         />

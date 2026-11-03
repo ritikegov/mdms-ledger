@@ -116,7 +116,8 @@ public class SyncService {
 
         String rootTenant = properties.mdms().tenantId();
         List<JsonNode> schemas = mdmsClient.searchSchemas(rootTenant);
-        List<String> tenants = tenantsToSync(rootTenant, schemas);
+        boolean hasTenantMaster = schemas.stream().anyMatch(s -> TENANT_SCHEMA.equals(s.path("code").asText()));
+        List<String> tenants = tenantsToSync(rootTenant, hasTenantMaster);
 
         int records = writeSnapshot(schemas, tenants);
 
@@ -136,11 +137,160 @@ public class SyncService {
                 (initial ? "Initial import" : "Sync") + " committed: " + added + " added, " + modified + " modified, " + removed + " removed");
     }
 
+    // ---- One schema only: the "Sync this schema" button on the record screen.
+
+    /**
+     * Syncs one schema (its definition and its records at every tenant) on the calling thread and
+     * commits only that. Takes seconds where a full sync takes minutes. Nothing outside this
+     * schema's files is read, written or deleted. Fails with WorkspaceBusyException when a full
+     * sync or a publish is running in this tool.
+     */
+    public SyncJob syncSchema(String schemaCode) {
+        if (schemaCode == null || schemaCode.isBlank()) {
+            throw new IllegalArgumentException("schemaCode is required");
+        }
+        GitIdentity identity = accessService.requireIdentity();
+        // A short wait: a full sync holds the workspace for minutes, and the user should hear so.
+        return runSchema(SyncJob.running(UUID.randomUUID().toString(), properties.clusterEnvName(), identity.githubLogin()),
+                identity, schemaCode, Duration.ofSeconds(20));
+    }
+
+    /** Like {@link #run}, for one schema. Errors are thrown (the caller is waiting for the answer). */
+    SyncJob runSchema(SyncJob job, GitIdentity identity, String schemaCode, Duration wait) {
+        return repository.exclusively(wait, () -> {
+            for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+                SyncJob result = attemptSchema(job, identity, schemaCode);
+                if (result != null) {
+                    return result;
+                }
+                log.info("Push rejected because the ledger moved on; re-syncing {} (attempt {}/{})", schemaCode, attempt + 1, MAX_ATTEMPTS);
+            }
+            return job.failed("The ledger repo kept changing while syncing; try again in a moment.");
+        });
+    }
+
+    /** One pass for one schema. Returns null when the push was rejected as stale. */
+    private SyncJob attemptSchema(SyncJob job, GitIdentity identity, String schemaCode) {
+        repository.refresh();
+        String rootTenant = properties.mdms().tenantId();
+        JsonNode schema = mdmsClient.searchSchema(schemaCode);
+        List<String> tenants = tenantsToSync(rootTenant, mdmsClient.searchSchema(TENANT_SCHEMA) != null);
+
+        Path envDir = repository.envDir();
+        Map<String, String> owners = new HashMap<>();
+        Set<String> written = new HashSet<>();
+        if (schema != null) {
+            write(envDir, layout.schemaPath(schema.path("tenantId").asText(), schemaCode), schema, schemaCode, owners, written);
+        }
+        Set<String> seenIds = new HashSet<>();
+        for (String tenant : tenants) {
+            mdmsClient.forEachData(tenant, schemaCode, row -> {
+                // Only this schema's rows, once each (MDMS repeats parent-tenant rows for child tenants).
+                if (schemaCode.equals(row.path("schemaCode").asText()) && seenIds.add(row.path("id").asText())) {
+                    writeRow(envDir, row, owners, written);
+                }
+            });
+        }
+        removeSchemaFilesNotIn(envDir, schemaCode, written);
+
+        int records = seenIds.size();
+        String env = properties.clusterEnvName();
+        CommitResult commit = repository.commitAndPush(identity,
+                changes -> schemaCommitMessage(schemaCode, changes, tenants, records, identity));
+        if (commit == null) {
+            return job.succeeded(tenants, schema == null ? 0 : 1, records, 0, 0, 0, null,
+                    "Already up to date: the ledger matches MDMS for " + schemaCode + " on " + env);
+        }
+        if (commit.outcome() == PushOutcome.REJECTED_STALE) {
+            return null;
+        }
+        int added = count(commit.changes(), 'A');
+        int modified = count(commit.changes(), 'M');
+        int removed = count(commit.changes(), 'D');
+        return job.succeeded(tenants, schema == null ? 0 : 1, records, added, modified, removed, commit.sha(),
+                schemaCode + " synced from MDMS: " + added + " added, " + modified + " modified, " + removed + " removed");
+    }
+
+    /**
+     * Deletes this schema's files (its definition at any tenant, its records at any tenant, under
+     * the current or the pre-case-suffix file names) that this sync did not write. Nothing else.
+     */
+    private static void removeSchemaFilesNotIn(Path envDir, String schemaCode, Set<String> kept) {
+        Set<String> names = new LinkedHashSet<>(List.of(SnapshotLayout.segment(schemaCode), SnapshotLayout.legacySegment(schemaCode)));
+        try {
+            for (Path tenantDir : subdirectories(envDir.resolve("schemas"))) {
+                for (String name : names) {
+                    deleteUnlessKept(envDir, tenantDir.resolve(name + ".json"), kept);
+                }
+                deleteIfEmpty(tenantDir);
+            }
+            for (Path tenantDir : subdirectories(envDir.resolve("data"))) {
+                for (String name : names) {
+                    Path schemaDir = tenantDir.resolve(name);
+                    if (!Files.isDirectory(schemaDir)) {
+                        continue;
+                    }
+                    try (Stream<Path> files = Files.list(schemaDir)) {
+                        for (Path file : files.toList()) {
+                            deleteUnlessKept(envDir, file, kept);
+                        }
+                    }
+                    deleteIfEmpty(schemaDir);
+                }
+                deleteIfEmpty(tenantDir);
+            }
+        } catch (IOException e) {
+            throw new GitException("Cannot clean " + schemaCode + " in " + envDir, e);
+        }
+    }
+
+    private static List<Path> subdirectories(Path dir) throws IOException {
+        if (!Files.isDirectory(dir)) {
+            return List.of();
+        }
+        try (Stream<Path> children = Files.list(dir)) {
+            return children.filter(Files::isDirectory).toList();
+        }
+    }
+
+    private static void deleteUnlessKept(Path envDir, Path file, Set<String> kept) throws IOException {
+        if (Files.isRegularFile(file) && !kept.contains(envDir.relativize(file).toString().replace('\\', '/'))) {
+            Files.delete(file);
+        }
+    }
+
+    private static void deleteIfEmpty(Path dir) throws IOException {
+        if (!Files.isDirectory(dir)) {
+            return;
+        }
+        try (Stream<Path> children = Files.list(dir)) {
+            if (children.findAny().isPresent()) {
+                return;
+            }
+        }
+        Files.delete(dir);
+    }
+
+    private String schemaCommitMessage(String schemaCode, List<Change> changes, List<String> tenants, int records,
+                                       GitIdentity identity) {
+        String env = properties.clusterEnvName();
+        return "sync(" + env + "): " + schemaCode + " - " + count(changes, 'A') + " added, " + count(changes, 'M')
+                + " modified, " + count(changes, 'D') + " removed\n\n"
+                + "Pulled the current state of " + schemaCode + " from MDMS on cluster \"" + env + "\".\n\n"
+                + "Ledger-Action: sync\n"
+                + "Sync-Scope: schema\n"
+                + "Schema-Code: " + schemaCode + "\n"
+                + "Cluster-Env: " + env + "\n"
+                + "Mdms-Url: " + properties.mdms().baseUrl() + properties.mdms().contextPath() + "\n"
+                + "Mdms-Tenants: " + String.join(", ", tenants) + "\n"
+                + "Records: " + records + "\n"
+                + "Synced-By: " + identity.githubLogin() + "\n";
+    }
+
     /** The state tenant plus every tenant listed in tenant.tenants, if that master exists. */
-    private List<String> tenantsToSync(String rootTenant, List<JsonNode> schemas) {
+    private List<String> tenantsToSync(String rootTenant, boolean hasTenantMaster) {
         Set<String> tenants = new LinkedHashSet<>();
         tenants.add(rootTenant);
-        boolean hasTenantMaster = schemas.stream().anyMatch(s -> TENANT_SCHEMA.equals(s.path("code").asText()));
         if (hasTenantMaster) {
             for (JsonNode row : mdmsClient.searchData(rootTenant, TENANT_SCHEMA)) {
                 String code = row.path("data").path("code").asText("");
@@ -172,19 +322,22 @@ public class SyncService {
         Set<String> seenIds = new HashSet<>();
         for (String tenant : tenants) {
             mdmsClient.forEachData(tenant, null, row -> {
-                if (!seenIds.add(row.path("id").asText())) {
-                    return;
+                if (seenIds.add(row.path("id").asText())) {
+                    writeRow(envDir, row, owners, written);
                 }
-                String uniqueIdentifier = row.path("uniqueIdentifier").asText("");
-                if (uniqueIdentifier.isBlank()) {
-                    uniqueIdentifier = "_by-id_" + row.path("id").asText();
-                }
-                String path = layout.dataPath(row.path("tenantId").asText(), row.path("schemaCode").asText(), uniqueIdentifier);
-                write(envDir, path, row, row.path("id").asText(), owners, written);
             });
         }
         removeFilesNotIn(envDir, written);
         return seenIds.size();
+    }
+
+    private void writeRow(Path envDir, JsonNode row, Map<String, String> owners, Set<String> written) {
+        String uniqueIdentifier = row.path("uniqueIdentifier").asText("");
+        if (uniqueIdentifier.isBlank()) {
+            uniqueIdentifier = "_by-id_" + row.path("id").asText();
+        }
+        String path = layout.dataPath(row.path("tenantId").asText(), row.path("schemaCode").asText(), uniqueIdentifier);
+        write(envDir, path, row, row.path("id").asText(), owners, written);
     }
 
     private void write(Path envDir, String relativePath, JsonNode content, String ownerId, Map<String, String> owners,
