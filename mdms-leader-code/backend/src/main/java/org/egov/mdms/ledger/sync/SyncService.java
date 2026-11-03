@@ -6,8 +6,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -16,6 +18,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.stream.Stream;
 
 import org.egov.mdms.ledger.access.AccessService;
 import org.egov.mdms.ledger.config.LedgerProperties;
@@ -95,9 +98,14 @@ public class SyncService {
                 }
                 return job.failed("The ledger repo kept changing while syncing; try again in a moment.");
             });
-        } catch (RuntimeException e) {
+        } catch (Throwable e) {
+            // Catch everything (OutOfMemoryError included): anything that escapes here is swallowed
+            // by the executor and the job would show "Sync in progress" until the tool restarts.
             log.error("Sync failed", e);
-            return job.failed(e.getMessage());
+            String reason = e instanceof OutOfMemoryError
+                    ? "The tool ran out of memory while syncing. Give Docker more memory and try again."
+                    : e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+            return job.failed(reason);
         }
     }
 
@@ -110,21 +118,12 @@ public class SyncService {
         List<JsonNode> schemas = mdmsClient.searchSchemas(rootTenant);
         List<String> tenants = tenantsToSync(rootTenant, schemas);
 
-        // MDMS falls back to a parent tenant when a tenant has no rows of its own, so the same
-        // row can come back for several tenants: de-duplicate by id, file by the row's tenant.
-        Map<String, JsonNode> rowsById = new LinkedHashMap<>();
-        for (String tenant : tenants) {
-            for (JsonNode row : mdmsClient.searchData(tenant, null)) {
-                rowsById.putIfAbsent(row.path("id").asText(), row);
-            }
-        }
-
-        writeSnapshot(schemas, rowsById.values());
+        int records = writeSnapshot(schemas, tenants);
 
         CommitResult commit = repository.commitAndPush(identity,
-                changes -> commitMessage(initial, changes, tenants, schemas.size(), rowsById.size(), identity));
+                changes -> commitMessage(initial, changes, tenants, schemas.size(), records, identity));
         if (commit == null) {
-            return job.succeeded(tenants, schemas.size(), rowsById.size(), 0, 0, 0, null,
+            return job.succeeded(tenants, schemas.size(), records, 0, 0, 0, null,
                     "Already up to date: the ledger matches MDMS on " + properties.clusterEnvName());
         }
         if (commit.outcome() == PushOutcome.REJECTED_STALE) {
@@ -133,7 +132,7 @@ public class SyncService {
         int added = count(commit.changes(), 'A');
         int modified = count(commit.changes(), 'M');
         int removed = count(commit.changes(), 'D');
-        return job.succeeded(tenants, schemas.size(), rowsById.size(), added, modified, removed, commit.sha(),
+        return job.succeeded(tenants, schemas.size(), records, added, modified, removed, commit.sha(),
                 (initial ? "Initial import" : "Sync") + " committed: " + added + " added, " + modified + " modified, " + removed + " removed");
     }
 
@@ -153,37 +152,87 @@ public class SyncService {
         return new ArrayList<>(tenants);
     }
 
-    /** Rewrites the whole environment folder; Git then works out what was added, changed or removed. */
-    private void writeSnapshot(List<JsonNode> schemas, Iterable<JsonNode> rows) {
-        repository.clearEnvDir();
+    /**
+     * Makes the environment folder hold exactly what MDMS returns; Git then works out what was
+     * added, changed or removed. Rows are written page by page as they arrive (never all held in
+     * memory), files whose content did not change are left untouched (so `git add` can skip them),
+     * and files for records no longer on the server are deleted at the end.
+     * Returns the number of data records written.
+     */
+    private int writeSnapshot(List<JsonNode> schemas, List<String> tenants) {
         Path envDir = repository.envDir();
         Map<String, String> owners = new HashMap<>();
+        Set<String> written = new HashSet<>();
         for (JsonNode schema : schemas) {
             String path = layout.schemaPath(schema.path("tenantId").asText(), schema.path("code").asText());
-            write(envDir, path, schema, schema.path("code").asText(), owners);
+            write(envDir, path, schema, schema.path("code").asText(), owners, written);
         }
-        for (JsonNode row : rows) {
-            String uniqueIdentifier = row.path("uniqueIdentifier").asText("");
-            if (uniqueIdentifier.isBlank()) {
-                uniqueIdentifier = "_by-id_" + row.path("id").asText();
-            }
-            String path = layout.dataPath(row.path("tenantId").asText(), row.path("schemaCode").asText(), uniqueIdentifier);
-            write(envDir, path, row, row.path("id").asText(), owners);
+        // MDMS falls back to a parent tenant when a tenant has no rows of its own, so the same
+        // row can come back for several tenants: de-duplicate by id, file by the row's tenant.
+        Set<String> seenIds = new HashSet<>();
+        for (String tenant : tenants) {
+            mdmsClient.forEachData(tenant, null, row -> {
+                if (!seenIds.add(row.path("id").asText())) {
+                    return;
+                }
+                String uniqueIdentifier = row.path("uniqueIdentifier").asText("");
+                if (uniqueIdentifier.isBlank()) {
+                    uniqueIdentifier = "_by-id_" + row.path("id").asText();
+                }
+                String path = layout.dataPath(row.path("tenantId").asText(), row.path("schemaCode").asText(), uniqueIdentifier);
+                write(envDir, path, row, row.path("id").asText(), owners, written);
+            });
         }
+        removeFilesNotIn(envDir, written);
+        return seenIds.size();
     }
 
-    private void write(Path envDir, String relativePath, JsonNode content, String ownerId, Map<String, String> owners) {
+    private void write(Path envDir, String relativePath, JsonNode content, String ownerId, Map<String, String> owners,
+                       Set<String> written) {
         // Case-insensitive, as on macOS and Windows: a clash there would overwrite one record with the other.
         String previous = owners.putIfAbsent(relativePath.toLowerCase(Locale.ROOT), ownerId);
         if (previous != null) {
             throw new GitException("Two MDMS records map to the same file " + relativePath + " (" + previous + ", " + ownerId + ")");
         }
+        written.add(relativePath);
         Path file = envDir.resolve(relativePath);
         try {
+            byte[] bytes = layout.toCanonicalJson(content).getBytes(StandardCharsets.UTF_8);
+            if (Files.isRegularFile(file) && Files.size(file) == bytes.length && Arrays.equals(Files.readAllBytes(file), bytes)) {
+                return; // unchanged: keep the file (and its timestamps) so git does not re-hash it
+            }
             Files.createDirectories(file.getParent());
-            Files.writeString(file, layout.toCanonicalJson(content), StandardCharsets.UTF_8);
+            Files.write(file, bytes);
         } catch (IOException e) {
             throw new GitException("Cannot write " + file, e);
+        }
+    }
+
+    /** Deletes every file in the env folder that this sync did not write, then any empty folders. */
+    private static void removeFilesNotIn(Path envDir, Set<String> kept) {
+        if (!Files.isDirectory(envDir)) {
+            return;
+        }
+        try (Stream<Path> paths = Files.walk(envDir)) {
+            for (Path p : paths.sorted(Comparator.reverseOrder()).toList()) {
+                if (p.equals(envDir)) {
+                    continue;
+                }
+                if (Files.isDirectory(p)) {
+                    try (Stream<Path> children = Files.list(p)) {
+                        if (children.findAny().isEmpty()) {
+                            Files.delete(p);
+                        }
+                    }
+                } else {
+                    String relative = envDir.relativize(p).toString().replace('\\', '/');
+                    if (!kept.contains(relative)) {
+                        Files.delete(p);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new GitException("Cannot clean " + envDir, e);
         }
     }
 

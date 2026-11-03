@@ -61,6 +61,9 @@ public class LedgerController {
 
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("clusterEnv", properties.clusterEnvName());
+        // Set by launcher.sh: the git tree id of the mdms-leader-code/ version this tool runs.
+        String version = System.getenv("LEDGER_CODE_VERSION");
+        body.put("toolVersion", version == null ? "dev" : version.substring(0, Math.min(12, version.length())));
         body.put("dataFolder", properties.envDataDir());
         body.put("mdms", mdms);
         body.put("github", github);

@@ -1,8 +1,11 @@
 package org.egov.mdms.ledger.sync;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -12,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 
 import org.egov.mdms.ledger.access.AccessService;
 import org.egov.mdms.ledger.config.LedgerProperties;
@@ -19,6 +23,7 @@ import org.egov.mdms.ledger.git.GitCli;
 import org.egov.mdms.ledger.git.GitIdentity;
 import org.egov.mdms.ledger.git.LedgerRepository;
 import org.egov.mdms.ledger.mdms.MdmsClient;
+import org.egov.mdms.ledger.records.RecordService;
 import org.egov.mdms.ledger.snapshot.SnapshotLayout;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -59,10 +64,10 @@ class SyncServiceTest {
                 node("{\"tenantId\":\"pb\",\"code\":\"common.Dept\",\"definition\":{\"x-unique\":[\"code\"]}}")));
         when(mdms.searchData("pb", "tenant.tenants")).thenReturn(List.of(
                 row("t1", "pb", "tenant.tenants", "pb.amritsar", "{\"code\":\"pb.amritsar\"}")));
-        when(mdms.searchData("pb", null)).thenReturn(List.of(
+        stubData("pb", List.of(
                 row("t1", "pb", "tenant.tenants", "pb.amritsar", "{\"code\":\"pb.amritsar\"}"),
                 row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"Human Resources\"}")));
-        when(mdms.searchData("pb.amritsar", null)).thenReturn(List.of(
+        stubData("pb.amritsar", List.of(
                 row("d2", "pb.amritsar", "common.Dept", "ENG", "{\"code\":\"ENG\"}")));
     }
 
@@ -94,10 +99,10 @@ class SyncServiceTest {
     @Test
     void outOfBandChangesAreRecordedAsModifiedAndRemoved() {
         runSync();
-        when(mdms.searchData("pb", null)).thenReturn(List.of(
+        stubData("pb", List.of(
                 row("t1", "pb", "tenant.tenants", "pb.amritsar", "{\"code\":\"pb.amritsar\"}"),
                 row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"People Ops\"}")));
-        when(mdms.searchData("pb.amritsar", null)).thenReturn(List.of());
+        stubData("pb.amritsar", List.of());
 
         SyncJob job = runSync();
 
@@ -144,7 +149,7 @@ class SyncServiceTest {
 
     @Test
     void mdmsFailureFailsTheJobWithoutCommitting() {
-        when(mdms.searchData(eq("pb.amritsar"), isNull())).thenThrow(new RuntimeException("MDMS not reachable"));
+        doThrow(new RuntimeException("MDMS not reachable")).when(mdms).forEachData(eq("pb.amritsar"), isNull(), any());
 
         SyncJob job = runSync();
 
@@ -154,8 +159,51 @@ class SyncServiceTest {
     }
 
     @Test
+    void aCrashOutsideNormalErrorsStillEndsTheJobInsteadOfLeavingItRunning() {
+        doThrow(new OutOfMemoryError("Java heap space")).when(mdms).forEachData(eq("pb.amritsar"), isNull(), any());
+
+        SyncJob job = runSync();
+
+        assertThat(job.state()).isEqualTo(SyncJob.State.FAILED);
+        assertThat(job.message()).contains("ran out of memory");
+    }
+
+    @Test
+    void unchangedFilesAreNotRewrittenAndRemovedRecordsAreDeleted() throws Exception {
+        runSync();
+        Path hr = repository.envDir().resolve(layout.dataPath("pb", "common.Dept", "HR"));
+        java.nio.file.attribute.FileTime before = java.nio.file.attribute.FileTime.fromMillis(1_000_000L);
+        Files.setLastModifiedTime(hr, before);
+        stubData("pb.amritsar", List.of());
+
+        SyncJob job = runSync();
+
+        assertThat(job.removed()).isEqualTo(1);
+        assertThat(Files.getLastModifiedTime(hr)).isEqualTo(before);
+        assertThat(Files.exists(repository.envDir().resolve(layout.dataPath("pb.amritsar", "common.Dept", "ENG")))).isFalse();
+    }
+
+    @Test
+    void recordsWrittenUnderTheOldFileNamesAreStillListedAndShown() throws Exception {
+        Path other = cloneElsewhere("other");
+        Path legacy = other.resolve("mdms-leader-data/qa/data/pb/common.Dept/HR.json");
+        Files.createDirectories(legacy.getParent());
+        Files.writeString(legacy, layout.toCanonicalJson(
+                row("d1", "pb", "common.Dept", "HR", "{\"code\":\"HR\",\"name\":\"Human Resources\"}")));
+        commitAndPush(other, "written by an older build");
+        when(mdms.objectMapper()).thenReturn(JSON);
+        repository.refresh();
+        RecordService records = new RecordService(repository, layout, mdms);
+
+        assertThat(records.records("pb", "common.Dept")).containsExactly("HR");
+        RecordService.RecordView view = records.view(new RecordService.Key(RecordService.Kind.DATA, "pb", "common.Dept", "HR"));
+        assertThat(view.ledger().content().path("data").path("name").asText()).isEqualTo("Human Resources");
+        assertThat(records.schemas()).extracting(RecordService.SchemaSummary::schemaCode).contains("common.Dept");
+    }
+
+    @Test
     void recordsDifferingOnlyInCaseGetFilesThatDoNotClashOnMacOrWindows() {
-        when(mdms.searchData("pb.amritsar", null)).thenReturn(List.of(
+        stubData("pb.amritsar", List.of(
                 row("d2", "pb.amritsar", "common.Dept", "ENG", "{\"code\":\"ENG\"}"),
                 row("d3", "pb.amritsar", "common.Dept", "eng", "{\"code\":\"eng\"}"),
                 row("d4", "pb.amritsar", "common.Dept", "Eng", "{\"code\":\"Eng\"}")));
@@ -189,6 +237,15 @@ class SyncServiceTest {
         assertThat(old.path()).isEqualTo("data/pb/common.Dept/HR.json");
         assertThat(repository.show(oldSha, old.path())).contains("Human Resources");
         assertThat(history.get(0).path()).isEqualTo(path);
+    }
+
+    /** MDMS returns these rows for a tenant, page by page as the real client does. */
+    @SuppressWarnings("unchecked")
+    private void stubData(String tenant, List<JsonNode> rows) {
+        doAnswer(inv -> {
+            rows.forEach(inv.getArgument(2, Consumer.class));
+            return null;
+        }).when(mdms).forEachData(eq(tenant), isNull(), any());
     }
 
     private String dataPath(String tenant, String schema, String uid) {

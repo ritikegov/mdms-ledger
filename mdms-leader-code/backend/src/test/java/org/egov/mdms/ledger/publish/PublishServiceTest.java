@@ -99,6 +99,33 @@ class PublishServiceTest {
     }
 
     @Test
+    void publishReplacesACopyUnderTheOldFileNameInsteadOfDuplicatingIt() {
+        // The ledger was last written by a build that used the pre-case-suffix file names.
+        SnapshotLayout layout = new SnapshotLayout();
+        String legacy = "mdms-leader-data/dev/" + layout.legacyDataPath("dev", SCHEMA, "CO-DELIVERY");
+        Path other = tmp.resolve("other");
+        cli.gitOrThrow(tmp, "clone", "--quiet", remote.toString(), other.toString());
+        cli.gitOrThrow(other, "checkout", "--quiet", "-B", "main");
+        try {
+            Files.createDirectories(other.resolve(legacy).getParent());
+            Files.writeString(other.resolve(legacy), "{\"old\": true}\n");
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        cli.gitOrThrow(other, "add", "-A");
+        cli.gitOrThrow(other, "-c", "user.name=Bob", "-c", "user.email=bob@example.org", "commit", "--quiet", "-m", "old layout");
+        cli.gitOrThrow(other, "push", "--quiet", "origin", "HEAD:refs/heads/main");
+        seed("CO-DELIVERY", "{\"code\":\"CO-DELIVERY\",\"name\":\"Old\"}", true);
+
+        publish.publish(new Request(Action.UPDATE, "dev", SCHEMA, "CO-DELIVERY",
+                data("{\"code\":\"CO-DELIVERY\",\"name\":\"New\"}"), 1000L, null));
+
+        String files = git("ls-tree", "-r", "--name-only", "main");
+        assertThat(files).doesNotContain(legacy)
+                .contains("mdms-leader-data/dev/" + layout.dataPath("dev", SCHEMA, "CO-DELIVERY"));
+    }
+
+    @Test
     void staleEditIsRejectedWithTheServerVersionAndNothingIsWritten() {
         seed("CO-DELIVERY", "{\"code\":\"CO-DELIVERY\",\"name\":\"Changed by B\"}", true); // lastModified 1000
 

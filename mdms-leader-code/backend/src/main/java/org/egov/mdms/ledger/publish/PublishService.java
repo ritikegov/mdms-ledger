@@ -226,10 +226,11 @@ public class PublishService {
 
     private Result commit(GitIdentity me, Request req, String uniqueIdentifier, JsonNode confirmed) {
         String path = layout.dataPath(req.tenantId(), req.schemaCode(), uniqueIdentifier);
+        String legacyPath = layout.legacyDataPath(req.tenantId(), req.schemaCode(), uniqueIdentifier);
         String content = layout.toCanonicalJson(confirmed);
         String message = commitMessage(me, req, uniqueIdentifier, confirmed);
         try {
-            String sha = commitWithRetry(me, path, content, message);
+            String sha = commitWithRetry(me, path, legacyPath, content, message);
             return new Result(Status.PUBLISHED, confirmed, sha, "Published to " + properties.clusterEnvName() + " and recorded in the ledger.");
         } catch (GitException | LedgerRepository.WorkspaceBusyException e) {
             log.warn("Ledger commit failed, queued for retry: {}", e.getMessage());
@@ -240,11 +241,18 @@ public class PublishService {
         }
     }
 
-    /** Commits one file on top of the latest remote state; another push in between just means retry. */
-    String commitWithRetry(GitIdentity me, String path, String content, String message) {
+    /**
+     * Commits one file on top of the latest remote state; another push in between just means retry.
+     * A copy of the record under its pre-case-suffix file name (legacyPath) is removed in the same
+     * commit, so the record never ends up in the ledger twice.
+     */
+    String commitWithRetry(GitIdentity me, String path, String legacyPath, String content, String message) {
         return repository.exclusively(Duration.ofSeconds(60), () -> {
             for (int attempt = 1; attempt <= MAX_PUSH_ATTEMPTS; attempt++) {
                 repository.refresh();
+                if (legacyPath != null && !legacyPath.equals(path)) {
+                    repository.deleteEnvFile(legacyPath);
+                }
                 repository.writeEnvFile(path, content);
                 CommitResult result = repository.commitAndPush(me, changes -> message);
                 if (result == null) {

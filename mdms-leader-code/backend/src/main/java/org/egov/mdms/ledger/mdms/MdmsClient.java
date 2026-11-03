@@ -3,6 +3,7 @@ package org.egov.mdms.ledger.mdms;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import org.egov.mdms.ledger.config.LedgerProperties;
 import org.springframework.http.MediaType;
@@ -61,8 +62,17 @@ public class MdmsClient {
      * rows by the tenantId on each row, not by the tenant they asked for.
      */
     public List<JsonNode> searchData(String tenantId, String schemaCode) {
-        int pageSize = properties.mdms().pageSize();
         List<JsonNode> rows = new ArrayList<>();
+        forEachData(tenantId, schemaCode, rows::add);
+        return rows;
+    }
+
+    /**
+     * Like {@link #searchData}, but hands each row to the consumer as its page arrives, so a
+     * whole cluster (close to 1 GB of JSON on qa) never has to sit in memory at once.
+     */
+    public void forEachData(String tenantId, String schemaCode, Consumer<JsonNode> consumer) {
+        int pageSize = properties.mdms().pageSize();
         for (int offset = 0; ; offset += pageSize) {
             ObjectNode criteria = objectMapper.createObjectNode()
                     .put("tenantId", tenantId)
@@ -74,9 +84,9 @@ public class MdmsClient {
             ObjectNode body = requestWithInfo();
             body.set("MdmsCriteria", criteria);
             JsonNode page = post("/v2/_search", body).path("mdms");
-            page.forEach(rows::add);
+            page.forEach(consumer);
             if (page.size() < pageSize) {
-                return rows;
+                return;
             }
         }
     }

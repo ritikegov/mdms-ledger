@@ -1,9 +1,13 @@
 server:
   port: 8080
+  # On restart (e.g. the launcher switching to newer code) let an in-flight publish finish.
+  shutdown: graceful
 
 spring:
   application:
     name: mdms-ledger
+  lifecycle:
+    timeout-per-shutdown-phase: 90s
 
 # Every value comes from the developer's local .env (see ../.env.example).
 ledger:

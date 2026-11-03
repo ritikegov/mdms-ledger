@@ -4,9 +4,12 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 import org.egov.mdms.ledger.git.GitException;
 import org.egov.mdms.ledger.git.LedgerRepository;
@@ -84,13 +87,19 @@ public class RecordService {
     /** Unique identifiers of the records of one schema at one tenant. */
     public List<String> records(String tenantId, String schemaCode) {
         freshen();
-        String dir = "data/" + seg(tenantId) + "/" + seg(schemaCode);
-        List<String> ids = new ArrayList<>();
-        for (String path : repository.listFiles(dir)) {
-            ids.add(SnapshotLayout.decodeSegment(path.substring(path.lastIndexOf('/') + 1)));
+        // The folder may still carry the pre-case-suffix name if an older build wrote it last.
+        Set<String> dirs = new LinkedHashSet<>(List.of(
+                "data/" + seg(tenantId) + "/" + seg(schemaCode),
+                "data/" + SnapshotLayout.legacySegment(tenantId) + "/" + SnapshotLayout.legacySegment(schemaCode)));
+        Set<String> ids = new TreeSet<>();
+        for (String dir : dirs) {
+            for (String path : repository.listFiles(dir)) {
+                ids.add(SnapshotLayout.decodeSegment(path.substring(path.lastIndexOf('/') + 1)));
+            }
         }
-        ids.sort(String.CASE_INSENSITIVE_ORDER);
-        return ids;
+        List<String> sorted = new ArrayList<>(ids);
+        sorted.sort(String.CASE_INSENSITIVE_ORDER);
+        return sorted;
     }
 
     public RecordView view(Key key) {
@@ -130,18 +139,30 @@ public class RecordService {
         return parse(content);
     }
 
+    /**
+     * The record's file in the ledger. Uses the current file name, or the pre-case-suffix name
+     * when only that exists (the folder was last written by an older build of this tool).
+     */
     public String path(Key key) {
-        return key.kind() == Kind.SCHEMA
+        String current = key.kind() == Kind.SCHEMA
                 ? layout.schemaPath(key.tenantId(), key.schemaCode())
                 : layout.dataPath(key.tenantId(), key.schemaCode(), key.uniqueIdentifier());
+        String legacy = key.kind() == Kind.SCHEMA
+                ? layout.legacySchemaPath(key.tenantId(), key.schemaCode())
+                : layout.legacyDataPath(key.tenantId(), key.schemaCode(), key.uniqueIdentifier());
+        if (legacy.equals(current) || repository.show(null, current) != null || repository.show(null, legacy) == null) {
+            return current;
+        }
+        return legacy;
     }
 
     private LedgerVersion ledgerVersion(Key key) {
-        JsonNode content = parse(repository.show(null, path(key)));
+        String path = path(key);
+        JsonNode content = parse(repository.show(null, path));
         if (content == null) {
             return null;
         }
-        List<HistoryEntry> last = repository.history(path(key), 1);
+        List<HistoryEntry> last = repository.history(path, 1);
         return new LedgerVersion(content, last.isEmpty() ? null : last.get(0));
     }
 

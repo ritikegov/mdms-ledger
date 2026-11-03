@@ -15,7 +15,8 @@ import java.util.concurrent.TimeUnit;
  */
 public class GitCli {
 
-    private static final long TIMEOUT_SECONDS = 180;
+    // Generous: the first sync of a large cluster stages and pushes tens of thousands of files.
+    private static final long TIMEOUT_SECONDS = 900;
 
     public record Result(int exitCode, String stdout, String stderr) {
         public boolean ok() {

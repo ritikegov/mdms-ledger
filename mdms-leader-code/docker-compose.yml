@@ -4,6 +4,11 @@ services:
   backend:
     build: .
     env_file: .env
+    # The container updates itself to the latest code on GitHub (see launcher.sh), so a plain
+    # `docker compose up -d` is all anyone needs. It restarts itself if the tool crashes.
+    restart: on-failure:5
+    # Lets a running publish finish when the container is stopped.
+    stop_grace_period: 2m
     # Host networking (Linux): "localhost" in the container is your machine, so any port-forward
     # (kubectl, k9s, default settings) is reachable as-is. macOS: see docker-compose.mac.yml.
     network_mode: host

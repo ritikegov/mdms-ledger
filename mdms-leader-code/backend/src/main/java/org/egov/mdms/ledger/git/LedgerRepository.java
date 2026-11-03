@@ -230,6 +230,19 @@ public class LedgerRepository {
         }
     }
 
+    /** Deletes one file inside the environment folder, if it exists (path relative to the env folder). */
+    public void deleteEnvFile(String envRelativePath) {
+        Path file = envDir().resolve(envRelativePath).normalize();
+        if (!file.startsWith(envDir())) {
+            throw new GitException("Refusing to delete outside the environment folder: " + envRelativePath);
+        }
+        try {
+            Files.deleteIfExists(file);
+        } catch (IOException e) {
+            throw new GitException("Cannot delete " + file, e);
+        }
+    }
+
     // ---- Reads. These use committed objects (HEAD / a sha), never the working tree, so they
     // ---- stay consistent while a sync or publish is rewriting files.
 

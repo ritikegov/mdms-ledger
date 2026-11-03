@@ -59,6 +59,41 @@ public class SnapshotLayout {
         return "data/" + segment(tenantId) + "/" + segment(schemaCode) + "/" + segment(uniqueIdentifier) + ".json";
     }
 
+    /**
+     * Where this record's file was written before the case-suffix naming (commit 26e062352).
+     * A ledger folder may still use these names when it was last written by an older build.
+     */
+    public String legacyDataPath(String tenantId, String schemaCode, String uniqueIdentifier) {
+        return "data/" + legacySegment(tenantId) + "/" + legacySegment(schemaCode) + "/" + legacySegment(uniqueIdentifier) + ".json";
+    }
+
+    public String legacySchemaPath(String tenantId, String schemaCode) {
+        return "schemas/" + legacySegment(tenantId) + "/" + legacySegment(schemaCode) + ".json";
+    }
+
+    /** The old {@link #segment}: no case suffix, no device-name encoding, a trailing '.' allowed. */
+    public static String legacySegment(String value) {
+        if (value == null || value.isEmpty()) {
+            throw new IllegalArgumentException("Path segment must not be empty");
+        }
+        StringBuilder out = new StringBuilder();
+        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
+        for (int i = 0; i < bytes.length; i++) {
+            int b = bytes[i] & 0xff;
+            boolean safe = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')
+                    || b == '-' || b == '_' || (b == '.' && i > 0);
+            if (safe) {
+                out.append((char) b);
+            } else {
+                out.append('%').append(String.format("%02X", b));
+            }
+        }
+        if (out.length() > MAX_SEGMENT_LENGTH) {
+            return out.substring(0, MAX_SEGMENT_LENGTH - 17) + "~" + sha256(value).substring(0, 16);
+        }
+        return out.toString();
+    }
+
     public String toCanonicalJson(JsonNode node) {
         try {
             // Round-trip through plain Java maps so ORDER_MAP_ENTRIES_BY_KEYS sorts every level.
