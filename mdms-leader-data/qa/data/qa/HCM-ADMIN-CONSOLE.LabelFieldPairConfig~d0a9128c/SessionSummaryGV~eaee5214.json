@@ -2,23 +2,18 @@
   "auditDetails": {
     "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1791961803560,
-    "lastModifiedBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
-    "lastModifiedTime": 1792055005121
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedTime": 1793706884697
   },
   "data": {
     "entity": "SessionSummaryGV",
     "labelFields": [
       {
         "fieldKey": "gvSummaryLocationType",
-        "jsonPath": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}",
+        "jsonPath": "{{item.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}",
         "mandatory": "false",
         "modules": [
           {
-            "CLF": {
-              "enabledPages": [
-                "clfSessionsList"
-              ]
-            },
             "TRANSITPOST": {
               "enabledPages": [
                 "transitSessionsList"
@@ -26,19 +21,14 @@
             }
           }
         ],
-        "name": "GV_SUMMARY_LOCATION_TYPE"
+        "name": "GV_TRANSIT_SUMMARY_LOCATION_TYPE"
       },
       {
         "fieldKey": "gvSummayLocationArea",
-        "jsonPath": "{{item.UserActionModel.boundaryCode}}",
+        "jsonPath": "{{item.FacilityModel.address.locality.code}}",
         "mandatory": "false",
         "modules": [
           {
-            "CLF": {
-              "enabledPages": [
-                "clfSessionsList"
-              ]
-            },
             "TRANSITPOST": {
               "enabledPages": [
                 "transitSessionsList"
@@ -46,7 +36,37 @@
             }
           }
         ],
-        "name": "GV_SUMMARY_LOCATION_AREA"
+        "name": "GV_TRANSIT_SUMMARY_LOCATION_AREA"
+      },
+      {
+        "fieldKey": "gvSummaryLocationType",
+        "jsonPath": "{{item.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionsList"
+              ]
+            }
+          }
+        ],
+        "name": "GV_CLF_SUMMARY_LOCATION_TYPE"
+      },
+      {
+        "fieldKey": "gvSummayLocationArea",
+        "jsonPath": "{{item.FacilityModel.address.locality.code}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionsList"
+              ]
+            }
+          }
+        ],
+        "name": "GV_CLF_SUMMARY_LOCATION_AREA"
       }
     ],
     "modules": [

@@ -1,9 +1,9 @@
 {
   "auditDetails": {
-    "createdBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
-    "createdTime": 1792131395866,
-    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
-    "lastModifiedTime": 1792131436980
+    "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "createdTime": 1793703357798,
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedTime": 1793703807229
   },
   "data": {
     "body": [
@@ -31,6 +31,11 @@
                 }
               }
             ],
+            "proximity": {
+              "radius": 100,
+              "root": "userAction",
+              "searchName": "sessionProximity"
+            },
             "type": "template",
             "validations": [
               {
@@ -46,8 +51,16 @@
                   "fieldName": "sessionLocationName",
                   "format": "textTemplate",
                   "properties": {
-                    "bottomGap": 8,
-                    "style": "headingL"
+                    "bottomGap": 4,
+                    "isFieldValue": false,
+                    "style": "headingXl",
+                    "textStyle": {
+                      "color": "#0B4B66",
+                      "fontFamily": "Roboto",
+                      "fontSize": "18px",
+                      "fontWeight": 700,
+                      "lineHeight": 1.14
+                    }
                   },
                   "type": "template",
                   "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
@@ -55,11 +68,51 @@
                 {
                   "data": [
                     {
+                      "code": "SessionSummaryGV.GV_SUMMARY_LOCATION_TYPE",
+                      "fieldKey": "gvSummaryLocationType",
+                      "jsonPath": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}",
                       "key": "GV_SUMMARY_LOCATION_TYPE",
+                      "keyName": "GV_SUMMARY_LOCATION_TYPE",
+                      "mandatory": "false",
+                      "modules": [
+                        {
+                          "CLF": {
+                            "enabledPages": [
+                              "clfSessionsList"
+                            ]
+                          },
+                          "TRANSITPOST": {
+                            "enabledPages": [
+                              "transitSessionsList"
+                            ]
+                          }
+                        }
+                      ],
+                      "name": "LABEL_PAIR_GVSUMMARYLOCATIONTYPE",
                       "value": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}"
                     },
                     {
+                      "code": "SessionSummaryGV.GV_SUMMARY_LOCATION_AREA",
+                      "fieldKey": "gvSummayLocationArea",
+                      "jsonPath": "{{item.UserActionModel.boundaryCode}}",
                       "key": "GV_SUMMARY_LOCATION_AREA",
+                      "keyName": "GV_SUMMARY_LOCATION_AREA",
+                      "mandatory": "false",
+                      "modules": [
+                        {
+                          "CLF": {
+                            "enabledPages": [
+                              "clfSessionsList"
+                            ]
+                          },
+                          "TRANSITPOST": {
+                            "enabledPages": [
+                              "transitSessionsList"
+                            ]
+                          }
+                        }
+                      ],
+                      "name": "LABEL_PAIR_GVSUMMAYLOCATIONAREA",
                       "value": "{{item.UserActionModel.boundaryCode}}"
                     }
                   ],
@@ -70,7 +123,7 @@
                 {
                   "fieldName": "resumeSession",
                   "format": "button",
-                  "label": "GV_TRANSIT_SELECT_SESSION_BUTTON",
+                  "label": "GV_CLF_SELECT_SESSION_BUTTON",
                   "mandatory": true,
                   "onAction": [
                     {
@@ -83,10 +136,10 @@
                           },
                           {
                             "key": "SessionType",
-                            "value": "TRANSIT"
+                            "value": "CLF"
                           }
                         ],
-                        "name": "transitSessionOverview",
+                        "name": "clfSessionOverview",
                         "type": "TEMPLATE"
                       }
                     }
@@ -114,18 +167,31 @@
             "properties": {
               "spacing": "spacer4"
             },
+            "schemaCode": null,
+            "showLoader": true,
+            "type": "template"
+          },
+          {
+            "description": "GV_CLF_SESSIONS_EMPTY_DESCRIPTION",
+            "fieldName": "emptyState",
+            "format": "noResultCard",
+            "icon": "LocationNotFound",
+            "label": "GV_CLF_SESSIONS_EMPTY_MESSAGE",
+            "schemaCode": null,
+            "showOnEmptySearch": true,
             "type": "template"
           }
         ]
       }
     ],
-    "description": "GV_TRANSIT_SESSIONS_DESCRIPTION",
-    "flow": "transitSessionsList",
+    "description": "GV_CLF_SESSIONS_DESCRIPTION",
+    "flow": "clfSessionsList",
     "footer": [
       {
+        "disabled": "{{searchBar}} == null || {{searchBar}} == ''",
         "fieldName": "startSession",
         "format": "button",
-        "label": "GV_TRANSIT_START_SESSION_BUTTON",
+        "label": "GV_CLF_START_SESSION_BUTTON",
         "mandatory": true,
         "onAction": [
           {
@@ -137,7 +203,7 @@
                   "value": "{{searchBar}}"
                 }
               ],
-              "name": "transitSessionSetup",
+              "name": "clfSessionSetup",
               "type": "FORM"
             }
           }
@@ -170,7 +236,7 @@
         "type": "template"
       }
     ],
-    "heading": "GV_TRANSIT_SESSIONS_HEADING",
+    "heading": "GV_CLF_SESSIONS_HEADING",
     "initActions": [
       {
         "actionType": "SEARCH_EVENT",
@@ -204,9 +270,9 @@
     "module": "OUTSIDEHOUSEHOLD",
     "navigateTo": null,
     "order": 1,
-    "page": "transitSessionsList",
+    "page": "clfSessionsList",
     "preventScreenCapture": false,
-    "project": "CMP-2026-10-16-011097",
+    "project": "CMP-2026-11-03-011333",
     "screenType": "TEMPLATE",
     "submitCondition": null,
     "type": "template",
@@ -214,7 +280,7 @@
     "wrapperConfig": {
       "filters": [
         {
-          "equals": "TRANSIT",
+          "equals": "CLF",
           "field": "additionalFields.fields.sessionType"
         },
         {
@@ -278,20 +344,20 @@
       "rootEntity": "UserActionModel",
       "searchConfig": {
         "orderBy": {
-          "field": "clientCreatedTime",
-          "order": "DESC"
+          "field": "__distance",
+          "order": "ASC"
         },
         "primary": "userAction",
         "select": [
           "userAction"
         ]
       },
-      "wrapperName": "TransitSessionsListWrapper"
+      "wrapperName": "ClfSessionsListWrapper"
     }
   },
-  "id": "1931ee64-0878-4260-bef3-7c8b0f30f5e7",
+  "id": "58de3b3e-1419-40a2-9579-057ba3dc5ddd",
   "isActive": true,
   "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
   "tenantId": "qa",
-  "uniqueIdentifier": "transitSessionsList.transitSessionsList.CMP-2026-10-16-011097.OUTSIDEHOUSEHOLD"
+  "uniqueIdentifier": "clfSessionsList.clfSessionsList.CMP-2026-11-03-011333.OUTSIDEHOUSEHOLD"
 }

@@ -2,23 +2,18 @@
   "auditDetails": {
     "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1791961831492,
-    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
-    "lastModifiedTime": 1791961831492
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedTime": 1793706884125
   },
   "data": {
     "entity": "SessionOverviewGV",
     "labelFields": [
       {
         "fieldKey": "gvOverviewLocationName",
-        "jsonPath": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}",
+        "jsonPath": "{{contextData.0.FacilityModel.name}}",
         "mandatory": "false",
         "modules": [
           {
-            "CLF": {
-              "enabledPages": [
-                "clfSessionOverview"
-              ]
-            },
             "TRANSITPOST": {
               "enabledPages": [
                 "transitSessionOverview"
@@ -26,19 +21,14 @@
             }
           }
         ],
-        "name": "GV_SUMMARY_LOCATION_NAME"
+        "name": "GV_TRANSIT_SUMMARY_LOCATION_NAME"
       },
       {
         "fieldKey": "gvOverviewLocationType",
-        "jsonPath": "{{contextData.0.UserActionModel.additionalFields.fields.transitLocationType}}",
+        "jsonPath": "{{contextData.0.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}",
         "mandatory": "false",
         "modules": [
           {
-            "CLF": {
-              "enabledPages": [
-                "clfSessionOverview"
-              ]
-            },
             "TRANSITPOST": {
               "enabledPages": [
                 "transitSessionOverview"
@@ -46,7 +36,37 @@
             }
           }
         ],
-        "name": "GV_SUMMARY_LOCATION_TYPE"
+        "name": "GV_TRANSIT_SUMMARY_LOCATION_TYPE"
+      },
+      {
+        "fieldKey": "gvOverviewLocationName",
+        "jsonPath": "{{contextData.0.FacilityModel.name}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionOverview"
+              ]
+            }
+          }
+        ],
+        "name": "GV_CLF_SUMMARY_LOCATION_NAME"
+      },
+      {
+        "fieldKey": "gvOverviewLocationType",
+        "jsonPath": "{{contextData.0.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}",
+        "mandatory": "false",
+        "modules": [
+          {
+            "CLF": {
+              "enabledPages": [
+                "clfSessionOverview"
+              ]
+            }
+          }
+        ],
+        "name": "GV_CLF_SUMMARY_LOCATION_TYPE"
       }
     ],
     "modules": [

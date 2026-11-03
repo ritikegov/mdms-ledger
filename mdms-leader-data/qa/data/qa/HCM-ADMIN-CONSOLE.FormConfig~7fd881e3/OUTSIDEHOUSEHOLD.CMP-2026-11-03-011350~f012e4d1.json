@@ -1,9 +1,9 @@
 {
   "auditDetails": {
     "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
-    "createdTime": 1793683839292,
+    "createdTime": 1793695806637,
     "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
-    "lastModifiedTime": 1793683839292
+    "lastModifiedTime": 1793695806637
   },
   "data": {
     "active": true,
@@ -1370,40 +1370,52 @@
           {
             "children": [
               {
-                "fieldName": "vaccinatedCount",
-                "format": "textTemplate",
-                "properties": {
-                  "bottomGap": 4,
-                  "isFieldValue": false,
-                  "style": "headingXl",
-                  "textStyle": {
-                    "color": "#0B4B66",
-                    "fontFamily": "Roboto, sans-serif",
-                    "fontSize": "24px",
-                    "fontWeight": 700,
-                    "lineHeight": 1.14
+                "children": [
+                  {
+                    "fieldName": "vaccinatedCount",
+                    "format": "textTemplate",
+                    "properties": {
+                      "bottomGap": 4,
+                      "isFieldValue": false,
+                      "style": "headingXl",
+                      "textStyle": {
+                        "color": "#0B4B66",
+                        "fontFamily": "Roboto, sans-serif",
+                        "fontSize": "24px",
+                        "fontWeight": 700,
+                        "lineHeight": 1.14
+                      }
+                    },
+                    "type": "template",
+                    "value": "{{contextData.0.children.length}}"
+                  },
+                  {
+                    "fieldName": "vaccinatedLabel",
+                    "format": "textTemplate",
+                    "properties": {
+                      "bottomGap": 4,
+                      "isFieldValue": false,
+                      "style": "bodyM",
+                      "textStyle": {
+                        "color": "#1D1B20",
+                        "fontFamily": "Roboto, sans-serif",
+                        "fontSize": "14px",
+                        "fontWeight": 400,
+                        "lineHeight": 1.37
+                      }
+                    },
+                    "type": "template",
+                    "value": "GV_METRIC_VACCINATED_TODAY"
                   }
-                },
-                "type": "template",
-                "value": "{{contextData.0.children.length}}"
-              },
-              {
-                "fieldName": "vaccinatedLabel",
-                "format": "textTemplate",
+                ],
+                "fieldName": "vaccinatedTotal",
+                "format": "column",
+                "groupAsSingleElement": true,
+                "label": "GV_METRIC_VACCINATED_TODAY",
                 "properties": {
-                  "bottomGap": 4,
-                  "isFieldValue": false,
-                  "style": "bodyM",
-                  "textStyle": {
-                    "color": "#1D1B20",
-                    "fontFamily": "Roboto, sans-serif",
-                    "fontSize": "14px",
-                    "fontWeight": 400,
-                    "lineHeight": 1.37
-                  }
+                  "mainAxisSize": "min"
                 },
-                "type": "template",
-                "value": "GV_METRIC_VACCINATED_TODAY"
+                "type": "template"
               },
               {
                 "children": [
@@ -1462,6 +1474,7 @@
                     "fieldName": "femalePill",
                     "flex": 1,
                     "format": "card",
+                    "label": "GV_ENUM_FEMALE",
                     "properties": {
                       "cardType": "secondary",
                       "radius": "radius4",
@@ -1524,6 +1537,7 @@
                     "fieldName": "malePill",
                     "flex": 1,
                     "format": "card",
+                    "label": "GV_ENUM_MALE",
                     "properties": {
                       "cardType": "secondary",
                       "radius": "radius4",
@@ -1534,6 +1548,8 @@
                 ],
                 "fieldName": "vaccinatedSplit",
                 "format": "row",
+                "groupAsSingleElement": true,
+                "label": "GV_METRIC_VACCINATED_BY_GENDER",
                 "properties": {
                   "gap": 8
                 },
@@ -2384,41 +2400,53 @@
           {
             "children": [
               {
-                "fieldName": "vaccinatedCount",
-                "format": "textTemplate",
-                "properties": {
-                  "bottomGap": 4,
-                  "isFieldValue": false,
-                  "style": "headingXl",
-                  "textStyle": {
-                    "color": "#0B4B66",
-                    "fontFamily": "Roboto Condensed, sans-serif",
-                    "fontSize": "24px",
-                    "fontWeight": 700,
-                    "lineHeight": 1.14
+                "children": [
+                  {
+                    "fieldName": "vaccinatedCount",
+                    "format": "textTemplate",
+                    "properties": {
+                      "bottomGap": 4,
+                      "isFieldValue": false,
+                      "style": "headingXl",
+                      "textStyle": {
+                        "color": "#0B4B66",
+                        "fontFamily": "Roboto Condensed, sans-serif",
+                        "fontSize": "24px",
+                        "fontWeight": 700,
+                        "lineHeight": 1.14
+                      }
+                    },
+                    "type": "template",
+                    "value": "{{contextData.0.children.length}}"
+                  },
+                  {
+                    "fieldName": "vaccinatedLabel",
+                    "format": "textTemplate",
+                    "mandatory": true,
+                    "properties": {
+                      "bottomGap": 4,
+                      "isFieldValue": false,
+                      "style": "bodyS",
+                      "textStyle": {
+                        "color": "#1D1B20",
+                        "fontFamily": "Roboto, sans-serif",
+                        "fontSize": "14px",
+                        "fontWeight": 400,
+                        "lineHeight": 1.37
+                      }
+                    },
+                    "type": "template",
+                    "value": "GV_METRIC_VACCINATED_TODAY"
                   }
-                },
-                "type": "template",
-                "value": "{{contextData.0.children.length}}"
-              },
-              {
-                "fieldName": "vaccinatedLabel",
-                "format": "textTemplate",
-                "mandatory": true,
+                ],
+                "fieldName": "vaccinatedTotal",
+                "format": "column",
+                "groupAsSingleElement": true,
+                "label": "GV_METRIC_VACCINATED_TODAY",
                 "properties": {
-                  "bottomGap": 4,
-                  "isFieldValue": false,
-                  "style": "bodyS",
-                  "textStyle": {
-                    "color": "#1D1B20",
-                    "fontFamily": "Roboto, sans-serif",
-                    "fontSize": "14px",
-                    "fontWeight": 400,
-                    "lineHeight": 1.37
-                  }
+                  "mainAxisSize": "min"
                 },
-                "type": "template",
-                "value": "GV_METRIC_VACCINATED_TODAY"
+                "type": "template"
               },
               {
                 "children": [
@@ -2477,6 +2505,7 @@
                     "fieldName": "femalePill",
                     "flex": 1,
                     "format": "card",
+                    "label": "GV_ENUM_FEMALE",
                     "properties": {
                       "cardType": "secondary",
                       "radius": "radius4",
@@ -2539,6 +2568,7 @@
                     "fieldName": "malePill",
                     "flex": 1,
                     "format": "card",
+                    "label": "GV_ENUM_MALE",
                     "properties": {
                       "cardType": "secondary",
                       "radius": "radius4",
@@ -2549,6 +2579,8 @@
                 ],
                 "fieldName": "vaccinatedSplit",
                 "format": "row",
+                "groupAsSingleElement": true,
+                "label": "GV_METRIC_VACCINATED_BY_GENDER",
                 "properties": {
                   "gap": 8
                 },
@@ -3837,12 +3869,12 @@
     "isSelected": true,
     "name": "OUTSIDEHOUSEHOLD",
     "order": 2,
-    "project": "CMP-2026-11-03-011333",
+    "project": "CMP-2026-11-03-011350",
     "version": 1
   },
-  "id": "69b8bd67-cad7-473b-9b77-7095f6ccc9c8",
+  "id": "4e7b4c94-09c9-4898-8039-5b98d068106c",
   "isActive": true,
   "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
   "tenantId": "qa",
-  "uniqueIdentifier": "OUTSIDEHOUSEHOLD.CMP-2026-11-03-011333"
+  "uniqueIdentifier": "OUTSIDEHOUSEHOLD.CMP-2026-11-03-011350"
 }
