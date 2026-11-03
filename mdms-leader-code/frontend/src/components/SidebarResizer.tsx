@@ -60,29 +60,48 @@ interface Props {
 /**
  * Drag handle on the sidebar's right edge. Drag to resize, double-click to reset,
  * or focus it and use the arrow keys.
+ *
+ * While dragging, the width goes straight into the layout's --sidebar-w and the handle's position
+ * (at most once per frame) instead of through React state: re-rendering the whole app on every mouse move is what made
+ * dragging lag. The final width is handed to `onResize` when the drag ends.
  */
 export function SidebarResizer({ width, onResize }: Props) {
   const [dragging, setDragging] = useState(false);
-  const start = useRef({ x: 0, width });
+  const drag = useRef({ x: 0, width, next: width, frame: 0, handle: null as HTMLElement | null });
+
+  const apply = () => {
+    const d = drag.current;
+    d.frame = 0;
+    d.handle?.parentElement?.style.setProperty('--sidebar-w', `${d.next}px`);
+    if (d.handle) d.handle.style.left = `${d.next}px`;
+  };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    start.current = { x: e.clientX, width };
+    drag.current = { ...drag.current, x: e.clientX, width, next: width, handle: e.currentTarget };
     setDragging(true);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
-    onResize(start.current.width + e.clientX - start.current.x);
+    const d = drag.current;
+    d.next = clamp(d.width + e.clientX - d.x);
+    if (!d.frame) d.frame = requestAnimationFrame(apply);
   };
 
   const stop = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    const d = drag.current;
+    if (d.frame) cancelAnimationFrame(d.frame);
+    apply();
     setDragging(false);
+    onResize(d.next);
   };
+
+  useEffect(() => () => cancelAnimationFrame(drag.current.frame), []);
 
   // No text selection and a resize cursor everywhere while dragging.
   useEffect(() => {
@@ -111,6 +130,7 @@ export function SidebarResizer({ width, onResize }: Props) {
       aria-valuenow={width}
       tabIndex={0}
       title="Drag to resize · double-click to reset"
+      style={{ left: width }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={stop}
