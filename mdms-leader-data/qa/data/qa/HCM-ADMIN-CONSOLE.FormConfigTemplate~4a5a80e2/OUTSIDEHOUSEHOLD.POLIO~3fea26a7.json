@@ -2,8 +2,8 @@
   "auditDetails": {
     "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1791788949610,
-    "lastModifiedBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
-    "lastModifiedTime": 1793685899127
+    "lastModifiedBy": "github:naveenr-egov",
+    "lastModifiedTime": 1793700623692
   },
   "data": {
     "active": true,
@@ -105,7 +105,7 @@
           {
             "actionType": "FETCH_TRANSFORMER_CONFIG",
             "properties": {
-              "configName": "transitSession",
+              "configName": "transitSite",
               "data": [ ],
               "onError": [
                 {
@@ -120,7 +120,7 @@
           {
             "actionType": "CREATE_EVENT",
             "properties": {
-              "entity": "USERACTION",
+              "entity": "FACILITY",
               "onError": [
                 {
                   "actionType": "SHOW_TOAST",
@@ -155,7 +155,7 @@
               "data": [
                 {
                   "key": "SessionClientReferenceId",
-                  "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                  "value": "{{contextData.entities.FacilityModel.clientReferenceId}}"
                 },
                 {
                   "key": "SessionType",
@@ -196,7 +196,7 @@
               {
                 "actionType": "FETCH_TRANSFORMER_CONFIG",
                 "properties": {
-                  "configName": "transitSession",
+                  "configName": "transitSite",
                   "data": [ ],
                   "onError": [
                     {
@@ -211,7 +211,7 @@
               {
                 "actionType": "CREATE_EVENT",
                 "properties": {
-                  "entity": "USERACTION",
+                  "entity": "FACILITY",
                   "onError": [
                     {
                       "actionType": "SHOW_TOAST",
@@ -246,7 +246,7 @@
                   "data": [
                     {
                       "key": "SessionClientReferenceId",
-                      "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                      "value": "{{contextData.entities.FacilityModel.clientReferenceId}}"
                     },
                     {
                       "key": "SessionType",
@@ -320,7 +320,7 @@
                 "readOnly": false,
                 "required": true,
                 "required.message": "GV_VALIDATION_REQUIRED",
-                "schemaCode": "HCM.GroupVaccinationLocations",
+                "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES:TRANSIT_POST",
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
@@ -1328,11 +1328,11 @@
                 "data": [
                   {
                     "key": "GV_TRANSIT_SUMMARY_LOCATION_NAME",
-                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}"
+                    "value": "{{contextData.0.FacilityModel.name}}"
                   },
                   {
                     "key": "GV_TRANSIT_SUMMARY_LOCATION_TYPE",
-                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.transitLocationType}}"
+                    "value": "{{contextData.0.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}"
                   }
                 ],
                 "fieldName": "sessionDetails",
@@ -1580,7 +1580,7 @@
                   "data": [
                     {
                       "key": "SessionClientReferenceId",
-                      "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                      "value": "{{contextData.0.FacilityModel.clientReferenceId}}"
                     },
                     {
                       "key": "SessionType",
@@ -1588,7 +1588,7 @@
                     },
                     {
                       "key": "TransitLocationType",
-                      "value": "{{contextData.0.UserActionModel.additionalFields.fields.transitLocationType}}"
+                      "value": "{{contextData.0.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}"
                     },
                     {
                       "key": "minAgeMonths",
@@ -1600,15 +1600,15 @@
                     },
                     {
                       "key": "latitude",
-                      "value": "{{contextData.0.UserActionModel.latitude}}"
+                      "value": "{{contextData.0.FacilityModel.address.latitude}}"
                     },
                     {
                       "key": "longitude",
-                      "value": "{{contextData.0.UserActionModel.longitude}}"
+                      "value": "{{contextData.0.FacilityModel.address.longitude}}"
                     },
                     {
                       "key": "locationAccuracy",
-                      "value": "{{contextData.0.UserActionModel.locationAccuracy}}"
+                      "value": "{{contextData.0.FacilityModel.address.locationAccuracy}}"
                     }
                   ],
                   "name": "ADD_TRANSIT_CHILD",
@@ -1649,9 +1649,9 @@
             "properties": {
               "data": [
                 {
-                  "key": "resourceTag",
+                  "key": "clientReferenceId",
                   "operation": "equals",
-                  "root": "userAction",
+                  "root": "facility",
                   "value": "{{navigation.SessionClientReferenceId}}"
                 }
               ],
@@ -1670,8 +1670,8 @@
         "wrapperConfig": {
           "filters": [
             {
-              "equals": "TRANSIT",
-              "field": "additionalFields.fields.sessionType"
+              "equals": "TRANSIT_POST",
+              "field": "usage"
             }
           ],
           "relations": [
@@ -1736,10 +1736,11 @@
               "name": "femaleChildren"
             }
           ],
-          "rootEntity": "UserActionModel",
+          "rootEntity": "FacilityModel",
           "searchConfig": {
-            "primary": "userAction",
+            "primary": "facility",
             "select": [
+              "facility",
               "userAction"
             ]
           },
@@ -1749,39 +1750,209 @@
       {
         "body": [
           {
-            "fieldName": "sessionSearch",
-            "format": "searchBar",
-            "label": "GV_SESSION_SEARCH_PLACEHOLDER",
-            "minSearchChars": 2,
-            "onAction": [
+            "children": [
               {
-                "actionType": "SEARCH_EVENT",
-                "properties": {
-                  "data": [
-                    {
-                      "key": "additionalFields",
-                      "operation": "matches",
-                      "root": "userAction",
-                      "value": "field.value"
+                "fieldName": "sessionSearch",
+                "format": "searchBar",
+                "label": "GV_SESSION_SEARCH_PLACEHOLDER",
+                "minSearchChars": 2,
+                "onAction": [
+                  {
+                    "actionType": "SEARCH_EVENT",
+                    "properties": {
+                      "data": [
+                        {
+                          "key": "name",
+                          "operation": "matches",
+                          "root": "facility",
+                          "value": "field.value"
+                        }
+                      ],
+                      "name": "sessionName",
+                      "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
                     }
-                  ],
-                  "name": "sessionName",
-                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
-                }
+                  }
+                ],
+                "type": "template",
+                "validations": [
+                  {
+                    "type": "minSearchChars",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "fieldName": "siteFilter",
+                "format": "actionPopup",
+                "icon": "FilterAlt",
+                "label": "GV_SITE_FILTER_LABEL",
+                "properties": {
+                  "icon": "FilterAlt",
+                  "mainAxisAlignment": "start",
+                  "mainAxisSize": "min",
+                  "popupConfig": {
+                    "barrierDismissible": false,
+                    "body": [
+                      {
+                        "enums": [
+                          {
+                            "code": "BUS_STATION",
+                            "name": "GV_ENUM_BUS_STATION"
+                          },
+                          {
+                            "code": "BORDER_CROSSING",
+                            "name": "GV_ENUM_BORDER_CROSSING"
+                          },
+                          {
+                            "code": "CHECKPOINT",
+                            "name": "GV_ENUM_CHECKPOINT"
+                          },
+                          {
+                            "code": "FERRY_TERMINAL",
+                            "name": "GV_ENUM_FERRY_TERMINAL"
+                          },
+                          {
+                            "code": "OTHER",
+                            "name": "GV_ENUM_OTHER"
+                          }
+                        ],
+                        "fieldName": "siteType",
+                        "format": "dropdownTemplate",
+                        "label": "GV_SITE_FILTER_TYPE_LABEL",
+                        "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES:TRANSIT_POST",
+                        "showWhenSingleOption": true,
+                        "type": "template",
+                        "valueKey": "code"
+                      },
+                      {
+                        "enums": "{{fn:getBoundaryAndParentOptions()}}",
+                        "fieldName": "siteArea",
+                        "format": "dropdownTemplate",
+                        "label": "GV_SITE_FILTER_AREA_LABEL",
+                        "showWhenSingleOption": true,
+                        "type": "template",
+                        "valueKey": "code"
+                      }
+                    ],
+                    "description": "",
+                    "footerActions": [
+                      {
+                        "fieldName": "clearSiteFilter",
+                        "format": "button",
+                        "label": "GV_SITE_FILTER_CLEAR_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLEAR_STATE",
+                            "properties": {
+                              "name": "sessions",
+                              "triggerSearch": true,
+                              "widgetKeys": [
+                                "siteType",
+                                "siteArea"
+                              ]
+                            }
+                          },
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "secondary"
+                        },
+                        "type": "template"
+                      },
+                      {
+                        "fieldName": "applySiteFilter",
+                        "format": "button",
+                        "label": "GV_SITE_FILTER_APPLY_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "usage",
+                                  "operation": "equals",
+                                  "root": "facility",
+                                  "value": "TRANSIT_POST"
+                                },
+                                {
+                                  "key": "localityBoundaryCode",
+                                  "operation": "in",
+                                  "root": "address",
+                                  "value": "{{singleton.boundaryAndParentCodes}}"
+                                }
+                              ],
+                              "name": "sessions",
+                              "type": "SEARCH_EVENT"
+                            }
+                          },
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "primary"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "onCloseAction": [
+                      {
+                        "actionType": "CLEAR_STATE",
+                        "properties": {
+                          "name": "sessions",
+                          "triggerSearch": true,
+                          "widgetKeys": [
+                            "siteType",
+                            "siteArea"
+                          ]
+                        }
+                      },
+                      {
+                        "actionType": "CLOSE_POPUP",
+                        "properties": { }
+                      }
+                    ],
+                    "showCloseButton": true,
+                    "title": "GV_SITE_FILTER_LABEL",
+                    "titleIcon": "FilterAlt",
+                    "type": "default"
+                  },
+                  "size": "medium",
+                  "suffixIcon": "FilterAlt",
+                  "type": "tertiary"
+                },
+                "type": "template"
               }
             ],
-            "proximity": {
-              "radius": 100,
-              "root": "userAction",
-              "searchName": "sessionProximity"
+            "format": "row",
+            "properties": {
+              "gap": 16
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "nearbySiteCount",
+            "format": "textTemplate",
+            "label": "GV_TRANSIT_NEARBY_COUNT",
+            "labelPlaceHolders": [
+              {
+                "key": "COUNT",
+                "value": "{{fn:countLocatedSites(contextData)}}"
+              }
+            ],
+            "properties": {
+              "style": "bodyS"
             },
             "type": "template",
-            "validations": [
-              {
-                "type": "minSearchChars",
-                "value": 2
-              }
-            ]
+            "visible": "{{fn:countLocatedSites(contextData)}} > 0"
           },
           {
             "child": {
@@ -1802,17 +1973,17 @@
                     }
                   },
                   "type": "template",
-                  "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
+                  "value": "{{item.FacilityModel.name}}"
                 },
                 {
                   "data": [
                     {
                       "key": "GV_TRANSIT_SUMMARY_LOCATION_TYPE",
-                      "value": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}"
+                      "value": "{{item.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}"
                     },
                     {
                       "key": "GV_TRANSIT_SUMMARY_LOCATION_AREA",
-                      "value": "{{item.UserActionModel.boundaryCode}}"
+                      "value": "{{item.FacilityModel.address.locality.code}}"
                     }
                   ],
                   "fieldName": "sessionSummary",
@@ -1831,7 +2002,7 @@
                         "data": [
                           {
                             "key": "SessionClientReferenceId",
-                            "value": "{{item.UserActionModel.clientReferenceId}}"
+                            "value": "{{item.FacilityModel.clientReferenceId}}"
                           },
                           {
                             "key": "SessionType",
@@ -1855,9 +2026,9 @@
               "fieldName": "sessionCard",
               "format": "card",
               "properties": {
-                "cardType": "secondary",
+                "cardType": "primary",
                 "spacing": 0,
-                "type": "secondary"
+                "type": "primary"
               },
               "type": "template"
             },
@@ -1879,6 +2050,38 @@
             "schemaCode": null,
             "showOnEmptySearch": true,
             "type": "template"
+          },
+          {
+            "defaultValue": true,
+            "fieldName": "siteProximity",
+            "format": "proximitySearch",
+            "hideSwitch": true,
+            "label": "",
+            "onAction": [
+              {
+                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "",
+                      "operation": "withinOrUnlocated",
+                      "root": "facility",
+                      "value": 5
+                    }
+                  ],
+                  "name": "siteProximity",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                }
+              }
+            ],
+            "type": "template",
+            "validations": [
+              {
+                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+                "key": "proximityRadius",
+                "value": 5
+              }
+            ]
           }
         ],
         "category": "TRANSITPOST",
@@ -1925,8 +2128,7 @@
               {
                 "actionType": "BACK_NAVIGATION",
                 "properties": {
-                  "name": "HOME",
-                  "type": "HOME"
+                  "name": "selectVaccinationLocation"
                 }
               }
             ],
@@ -1940,22 +2142,16 @@
             "properties": {
               "data": [
                 {
-                  "key": "tenantId",
+                  "key": "usage",
                   "operation": "equals",
-                  "root": "userAction",
-                  "value": "{{singleton.selectedProject.tenantId}}"
+                  "root": "facility",
+                  "value": "TRANSIT_POST"
                 },
                 {
-                  "key": "projectId",
-                  "operation": "equals",
-                  "root": "userAction",
-                  "value": "{{singleton.selectedProject.id}}"
-                },
-                {
-                  "key": "boundaryCode",
-                  "operation": "equals",
-                  "root": "userAction",
-                  "value": "{{singleton.boundary.code}}"
+                  "key": "localityBoundaryCode",
+                  "operation": "in",
+                  "root": "address",
+                  "value": "{{singleton.boundaryAndParentCodes}}"
                 }
               ],
               "name": "sessions",
@@ -1973,13 +2169,21 @@
         "wrapperConfig": {
           "filters": [
             {
-              "equals": "TRANSIT",
-              "field": "additionalFields.fields.sessionType"
+              "equals": "TRANSIT_POST",
+              "field": "usage"
             },
             {
               "contains": "{{searchBar}}",
-              "field": "additionalFields.fields.locationName",
+              "field": "name",
               "minChars": 2
+            },
+            {
+              "equals": "{{siteType}}",
+              "field": "additionalFields.fields.outsideHouseholdCategory"
+            },
+            {
+              "equals": "{{siteArea}}",
+              "field": "address.locality.code"
             }
           ],
           "relations": [
@@ -2034,14 +2238,15 @@
               "name": "femaleChildren"
             }
           ],
-          "rootEntity": "UserActionModel",
+          "rootEntity": "FacilityModel",
           "searchConfig": {
             "orderBy": {
               "field": "__distance",
               "order": "ASC"
             },
-            "primary": "userAction",
+            "primary": "facility",
             "select": [
+              "facility",
               "userAction"
             ]
           },
@@ -2051,39 +2256,209 @@
       {
         "body": [
           {
-            "fieldName": "sessionSearch",
-            "format": "searchBar",
-            "label": "GV_SESSION_SEARCH_PLACEHOLDER",
-            "minSearchChars": 2,
-            "onAction": [
+            "children": [
               {
-                "actionType": "SEARCH_EVENT",
-                "properties": {
-                  "data": [
-                    {
-                      "key": "additionalFields",
-                      "operation": "matches",
-                      "root": "userAction",
-                      "value": "field.value"
+                "fieldName": "sessionSearch",
+                "format": "searchBar",
+                "label": "GV_SESSION_SEARCH_PLACEHOLDER",
+                "minSearchChars": 2,
+                "onAction": [
+                  {
+                    "actionType": "SEARCH_EVENT",
+                    "properties": {
+                      "data": [
+                        {
+                          "key": "name",
+                          "operation": "matches",
+                          "root": "facility",
+                          "value": "field.value"
+                        }
+                      ],
+                      "name": "sessionName",
+                      "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
                     }
-                  ],
-                  "name": "sessionName",
-                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_EVENT"
-                }
+                  }
+                ],
+                "type": "template",
+                "validations": [
+                  {
+                    "type": "minSearchChars",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "fieldName": "siteFilter",
+                "format": "actionPopup",
+                "icon": "FilterAlt",
+                "label": "GV_SITE_FILTER_LABEL",
+                "properties": {
+                  "icon": "FilterAlt",
+                  "mainAxisAlignment": "start",
+                  "mainAxisSize": "min",
+                  "popupConfig": {
+                    "barrierDismissible": false,
+                    "body": [
+                      {
+                        "enums": [
+                          {
+                            "code": "SCHOOL",
+                            "name": "GV_ENUM_SCHOOL"
+                          },
+                          {
+                            "code": "MARKET",
+                            "name": "GV_ENUM_MARKET"
+                          },
+                          {
+                            "code": "HEALTH_POST",
+                            "name": "GV_ENUM_HEALTH_POST"
+                          },
+                          {
+                            "code": "COMMUNITY_CENTRE",
+                            "name": "GV_ENUM_COMMUNITY_CENTRE"
+                          },
+                          {
+                            "code": "OTHER",
+                            "name": "GV_ENUM_OTHER"
+                          }
+                        ],
+                        "fieldName": "siteType",
+                        "format": "dropdownTemplate",
+                        "label": "GV_SITE_FILTER_TYPE_LABEL",
+                        "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES:OUTSIDE_HOUSEHOLD_PLACES",
+                        "showWhenSingleOption": true,
+                        "type": "template",
+                        "valueKey": "code"
+                      },
+                      {
+                        "enums": "{{fn:getBoundaryAndParentOptions()}}",
+                        "fieldName": "siteArea",
+                        "format": "dropdownTemplate",
+                        "label": "GV_SITE_FILTER_AREA_LABEL",
+                        "showWhenSingleOption": true,
+                        "type": "template",
+                        "valueKey": "code"
+                      }
+                    ],
+                    "description": "",
+                    "footerActions": [
+                      {
+                        "fieldName": "clearSiteFilter",
+                        "format": "button",
+                        "label": "GV_SITE_FILTER_CLEAR_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "CLEAR_STATE",
+                            "properties": {
+                              "name": "sessions",
+                              "triggerSearch": true,
+                              "widgetKeys": [
+                                "siteType",
+                                "siteArea"
+                              ]
+                            }
+                          },
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "secondary"
+                        },
+                        "type": "template"
+                      },
+                      {
+                        "fieldName": "applySiteFilter",
+                        "format": "button",
+                        "label": "GV_SITE_FILTER_APPLY_LABEL",
+                        "onAction": [
+                          {
+                            "actionType": "SEARCH_EVENT",
+                            "properties": {
+                              "data": [
+                                {
+                                  "key": "usage",
+                                  "operation": "equals",
+                                  "root": "facility",
+                                  "value": "OUTSIDE_HOUSEHOLD_PLACES"
+                                },
+                                {
+                                  "key": "localityBoundaryCode",
+                                  "operation": "in",
+                                  "root": "address",
+                                  "value": "{{singleton.boundaryAndParentCodes}}"
+                                }
+                              ],
+                              "name": "sessions",
+                              "type": "SEARCH_EVENT"
+                            }
+                          },
+                          {
+                            "actionType": "CLOSE_POPUP",
+                            "properties": { }
+                          }
+                        ],
+                        "properties": {
+                          "mainAxisSize": "max",
+                          "size": "large",
+                          "type": "primary"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "onCloseAction": [
+                      {
+                        "actionType": "CLEAR_STATE",
+                        "properties": {
+                          "name": "sessions",
+                          "triggerSearch": true,
+                          "widgetKeys": [
+                            "siteType",
+                            "siteArea"
+                          ]
+                        }
+                      },
+                      {
+                        "actionType": "CLOSE_POPUP",
+                        "properties": { }
+                      }
+                    ],
+                    "showCloseButton": true,
+                    "title": "GV_SITE_FILTER_LABEL",
+                    "titleIcon": "FilterAlt",
+                    "type": "default"
+                  },
+                  "size": "medium",
+                  "suffixIcon": "FilterAlt",
+                  "type": "tertiary"
+                },
+                "type": "template"
               }
             ],
-            "proximity": {
-              "radius": 100,
-              "root": "userAction",
-              "searchName": "sessionProximity"
+            "format": "row",
+            "properties": {
+              "gap": 16
+            },
+            "type": "template"
+          },
+          {
+            "fieldName": "nearbySiteCount",
+            "format": "textTemplate",
+            "label": "GV_CLF_NEARBY_COUNT",
+            "labelPlaceHolders": [
+              {
+                "key": "COUNT",
+                "value": "{{fn:countLocatedSites(contextData)}}"
+              }
+            ],
+            "properties": {
+              "style": "bodyS"
             },
             "type": "template",
-            "validations": [
-              {
-                "type": "minSearchChars",
-                "value": 2
-              }
-            ]
+            "visible": "{{fn:countLocatedSites(contextData)}} > 0"
           },
           {
             "child": {
@@ -2104,17 +2479,17 @@
                     }
                   },
                   "type": "template",
-                  "value": "{{item.UserActionModel.additionalFields.fields.locationName}}"
+                  "value": "{{item.FacilityModel.name}}"
                 },
                 {
                   "data": [
                     {
                       "key": "GV_CLF_SUMMARY_LOCATION_TYPE",
-                      "value": "{{item.UserActionModel.additionalFields.fields.clfLocationType}}"
+                      "value": "{{item.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}"
                     },
                     {
                       "key": "GV_CLF_SUMMARY_LOCATION_AREA",
-                      "value": "{{item.UserActionModel.boundaryCode}}"
+                      "value": "{{item.FacilityModel.address.locality.code}}"
                     }
                   ],
                   "fieldName": "sessionSummary",
@@ -2133,7 +2508,7 @@
                         "data": [
                           {
                             "key": "SessionClientReferenceId",
-                            "value": "{{item.UserActionModel.clientReferenceId}}"
+                            "value": "{{item.FacilityModel.clientReferenceId}}"
                           },
                           {
                             "key": "SessionType",
@@ -2157,9 +2532,9 @@
               "fieldName": "sessionCard",
               "format": "card",
               "properties": {
-                "cardType": "secondary",
+                "cardType": "primary",
                 "spacing": 0,
-                "type": "secondary"
+                "type": "primary"
               },
               "type": "template"
             },
@@ -2181,6 +2556,38 @@
             "schemaCode": null,
             "showOnEmptySearch": true,
             "type": "template"
+          },
+          {
+            "defaultValue": true,
+            "fieldName": "siteProximity",
+            "format": "proximitySearch",
+            "hideSwitch": true,
+            "label": "",
+            "onAction": [
+              {
+                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "",
+                      "operation": "withinOrUnlocated",
+                      "root": "facility",
+                      "value": 5
+                    }
+                  ],
+                  "name": "siteProximity",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                }
+              }
+            ],
+            "type": "template",
+            "validations": [
+              {
+                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+                "key": "proximityRadius",
+                "value": 5
+              }
+            ]
           }
         ],
         "category": "COMMUNAL_LIVING_FACILITY",
@@ -2227,8 +2634,7 @@
               {
                 "actionType": "BACK_NAVIGATION",
                 "properties": {
-                  "name": "HOME",
-                  "type": "HOME"
+                  "name": "selectVaccinationLocation"
                 }
               }
             ],
@@ -2242,22 +2648,16 @@
             "properties": {
               "data": [
                 {
-                  "key": "tenantId",
+                  "key": "usage",
                   "operation": "equals",
-                  "root": "userAction",
-                  "value": "{{singleton.selectedProject.tenantId}}"
+                  "root": "facility",
+                  "value": "OUTSIDE_HOUSEHOLD_PLACES"
                 },
                 {
-                  "key": "projectId",
-                  "operation": "equals",
-                  "root": "userAction",
-                  "value": "{{singleton.selectedProject.id}}"
-                },
-                {
-                  "key": "boundaryCode",
-                  "operation": "equals",
-                  "root": "userAction",
-                  "value": "{{singleton.boundary.code}}"
+                  "key": "localityBoundaryCode",
+                  "operation": "in",
+                  "root": "address",
+                  "value": "{{singleton.boundaryAndParentCodes}}"
                 }
               ],
               "name": "sessions",
@@ -2275,13 +2675,21 @@
         "wrapperConfig": {
           "filters": [
             {
-              "equals": "CLF",
-              "field": "additionalFields.fields.sessionType"
+              "equals": "OUTSIDE_HOUSEHOLD_PLACES",
+              "field": "usage"
             },
             {
               "contains": "{{searchBar}}",
-              "field": "additionalFields.fields.locationName",
+              "field": "name",
               "minChars": 2
+            },
+            {
+              "equals": "{{siteType}}",
+              "field": "additionalFields.fields.outsideHouseholdCategory"
+            },
+            {
+              "equals": "{{siteArea}}",
+              "field": "address.locality.code"
             }
           ],
           "relations": [
@@ -2336,14 +2744,15 @@
               "name": "femaleChildren"
             }
           ],
-          "rootEntity": "UserActionModel",
+          "rootEntity": "FacilityModel",
           "searchConfig": {
             "orderBy": {
               "field": "__distance",
               "order": "ASC"
             },
-            "primary": "userAction",
+            "primary": "facility",
             "select": [
+              "facility",
               "userAction"
             ]
           },
@@ -2358,11 +2767,11 @@
                 "data": [
                   {
                     "key": "GV_CLF_SUMMARY_LOCATION_NAME",
-                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.locationName}}"
+                    "value": "{{contextData.0.FacilityModel.name}}"
                   },
                   {
                     "key": "GV_CLF_SUMMARY_LOCATION_TYPE",
-                    "value": "{{contextData.0.UserActionModel.additionalFields.fields.clfLocationType}}"
+                    "value": "{{contextData.0.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}"
                   }
                 ],
                 "fieldName": "sessionDetails",
@@ -2611,7 +3020,7 @@
                   "data": [
                     {
                       "key": "SessionClientReferenceId",
-                      "value": "{{contextData.0.UserActionModel.clientReferenceId}}"
+                      "value": "{{contextData.0.FacilityModel.clientReferenceId}}"
                     },
                     {
                       "key": "SessionType",
@@ -2627,15 +3036,15 @@
                     },
                     {
                       "key": "latitude",
-                      "value": "{{contextData.0.UserActionModel.latitude}}"
+                      "value": "{{contextData.0.FacilityModel.address.latitude}}"
                     },
                     {
                       "key": "longitude",
-                      "value": "{{contextData.0.UserActionModel.longitude}}"
+                      "value": "{{contextData.0.FacilityModel.address.longitude}}"
                     },
                     {
                       "key": "locationAccuracy",
-                      "value": "{{contextData.0.UserActionModel.locationAccuracy}}"
+                      "value": "{{contextData.0.FacilityModel.address.locationAccuracy}}"
                     }
                   ],
                   "name": "ADD_CLF_CHILD",
@@ -2676,9 +3085,9 @@
             "properties": {
               "data": [
                 {
-                  "key": "resourceTag",
+                  "key": "clientReferenceId",
                   "operation": "equals",
-                  "root": "userAction",
+                  "root": "facility",
                   "value": "{{navigation.SessionClientReferenceId}}"
                 }
               ],
@@ -2697,8 +3106,8 @@
         "wrapperConfig": {
           "filters": [
             {
-              "equals": "CLF",
-              "field": "additionalFields.fields.sessionType"
+              "equals": "OUTSIDE_HOUSEHOLD_PLACES",
+              "field": "usage"
             }
           ],
           "relations": [
@@ -2763,10 +3172,11 @@
               "name": "femaleChildren"
             }
           ],
-          "rootEntity": "UserActionModel",
+          "rootEntity": "FacilityModel",
           "searchConfig": {
-            "primary": "userAction",
+            "primary": "facility",
             "select": [
+              "facility",
               "userAction"
             ]
           },
@@ -2889,7 +3299,7 @@
           {
             "actionType": "FETCH_TRANSFORMER_CONFIG",
             "properties": {
-              "configName": "clfSession",
+              "configName": "clfSite",
               "data": [ ],
               "onError": [
                 {
@@ -2904,7 +3314,7 @@
           {
             "actionType": "CREATE_EVENT",
             "properties": {
-              "entity": "USERACTION",
+              "entity": "FACILITY",
               "onError": [
                 {
                   "actionType": "SHOW_TOAST",
@@ -2939,7 +3349,7 @@
               "data": [
                 {
                   "key": "SessionClientReferenceId",
-                  "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                  "value": "{{contextData.entities.FacilityModel.clientReferenceId}}"
                 },
                 {
                   "key": "SessionType",
@@ -2995,7 +3405,7 @@
               {
                 "actionType": "CREATE_EVENT",
                 "properties": {
-                  "entity": "USERACTION",
+                  "entity": "FACILITY",
                   "onError": [
                     {
                       "actionType": "SHOW_TOAST",
@@ -3030,7 +3440,7 @@
                   "data": [
                     {
                       "key": "SessionClientReferenceId",
-                      "value": "{{contextData.entities.UserActionModel.clientReferenceId}}"
+                      "value": "{{contextData.entities.FacilityModel.clientReferenceId}}"
                     },
                     {
                       "key": "SessionType",
@@ -3104,7 +3514,7 @@
                 "readOnly": false,
                 "required": true,
                 "required.message": "GV_VALIDATION_REQUIRED",
-                "schemaCode": "HCM.GroupVaccinationLocationsCLF",
+                "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES:OUTSIDE_HOUSEHOLD_PLACES",
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
