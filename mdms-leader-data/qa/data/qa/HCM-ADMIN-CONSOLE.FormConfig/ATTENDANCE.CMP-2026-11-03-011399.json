@@ -1,0 +1,486 @@
+{
+  "auditDetails": {
+    "createdBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "createdTime": 1793725959790,
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedTime": 1793725959790
+  },
+  "data": {
+    "active": false,
+    "disabled": false,
+    "flows": [
+      {
+        "category": "ATTENDANCE",
+        "disabled": false,
+        "isSelected": true,
+        "name": "MANAGESTOCK",
+        "pages": [
+          {
+            "actionLabel": "APP_CONFIG_INVENTORY_stockProductDetails_ACTION_BUTTON_LABEL_1",
+            "description": "APP_CONFIG_INVENTORY_stockProductDetails_SCREEN_DESCRIPTION",
+            "label": "APP_CONFIG_INVENTORY_stockProductDetails_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stock-acknowledgement",
+              "type": "template"
+            },
+            "order": 3,
+            "page": "stockProductDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "wayBillNumber",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_WAYBILL_NUMBER_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_WAYBILL_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "batchNumber",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_BATCH_NUMBER_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_BATCH_NUMBER_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "expiryDate",
+                "format": "date",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_SELECT_THE_EXPIRY_DATE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_EXPIRY_DATE_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_EXPIRY_DATE_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "quantitySent",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_QUANTITY_SENT_BY_THE_WAREHOUSE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_SENT_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_SENT_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "quantityReceived",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ENTER_THE_ACTUAL_QUANTITY_RECEIVED_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_RECEIVED_LABEL",
+                "order": 5,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockProductDetails_QUANTITY_RECEIVED_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "stockDetails.facilityFromWhich!=National Warehouse"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "comment",
+                "format": "textArea",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_ADD_COMMENTS_IF_QUANTITIES_DIFFER_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_COMMENT_LABEL",
+                "order": 7,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "stockProductDetails.quantitySent!=stockProductDetails.quantityReceived"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "scanResource",
+                "format": "scanner",
+                "helpText": "APP_CONFIG_INVENTORY_stockProductDetails_SCAN_RESOURCE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockProductDetails_SCAN_RESOURCE_LABEL",
+                "order": 8,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "APP_CONFIG_INVENTORY_STOCKDETAILS_ACTION_BUTTON_LABEL",
+            "description": "APP_CONFIG_INVENTORY_STOCKDETAILS_SCREEN_DESCRIPTION",
+            "label": "APP_CONFIG_INVENTORY_stockDetails_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stockProductDetails",
+              "type": "form"
+            },
+            "order": 2,
+            "page": "stockDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "productdetail",
+                "format": "custom",
+                "helpText": "APP_CONFIG_INVENTORY_productDetails_SELECT_MULTIPLE_PRODUCTS_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": true,
+                "label": "APP_CONFIG_INVENTORY_productDetails_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "schemaCode": "HCM.DELIVERY_COMMENT_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_productDetails_PRODUCT_SELECTION_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "facilityFromWhich",
+                "format": "custom",
+                "helpText": "APP_CONFIG_INVENTORY_stockDetails_SELECT_THE_FACILITY_FROM_WHICH_THE_STOCK_IS_BEING_RECEIVED_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_facilityFromWhich_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": "HCM.FACILITY_OPTIONS_POPULATOR",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockDetails_facilityFromWhich_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "deliveryTeam",
+                "format": "scanner",
+                "helpText": "APP_CONFIG_INVENTORY_stockDetails_SCAN_TEAM_CODE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_deliveryTeamCode_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockDetails_deliveryTeamCode_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "stockDetails.facilityFromWhich==Delivery Team"
+                }
+              },
+              {
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "BUS",
+                    "name": "Bus"
+                  },
+                  {
+                    "code": "TRUCK",
+                    "name": "Truck"
+                  }
+                ],
+                "errorMessage": "",
+                "fieldName": "transportType",
+                "format": "dropdown",
+                "helpText": "APP_CONFIG_INVENTORY_stockDetails_SELECT_THE_TYPE_OF_TRANSPORT_USED_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_transportType_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockDetails_TRANSPORT_TYPE_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "vehicleNumber",
+                "format": "text",
+                "helpText": "APP_CONFIG_INVENTORY_stockDetails_ENTER_THE_VEHICLE_NUMBER_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_stockDetails_vehicleNumber_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_stockDetails_VEHICLE_NUMBER_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "actionLabel": "APP_CONFIG_INVENTORY_warehouseDetails_ACTION_BUTTON_LABEL_1",
+            "description": "APP_CONFIG_INVENTORY_warehouseDetails_SCREEN_DESCRIPTION",
+            "label": "APP_CONFIG_INVENTORY_warehouseDetails_WAREHOUSE_SCREEN_HEADING",
+            "navigateTo": {
+              "name": "stockDetails",
+              "type": "form"
+            },
+            "order": 1,
+            "page": "warehouseDetails",
+            "properties": [
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "dateOfEntry",
+                "format": "date",
+                "helpText": "APP_CONFIG_INVENTORY_warehouseDetails_ENTER_THE_DATE_ON_WHICH_THE_STOCK_WAS_RECEIVED_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_dateOfReceipt_LABEL",
+                "order": 1,
+                "readOnly": false,
+                "systemDate": true,
+                "tooltip": "",
+                "type": "integer",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_warehouseDetails_dateOfReceipt_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "administrativeArea",
+                "format": "locality",
+                "helpText": "APP_CONFIG_INVENTORY_warehouseDetails_SELECT_THE_ADMINISTRATIVE_AREA_OF_THE_WAREHOUSE_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_administrativeArea_LABEL",
+                "order": 2,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_warehouseDetails_administrativeArea_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "facilityToWhich",
+                "format": "custom",
+                "helpText": "APP_CONFIG_INVENTORY_warehouseDetails_SELECT_THE_FACILITY_TO_WHICH_THE_STOCK_IS_BEING_SENT_HELP_TEXT",
+                "hidden": false,
+                "includeInForm": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_facilityToWhich_LABEL",
+                "order": 3,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_warehouseDetails_facilityToWhich_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "deleteFlag": false,
+                "enums": [ ],
+                "errorMessage": "",
+                "fieldName": "teamCode",
+                "format": "scanner",
+                "helpText": "APP_CONFIG_INVENTORY_warehouseDetails_SCAN_TEAM_CODE_HELP_TEXT",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMultiSelect": false,
+                "label": "APP_CONFIG_INVENTORY_warehouseDetails_teamCode_LABEL",
+                "order": 4,
+                "readOnly": false,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "APP_CONFIG_INVENTORY_warehouseDetails_teamCode_IS_REQUIRED_MESSAGE",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": "warehouseDetails.facilityToWhich==Delivery Team"
+                }
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "screenType": "FORM",
+        "version": 1
+      }
+    ],
+    "initialPage": "complaintDetails",
+    "isSelected": true,
+    "name": "ATTENDANCE",
+    "order": 10,
+    "project": "CMP-2026-11-03-011399",
+    "version": 1
+  },
+  "id": "a2d4070d-7368-4952-b1ea-c4606be94df7",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "ATTENDANCE.CMP-2026-11-03-011399"
+}
