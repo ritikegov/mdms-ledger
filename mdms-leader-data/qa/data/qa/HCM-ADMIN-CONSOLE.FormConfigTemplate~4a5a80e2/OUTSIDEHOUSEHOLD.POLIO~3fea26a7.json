@@ -3,7 +3,7 @@
     "createdBy": "39888397-1179-4e3d-8ead-a9e5abf8611d",
     "createdTime": 1791788949610,
     "lastModifiedBy": "github:naveenr-egov",
-    "lastModifiedTime": 1793723957737
+    "lastModifiedTime": 1793774693718
   },
   "data": {
     "active": true,
@@ -33,6 +33,7 @@
             "schemaCode": null,
             "styling": {
               "alignment": "center",
+              "elevated": true,
               "iconPosition": "top"
             },
             "type": "template"
@@ -59,6 +60,7 @@
             "schemaCode": null,
             "styling": {
               "alignment": "center",
+              "elevated": true,
               "iconPosition": "top"
             },
             "type": "template"
@@ -962,7 +964,7 @@
                 ],
                 "errorMessage": "",
                 "fieldName": "directionOfTravel",
-                "format": "select",
+                "format": "radio",
                 "helpText": "",
                 "hidden": true,
                 "infoText": "",
@@ -1175,7 +1177,7 @@
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "GV_TWO_DROPS_LABEL",
-                "mandatory": false,
+                "mandatory": true,
                 "order": 1,
                 "readOnly": true,
                 "schemaCode": null,
@@ -1478,7 +1480,7 @@
                         "properties": {
                           "crossAxisAlignment": "center",
                           "gap": 4,
-                          "mainAxisAlignment": "center",
+                          "mainAxisAlignment": "start",
                           "mainAxisSize": "max"
                         },
                         "type": "template"
@@ -1490,7 +1492,11 @@
                     "label": "GV_ENUM_FEMALE",
                     "properties": {
                       "cardType": "secondary",
-                      "radius": "radius4",
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 6
+                      },
+                      "radius": "radius1",
                       "type": "secondary"
                     },
                     "type": "template"
@@ -1541,7 +1547,7 @@
                         "properties": {
                           "crossAxisAlignment": "center",
                           "gap": 4,
-                          "mainAxisAlignment": "center",
+                          "mainAxisAlignment": "start",
                           "mainAxisSize": "max"
                         },
                         "type": "template"
@@ -1553,7 +1559,11 @@
                     "label": "GV_ENUM_MALE",
                     "properties": {
                       "cardType": "secondary",
-                      "radius": "radius4",
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 6
+                      },
+                      "radius": "radius1",
                       "type": "secondary"
                     },
                     "type": "template"
@@ -1841,6 +1851,7 @@
                         "enums": null,
                         "fieldName": "siteType",
                         "format": "dropdownTemplate",
+                        "isMdms": true,
                         "label": "GV_SITE_FILTER_TYPE_LABEL",
                         "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES:TRANSIT_POST",
                         "showWhenSingleOption": true,
@@ -1938,6 +1949,7 @@
                     "showCloseButton": true,
                     "title": "GV_SITE_FILTER_LABEL",
                     "titleIcon": "FilterAlt",
+                    "titleIconFill": "#C84C0E",
                     "type": "default"
                   },
                   "size": "medium",
@@ -1951,6 +1963,93 @@
             "properties": {
               "gap": 16
             },
+            "type": "template"
+          },
+          {
+            "defaultValue": true,
+            "fieldName": "siteProximity",
+            "format": "proximitySearch",
+            "hideSwitch": true,
+            "label": "",
+            "onAction": [
+              {
+                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "",
+                      "operation": "withinOrUnlocated",
+                      "root": "facility",
+                      "value": 5
+                    }
+                  ],
+                  "name": "siteProximity",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                }
+              }
+            ],
+            "type": "template",
+            "validations": [
+              {
+                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+                "key": "proximityRadius",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "chips": [
+              {
+                "key": "siteProximity",
+                "label": "GV_FILTER_CHIP_NEARBY",
+                "onRemove": [
+                  {
+                    "actionType": "CLEAR_STATE",
+                    "properties": {
+                      "filterKeys": [
+                        "siteProximity"
+                      ],
+                      "name": "siteProximity",
+                      "triggerSearch": true
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "siteType",
+                "onRemove": [
+                  {
+                    "actionType": "CLEAR_STATE",
+                    "properties": {
+                      "name": "sessions",
+                      "triggerSearch": true,
+                      "widgetKeys": [
+                        "siteType",
+                        "siteType-object"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "siteArea",
+                "onRemove": [
+                  {
+                    "actionType": "CLEAR_STATE",
+                    "properties": {
+                      "name": "sessions",
+                      "triggerSearch": true,
+                      "widgetKeys": [
+                        "siteArea",
+                        "siteArea-object"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "fieldName": "appliedFilters",
+            "format": "appliedFilterChips",
             "type": "template"
           },
           {
@@ -2061,6 +2160,7 @@
             "fieldName": "emptyState",
             "format": "noResultCard",
             "icon": "LocationNotFound",
+            "image": "assets/icons/svg/no_result_generic.svg",
             "label": "GV_TRANSIT_SESSIONS_EMPTY_MESSAGE",
             "schemaCode": null,
             "showOnEmptySearch": true,
@@ -2321,6 +2421,7 @@
                         "enums": null,
                         "fieldName": "siteType",
                         "format": "dropdownTemplate",
+                        "isMdms": true,
                         "label": "GV_SITE_FILTER_TYPE_LABEL",
                         "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES:OUTSIDE_HOUSEHOLD_PLACES",
                         "showWhenSingleOption": true,
@@ -2418,6 +2519,7 @@
                     "showCloseButton": true,
                     "title": "GV_SITE_FILTER_LABEL",
                     "titleIcon": "FilterAlt",
+                    "titleIconFill": "#C84C0E",
                     "type": "default"
                   },
                   "size": "medium",
@@ -2431,6 +2533,93 @@
             "properties": {
               "gap": 16
             },
+            "type": "template"
+          },
+          {
+            "defaultValue": true,
+            "fieldName": "siteProximity",
+            "format": "proximitySearch",
+            "hideSwitch": true,
+            "label": "",
+            "onAction": [
+              {
+                "actionType": "field.value==true ? SEARCH_EVENT : CLEAR_STATE",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "",
+                      "operation": "withinOrUnlocated",
+                      "root": "facility",
+                      "value": 5
+                    }
+                  ],
+                  "name": "siteProximity",
+                  "type": "field.value==true ? SEARCH_EVENT : CLEAR_STATE"
+                }
+              }
+            ],
+            "type": "template",
+            "validations": [
+              {
+                "errorMessage": "PROXIMITY_RADIUS_ERROR_MESSAGE",
+                "key": "proximityRadius",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "chips": [
+              {
+                "key": "siteProximity",
+                "label": "GV_FILTER_CHIP_NEARBY",
+                "onRemove": [
+                  {
+                    "actionType": "CLEAR_STATE",
+                    "properties": {
+                      "filterKeys": [
+                        "siteProximity"
+                      ],
+                      "name": "siteProximity",
+                      "triggerSearch": true
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "siteType",
+                "onRemove": [
+                  {
+                    "actionType": "CLEAR_STATE",
+                    "properties": {
+                      "name": "sessions",
+                      "triggerSearch": true,
+                      "widgetKeys": [
+                        "siteType",
+                        "siteType-object"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "siteArea",
+                "onRemove": [
+                  {
+                    "actionType": "CLEAR_STATE",
+                    "properties": {
+                      "name": "sessions",
+                      "triggerSearch": true,
+                      "widgetKeys": [
+                        "siteArea",
+                        "siteArea-object"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "fieldName": "appliedFilters",
+            "format": "appliedFilterChips",
             "type": "template"
           },
           {
@@ -2541,6 +2730,7 @@
             "fieldName": "emptyState",
             "format": "noResultCard",
             "icon": "LocationNotFound",
+            "image": "assets/icons/svg/no_result_generic.svg",
             "label": "GV_CLF_SESSIONS_EMPTY_MESSAGE",
             "schemaCode": null,
             "showOnEmptySearch": true,
@@ -2780,7 +2970,7 @@
                       "style": "headingXl",
                       "textStyle": {
                         "color": "#0B4B66",
-                        "fontFamily": "Roboto Condensed, sans-serif",
+                        "fontFamily": "Roboto, sans-serif",
                         "fontSize": "24px",
                         "fontWeight": 700,
                         "lineHeight": 1.14
@@ -2796,7 +2986,7 @@
                     "properties": {
                       "bottomGap": 4,
                       "isFieldValue": false,
-                      "style": "bodyS",
+                      "style": "bodyM",
                       "textStyle": {
                         "color": "#1D1B20",
                         "fontFamily": "Roboto, sans-serif",
@@ -2866,7 +3056,7 @@
                         "properties": {
                           "crossAxisAlignment": "center",
                           "gap": 4,
-                          "mainAxisAlignment": "center",
+                          "mainAxisAlignment": "start",
                           "mainAxisSize": "max"
                         },
                         "type": "template"
@@ -2878,7 +3068,11 @@
                     "label": "GV_ENUM_FEMALE",
                     "properties": {
                       "cardType": "secondary",
-                      "radius": "radius4",
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 6
+                      },
+                      "radius": "radius1",
                       "type": "secondary"
                     },
                     "type": "template"
@@ -2929,7 +3123,7 @@
                         "properties": {
                           "crossAxisAlignment": "center",
                           "gap": 4,
-                          "mainAxisAlignment": "center",
+                          "mainAxisAlignment": "start",
                           "mainAxisSize": "max"
                         },
                         "type": "template"
@@ -2941,7 +3135,11 @@
                     "label": "GV_ENUM_MALE",
                     "properties": {
                       "cardType": "secondary",
-                      "radius": "radius4",
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 6
+                      },
+                      "radius": "radius1",
                       "type": "secondary"
                     },
                     "type": "template"
