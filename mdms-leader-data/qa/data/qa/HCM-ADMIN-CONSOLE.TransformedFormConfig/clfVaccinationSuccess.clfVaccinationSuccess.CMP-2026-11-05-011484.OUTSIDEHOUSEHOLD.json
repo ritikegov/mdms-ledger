@@ -1,0 +1,127 @@
+{
+  "auditDetails": {
+    "createdBy": "e74b3ba0-8445-4ddb-b563-1f5a15ed0596",
+    "createdTime": 1793848798899,
+    "lastModifiedBy": "e74b3ba0-8445-4ddb-b563-1f5a15ed0596",
+    "lastModifiedTime": 1793848798899
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "description": "GV_VACCINATION_SUCCESS_MESSAGE",
+            "format": "panelCard",
+            "label": "GV_VACCINATION_SUCCESS_HEADING",
+            "primaryAction": {
+              "fieldName": "recordAnother",
+              "format": "button",
+              "label": "GV_SUCCESS_RECORD_ANOTHER",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "CLF"
+                      },
+                      {
+                        "key": "minAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                      },
+                      {
+                        "key": "maxAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                      },
+                      {
+                        "key": "latitude",
+                        "value": "{{navigation.latitude}}"
+                      },
+                      {
+                        "key": "longitude",
+                        "value": "{{navigation.longitude}}"
+                      },
+                      {
+                        "key": "locationAccuracy",
+                        "value": "{{navigation.locationAccuracy}}"
+                      }
+                    ],
+                    "name": "ADD_CLF_CHILD",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "GV_SUCCESS_RECORD_ANOTHER",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "backToDashboard",
+              "format": "button",
+              "label": "GV_SUCCESS_BACK_TO_DASHBOARD",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "SessionClientReferenceId",
+                        "value": "{{navigation.SessionClientReferenceId}}"
+                      },
+                      {
+                        "key": "SessionType",
+                        "value": "CLF"
+                      }
+                    ],
+                    "name": "clfSessionOverview",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "clfSessionOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "GV_SUCCESS_BACK_TO_DASHBOARD",
+            "type": "template"
+          }
+        ]
+      }
+    ],
+    "flow": "clfVaccinationSuccess",
+    "footer": [ ],
+    "header": [ ],
+    "initActions": [ ],
+    "isSuccessorErrorScreen": true,
+    "module": "OUTSIDEHOUSEHOLD",
+    "navigateTo": null,
+    "order": 5,
+    "page": "clfVaccinationSuccess",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-11-05-011484",
+    "screenType": "TEMPLATE",
+    "submitCondition": null,
+    "type": "template",
+    "version": 1
+  },
+  "id": "9a17c443-62fa-4841-a4c7-a071e38e3aaf",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "clfVaccinationSuccess.clfVaccinationSuccess.CMP-2026-11-05-011484.OUTSIDEHOUSEHOLD"
+}

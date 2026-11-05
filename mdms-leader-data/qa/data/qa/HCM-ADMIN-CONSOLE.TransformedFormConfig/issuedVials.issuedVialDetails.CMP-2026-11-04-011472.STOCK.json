@@ -1,0 +1,192 @@
+{
+  "auditDetails": {
+    "createdBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "createdTime": 1793789174411,
+    "lastModifiedBy": "f4dd0b5d-5ed0-4633-80ec-d8c760cbc5f6",
+    "lastModifiedTime": 1793789177848
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "batchLotNumber",
+            "format": "text",
+            "helpText": "POLIO_STOCK_BATCH_LOT_HELPTEXT",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "POLIO_STOCK_BATCH_LOT_NUMBER_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "STOCK_ISSUEDVIALS_totalVialsReceivedForDay_ERROR",
+            "fieldName": "totalVialsReceivedForDay",
+            "format": "text",
+            "helpText": "POLIO_STOCK_TOTAL_VIALS_RECEIVED_FOR_DAY_HELPTEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "POLIO_STOCK_TOTAL_VIALS_RECEIVED_FOR_DAY_LABEL",
+            "mandatory": true,
+            "order": 2,
+            "range": {
+              "errorMessage": "POLIO_STOCK_VALUE_TOO_LARGE",
+              "max": 1000000,
+              "min": 1
+            },
+            "readOnly": false,
+            "required": true,
+            "required.message": "POLIO_STOCK_TOTAL_VIALS_RECEIVED_FOR_DAY_REQUIRED",
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "POLIO_STOCK_TOTAL_VIALS_RECEIVED_FOR_DAY_REQUIRED",
+                "type": "required",
+                "value": true
+              },
+              {
+                "message": "POLIO_STOCK_VALUE_TOO_LARGE",
+                "type": "min",
+                "value": 1
+              },
+              {
+                "message": "POLIO_STOCK_VALUE_TOO_LARGE",
+                "type": "max",
+                "value": 1000000
+              }
+            ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "STOCK_ISSUEDVIALS_latLng_ERROR",
+            "fieldName": "latLng",
+            "format": "latLng",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "POLIO_STOCK_DETECTED_LOCATION_LABEL",
+            "mandatory": true,
+            "order": 3,
+            "readOnly": false,
+            "required": true,
+            "required.message": "POLIO_STOCK_LOCATION_REQUIRED",
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "POLIO_STOCK_LOCATION_REQUIRED",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "conditions": null,
+    "description": "POLIO_STOCK_ISSUED_VIALS_DESCRIPTION",
+    "flow": "issuedVials",
+    "footer": [
+      {
+        "format": "button",
+        "label": "POLIO_STOCK_SUBMIT_BUTTON",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "POLIO_STOCK_ISSUED_VIALS_HEADING",
+    "module": "STOCK",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "polioIssuedVials",
+          "data": [ ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "POLIO_STOCK_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "POLIO_STOCK_ERROR_RECORD_VIAL"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "name": "issuedVialsSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "POLIO_STOCK_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "issuedVialDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-11-04-011472",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "5efc9197-bec6-460d-8618-d4f44ad8d40b",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "issuedVials.issuedVialDetails.CMP-2026-11-04-011472.STOCK"
+}

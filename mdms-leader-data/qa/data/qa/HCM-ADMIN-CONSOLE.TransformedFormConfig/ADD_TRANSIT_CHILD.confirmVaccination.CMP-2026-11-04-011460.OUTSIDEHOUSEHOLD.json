@@ -1,0 +1,186 @@
+{
+  "auditDetails": {
+    "createdBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "createdTime": 1793775372341,
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedTime": 1793775372341
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "twoDropsAdministered",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_TWO_DROPS_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": true,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": true
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "fingerMarked",
+            "format": "checkbox",
+            "helpText": "",
+            "hidden": false,
+            "includeInForm": true,
+            "includeInSummary": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "GV_FINGER_MARKED_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": true,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "boolean",
+            "validations": [ ],
+            "value": true
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "conditions": null,
+    "description": "GV_CONFIRM_VACCINATION_DESC",
+    "flow": "ADD_TRANSIT_CHILD",
+    "footer": [
+      {
+        "format": "button",
+        "label": "GV_ACTION_CONFIRM_VACCINATION",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "GV_CONFIRM_VACCINATION_LABEL",
+    "module": "OUTSIDEHOUSEHOLD",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "groupVacChild",
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            },
+            {
+              "key": "latitude",
+              "value": "{{navigation.latitude}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{navigation.longitude}}"
+            },
+            {
+              "key": "locationAccuracy",
+              "value": "{{navigation.locationAccuracy}}"
+            }
+          ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_RECORD_DATA"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "data": [
+            {
+              "key": "SessionClientReferenceId",
+              "value": "{{navigation.SessionClientReferenceId}}"
+            },
+            {
+              "key": "SessionType",
+              "value": "TRANSIT"
+            },
+            {
+              "key": "TransitLocationType",
+              "value": "{{navigation.TransitLocationType}}"
+            },
+            {
+              "key": "latitude",
+              "value": "{{navigation.latitude}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{navigation.longitude}}"
+            },
+            {
+              "key": "locationAccuracy",
+              "value": "{{navigation.locationAccuracy}}"
+            }
+          ],
+          "name": "transitVaccinationSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "GV_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 2,
+    "page": "confirmVaccination",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-11-04-011460",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "311070b8-6b1e-43fb-bdba-62a6691a7914",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "ADD_TRANSIT_CHILD.confirmVaccination.CMP-2026-11-04-011460.OUTSIDEHOUSEHOLD"
+}
