@@ -2,8 +2,8 @@
   "auditDetails": {
     "createdBy": "e1c370db-8f61-4460-8bea-3b85c7373124",
     "createdTime": 1789733829674,
-    "lastModifiedBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
-    "lastModifiedTime": 1791882720890
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1794395533094
   },
   "data": {
     "active": true,
@@ -310,6 +310,10 @@
                     {
                       "key": "eligibleProductVariants",
                       "value": "{{contextData.0.eligibleProductVariants}}"
+                    },
+                    {
+                      "key": "householdLatLng",
+                      "value": "{{navigation.householdLatLng}}"
                     }
                   ],
                   "name": "DELIVERY",
@@ -657,6 +661,7 @@
               {
                 "fieldName": "householdEditButton",
                 "format": "button",
+                "hidden": true,
                 "label": "HCM_HOUSEHOLD_OVERVIEW_EDIT_HOUSEHOLD_BUTTON",
                 "onAction": [
                   {
@@ -687,11 +692,11 @@
                     }
                   }
                 ],
-                "prefixIcon": "Edit",
                 "properties": {
                   "icon": "Edit",
                   "mainAxisAlignment": "center",
                   "mainAxisSize": "min",
+                  "prefixIcon": "Edit",
                   "size": "large",
                   "type": "secondary"
                 },
@@ -700,6 +705,7 @@
             ],
             "fieldName": "editHouseholdRow",
             "format": "row",
+            "hidden": true,
             "properties": {
               "mainAxisAlignment": "start",
               "mainAxisSize": "max"
@@ -723,7 +729,7 @@
                   {
                     "isActive": true,
                     "key": "HCM_HOUSEHOLD_OVERVIEW_TOTAL_MEMBERS_LABEL",
-                    "value": "{{contextData.0.household.HouseholdModel.additionalFields.fields.memberCount}}"
+                    "value": "{{contextData.0.members.length}}"
                   }
                 ],
                 "fieldName": "householdDetails",
@@ -790,11 +796,11 @@
                               }
                             }
                           ],
-                          "prefixIcon": "Edit",
                           "properties": {
                             "icon": "Edit",
                             "mainAxisAlignment": "center",
                             "mainAxisSize": "min",
+                            "prefixIcon": "Edit",
                             "size": "large",
                             "type": "tertiary"
                           },
@@ -872,7 +878,7 @@
                         "tagType": "success"
                       },
                       "type": "template",
-                      "visible": "{{fn:isDelivered(item.task.last.status)}}==true && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:isHead(item.member)}}==false"
+                      "visible": "({{fn:isDelivered(item.task.last.status)}}==true || {{fn:hasVaccinatedElsewhereForCurrentCycle(item.task)}}==true) && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:isHead(item.member)}}==false"
                     },
                     {
                       "fieldName": "administrationFailed",
@@ -902,10 +908,10 @@
                       "label": "HCM_HOUSEHOLD_OVERVIEW_NOT_VISITED_TAG",
                       "properties": {
                         "bottomGap": 16,
-                        "tagType": "info"
+                        "tagType": "warning"
                       },
                       "type": "template",
-                      "visible": "{{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:isDelivered(item.task.last.status)}}==false && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:hasUnableToDeliverForCurrentCycle(item.task)}}==false && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:isHead(item.member)}}==false"
+                      "visible": "{{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:isDelivered(item.task.last.status)}}==false && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:hasUnableToDeliverForCurrentCycle(item.task)}}==false && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:isHead(item.member)}}==false && {{fn:hasVaccinatedElsewhereForCurrentCycle(item.task)}}==false"
                     },
                     {
                       "fieldName": "actionButton",
@@ -962,6 +968,10 @@
                                       {
                                         "key": "cycleIndex",
                                         "value": "{{contextData.0.currentRunningCycle}}"
+                                      },
+                                      {
+                                        "key": "householdLatLng",
+                                        "value": "{{fn:joinLatLng(contextData.0.household.HouseholdModel.address.latitude, contextData.0.household.HouseholdModel.address.longitude, contextData.0.household.HouseholdModel.address.locationAccuracy)}}"
                                       }
                                     ],
                                     "name": "beneficiaryDetails",
@@ -973,7 +983,7 @@
                                 "bottomGap": 8,
                                 "mainAxisSize": "max",
                                 "size": "medium",
-                                "type": "secondary"
+                                "type": "primary"
                               },
                               "type": "template"
                             },
@@ -1012,6 +1022,14 @@
                                       {
                                         "key": "doseIndex",
                                         "value": "1"
+                                      },
+                                      {
+                                        "key": "isRevisit",
+                                        "value": "false"
+                                      },
+                                      {
+                                        "key": "householdLatLng",
+                                        "value": "{{fn:joinLatLng(contextData.0.household.HouseholdModel.address.latitude, contextData.0.household.HouseholdModel.address.longitude, contextData.0.household.HouseholdModel.address.locationAccuracy)}}"
                                       }
                                     ],
                                     "eligibilityParams": [
@@ -1041,6 +1059,9 @@
                               "label": "HCM_HOUSEHOLD_OVERVIEW_UNABLE_TO_DELIVER_LABEL",
                               "onAction": [
                                 {
+                                  "actionType": "CLOSE_POPUP"
+                                },
+                                {
                                   "actionType": "NAVIGATION",
                                   "properties": {
                                     "data": [
@@ -1063,6 +1084,10 @@
                                       {
                                         "key": "doseIndex",
                                         "value": "1"
+                                      },
+                                      {
+                                        "key": "householdLatLng",
+                                        "value": "{{fn:joinLatLng(contextData.0.household.HouseholdModel.address.latitude, contextData.0.household.HouseholdModel.address.longitude, contextData.0.household.HouseholdModel.address.locationAccuracy)}}"
                                       }
                                     ],
                                     "name": "UNABLETODELIVER",
@@ -1089,55 +1114,149 @@
                       "visible": "{{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}} == true  && {{fn:checkAllDoseDelivered(item.task)}} == false && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:isHead(item.member)}}==false"
                     },
                     {
-                      "fieldName": "redoseButton",
-                      "format": "button",
-                      "label": "HCM_REDOSE_BUTTON",
+                      "fieldName": "revisitActionButton",
+                      "format": "actionPopup",
+                      "label": "HCM_HOUSEHOLD_OVERVIEW_ACTION_BUTTON",
                       "mandatory": true,
-                      "onAction": [
-                        {
-                          "actionType": "CHECK_ELIGIBILITY_AND_NAVIGATE",
-                          "properties": {
-                            "data": [
-                              {
-                                "key": "ProjectBeneficiaryClientReferenceId",
-                                "value": "{{item.projectBeneficiary.0.clientReferenceId}}"
-                              },
-                              {
-                                "key": "HouseholdClientReferenceId",
-                                "value": "{{item.member.0.householdClientReferenceId}}"
-                              },
-                              {
-                                "key": "cycleIndex",
-                                "value": "{{contextData.0.currentRunningCycle}}"
-                              },
-                              {
-                                "key": "doseIndex",
-                                "value": "1"
-                              },
-                              {
-                                "key": "selectedIndividualAgeInMonths",
-                                "value": "{{fn:formatDate(item.individual.0.dateOfBirth, 'ageInMonths')}}"
-                              }
-                            ],
-                            "eligibilityParams": [
-                              {
-                                "conditionVar": "age",
-                                "navKey": "selectedIndividualAgeInMonths",
-                                "type": "int"
-                              }
-                            ],
-                            "failedMessage": "BENEFICIARY_NOT_ELIGIBLE",
-                            "name": "REDOSE",
-                            "type": "FORM"
-                          }
-                        }
-                      ],
                       "properties": {
                         "bottomGap": 16,
                         "mainAxisAlignment": "center",
                         "mainAxisSize": "max",
+                        "popupConfig": {
+                          "barrierDismissible": true,
+                          "body": [
+                            {
+                              "fieldName": "redoseButton",
+                              "format": "button",
+                              "label": "HCM_REDOSE_BUTTON",
+                              "mandatory": true,
+                              "onAction": [
+                                {
+                                  "actionType": "CLOSE_POPUP"
+                                },
+                                {
+                                  "actionType": "CHECK_ELIGIBILITY_AND_NAVIGATE",
+                                  "properties": {
+                                    "data": [
+                                      {
+                                        "key": "ProjectBeneficiaryClientReferenceId",
+                                        "value": "{{item.projectBeneficiary.0.clientReferenceId}}"
+                                      },
+                                      {
+                                        "key": "HouseholdClientReferenceId",
+                                        "value": "{{item.member.0.householdClientReferenceId}}"
+                                      },
+                                      {
+                                        "key": "cycleIndex",
+                                        "value": "{{contextData.0.currentRunningCycle}}"
+                                      },
+                                      {
+                                        "key": "doseIndex",
+                                        "value": "1"
+                                      },
+                                      {
+                                        "key": "selectedIndividualAgeInMonths",
+                                        "value": "{{fn:formatDate(item.individual.0.dateOfBirth, 'ageInMonths')}}"
+                                      },
+                                      {
+                                        "key": "householdLatLng",
+                                        "value": "{{fn:joinLatLng(contextData.0.household.HouseholdModel.address.latitude, contextData.0.household.HouseholdModel.address.longitude, contextData.0.household.HouseholdModel.address.locationAccuracy)}}"
+                                      }
+                                    ],
+                                    "eligibilityParams": [
+                                      {
+                                        "conditionVar": "age",
+                                        "navKey": "selectedIndividualAgeInMonths",
+                                        "type": "int"
+                                      }
+                                    ],
+                                    "failedMessage": "BENEFICIARY_NOT_ELIGIBLE",
+                                    "name": "REDOSE",
+                                    "type": "FORM"
+                                  }
+                                }
+                              ],
+                              "properties": {
+                                "bottomGap": 8,
+                                "mainAxisAlignment": "center",
+                                "mainAxisSize": "max",
+                                "size": "medium",
+                                "type": "primary"
+                              },
+                              "type": "template",
+                              "visible": "{{fn:hasUnableToDeliverForCurrentCycle(item.task)}}==true && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:isHead(item.member)}}==false"
+                            },
+                            {
+                              "fieldName": "revisitVaccinatedElsewhereButton",
+                              "format": "button",
+                              "label": "HCM_HOUSEHOLD_OVERVIEW_VACCINATED_ELSEWHERE_LABEL",
+                              "mandatory": true,
+                              "onAction": [
+                                {
+                                  "actionType": "CLOSE_POPUP"
+                                },
+                                {
+                                  "actionType": "CHECK_ELIGIBILITY_AND_NAVIGATE",
+                                  "properties": {
+                                    "data": [
+                                      {
+                                        "key": "ProjectBeneficiaryClientReferenceId",
+                                        "value": "{{item.projectBeneficiary.0.clientReferenceId}}"
+                                      },
+                                      {
+                                        "key": "HouseholdClientReferenceId",
+                                        "value": "{{item.member.0.householdClientReferenceId}}"
+                                      },
+                                      {
+                                        "key": "cycleIndex",
+                                        "value": "{{contextData.0.currentRunningCycle}}"
+                                      },
+                                      {
+                                        "key": "doseIndex",
+                                        "value": "1"
+                                      },
+                                      {
+                                        "key": "selectedIndividualAgeInMonths",
+                                        "value": "{{fn:formatDate(item.individual.0.dateOfBirth, 'ageInMonths')}}"
+                                      },
+                                      {
+                                        "key": "isRevisit",
+                                        "value": "true"
+                                      },
+                                      {
+                                        "key": "householdLatLng",
+                                        "value": "{{fn:joinLatLng(contextData.0.household.HouseholdModel.address.latitude, contextData.0.household.HouseholdModel.address.longitude, contextData.0.household.HouseholdModel.address.locationAccuracy)}}"
+                                      }
+                                    ],
+                                    "eligibilityParams": [
+                                      {
+                                        "conditionVar": "age",
+                                        "navKey": "selectedIndividualAgeInMonths",
+                                        "type": "int"
+                                      }
+                                    ],
+                                    "failedMessage": "BENEFICIARY_NOT_ELIGIBLE",
+                                    "name": "VACCINATED_ELSEWHERE",
+                                    "type": "FORM"
+                                  }
+                                }
+                              ],
+                              "properties": {
+                                "mainAxisAlignment": "center",
+                                "mainAxisSize": "max",
+                                "size": "medium",
+                                "type": "secondary"
+                              },
+                              "type": "template",
+                              "visible": "{{fn:wasAbsentOrRefusedForCurrentCycle(item.task)}}==true && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:isHead(item.member)}}==false"
+                            }
+                          ],
+                          "description": "",
+                          "showCloseButton": true,
+                          "title": "REGISTRATION_HOUSEHOLDOVERVIEW_POPUP_TITLE"
+                        },
                         "size": "medium",
-                        "type": "secondary"
+                        "type": "primary"
                       },
                       "type": "template",
                       "visible": "{{fn:hasUnableToDeliverForCurrentCycle(item.task)}}==true && {{fn:hasRedoseForCurrentCycle(item.task)}}==false && {{fn:checkPolioEligibility(item.individual.0.dateOfBirth, item.task)}}==true && {{fn:hasReferralForCurrentCycle(item.hFReferral)}}==false && {{fn:isHead(item.member)}}==false"
@@ -1220,7 +1339,6 @@
                 "type": "template"
               },
               {
-                "disabled": "{{fn:hasReachedMemberLimit(contextData.0.household.HouseholdModel, members)}}==true",
                 "fieldName": "beneficiaryIdMinCheck",
                 "format": "actionPopup",
                 "icon": "FileDownload",
@@ -1302,7 +1420,7 @@
                     "title": "REGISTRATION_SEARCH_BENEFICIARY_MIN_BENEFICIARY_ID_LEFT_TITLE",
                     "type": "alert"
                   },
-                  "prefixIcon": "Download",
+                  "prefixIcon": "FileDownload",
                   "size": "medium",
                   "type": "tertiary"
                 },
@@ -1311,7 +1429,6 @@
                 "visible": "{{fn:hasMinimumBeneficiaryId(singleton.beneficiaryIdMinCount, uniqueIdPoolCount)}}==false"
               },
               {
-                "disabled": "{{fn:hasReachedMemberLimit(contextData.0.household.HouseholdModel, members)}}==true",
                 "fieldName": "addMemberButton",
                 "format": "button",
                 "label": "HCM_HOUSEHOLD_OVERVIEW_ADD_MEMBERS_BUTTON",
@@ -1375,15 +1492,7 @@
                   "type": "TEMPLATE"
                 }
               }
-            ],
-            "popupConfig": {
-              "cancelLabel": "HCM_COMMON_CANCEL_LABEL",
-              "condition": "{{fn:hasReachedMemberLimit(contextData.0.household.HouseholdModel, members)}}==false",
-              "confirmLabel": "HCM_COMMON_CONTINUE_LABEL",
-              "description": "HCM_MEMBER_COUNT_MISMATCH_WARNING_DESCRIPTION",
-              "title": "HCM_MEMBER_COUNT_MISMATCH_WARNING_TITLE",
-              "titleIcon": "Warning"
-            }
+            ]
           }
         ],
         "heading": "HCM_HOUSEHOLD_OVERVIEW_HEADING",
@@ -1649,7 +1758,7 @@
                       {
                         "children": [
                           {
-                            "fieldName": "proximitySearch",
+                            "fieldName": "proximitySearchRegistration",
                             "format": "proximitySearch",
                             "label": "PROXIMITY_SEARCH_REGISTRATION",
                             "mandatory": true,
@@ -1686,7 +1795,9 @@
                             ]
                           }
                         ],
+                        "fieldName": "card",
                         "format": "card",
+                        "key": 1,
                         "properties": {
                           "type": "secondary"
                         },
@@ -1719,7 +1830,9 @@
                             "validations": [ ]
                           }
                         ],
+                        "fieldName": "card",
                         "format": "card",
+                        "key": 2,
                         "properties": {
                           "type": "secondary"
                         },
@@ -2253,7 +2366,7 @@
           {
             "fieldName": "searchScanBeneficiaryButton",
             "format": "qrScanner",
-            "hidden": false,
+            "hidden": true,
             "isGS1": false,
             "label": "HCM_SEARCH_SCAN_BENEFICIARY_BUTTON",
             "onAction": [
@@ -2497,6 +2610,10 @@
                 {
                   "key": "deliveryStrategy",
                   "value": "{{navigation.deliveryStrategy}}"
+                },
+                {
+                  "key": "householdLatLng",
+                  "value": "{{navigation.householdLatLng}}"
                 }
               ],
               "onError": [
@@ -2545,6 +2662,10 @@
                     {
                       "key": "futureDoses",
                       "value": "{{navigation.futureDoses}}"
+                    },
+                    {
+                      "key": "householdLatLng",
+                      "value": "{{navigation.householdLatLng}}"
                     }
                   ],
                   "onError": [
@@ -2662,6 +2783,10 @@
                     {
                       "key": "deliveryStrategy",
                       "value": "{{navigation.deliveryStrategy}}"
+                    },
+                    {
+                      "key": "householdLatLng",
+                      "value": "{{navigation.householdLatLng}}"
                     }
                   ],
                   "onError": [
@@ -2710,6 +2835,10 @@
                         {
                           "key": "futureDoses",
                           "value": "{{navigation.futureDoses}}"
+                        },
+                        {
+                          "key": "householdLatLng",
+                          "value": "{{navigation.householdLatLng}}"
                         }
                       ],
                       "onError": [
@@ -2920,37 +3049,6 @@
                 "value": ""
               },
               {
-                "deleteFlag": false,
-                "errorMessage": "REGISTRATION_DELIVERY_latLng_ERROR",
-                "fieldName": "latLng",
-                "format": "latLng",
-                "helpText": "",
-                "hidden": false,
-                "includeInForm": true,
-                "infoText": "",
-                "innerLabel": "",
-                "isMdms": false,
-                "isMultiSelect": false,
-                "label": "HCM_DELIVERY_LAT_LONG_LABEL",
-                "mandatory": true,
-                "order": 5,
-                "readOnly": false,
-                "required": true,
-                "required.message": "HCM_VALIDATION_REQUIRED_FIELD",
-                "schemaCode": null,
-                "systemDate": false,
-                "tooltip": "",
-                "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
-                "value": ""
-              },
-              {
                 "additionalFields": true,
                 "deleteFlag": false,
                 "enums": [
@@ -2971,7 +3069,7 @@
                 "fieldName": "zeroDoseDTP",
                 "format": "radio",
                 "helpText": "HCM_REGISTRATION_ZERO_DOSE_DTP_HELPTEXT_DOSE_VACCINATION",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -2979,21 +3077,14 @@
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_ZERO_DOSE_DTP_LABEL_VACCINATION",
-                "mandatory": true,
-                "order": 6,
+                "mandatory": false,
+                "order": 5,
                 "readOnly": false,
-                "required": true,
                 "schemaCode": null,
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
+                "validations": [ ],
                 "value": ""
               },
               {
@@ -3017,7 +3108,7 @@
                 "fieldName": "prevRoundDose",
                 "format": "radio",
                 "helpText": "",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -3025,21 +3116,14 @@
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_PREV_ROUND_DOSE_LABEL_VACCINATION",
-                "mandatory": true,
-                "order": 7,
+                "mandatory": false,
+                "order": 6,
                 "readOnly": false,
-                "required": true,
                 "schemaCode": null,
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
+                "validations": [ ],
                 "value": ""
               }
             ],
@@ -3329,11 +3413,6 @@
                     "value": true
                   },
                   {
-                    "message": "VACCINATED_ELSEWHERE_VALIDATION_ALPHANUMERIC_ONLY",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
-                  },
-                  {
                     "message": "HCM_VALIDATION_SIZE_2_TO_200",
                     "type": "minLength",
                     "value": "2"
@@ -3375,11 +3454,6 @@
                     "message": "HCM_VALIDATION_REQUIRED",
                     "type": "required",
                     "value": true
-                  },
-                  {
-                    "message": "VACCINATED_ELSEWHERE_VALIDATION_ALPHANUMERIC_ONLY",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
                   },
                   {
                     "message": "HCM_VALIDATION_MIN_2_CHARS",
@@ -3482,7 +3556,7 @@
                 "helpText": "HCM_REGISTRATION_DOB_HELPTEXT",
                 "hidden": false,
                 "infoText": "",
-                "innerLabel": "",
+                "innerLabel": "HCM_REGISTRATION_DOB_LABEL_INNER",
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_DOB_LABEL",
@@ -3585,7 +3659,7 @@
                 "fieldName": "zeroDoseDTP",
                 "format": "radio",
                 "helpText": "HCM_REGISTRATION_ZERO_DOSE_DTP_HELPTEXT",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -3593,22 +3667,14 @@
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_ZERO_DOSE_DTP_LABEL",
-                "mandatory": true,
+                "mandatory": false,
                 "order": 7,
                 "readOnly": false,
-                "required": true,
-                "required.message": "HCM_VALIDATION_REQUIRED_FIELD",
                 "schemaCode": null,
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
+                "validations": [ ],
                 "value": "",
                 "visibilityCondition": {
                   "expression": [
@@ -3639,7 +3705,7 @@
                 "fieldName": "prevRoundDose",
                 "format": "radio",
                 "helpText": "",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -3647,22 +3713,14 @@
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_PREV_ROUND_DOSE_LABEL",
-                "mandatory": true,
+                "mandatory": false,
                 "order": 8,
                 "readOnly": false,
-                "required": true,
-                "required.message": "HCM_VALIDATION_REQUIRED_FIELD",
                 "schemaCode": null,
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
+                "validations": [ ],
                 "value": "",
                 "visibilityCondition": {
                   "expression": [
@@ -3678,7 +3736,7 @@
                 "fieldName": "scanner",
                 "format": "scanner",
                 "helpText": "",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -3687,7 +3745,7 @@
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_QR_SCAN_LABEL",
                 "mandatory": false,
-                "order": 10,
+                "order": 9,
                 "readOnly": false,
                 "schemaCode": null,
                 "showLabel": false,
@@ -4285,11 +4343,6 @@
                     "value": true
                   },
                   {
-                    "message": "VACCINATED_ELSEWHERE_VALIDATION_ALPHANUMERIC_ONLY",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
-                  },
-                  {
                     "message": "HCM_VALIDATION_SIZE_2_TO_200",
                     "type": "minLength",
                     "value": "2"
@@ -4331,11 +4384,6 @@
                     "message": "HCM_VALIDATION_MIN_2_CHARS_NEEDED",
                     "type": "minLength",
                     "value": "2"
-                  },
-                  {
-                    "message": "VACCINATED_ELSEWHERE_VALIDATION_ALPHANUMERIC_ONLY",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
                   },
                   {
                     "message": "HCM_VALIDATION_REQUIRED_FIELD",
@@ -4429,7 +4477,7 @@
                 "helpText": "HCM_REGISTRATION_DOB_HELPTEXT",
                 "hidden": false,
                 "infoText": "",
-                "innerLabel": "",
+                "innerLabel": "HCM_REGISTRATION_DOB_LABEL_INNER",
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_DOB_LABEL",
@@ -4552,7 +4600,7 @@
                 "fieldName": "scanner",
                 "format": "scanner",
                 "helpText": "",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -4844,65 +4892,6 @@
                   }
                 ],
                 "value": ""
-              },
-              {
-                "fieldName": "memberCount",
-                "format": "numeric",
-                "hidden": false,
-                "includeInForm": true,
-                "label": "HCM_REGISTRATION_MEMBER_COUNT_LABEL",
-                "mandatory": true,
-                "order": 2,
-                "range": {
-                  "errorMessage": "HCM_VALIDATION_MIN_MEMBERS_1",
-                  "min": "1"
-                },
-                "type": "integer",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_MIN_MEMBERS_1",
-                    "type": "min",
-                    "value": "1"
-                  },
-                  {
-                    "message": "HCM_VALIDATION_MAX_MEMBERS_500",
-                    "type": "max",
-                    "value": "500"
-                  }
-                ],
-                "value": "2"
-              },
-              {
-                "deleteFlag": false,
-                "errorMessage": "REGISTRATION_HOUSEHOLD_childrenCount_ERROR",
-                "fieldName": "childrenCount",
-                "format": "numeric",
-                "helpText": "",
-                "hidden": true,
-                "infoText": "",
-                "innerLabel": "",
-                "isMdms": false,
-                "isMultiSelect": false,
-                "label": "HCM_REGISTRATION_CHILDREN_COUNT_LABEL",
-                "mandatory": false,
-                "order": 4,
-                "range": {
-                  "errorMessage": "HCM_VALIDATION_MIN_CHILDREN_1",
-                  "min": "1"
-                },
-                "readOnly": false,
-                "schemaCode": null,
-                "systemDate": false,
-                "tooltip": "",
-                "type": "integer",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_MIN_CHILDREN_1",
-                    "type": "min",
-                    "value": "1"
-                  }
-                ],
-                "value": "1"
               }
             ],
             "showTabView": false,
@@ -5186,36 +5175,6 @@
               },
               {
                 "deleteFlag": false,
-                "errorMessage": "REGISTRATION_HOUSEHOLD_latLng_ERROR",
-                "fieldName": "latLng",
-                "format": "latLng",
-                "helpText": "",
-                "hidden": false,
-                "infoText": "",
-                "innerLabel": "",
-                "isMdms": false,
-                "isMultiSelect": false,
-                "label": "HCM_REGISTRATION_LAT_LONG_LABEL",
-                "mandatory": true,
-                "order": 3,
-                "readOnly": false,
-                "required": true,
-                "required.message": "HCM_VALIDATION_REQUIRED_FIELD",
-                "schemaCode": null,
-                "systemDate": false,
-                "tooltip": "",
-                "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
-                "value": ""
-              },
-              {
-                "deleteFlag": false,
                 "errorMessage": "REGISTRATION_HOUSEHOLD_addressLine1_ERROR",
                 "fieldName": "addressLine1",
                 "format": "text",
@@ -5231,7 +5190,7 @@
                   "minLength": "2"
                 },
                 "mandatory": false,
-                "order": 4,
+                "order": 3,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5242,11 +5201,6 @@
                     "message": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine1_min_message",
                     "type": "minLength",
                     "value": "2"
-                  },
-                  {
-                    "message": "HCM_VALIDATION_NO_SPECIAL_CHARACTERS",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
                   }
                 ],
                 "value": ""
@@ -5268,7 +5222,7 @@
                   "minLength": "2"
                 },
                 "mandatory": false,
-                "order": 5,
+                "order": 4,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5279,11 +5233,6 @@
                     "message": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_addressLine2_min_message",
                     "type": "minLength",
                     "value": "2"
-                  },
-                  {
-                    "message": "HCM_VALIDATION_NO_SPECIAL_CHARACTERS",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
                   }
                 ],
                 "value": ""
@@ -5305,7 +5254,7 @@
                   "minLength": "2"
                 },
                 "mandatory": false,
-                "order": 6,
+                "order": 5,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5316,11 +5265,6 @@
                     "message": "APPONE_REGISTRATION_BENEFICIARYLOCATION_label_landmark_min_message",
                     "type": "minLength",
                     "value": "2"
-                  },
-                  {
-                    "message": "HCM_VALIDATION_NO_SPECIAL_CHARACTERS",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
                   }
                 ],
                 "value": ""
@@ -5337,7 +5281,7 @@
                 "isMdms": false,
                 "label": "HCM_REGISTRATION_PINCODE_LABEL",
                 "mandatory": false,
-                "order": 7,
+                "order": 6,
                 "pattern": "^\\d+$",
                 "pattern.message": "HCM_VALIDATION_ONLY_NUMBERS",
                 "readOnly": false,
@@ -5405,6 +5349,36 @@
                 "type": "string",
                 "validations": [ ],
                 "value": "PERMANENT"
+              },
+              {
+                "deleteFlag": false,
+                "errorMessage": "REGISTRATION_HOUSEHOLD_latLng_ERROR",
+                "fieldName": "latLng",
+                "format": "latLng",
+                "helpText": "",
+                "hidden": false,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "HCM_REGISTRATION_LAT_LONG_LABEL",
+                "mandatory": true,
+                "order": 8,
+                "readOnly": false,
+                "required": true,
+                "required.message": "HCM_VALIDATION_REQUIRED_FIELD",
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
               }
             ],
             "showTabView": false,
@@ -5528,6 +5502,10 @@
                 {
                   "key": "doseIndex",
                   "value": "{{navigation.doseIndex}}"
+                },
+                {
+                  "key": "householdLatLng",
+                  "value": "{{navigation.householdLatLng}}"
                 }
               ],
               "onError": [
@@ -5626,32 +5604,6 @@
               {
                 "additionalFields": true,
                 "deleteFlag": false,
-                "errorMessage": "",
-                "fieldName": "latLng",
-                "format": "latLng",
-                "helpText": "",
-                "hidden": false,
-                "includeInForm": true,
-                "includeInSummary": true,
-                "infoText": "",
-                "innerLabel": "",
-                "isMdms": false,
-                "isMultiSelect": false,
-                "label": "APPONE_UNABLETODELIVER_LATLNG_LABEL",
-                "mandatory": false,
-                "order": 1,
-                "readOnly": false,
-                "schemaCode": null,
-                "showLabel": true,
-                "systemDate": false,
-                "tooltip": "",
-                "type": "string",
-                "validations": [ ],
-                "value": ""
-              },
-              {
-                "additionalFields": true,
-                "deleteFlag": false,
                 "enums": [
                   {
                     "code": "REFUSED",
@@ -5672,7 +5624,7 @@
                 "isMdms": false,
                 "label": "UNABLETODELIVERY_FLOW_reason_LABEL",
                 "mandatory": true,
-                "order": 2,
+                "order": 1,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5743,7 +5695,7 @@
                 "isMultiSelect": false,
                 "label": "UNABLETODELIVER_REFUSAL_REASON_LABEL",
                 "mandatory": true,
-                "order": 3,
+                "order": 2,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5760,8 +5712,7 @@
                 "visibilityCondition": {
                   "expression": [
                     {
-                      "condition": "unableToDeliver.reason=='REFUSED'",
-                      "type": "custom"
+                      "condition": "unableToDeliver.reason==REFUSED"
                     }
                   ]
                 }
@@ -5780,7 +5731,7 @@
                 "isMultiSelect": false,
                 "label": "UNABLETODELIVER_OTHER_REFUSAL_REASON_LABEL",
                 "mandatory": true,
-                "order": 4,
+                "order": 3,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5797,8 +5748,7 @@
                 "visibilityCondition": {
                   "expression": [
                     {
-                      "condition": "unableToDeliver.refusalReason=='OTHERS'",
-                      "type": "custom"
+                      "condition": "unableToDeliver.refusalReason==OTHERS"
                     }
                   ]
                 }
@@ -5843,7 +5793,7 @@
                 "isMultiSelect": false,
                 "label": "UNABLETODELIVER_ABSENCE_REASON_LABEL",
                 "mandatory": true,
-                "order": 5,
+                "order": 4,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5860,8 +5810,7 @@
                 "visibilityCondition": {
                   "expression": [
                     {
-                      "condition": "unableToDeliver.reason=='ABSENCE'",
-                      "type": "custom"
+                      "condition": "unableToDeliver.reason==ABSENCE"
                     }
                   ]
                 }
@@ -5880,7 +5829,7 @@
                 "isMultiSelect": false,
                 "label": "UNABLETODELIVER_OTHER_ABSENCE_REASON_LABEL",
                 "mandatory": true,
-                "order": 6,
+                "order": 5,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
@@ -5897,8 +5846,7 @@
                 "visibilityCondition": {
                   "expression": [
                     {
-                      "condition": "unableToDeliver.absenceReason=='OTHER'",
-                      "type": "custom"
+                      "condition": "unableToDeliver.absenceReason==OTHER"
                     }
                   ]
                 }
@@ -5956,6 +5904,14 @@
                 {
                   "key": "doseIndex",
                   "value": "{{navigation.doseIndex}}"
+                },
+                {
+                  "key": "isRevisit",
+                  "value": "{{navigation.isRevisit}}"
+                },
+                {
+                  "key": "householdLatLng",
+                  "value": "{{navigation.householdLatLng}}"
                 }
               ],
               "onError": [
@@ -6093,7 +6049,7 @@
                 "fieldName": "resourceCard",
                 "format": "custom",
                 "helpText": "",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -6122,32 +6078,6 @@
               {
                 "additionalFields": true,
                 "deleteFlag": false,
-                "errorMessage": "",
-                "fieldName": "latLng",
-                "format": "latLng",
-                "helpText": "",
-                "hidden": false,
-                "includeInForm": true,
-                "includeInSummary": true,
-                "infoText": "",
-                "innerLabel": "",
-                "isMdms": false,
-                "isMultiSelect": false,
-                "label": "VACCINATED_ELSEWHERE_LATLNG_LABEL",
-                "mandatory": false,
-                "order": 1,
-                "readOnly": false,
-                "schemaCode": null,
-                "showLabel": true,
-                "systemDate": false,
-                "tooltip": "",
-                "type": "string",
-                "validations": [ ],
-                "value": ""
-              },
-              {
-                "additionalFields": true,
-                "deleteFlag": false,
                 "errorMessage": "REGISTRATION_VACCINATED_ELSEWHERE_siteName_ERROR",
                 "fieldName": "siteName",
                 "format": "text",
@@ -6159,19 +6089,13 @@
                 "isMultiSelect": false,
                 "label": "UNABLETODELIVER_SITE_NAME_LABEL",
                 "mandatory": false,
-                "order": 2,
+                "order": 1,
                 "readOnly": false,
                 "schemaCode": null,
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
-                "validations": [
-                  {
-                    "message": "VACCINATED_ELSEWHERE_VALIDATION_ALPHANUMERIC_ONLY",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
-                  }
-                ],
+                "validations": [ ],
                 "value": ""
               },
               {
@@ -6188,6 +6112,41 @@
                 "isMultiSelect": false,
                 "label": "UNABLETODELIVER_REGION_LABEL",
                 "mandatory": false,
+                "order": 2,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "additionalFields": true,
+                "deleteFlag": false,
+                "enums": [
+                  {
+                    "code": "TRANSIT_POST",
+                    "name": "GV_ENUM_TRANSIT_POST"
+                  },
+                  {
+                    "code": "OUTSIDE_HH_PLACE",
+                    "name": "GV_ENUM_OUTSIDE_HH_PLACE"
+                  }
+                ],
+                "errorMessage": "REGISTRATION_VACCINATED_ELSEWHERE_vaccinationLocation_ERROR",
+                "fieldName": "vaccinationLocation",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "VACCINATED_ELSEWHERE_LOCATION_LABEL",
+                "mandatory": true,
                 "order": 3,
                 "readOnly": false,
                 "schemaCode": null,
@@ -6196,12 +6155,108 @@
                 "type": "string",
                 "validations": [
                   {
-                    "message": "VACCINATED_ELSEWHERE_VALIDATION_ALPHANUMERIC_ONLY",
-                    "type": "pattern",
-                    "value": "^[a-zA-ZÀ-ÖØ-öø-ÿ؀-ۿ0-9 ]+$"
+                    "message": "VACCINATED_ELSEWHERE_LOCATION_REQUIRED",
+                    "type": "required",
+                    "value": true
                   }
                 ],
                 "value": ""
+              },
+              {
+                "additionalFields": true,
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "transitPostLocation",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": true,
+                "isMultiSelect": false,
+                "label": "VACCINATED_ELSEWHERE_TRANSIT_POST_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": false,
+                "schemaCode": "HCM.GroupVaccinationLocations",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "vaccinatedElsewhere.vaccinationLocation==TRANSIT_POST"
+                    }
+                  ]
+                }
+              },
+              {
+                "additionalFields": true,
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "outsideHHPlaceLocation",
+                "format": "dropdown",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": true,
+                "isMultiSelect": false,
+                "label": "VACCINATED_ELSEWHERE_OUTSIDE_HH_PLACE_LABEL",
+                "mandatory": false,
+                "order": 5,
+                "readOnly": false,
+                "schemaCode": "HCM.GroupVaccinationLocationsCLF",
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "vaccinatedElsewhere.vaccinationLocation==OUTSIDE_HH_PLACE"
+                    }
+                  ]
+                }
+              },
+              {
+                "additionalFields": true,
+                "deleteFlag": false,
+                "errorMessage": "",
+                "fieldName": "vaccinationLocationOther",
+                "format": "text",
+                "helpText": "",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "infoText": "",
+                "innerLabel": "",
+                "isMdms": false,
+                "isMultiSelect": false,
+                "label": "VACCINATED_ELSEWHERE_LOCATION_OTHER_LABEL",
+                "mandatory": false,
+                "order": 6,
+                "readOnly": false,
+                "schemaCode": null,
+                "systemDate": false,
+                "tooltip": "",
+                "type": "string",
+                "validations": [ ],
+                "value": "",
+                "visibilityCondition": {
+                  "expression": [
+                    {
+                      "condition": "vaccinatedElsewhere.transitPostLocation==OTHER || vaccinatedElsewhere.outsideHHPlaceLocation==OTHER"
+                    }
+                  ]
+                }
               }
             ],
             "showTabView": false,
@@ -6244,6 +6299,10 @@
                 {
                   "key": "deliveryStrategy",
                   "value": "{{navigation.deliveryStrategy}}"
+                },
+                {
+                  "key": "householdLatLng",
+                  "value": "{{navigation.householdLatLng}}"
                 }
               ],
               "onError": [
@@ -6486,37 +6545,6 @@
                 "value": ""
               },
               {
-                "deleteFlag": false,
-                "errorMessage": "REGISTRATION_REDOSE_latLng_ERROR",
-                "fieldName": "latLng",
-                "format": "latLng",
-                "helpText": "",
-                "hidden": false,
-                "includeInForm": true,
-                "infoText": "",
-                "innerLabel": "",
-                "isMdms": false,
-                "isMultiSelect": false,
-                "label": "HCM_REDOSE_LAT_LONG_LABEL",
-                "mandatory": true,
-                "order": 5,
-                "readOnly": false,
-                "required": true,
-                "required.message": "HCM_VALIDATION_REQUIRED_FIELD",
-                "schemaCode": null,
-                "systemDate": false,
-                "tooltip": "",
-                "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
-                "value": ""
-              },
-              {
                 "additionalFields": true,
                 "deleteFlag": false,
                 "enums": [
@@ -6537,7 +6565,7 @@
                 "fieldName": "zeroDoseDTP",
                 "format": "radio",
                 "helpText": "HCM_REGISTRATION_ZERO_DOSE_DTP_HELPTEXT_DOSE",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -6545,21 +6573,14 @@
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_ZERO_DOSE_DTP_LABEL_DOSE",
-                "mandatory": true,
-                "order": 6,
+                "mandatory": false,
+                "order": 5,
                 "readOnly": false,
-                "required": true,
                 "schemaCode": null,
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
+                "validations": [ ],
                 "value": ""
               },
               {
@@ -6583,7 +6604,7 @@
                 "fieldName": "prevRoundDose",
                 "format": "radio",
                 "helpText": "",
-                "hidden": false,
+                "hidden": true,
                 "includeInForm": true,
                 "includeInSummary": true,
                 "infoText": "",
@@ -6591,21 +6612,14 @@
                 "isMdms": false,
                 "isMultiSelect": false,
                 "label": "HCM_REGISTRATION_PREV_ROUND_DOSE_LABEL_DOSE",
-                "mandatory": true,
-                "order": 7,
+                "mandatory": false,
+                "order": 6,
                 "readOnly": false,
-                "required": true,
                 "schemaCode": null,
                 "systemDate": false,
                 "tooltip": "",
                 "type": "string",
-                "validations": [
-                  {
-                    "message": "HCM_VALIDATION_REQUIRED_FIELD",
-                    "type": "required",
-                    "value": true
-                  }
-                ],
+                "validations": [ ],
                 "value": ""
               }
             ],

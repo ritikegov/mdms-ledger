@@ -2,25 +2,11 @@
   "auditDetails": {
     "createdBy": "b43b260c-f620-45d3-a43f-f53148f87f15",
     "createdTime": 1766989523531,
-    "lastModifiedBy": "961ad45f-5a9c-44df-affa-ced9831ffdeb",
-    "lastModifiedTime": 1791264500923
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedTime": 1793943344912
   },
   "data": {
     "content": [
-      {
-        "bindTo": "properties.popupConfig.title",
-        "conditionalField": [ ],
-        "defaultValue": "",
-        "fieldType": "text",
-        "id": "popupTitle",
-        "isPopupProperty": true,
-        "label": "popupTitle",
-        "order": 32,
-        "showFieldOnToggle": false,
-        "visibilityEnabledFor": [
-          "actionPopup"
-        ]
-      },
       {
         "disableForRequired": true,
         "fieldType": "fieldTypeDropdown",
@@ -366,6 +352,16 @@
                 "masterName": "SEARCH_HOUSEHOLD_FILTERS",
                 "moduleName": "HCM",
                 "schemaCode": "HCM.SEARCH_HOUSEHOLD_FILTERS"
+              },
+              {
+                "masterName": "GroupVaccinationLocations",
+                "moduleName": "common-masters",
+                "schemaCode": "common-masters.GroupVaccinationLocations"
+              },
+              {
+                "masterName": "GroupVaccinationLocationsCLF",
+                "moduleName": "common-masters",
+                "schemaCode": "common-masters.GroupVaccinationLocationsCLF"
               }
             ],
             "type": "dropdown"
@@ -575,6 +571,58 @@
         "visibilityEnabledFor": [
           ""
         ]
+      },
+      {
+        "bindTo": "properties.popupConfig.title",
+        "conditionalField": [ ],
+        "defaultValue": "",
+        "fieldType": "text",
+        "id": "popupTitle",
+        "isPopupProperty": true,
+        "label": "popupTitle",
+        "order": 32,
+        "showFieldOnToggle": false,
+        "visibilityEnabledFor": [
+          "actionPopup"
+        ]
+      },
+      {
+        "bindTo": "popupTimer.enabled",
+        "children": [
+          {
+            "bindTo": "popupTimer.minutes",
+            "description": "FIELD_DRAWER_HINT_POPUPTIMER_MINUTES",
+            "fieldType": "number",
+            "id": "minutes",
+            "isLocalisable": false,
+            "label": "minutes",
+            "max": 4,
+            "min": 0,
+            "validationMessage": "FIELD_DRAWER_ERROR_POPUPTIMER_MINUTES"
+          },
+          {
+            "bindTo": "popupTimer.seconds",
+            "description": "FIELD_DRAWER_HINT_POPUPTIMER_SECONDS",
+            "fieldType": "number",
+            "id": "seconds",
+            "isLocalisable": false,
+            "label": "seconds",
+            "max": 59,
+            "min": 0,
+            "validationMessage": "FIELD_DRAWER_ERROR_POPUPTIMER_SECONDS"
+          }
+        ],
+        "defaultValue": true,
+        "fieldType": "group",
+        "id": "popupTimer",
+        "label": "popupTimer",
+        "order": 33,
+        "showFieldOnToggle": true,
+        "validationExpression": "popupTimer[\"enabled\"] === false || (Number(popupTimer[\"minutes\"]) || 0) * 60 + (Number(popupTimer[\"seconds\"]) || 0) >= 30",
+        "validationMessage": "FIELD_DRAWER_ERROR_POPUPTIMER_MINIMUM",
+        "visibilityEnabledFor": [
+          " "
+        ]
       }
     ],
     "label": "NewPanelConfig",
@@ -587,7 +635,8 @@
         "order": 1,
         "visibilityEnabledFor": [ ],
         "visibilityEnabledForFields": [
-          "ageBand"
+          "ageBand",
+          "childDob"
         ]
       },
       {
@@ -892,6 +941,9 @@
         "order": 4,
         "validationExpression": "ageRange.minAge <= ageRange.maxAge",
         "validationMessage": "APPCONFIG_MIN_AGE_LESS_EQUAL_MAX_AGE",
+        "visibilityDisabledForFields": [
+          "childDob"
+        ],
         "visibilityEnabledFor": [
           "dob"
         ]

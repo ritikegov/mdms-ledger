@@ -2,23 +2,18 @@
   "auditDetails": {
     "createdBy": "e1c370db-8f61-4460-8bea-3b85c7373124",
     "createdTime": 1790750491232,
-    "lastModifiedBy": "e1c370db-8f61-4460-8bea-3b85c7373124",
-    "lastModifiedTime": 1790750491232
+    "lastModifiedBy": "2ff09ac4-a8f2-4ebb-81f2-922d2fec5302",
+    "lastModifiedTime": 1793943365701
   },
   "data": {
     "entity": "SessionSummaryGV",
     "labelFields": [
       {
         "fieldKey": "gvSummaryLocationType",
-        "jsonPath": "{{item.UserActionModel.additionalFields.fields.transitLocationType}}",
+        "jsonPath": "{{item.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}",
         "mandatory": "false",
         "modules": [
           {
-            "CLF": {
-              "enabledPages": [
-                "clfSessionsList"
-              ]
-            },
             "TRANSITPOST": {
               "enabledPages": [
                 "transitSessionsList"
@@ -26,19 +21,14 @@
             }
           }
         ],
-        "name": "GV_SUMMARY_LOCATION_TYPE"
+        "name": "GV_TRANSIT_SUMMARY_LOCATION_TYPE"
       },
       {
-        "fieldKey": "gvSummarySessionDate",
-        "jsonPath": "{{fn:formatDate(item.UserActionModel.clientAuditDetails.createdTime, 'date', 'dd MMM yyyy')}}",
+        "fieldKey": "gvSummayLocationArea",
+        "jsonPath": "{{item.FacilityModel.address.locality.code}}",
         "mandatory": "false",
         "modules": [
           {
-            "CLF": {
-              "enabledPages": [
-                "clfSessionsList"
-              ]
-            },
             "TRANSITPOST": {
               "enabledPages": [
                 "transitSessionsList"
@@ -46,11 +36,11 @@
             }
           }
         ],
-        "name": "GV_SUMMARY_SESSION_DATE"
+        "name": "GV_TRANSIT_SUMMARY_LOCATION_AREA"
       },
       {
-        "fieldKey": "gvMetricVaccinatedToday",
-        "jsonPath": "{{item.children.length}}",
+        "fieldKey": "gvSummaryLocationType",
+        "jsonPath": "{{item.FacilityModel.additionalFields.fields.outsideHouseholdCategory}}",
         "mandatory": "false",
         "modules": [
           {
@@ -58,19 +48,14 @@
               "enabledPages": [
                 "clfSessionsList"
               ]
-            },
-            "TRANSITPOST": {
-              "enabledPages": [
-                "transitSessionsList"
-              ]
             }
           }
         ],
-        "name": "GV_METRIC_VACCINATED_TODAY"
+        "name": "GV_CLF_SUMMARY_LOCATION_TYPE"
       },
       {
-        "fieldKey": "gvMetricVaccinatedByGender",
-        "jsonPath": "{{item.malesChildren.length}}M | {{item.femaleChildren.length}}F",
+        "fieldKey": "gvSummayLocationArea",
+        "jsonPath": "{{item.FacilityModel.address.locality.code}}",
         "mandatory": "false",
         "modules": [
           {
@@ -78,40 +63,16 @@
               "enabledPages": [
                 "clfSessionsList"
               ]
-            },
-            "TRANSITPOST": {
-              "enabledPages": [
-                "transitSessionsList"
-              ]
             }
           }
         ],
-        "name": "GV_METRIC_VACCINATED_BY_GENDER"
-      },
-      {
-        "fieldKey": "gvMetricChildrenReferred",
-        "jsonPath": "{{item.referrals.length}}",
-        "mandatory": "false",
-        "modules": [
-          {
-            "CLF": {
-              "enabledPages": [
-                "clfSessionsList"
-              ]
-            },
-            "TRANSITPOST": {
-              "enabledPages": [
-                "transitSessionsList"
-              ]
-            }
-          }
-        ],
-        "name": "GV_METRIC_CHILDREN_REFERRED"
+        "name": "GV_CLF_SUMMARY_LOCATION_AREA"
       }
     ],
     "modules": [
       "TRANSITPOST",
-      "CLF"
+      "CLF",
+      "OUTSIDEHOUSEHOLD"
     ]
   },
   "id": "a1524d90-88a8-4f7a-bb3a-7ec2a7af8a3d",

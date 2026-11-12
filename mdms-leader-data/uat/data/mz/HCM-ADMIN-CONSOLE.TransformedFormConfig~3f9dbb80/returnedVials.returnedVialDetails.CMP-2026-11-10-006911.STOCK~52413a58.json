@@ -1,0 +1,315 @@
+{
+  "auditDetails": {
+    "createdBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "createdTime": 1794302765432,
+    "lastModifiedBy": "dc6fffba-8f0a-460f-aeeb-6f7e5b2fa7f3",
+    "lastModifiedTime": 1794302765432
+  },
+  "data": {
+    "body": [
+      {
+        "fields": [
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "batchLotNumber",
+            "format": "text",
+            "helpText": "POLIO_STOCK_BATCH_LOT_HELPTEXT",
+            "hidden": true,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "POLIO_STOCK_BATCH_LOT_NUMBER_LABEL",
+            "mandatory": false,
+            "order": 1,
+            "readOnly": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "maxReturnable",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "POLIO_STOCK_AVAILABLE_TO_RETURN_LABEL",
+            "mandatory": false,
+            "order": 2,
+            "readOnly": true,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "computedValue": {
+              "operation": "sum",
+              "sources": [
+                "openedVialsReturned",
+                "unopenedSpoiltVialsReturned",
+                "unopenedUsableVialsRetrieved",
+                "unopenedUsableVialsReturned"
+              ]
+            },
+            "deleteFlag": false,
+            "errorMessage": "STOCK_RETURNEDVIALS_totalReturned_ERROR",
+            "fieldName": "totalReturned",
+            "format": "text",
+            "helpText": "POLIO_STOCK_TOTAL_RETURNED_HELPTEXT",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "POLIO_STOCK_TOTAL_RETURNED_LABEL",
+            "mandatory": true,
+            "order": 3,
+            "range": {
+              "errorMessage": "POLIO_STOCK_TOTAL_RETURNED_EXCEEDS_RECEIVED",
+              "max": "navigation.maxReturnable",
+              "min": 1
+            },
+            "readOnly": false,
+            "required": true,
+            "required.message": "STOCK_RETURNEDVIALS_totalReturned_ERROR",
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [
+              {
+                "message": "STOCK_RETURNEDVIALS_totalReturned_ERROR",
+                "type": "required",
+                "value": true
+              },
+              {
+                "message": "POLIO_STOCK_TOTAL_RETURNED_EXCEEDS_RECEIVED",
+                "type": "min",
+                "value": 1
+              },
+              {
+                "message": "POLIO_STOCK_TOTAL_RETURNED_EXCEEDS_RECEIVED",
+                "type": "max",
+                "value": "navigation.maxReturnable"
+              }
+            ],
+            "value": ""
+          },
+          {
+            "active": true,
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "diluentVialsReturned",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "POLIO_STOCK_TOTAL_DILUENTVIAL_RETURNED_LABEL",
+            "mandatory": false,
+            "order": 4,
+            "readOnly": false,
+            "required": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "active": true,
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "autoDisableSyringesReturned",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "POLIO_STOCK_TOTAL_SYRINGES_RETURNED_LABEL",
+            "mandatory": false,
+            "order": 5,
+            "readOnly": false,
+            "required": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "active": true,
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "reconstitutionSyringesReturned",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "POLIO_STOCK_TOTAL_RECONSTITUTION_SYRINGES_RETURNED_LABEL",
+            "mandatory": false,
+            "order": 6,
+            "readOnly": false,
+            "required": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "active": true,
+            "deleteFlag": false,
+            "errorMessage": "",
+            "fieldName": "safetyBoxesReturned",
+            "format": "text",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "label": "POLIO_STOCK_TOTAL_SAFETY_BOXES_RETURNED_LABEL",
+            "mandatory": false,
+            "order": 7,
+            "readOnly": false,
+            "required": false,
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "integer",
+            "validations": [ ],
+            "value": ""
+          },
+          {
+            "deleteFlag": false,
+            "errorMessage": "STOCK_RETURNEDVIALS_latLng_ERROR",
+            "fieldName": "latLng",
+            "format": "latLng",
+            "helpText": "",
+            "hidden": false,
+            "infoText": "",
+            "innerLabel": "",
+            "isMdms": false,
+            "isMultiSelect": false,
+            "label": "POLIO_STOCK_DETECTED_LOCATION_LABEL",
+            "mandatory": true,
+            "order": 8,
+            "readOnly": false,
+            "required": true,
+            "required.message": "STOCK_RETURNEDVIALS_latLng_ERROR",
+            "schemaCode": null,
+            "systemDate": false,
+            "tooltip": "",
+            "type": "string",
+            "validations": [
+              {
+                "message": "STOCK_RETURNEDVIALS_latLng_ERROR",
+                "type": "required",
+                "value": true
+              }
+            ],
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "conditionalNavigateTo": null,
+    "conditions": null,
+    "description": "POLIO_STOCK_RETURNED_VIALS_DESCRIPTION",
+    "flow": "returnedVials",
+    "footer": [
+      {
+        "format": "button",
+        "label": "POLIO_STOCK_SUBMIT_BUTTON",
+        "onAction": [ ],
+        "properties": {
+          "mainAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "size": "large",
+          "type": "primary"
+        }
+      }
+    ],
+    "heading": "POLIO_STOCK_RETURNED_VIALS_HEADING",
+    "module": "STOCK",
+    "onAction": [
+      {
+        "actionType": "FETCH_TRANSFORMER_CONFIG",
+        "properties": {
+          "configName": "polioReturnedVials",
+          "data": [ ],
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "POLIO_STOCK_ERROR_FETCH_CONFIG"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "CREATE_EVENT",
+        "properties": {
+          "entity": "USERACTION",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "POLIO_STOCK_ERROR_RECORD_VIAL"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "actionType": "NAVIGATION",
+        "properties": {
+          "name": "returnedVialsSuccess",
+          "onError": [
+            {
+              "actionType": "SHOW_TOAST",
+              "properties": {
+                "message": "POLIO_STOCK_ERROR_NAVIGATION"
+              }
+            }
+          ],
+          "type": "TEMPLATE"
+        }
+      }
+    ],
+    "order": 1,
+    "page": "returnedVialDetails",
+    "preventScreenCapture": false,
+    "project": "CMP-2026-11-10-006911",
+    "showTabView": false,
+    "submitCondition": null,
+    "summary": false,
+    "type": "object",
+    "version": 1
+  },
+  "id": "40898a27-f2c0-434f-9dd3-da55b9951e16",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.TransformedFormConfig",
+  "tenantId": "mz",
+  "uniqueIdentifier": "returnedVials.returnedVialDetails.CMP-2026-11-10-006911.STOCK"
+}
