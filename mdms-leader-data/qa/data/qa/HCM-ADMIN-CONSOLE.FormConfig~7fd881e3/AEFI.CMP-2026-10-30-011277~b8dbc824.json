@@ -1,0 +1,938 @@
+{
+  "auditDetails": {
+    "createdBy": "github:JatinS-eGov",
+    "createdTime": 1794480224466,
+    "lastModifiedBy": "github:JatinS-eGov",
+    "lastModifiedTime": 1794480224466
+  },
+  "data": {
+    "disabled": false,
+    "flows": [
+      {
+        "body": [
+          {
+            "children": [
+              {
+                "fieldName": "totalCount",
+                "format": "textTemplate",
+                "properties": {
+                  "bottomGap": 0,
+                  "isFieldValue": false,
+                  "style": "headingXl",
+                  "textStyle": {
+                    "color": "#0B4B66",
+                    "fontFamily": "Roboto Condensed, sans-serif",
+                    "fontSize": "24px",
+                    "fontWeight": 700,
+                    "lineHeight": 1.14
+                  }
+                },
+                "type": "template",
+                "value": "{{fn:length(contextData)}}"
+              },
+              {
+                "fieldName": "totalLabel",
+                "format": "textTemplate",
+                "properties": {
+                  "bottomGap": 4,
+                  "isFieldValue": false,
+                  "style": "bodyS",
+                  "textStyle": {
+                    "color": "#1D1B20",
+                    "fontFamily": "Roboto, sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": 400,
+                    "lineHeight": 1.37
+                  }
+                },
+                "type": "template",
+                "value": "AEFI_OVERVIEW_TOTAL_LABEL"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "seriousCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "headingM",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "13px",
+                                "fontWeight": 700,
+                                "lineHeight": 1.14
+                              }
+                            },
+                            "type": "template",
+                            "value": "{{fn:countWhere(contextData, 'aefiType', 'SERIOUS')}}"
+                          },
+                          {
+                            "fieldName": "seriousLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "bodyS",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "13px",
+                                "fontWeight": 400,
+                                "lineHeight": 1.37
+                              }
+                            },
+                            "type": "template",
+                            "value": "AEFI_OVERVIEW_SERIOUS_LABEL"
+                          }
+                        ],
+                        "fieldName": "seriousPillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "start",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "seriousPill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "cardType": "secondary",
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 6
+                      },
+                      "radius": "radius1",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "fieldName": "minorCount",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "headingM",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "13px",
+                                "fontWeight": 700,
+                                "lineHeight": 1.14
+                              }
+                            },
+                            "type": "template",
+                            "value": "{{fn:countWhere(contextData, 'aefiType', 'MINOR')}}"
+                          },
+                          {
+                            "fieldName": "minorLabel",
+                            "format": "textTemplate",
+                            "properties": {
+                              "color": "primary",
+                              "isFieldValue": false,
+                              "style": "bodyS",
+                              "textStyle": {
+                                "color": "#0B4B66",
+                                "fontFamily": "Roboto, sans-serif",
+                                "fontSize": "13px",
+                                "fontWeight": 400,
+                                "lineHeight": 1.37
+                              }
+                            },
+                            "type": "template",
+                            "value": "AEFI_OVERVIEW_MINOR_LABEL"
+                          }
+                        ],
+                        "fieldName": "minorPillRow",
+                        "format": "row",
+                        "properties": {
+                          "crossAxisAlignment": "center",
+                          "gap": 4,
+                          "mainAxisAlignment": "start",
+                          "mainAxisSize": "max"
+                        },
+                        "type": "template"
+                      }
+                    ],
+                    "fieldName": "minorPill",
+                    "flex": 1,
+                    "format": "card",
+                    "properties": {
+                      "cardType": "secondary",
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 6
+                      },
+                      "radius": "radius1",
+                      "type": "secondary"
+                    },
+                    "type": "template"
+                  }
+                ],
+                "fieldName": "typeSplit",
+                "format": "row",
+                "properties": {
+                  "gap": 8
+                },
+                "type": "template"
+              }
+            ],
+            "fieldName": "casesTile",
+            "format": "card",
+            "properties": {
+              "spacing": 12,
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "description": "AEFI_OVERVIEW_DESCRIPTION",
+        "footer": [
+          {
+            "fieldName": "reportCase",
+            "format": "button",
+            "label": "AEFI_REPORT_CASE_BUTTON",
+            "mandatory": true,
+            "onAction": [
+              {
+                "actionType": "NAVIGATION",
+                "properties": {
+                  "data": [
+                    {
+                      "key": "minAgeMonths",
+                      "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                    },
+                    {
+                      "key": "maxAgeMonths",
+                      "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                    }
+                  ],
+                  "name": "AEFI_CREATE",
+                  "type": "FORM"
+                }
+              }
+            ],
+            "properties": {
+              "mainAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "size": "large",
+              "type": "primary"
+            },
+            "type": "template"
+          }
+        ],
+        "header": [
+          {
+            "fieldName": "backLink",
+            "format": "backLink",
+            "label": "AEFI_BACK_LABEL",
+            "onAction": [
+              {
+                "actionType": "BACK_NAVIGATION",
+                "properties": {
+                  "name": "HOME",
+                  "type": "HOME"
+                }
+              }
+            ],
+            "type": "template"
+          }
+        ],
+        "heading": "AEFI_OVERVIEW_HEADING",
+        "initActions": [
+          {
+            "actionType": "SEARCH_EVENT",
+            "properties": {
+              "data": [
+                {
+                  "key": "clientCreatedBy",
+                  "operation": "equals",
+                  "value": "{{singleton.loggedInUserUuid}}"
+                }
+              ],
+              "name": "hFReferral",
+              "type": "SEARCH_EVENT"
+            }
+          }
+        ],
+        "name": "aefiOverview",
+        "order": 1,
+        "preventScreenCapture": false,
+        "screenType": "TEMPLATE",
+        "submitCondition": null,
+        "wrapperConfig": {
+          "filters": [
+            {
+              "equals": "AEFI",
+              "field": "additionalFields.fields.formType"
+            }
+          ],
+          "groupByType": false,
+          "relations": [ ],
+          "rootEntity": "HFReferralModel",
+          "searchConfig": {
+            "primary": "hFReferral",
+            "select": [
+              "hFReferral"
+            ]
+          },
+          "wrapperName": "aefiCases"
+        }
+      },
+      {
+        "disabled": false,
+        "initActions": [ ],
+        "isSelected": true,
+        "name": "AEFI_CREATE",
+        "onAction": [
+          {
+            "actionType": "FETCH_TRANSFORMER_CONFIG",
+            "properties": {
+              "configName": "aefiCreation",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "AEFI_ERROR_FETCH_CONFIG"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "CREATE_EVENT",
+            "properties": {
+              "entity": "HFREFERRAL",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "AEFI_ERROR_RECORD_DATA"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "actionType": "NAVIGATION",
+            "properties": {
+              "data": [ ],
+              "name": "aefiAcknowledgement",
+              "onError": [
+                {
+                  "actionType": "SHOW_TOAST",
+                  "properties": {
+                    "message": "AEFI_ERROR_NAVIGATION"
+                  }
+                }
+              ],
+              "type": "TEMPLATE"
+            }
+          }
+        ],
+        "order": 2,
+        "pages": [
+          {
+            "actionLabel": "AEFI_NEXT",
+            "body": null,
+            "description": "AEFI_LOCATION_DESCRIPTION",
+            "flow": "AEFI_CREATE",
+            "footer": [
+              {
+                "format": "button",
+                "label": "AEFI_NEXT",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "AEFI_LOCATION_HEADING",
+            "label": "AEFI_LOCATION_HEADING",
+            "module": "AEFI",
+            "order": 1,
+            "page": "aefiLocation",
+            "preventScreenCapture": false,
+            "properties": [
+              {
+                "fieldName": "dateOfReport",
+                "format": "date",
+                "hidden": false,
+                "includeInForm": true,
+                "includeInSummary": false,
+                "label": "AEFI_LOCATION_DATE_LABEL",
+                "mandatory": false,
+                "order": 1,
+                "readOnly": true,
+                "required": false,
+                "systemDate": true,
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "enums": [
+                  {
+                    "code": "TRANSIT_POST",
+                    "name": "AEFI_LOCATION_TYPE_TRANSIT_POST"
+                  },
+                  {
+                    "code": "OUTSIDE_HOUSEHOLD_PLACES",
+                    "name": "AEFI_LOCATION_TYPE_OUTSIDE_HOUSEHOLD_PLACES"
+                  }
+                ],
+                "errorMessage": "AEFI_LOCATION_TYPE_REQUIRED_ERROR",
+                "fieldName": "locationType",
+                "format": "dropdown",
+                "hidden": false,
+                "includeInSummary": false,
+                "isMdms": true,
+                "isMultiSelect": false,
+                "label": "AEFI_LOCATION_TYPE_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "schemaCode": "HCM.OUTSIDE_HOUSEHOLD_TYPES",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_LOCATION_TYPE_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "conditions": {
+                  "localDataSource": {
+                    "displayKey": [
+                      "name"
+                    ],
+                    "filters": [
+                      {
+                        "key": "usage",
+                        "operation": "equals",
+                        "root": "facility",
+                        "value": "{{form.locationType}}"
+                      },
+                      {
+                        "key": "localityBoundaryCode",
+                        "operation": "in",
+                        "root": "address",
+                        "value": "{{singleton.boundaryAndParentCodes}}"
+                      }
+                    ],
+                    "labelControl": "locationNameLabel",
+                    "primary": "facility",
+                    "resultModel": "facility",
+                    "select": [
+                      "facility",
+                      "address"
+                    ],
+                    "valueKey": "clientReferenceId"
+                  }
+                },
+                "enums": [ ],
+                "errorMessage": "AEFI_LOCATION_NAME_REQUIRED_ERROR",
+                "fieldName": "aefiLocationName",
+                "format": "custom",
+                "hidden": false,
+                "includeInSummary": false,
+                "isMultiSelect": false,
+                "label": "AEFI_LOCATION_NAME_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "required": true,
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "AEFI_LOCATION_NAME_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "fieldName": "locationNameLabel",
+                "format": "text",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": false,
+                "label": "AEFI_LOCATION_NAME_LABEL",
+                "mandatory": false,
+                "order": 4,
+                "readOnly": true,
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "fieldName": "referredBy",
+                "format": "text",
+                "hidden": false,
+                "includeInSummary": false,
+                "isMultiSelect": false,
+                "label": "AEFI_REFERRED_BY_LABEL",
+                "mandatory": false,
+                "order": 5,
+                "readOnly": false,
+                "required": false,
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": false,
+            "type": "object",
+            "version": 1
+          },
+          {
+            "actionLabel": "AEFI_CONTINUE",
+            "body": null,
+            "description": "AEFI_CHILD_DETAILS_DESCRIPTION",
+            "flow": "AEFI_CREATE",
+            "footer": [
+              {
+                "format": "button",
+                "label": "AEFI_CONTINUE",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "AEFI_CHILD_DETAILS_HEADING",
+            "label": "AEFI_CHILD_DETAILS_HEADING",
+            "module": "AEFI",
+            "order": 2,
+            "page": "childDetails",
+            "preventScreenCapture": false,
+            "properties": [
+              {
+                "errorMessage": "AEFI_CHILD_NAME_REQUIRED_ERROR",
+                "fieldName": "childName",
+                "format": "text",
+                "hidden": false,
+                "isMultiSelect": false,
+                "label": "AEFI_CHILD_NAME_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "required": true,
+                "textCapitalization": "words",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_CHILD_NAME_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "AEFI_VALIDATION_MAX_200",
+                    "type": "maxLength",
+                    "value": "200"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "ageRange": {
+                  "errorMessage": "AEFI_VALIDATION_INVALID_AGE",
+                  "maxAge": "{{maxAgeMonths}}",
+                  "minAge": "{{minAgeMonths}}"
+                },
+                "errorMessage": "AEFI_CHILD_DOB_OR_AGE_REQUIRED_ERROR",
+                "fieldName": "childDob",
+                "format": "dob",
+                "hidden": false,
+                "includeInSummary": true,
+                "innerLabel": "AEFI_CHILD_DOB_LABEL",
+                "label": "AEFI_CHILD_DOB_OR_AGE_LABEL",
+                "mandatory": true,
+                "order": 2,
+                "readOnly": false,
+                "required": true,
+                "systemDate": false,
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_CHILD_DOB_OR_AGE_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "message": "AEFI_VALIDATION_INVALID_AGE",
+                    "type": "minAge",
+                    "value": "{{minAgeMonths}}"
+                  },
+                  {
+                    "message": "AEFI_VALIDATION_INVALID_AGE",
+                    "type": "maxAge",
+                    "value": "{{maxAgeMonths}}"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "enums": [
+                  {
+                    "code": "MALE",
+                    "name": "AEFI_ENUM_MALE"
+                  },
+                  {
+                    "code": "FEMALE",
+                    "name": "AEFI_ENUM_FEMALE"
+                  }
+                ],
+                "errorMessage": "AEFI_CHILD_GENDER_REQUIRED_ERROR",
+                "fieldName": "gender",
+                "format": "select",
+                "hidden": false,
+                "isMdms": true,
+                "isMultiSelect": false,
+                "label": "AEFI_CHILD_GENDER_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "required": true,
+                "schemaCode": "common-masters.GenderType",
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_CHILD_GENDER_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": false,
+            "type": "object",
+            "version": 1
+          },
+          {
+            "actionLabel": "AEFI_CONTINUE",
+            "body": null,
+            "description": "AEFI_CASE_DETAILS_DESCRIPTION",
+            "flow": "AEFI_CREATE",
+            "footer": [
+              {
+                "format": "button",
+                "label": "AEFI_CONTINUE",
+                "onAction": [ ],
+                "properties": {
+                  "mainAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "size": "large",
+                  "type": "primary"
+                }
+              }
+            ],
+            "heading": "AEFI_CASE_DETAILS_HEADING",
+            "label": "AEFI_CASE_DETAILS_HEADING",
+            "module": "AEFI",
+            "order": 3,
+            "page": "aefiCaseDetails",
+            "preventScreenCapture": false,
+            "properties": [
+              {
+                "conditions": {
+                  "localDataSource": {
+                    "displayKey": [
+                      "sku"
+                    ],
+                    "filters": [
+                      {
+                        "key": "projectId",
+                        "operation": "equals",
+                        "root": "projectResource",
+                        "value": "{{singleton.projectId}}"
+                      }
+                    ],
+                    "labelControl": "vaccineAdministeredName",
+                    "primary": "projectResource",
+                    "resultModel": "productVariant",
+                    "select": [
+                      "projectResource",
+                      "productVariant"
+                    ],
+                    "valueKey": "id"
+                  }
+                },
+                "enums": [ ],
+                "errorMessage": "AEFI_VACCINE_REQUIRED_ERROR",
+                "fieldName": "aefiVaccine",
+                "format": "custom",
+                "hidden": false,
+                "includeInSummary": false,
+                "isMultiSelect": false,
+                "label": "AEFI_VACCINE_LABEL",
+                "mandatory": true,
+                "order": 1,
+                "readOnly": false,
+                "required": true,
+                "type": "dynamic",
+                "validations": [
+                  {
+                    "message": "AEFI_VACCINE_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "fieldName": "vaccineAdministeredName",
+                "format": "text",
+                "hidden": true,
+                "includeInForm": true,
+                "includeInSummary": true,
+                "label": "AEFI_VACCINE_LABEL",
+                "mandatory": false,
+                "order": 2,
+                "readOnly": true,
+                "type": "string",
+                "validations": [ ],
+                "value": ""
+              },
+              {
+                "errorMessage": "AEFI_DATE_OF_VACCINATION_REQUIRED_ERROR",
+                "fieldName": "dateOfVaccination",
+                "format": "date",
+                "hidden": false,
+                "label": "AEFI_DATE_OF_VACCINATION_LABEL",
+                "mandatory": true,
+                "order": 3,
+                "readOnly": false,
+                "required": true,
+                "systemDate": false,
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_DATE_OF_VACCINATION_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "type": "endDate",
+                    "value": "{{today}}"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "errorMessage": "AEFI_DATE_OF_ONSET_REQUIRED_ERROR",
+                "fieldName": "dateOfOnset",
+                "format": "date",
+                "hidden": false,
+                "label": "AEFI_DATE_OF_ONSET_LABEL",
+                "mandatory": true,
+                "order": 4,
+                "readOnly": false,
+                "required": true,
+                "systemDate": false,
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_DATE_OF_ONSET_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  },
+                  {
+                    "type": "startDate",
+                    "value": "{{dateOfVaccination}}"
+                  },
+                  {
+                    "type": "endDate",
+                    "value": "{{today}}"
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "enums": [
+                  {
+                    "code": "SERIOUS",
+                    "name": "AEFI_TYPE_SERIOUS"
+                  },
+                  {
+                    "code": "MINOR",
+                    "name": "AEFI_TYPE_MINOR"
+                  }
+                ],
+                "errorMessage": "AEFI_TYPE_REQUIRED_ERROR",
+                "fieldName": "aefiType",
+                "format": "select",
+                "hidden": false,
+                "isMultiSelect": false,
+                "label": "AEFI_TYPE_LABEL",
+                "mandatory": true,
+                "order": 5,
+                "readOnly": false,
+                "required": true,
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_TYPE_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              },
+              {
+                "errorMessage": "AEFI_DESCRIPTION_REQUIRED_ERROR",
+                "fieldName": "description",
+                "format": "textArea",
+                "hidden": false,
+                "innerLabel": "AEFI_DESCRIPTION_PLACEHOLDER",
+                "isMultiSelect": false,
+                "label": "AEFI_DESCRIPTION_LABEL",
+                "mandatory": true,
+                "order": 6,
+                "readOnly": false,
+                "required": true,
+                "type": "string",
+                "validations": [
+                  {
+                    "message": "AEFI_DESCRIPTION_REQUIRED_ERROR",
+                    "type": "required",
+                    "value": true
+                  }
+                ],
+                "value": ""
+              }
+            ],
+            "showTabView": false,
+            "submitCondition": null,
+            "summary": false,
+            "type": "object",
+            "version": 1
+          }
+        ],
+        "project": "CMP-2026-10-30-011277",
+        "screenType": "FORM",
+        "scrollListener": { },
+        "summary": true,
+        "version": 1,
+        "wrapperConfig": { }
+      },
+      {
+        "body": [
+          {
+            "description": "AEFI_SUCCESS_DESCRIPTION",
+            "format": "panelCard",
+            "label": "AEFI_SUCCESS_HEADING",
+            "primaryAction": {
+              "fieldName": "reportAnother",
+              "format": "button",
+              "label": "AEFI_SUCCESS_REPORT_ANOTHER",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [
+                      {
+                        "key": "minAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('min')}}"
+                      },
+                      {
+                        "key": "maxAgeMonths",
+                        "value": "{{fn:getDeliveryAgeLimit('max')}}"
+                      }
+                    ],
+                    "name": "AEFI_CREATE",
+                    "type": "FORM"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "primary"
+              },
+              "type": "template"
+            },
+            "primaryActionLabel": "AEFI_SUCCESS_REPORT_ANOTHER",
+            "properties": {
+              "type": "success"
+            },
+            "secondaryAction": {
+              "fieldName": "backToOverview",
+              "format": "button",
+              "label": "AEFI_SUCCESS_BACK_TO_OVERVIEW",
+              "mandatory": true,
+              "onAction": [
+                {
+                  "actionType": "NAVIGATION",
+                  "properties": {
+                    "data": [ ],
+                    "name": "aefiOverview",
+                    "navigationMode": "popUntilAndReplace",
+                    "popUntilPageName": "aefiOverview",
+                    "type": "TEMPLATE"
+                  }
+                }
+              ],
+              "properties": {
+                "type": "secondary"
+              },
+              "type": "template"
+            },
+            "secondaryActionLabel": "AEFI_SUCCESS_BACK_TO_OVERVIEW",
+            "type": "template"
+          }
+        ],
+        "footer": [ ],
+        "header": [ ],
+        "initActions": [ ],
+        "isSuccessorErrorScreen": true,
+        "name": "aefiAcknowledgement",
+        "navigateTo": null,
+        "order": 3,
+        "preventScreenCapture": false,
+        "screenType": "TEMPLATE",
+        "submitCondition": null
+      }
+    ],
+    "initialPage": "aefiOverview",
+    "isSelected": true,
+    "name": "AEFI",
+    "order": 9,
+    "project": "CMP-2026-10-30-011277",
+    "version": 1
+  },
+  "id": "c4c01231-5e4b-4ecf-95e2-38c7c5e9abf0",
+  "isActive": true,
+  "schemaCode": "HCM-ADMIN-CONSOLE.FormConfig",
+  "tenantId": "qa",
+  "uniqueIdentifier": "AEFI.CMP-2026-10-30-011277"
+}
