@@ -1,0 +1,129 @@
+{
+  "auditDetails": {
+    "createdBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "createdTime": 1777532318048,
+    "lastModifiedBy": "2f5ff063-7d48-419d-9d9d-2c30ef66d199",
+    "lastModifiedTime": 1777532318048
+  },
+  "code": "HCM-ADMIN-CONSOLE.campaignTypeTemplates",
+  "definition": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "deliveryCycles": {
+        "description": "List of delivery cycle configurations",
+        "items": {
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "durationInDays": {
+              "type": "integer"
+            },
+            "roundNumber": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "roundNumber",
+            "durationInDays"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "disease": {
+        "description": "Associated disease type (e.g., Malaria, Polio)",
+        "type": "string"
+      },
+      "duration": {
+        "properties": {
+          "endDate": {
+            "description": "End date of the campaign (epoch time)",
+            "type": "integer"
+          },
+          "startDate": {
+            "description": "Start date of the campaign (epoch time)",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "startDate",
+          "endDate"
+        ],
+        "type": "object"
+      },
+      "id": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "imageDetails": {
+        "properties": {
+          "altText": {
+            "description": "Alt text for the campaign image",
+            "type": "string"
+          },
+          "url": {
+            "description": "URL or path to campaign image",
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "altText"
+        ],
+        "type": "object"
+      },
+      "modules": {
+        "description": "List of modules included in the campaign",
+        "items": {
+          "enum": [
+            "Registration",
+            "Delivery",
+            "Inventory",
+            "Attendance",
+            "Enumeration",
+            "Immunisation",
+            "Team Level Vaccine Data"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "name": {
+        "description": "Campaign template name",
+        "type": "string"
+      },
+      "partnerName": {
+        "description": "Name of organization or partner creating the template",
+        "type": "string"
+      },
+      "projectTypeCode": {
+        "description": "Code that links to project type (e.g., HCM-PROJECT-TYPES.projectTypes)",
+        "type": "string"
+      },
+      "usedIn": {
+        "description": "Location or geography where the template was used (e.g., Kano, Nigeria)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "projectTypeCode",
+      "partnerName",
+      "disease",
+      "duration",
+      "deliveryCycles",
+      "imageDetails"
+    ],
+    "type": "object",
+    "x-unique": [
+      "id"
+    ]
+  },
+  "description": null,
+  "id": "72067795-dd20-406a-ae82-0581c46fc12e",
+  "isActive": true,
+  "tenantId": "qa"
+}
