@@ -20,17 +20,18 @@ export function looksLikeFullRecord(v: any): boolean {
     && ('schemaCode' in v || 'uniqueIdentifier' in v || 'tenantId' in v);
 }
 
-const ENV_COLORS: Record<string, string> = {
-  dev: '#2e7d32', qa: '#b26a00', uat: '#6a3fb5', demo: '#00796b', staging: '#1565c0', prod: '#c62828', production: '#c62828',
-};
-const FALLBACK = ['#1565c0', '#ad1457', '#5d4037', '#455a64'];
+const ENV_COLORS: Record<string, string> = { dev: '#2e7d32', qa: '#b26a00', uat: '#6a3fb5', prod: '#c62828' };
 
-/** Each cluster gets its own colour so it is hard to publish to the wrong one by mistake. */
+const NON_PRODUCTION = ['uat', 'qa', 'dev'];
+
+/**
+ * Each cluster gets its own colour so it is hard to publish to the wrong one by mistake. Only
+ * clusters named dev, qa or uat get a calm colour; every other cluster is treated as production.
+ */
 export function envColor(env: string): string {
-  if (ENV_COLORS[env]) return ENV_COLORS[env];
-  let h = 0;
-  for (const c of env) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return FALLBACK[h % FALLBACK.length];
+  const words = env.toLowerCase().split(/[^a-z0-9]+/);
+  const known = NON_PRODUCTION.find((w) => words.includes(w));
+  return known ? ENV_COLORS[known] : ENV_COLORS.prod;
 }
 
 export function timeAgo(iso: string): string {
@@ -44,13 +45,14 @@ export function timeAgo(iso: string): string {
 
 export const fullDate = (iso: string) => new Date(iso).toLocaleString();
 
-/** Who made a ledger change: the GitHub login from the commit, else the git author. */
-export const changedBy = (h: HistoryEntry) => h.trailers['Published-By'] || h.trailers['Synced-By'] || h.authorName;
-export const actionOf = (h: HistoryEntry) => (h.trailers['Ledger-Action'] || 'commit').toLowerCase();
-
-/** The person's own note when they wrote one; otherwise the subject without its "update(dev): " prefix. */
-export const summaryOf = (h: HistoryEntry) =>
-  (actionOf(h) !== 'sync' && h.note) || h.subject.replace(/^[a-z]+\([^)]*\):\s*/, '');
+export function operationOf(h: HistoryEntry): { label: string; tag: string } {
+  switch (h.operation) {
+    case 'CREATE': return { label: 'create', tag: 'create' };
+    case 'UPSERT': return { label: 'upsert', tag: 'update' };
+    case 'CURRENT_SNAPSHOT': return { label: 'current', tag: 'current' };
+    default: return { label: 'update', tag: 'update' };
+  }
+}
 
 /** Starting point for a new record: every required field, typed but empty. */
 export function templateFor(definition: Row | null): Row {
@@ -64,14 +66,57 @@ export function templateFor(definition: Row | null): Row {
   return out;
 }
 
-export function useDarkMode(): boolean {
-  const query = '(prefers-color-scheme: dark)';
-  const [dark, setDark] = useState(() => window.matchMedia(query).matches);
+export type Theme = 'light' | 'dark';
+
+const THEME_KEY = 'mdms-ledger-theme';
+const THEME_EVENT = 'ledger:theme';
+const SYSTEM_DARK = '(prefers-color-scheme: dark)';
+
+function storedTheme(): Theme | null {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t === 'light' || t === 'dark' ? t : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The chosen theme, or the system's until one is chosen. */
+function currentTheme(): Theme {
+  return storedTheme() ?? (window.matchMedia(SYSTEM_DARK).matches ? 'dark' : 'light');
+}
+
+/** Applies a saved choice before the first render, so the page does not flash the other theme. */
+export function applyStoredTheme() {
+  const t = storedTheme();
+  if (t) document.documentElement.dataset.theme = t;
+}
+
+export function setTheme(theme: Theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // private window: the choice lasts until reload
+  }
+  document.documentElement.dataset.theme = theme;
+  window.dispatchEvent(new Event(THEME_EVENT));
+}
+
+export function useTheme(): Theme {
+  const [theme, setState] = useState<Theme>(currentTheme);
   useEffect(() => {
-    const mq = window.matchMedia(query);
-    const on = (e: MediaQueryListEvent) => setDark(e.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
+    const update = () => setState(currentTheme());
+    const mq = window.matchMedia(SYSTEM_DARK);
+    mq.addEventListener('change', update);
+    window.addEventListener(THEME_EVENT, update);
+    return () => {
+      mq.removeEventListener('change', update);
+      window.removeEventListener(THEME_EVENT, update);
+    };
   }, []);
-  return dark;
+  return theme;
+}
+
+export function useDarkMode(): boolean {
+  return useTheme() === 'dark';
 }

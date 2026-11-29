@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, type Key, type RecordView, type Row } from '../api';
 import { EditTab, type Notice } from './EditTab';
 import { HistoryTab } from './HistoryTab';
+import { fullDate, timeAgo } from '../util';
 
 interface Props {
   env: string;
@@ -12,8 +13,6 @@ interface Props {
   uniqueIdentifier: string | null;
   onPublished: (uniqueIdentifier: string, result: Notice) => void;
   onUnsavedChange: (unsaved: boolean) => void;
-  /** A schema sync committed: the schema and record lists may have changed. */
-  onSchemaSynced: () => void;
 }
 
 type Tab = 'edit' | 'history';
@@ -26,7 +25,7 @@ export function RecordPanel(props: Props) {
   const [error, setError] = useState<string | null>(null);
   const [restored, setRestored] = useState<{ data: Row; label: string } | null>(null);
   // Bumped by a full (re)load, which restarts the editor from the server. Plain view updates
-  // (after Validate or a schema sync) leave your version alone.
+  // (after Validate) leave your version alone.
   const [resetToken, setResetToken] = useState(0);
 
   const dataKey = useMemo<Key | null>(() => (isNew ? null
@@ -54,8 +53,9 @@ export function RecordPanel(props: Props) {
     api.record(schemaKey).then(setSchema).catch(() => setSchema(null));
   }, [props.schemaCode, props.schemaTenantId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const definition = (schema?.server ?? schema?.ledger?.content)?.definition ?? null;
-  const row = view?.server ?? view?.ledger?.content ?? null;
+  const definition = schema?.server?.definition ?? null;
+  const row = view?.server ?? null;
+  const modified = row?.auditDetails;
 
   return (
     <>
@@ -66,12 +66,11 @@ export function RecordPanel(props: Props) {
           <div className="chips">
             {row && (row.isActive === false
               ? <span className="chip bad">Inactive</span> : <span className="chip ok">Active</span>)}
-            {view.server && (view.inSync
-              ? <span className="chip">Ledger matches server</span>
-              : <span className="chip warn">Server differs from ledger</span>)}
-            {view.ledger?.lastChange && (
-              <span className="chip">Last recorded change by {view.ledger.lastChange.trailers['Published-By']
-                ?? view.ledger.lastChange.trailers['Synced-By'] ?? view.ledger.lastChange.authorName}</span>
+            {modified?.lastModifiedBy && (
+              <span className="chip" title={modified.lastModifiedTime ? fullDate(new Date(modified.lastModifiedTime).toISOString()) : undefined}>
+                Last changed by {modified.lastModifiedBy}
+                {modified.lastModifiedTime ? `, ${timeAgo(new Date(modified.lastModifiedTime).toISOString())}` : ''}
+              </span>
             )}
           </div>
         )}
@@ -100,7 +99,6 @@ export function RecordPanel(props: Props) {
           restored={restored}
           onReload={load}
           onViewUpdate={setView}
-          onSchemaSynced={props.onSchemaSynced}
           onUnsavedChange={props.onUnsavedChange}
           onPublished={(uid, result) => { props.onPublished(uid, result); if (!isNew) load(); }}
         />

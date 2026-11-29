@@ -1,49 +1,44 @@
-import type { Status, SyncJob } from '../api';
-import { timeAgo } from '../util';
+import type { Status } from '../api';
+import { setTheme, useTheme } from '../util';
 
 interface Props {
   status: Status | null;
-  sync: SyncJob | null;
-  onSync: () => void;
-  onRecheckAccess: () => void;
+  onLogout: () => void;
 }
 
-export function Header({ status, sync, onSync, onRecheckAccess }: Props) {
-  const running = sync?.state === 'RUNNING';
+export function Header({ status, onLogout }: Props) {
+  const user = status?.user;
+  const theme = useTheme();
+  const next = theme === 'dark' ? 'light' : 'dark';
   return (
     <header className="topbar">
       <span className="brand">MDMS Ledger</span>
-      {status && <span className="env-badge" title={`Data folder ${status.dataFolder}`}>{status.clusterEnv}</span>}
-      {status && (
+      {status && <span className="env-badge" title={status.mdms.url}>{status.clusterEnv}</span>}
+      {user && (
         <span className="fact" title={status.mdms.error ?? status.mdms.url}>
           <span className={`dot ${status.mdms.reachable ? 'on' : ''}`} />
           MDMS <strong>{status.mdms.reachable ? 'reachable' : 'not reachable'}</strong>
         </span>
       )}
-      {status && (
-        <span className="fact" title={status.github.error ?? status.github.repo}>
-          <span className={`dot ${status.github.ready ? 'on' : ''}`} />
-          {status.github.ready
-            ? <>GitHub <strong>@{status.github.login}</strong></>
-            : <>GitHub <strong>no push access</strong> <button type="button" className="btn small" onClick={onRecheckAccess}>Check again</button></>}
-        </span>
-      )}
-      {status && status.pendingLedgerCommits > 0 && (
-        <span className="fact" title="Published to MDMS; the ledger commit is retried every minute">
-          <strong>{status.pendingLedgerCommits}</strong> ledger commit{status.pendingLedgerCommits > 1 ? 's' : ''} waiting for GitHub
-        </span>
-      )}
       <span className="spacer" />
-      {sync && (
-        <span className="fact" title={sync.message}>
-          {running ? 'Syncing…'
-            : sync.state === 'FAILED' ? <strong style={{ color: 'var(--del)' }}>Last sync failed</strong>
-              : <>Synced {timeAgo(sync.finishedAt ?? sync.startedAt)}</>}
+      {user && (
+        <span className="fact" title={`DIGIT user ${user.uuid}; roles: ${user.roles.join(', ')}`}>
+          Logged in as <strong>{user.name ?? user.userName}</strong> ({user.userName})
+          <button type="button" className="btn small logout" onClick={onLogout}>Log out</button>
         </span>
       )}
-      <button type="button" className="btn primary" onClick={onSync} disabled={running || !status?.github.ready}
-        title="Pull every schema and record from MDMS into the ledger and commit what changed">
-        {running ? 'Syncing…' : 'Sync from MDMS'}
+      <button type="button" className="theme-toggle" onClick={() => setTheme(next)}
+        aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`}>
+        {theme === 'dark' ? (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" />
+          </svg>
+        )}
       </button>
     </header>
   );

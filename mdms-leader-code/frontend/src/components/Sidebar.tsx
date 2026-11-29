@@ -14,15 +14,17 @@ interface Props {
   selection: Selection | null;
   recordsVersion: number;
   onSelect: (s: Selection) => void;
-  onSync: () => void;
 }
 
-export function Sidebar({ env, schemas, selection, recordsVersion, onSelect, onSync }: Props) {
+export function Sidebar({ env, schemas, selection, recordsVersion, onSelect }: Props) {
   const [schemaFilter, setSchemaFilter] = useState('');
   const [recordFilter, setRecordFilter] = useState('');
   const [schema, setSchema] = useState<SchemaSummary | null>(null);
   const [tenant, setTenant] = useState<string | null>(null);
+  const [counts, setCounts] = useState<Record<string, number> | null>(null);
   const [records, setRecords] = useState<string[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [tenantsError, setTenantsError] = useState<string | null>(null);
 
   const shownSchemas = useMemo(() => {
     const f = schemaFilter.toLowerCase();
@@ -30,15 +32,34 @@ export function Sidebar({ env, schemas, selection, recordsVersion, onSelect, onS
   }, [schemas, schemaFilter]);
 
   const tenants = schema
-    ? Array.from(new Set([...(schema.schemaTenantId ? [schema.schemaTenantId] : []), ...Object.keys(schema.recordsByTenant)])).sort()
+    ? Array.from(new Set([...(schema.schemaTenantId ? [schema.schemaTenantId] : []), ...Object.keys(counts ?? {})])).sort()
     : [];
 
   const chooseSchema = (s: SchemaSummary) => {
     setSchema(s);
-    const withData = Object.keys(s.recordsByTenant).sort();
-    setTenant(withData[0] ?? s.schemaTenantId);
+    setTenant(null);
+    setCounts(null);
+    setTenantsError(null);
     setRecordFilter('');
   };
+
+  useEffect(() => {
+    if (!schema) return;
+    let current = true;
+    api.tenants(schema.schemaCode)
+      .then((c) => {
+        if (!current) return;
+        setCounts(c);
+        setTenant((t) => t ?? Object.keys(c).sort()[0] ?? schema.schemaTenantId);
+      })
+      .catch((e) => {
+        if (!current) return;
+        setCounts({});
+        setTenantsError(`Could not list tenants: ${e.message}`);
+        setTenant((t) => t ?? schema.schemaTenantId);
+      });
+    return () => { current = false; };
+  }, [schema, recordsVersion]);
 
   useEffect(() => {
     if (!schema || !tenant) {
@@ -46,19 +67,21 @@ export function Sidebar({ env, schemas, selection, recordsVersion, onSelect, onS
       return;
     }
     setRecords(null);
-    api.records(tenant, schema.schemaCode).then(setRecords).catch(() => setRecords([]));
+    setLoadError(null);
+    api.records(tenant, schema.schemaCode).then(setRecords).catch((e) => {
+      setRecords([]);
+      setLoadError(`Could not list records: ${e.message}`);
+    });
   }, [schema, tenant, recordsVersion]);
 
   const shownRecords = (records ?? []).filter((r) => r.toLowerCase().includes(recordFilter.toLowerCase()));
-  const total = (s: SchemaSummary) => Object.values(s.recordsByTenant).reduce((a, b) => a + b, 0);
 
   if (schemas && schemas.length === 0) {
     return (
       <aside className="sidebar">
         <section className="grow">
           <div className="empty">
-            <p>The ledger has no data for <strong>{env}</strong> yet. Sync pulls every schema and record from MDMS and records them as the first version.</p>
-            <button type="button" className="btn primary" onClick={onSync}>Sync from MDMS</button>
+            <p>No schemas found on <strong>{env}</strong>. Check that MDMS is reachable and the tenant in .env is right.</p>
           </div>
         </section>
       </aside>
@@ -76,7 +99,7 @@ export function Sidebar({ env, schemas, selection, recordsVersion, onSelect, onS
           {shownSchemas.map((s) => (
             <li key={s.schemaCode}>
               <button type="button" aria-current={schema?.schemaCode === s.schemaCode} onClick={() => chooseSchema(s)} title={s.schemaCode}>
-                <span>{s.schemaCode}</span><span className="count">{total(s)}</span>
+                <span>{s.schemaCode}</span>
               </button>
             </li>
           ))}
@@ -86,11 +109,13 @@ export function Sidebar({ env, schemas, selection, recordsVersion, onSelect, onS
       {schema && (
         <section className="grow">
           <h2 id="records-h">Records</h2>
+          {counts === null && <p className="empty">Finding tenants…</p>}
+          {tenantsError && <p className="empty error" role="alert">{tenantsError}</p>}
           {tenants.length > 1 && (
             <div className="tenants" role="group" aria-label="Tenant">
               {tenants.map((t) => (
                 <button key={t} type="button" aria-pressed={t === tenant} onClick={() => setTenant(t)}>
-                  {t} <span className="count">{schema.recordsByTenant[t] ?? 0}</span>
+                  {t} {(counts?.[t] ?? 0) >= 0 && <span className="count">{counts?.[t] ?? 0}</span>}
                 </button>
               ))}
             </div>
@@ -103,7 +128,8 @@ export function Sidebar({ env, schemas, selection, recordsVersion, onSelect, onS
           </div>
           <ul className="list" aria-labelledby="records-h">
             {records === null && <li className="empty">Loading…</li>}
-            {records?.length === 0 && <li className="empty">No records at {tenant}. Use New to create the first one.</li>}
+            {loadError && <li className="empty error" role="alert">{loadError}</li>}
+            {records?.length === 0 && !loadError && <li className="empty">No records at {tenant}. Use New to create the first one.</li>}
             {shownRecords.map((r) => (
               <li key={r}>
                 <button type="button" title={r}

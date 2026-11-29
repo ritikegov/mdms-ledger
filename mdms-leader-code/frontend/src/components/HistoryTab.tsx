@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { api, type HistoryEntry, type Key, type Row } from '../api';
-import { actionOf, changedBy, fullDate, pretty, summaryOf, timeAgo } from '../util';
+import { api, type HistoryEntry, type HistoryView, type Key, type Row } from '../api';
+import { fullDate, operationOf, pretty, timeAgo } from '../util';
 import { MergeEditor } from './MergeEditor';
 
 const SERVER = 'server';
@@ -9,95 +9,106 @@ interface Props {
   recordKey: Key;
   /** Live server copy, offered as a comparison target. */
   server: Row | null;
-  /** Start editing from an older version (data records only). */
   onRestore?: (data: Row, label: string) => void;
 }
 
-/** Every ledger version of one file, with who changed it, and a side-by-side compare of any two. */
+const comparable = (isActive: boolean | null | undefined, data: Row | null | undefined) =>
+  ({ isActive: isActive ?? true, data: data ?? null });
+
 export function HistoryTab({ recordKey, server, onRestore }: Props) {
-  const [entries, setEntries] = useState<HistoryEntry[] | null>(null);
+  const [history, setHistory] = useState<HistoryView | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [leftSha, setLeftSha] = useState<string>('');
-  const [rightSha, setRightSha] = useState<string>('');
-  const [versions, setVersions] = useState<Record<string, Row | null>>({});
+  const [left, setLeft] = useState<string>('');
+  const [right, setRight] = useState<string>('');
 
   useEffect(() => {
-    setEntries(null);
+    setHistory(null);
     api.history(recordKey).then((h) => {
-      setEntries(h);
-      setRightSha(h[0]?.sha ?? '');
-      setLeftSha(h[1]?.sha ?? h[0]?.sha ?? '');
+      setHistory(h);
+      setRight(idOf(h.entries, 0));
+      setLeft(idOf(h.entries, h.entries.length > 1 ? 1 : 0));
     }).catch((e) => setError(e.message));
   }, [recordKey]);
 
-  // Fetch versions on demand and keep them.
-  useEffect(() => {
-    for (const sha of [leftSha, rightSha]) {
-      if (sha && sha !== SERVER && !(sha in versions)) {
-        api.version(recordKey, sha).then((v) => setVersions((all) => ({ ...all, [sha]: v })));
-      }
-    }
-  }, [leftSha, rightSha, recordKey, versions]);
-
   if (error) return <div className="tab-body"><div className="notice bad"><p>{error}</p></div></div>;
-  if (!entries) return <div className="tab-body"><p>Loading history…</p></div>;
+  if (!history) return <div className="tab-body"><p>Loading history…</p></div>;
+  if (history.unavailable) {
+    return <div className="tab-body"><div className="notice warn"><p>{history.unavailable}</p></div></div>;
+  }
+  const entries = history.entries;
   if (entries.length === 0) {
     return <div className="tab-body"><div className="placeholder">
-      <h2>No history yet</h2><p>This file is not in the ledger. Run Sync to record the server copy.</p>
+      <h2>No history yet</h2><p>MDMS has not recorded any change to this record.</p>
     </div></div>;
   }
 
-  const content = (sha: string) => (sha === SERVER ? server : versions[sha]);
-  const name = (sha: string) => {
-    if (sha === SERVER) return 'Server now';
-    const e = entries.find((x) => x.sha === sha);
-    return e ? `${fullDate(e.date)} by ${changedBy(e)}` : sha.slice(0, 8);
+  const entryOf = (id: string) => entries[Number(id)];
+  const notes = entries.map((e, i) => noteOf(e, entries[i + 1]));
+  const content = (id: string) => {
+    if (id === SERVER) return server ? comparable(server.isActive, server.data) : undefined;
+    const e = entryOf(id);
+    return e ? comparable(e.isActive, e.data) : undefined;
   };
-  const pick = (entry: HistoryEntry) => {
-    const i = entries.indexOf(entry);
-    setRightSha(entry.sha);
-    setLeftSha(entries[i + 1]?.sha ?? entry.sha);
+  const label = (e: HistoryEntry) =>
+    `${e.date ? fullDate(e.date) : 'unknown date'} by ${e.changedBy ?? 'unknown'}`;
+  const name = (id: string) => (id === SERVER ? 'Server now' : entryOf(id) ? label(entryOf(id)) : '');
+  const pick = (i: number) => {
+    setRight(String(i));
+    setLeft(String(Math.min(i + 1, entries.length - 1)));
   };
   const options = [
     ...(server ? [{ value: SERVER, label: 'Server now' }] : []),
-    ...entries.map((e) => ({ value: e.sha, label: `${fullDate(e.date)} by ${changedBy(e)}` })),
+    ...entries.map((e, i) => ({ value: String(i), label: label(e) })),
   ];
-  const right = content(rightSha);
+  const rightEntry = right === SERVER ? null : entryOf(right);
 
   return (
     <div className="tab-body">
+      {history.baselineMissing && (
+        <div className="notice" role="status"><p>This record was created before MDMS changes were recorded, so its
+          oldest version here is not the original.</p></div>
+      )}
+      {history.truncated && (
+        <div className="notice" role="status"><p>Only the latest {entries.length} versions are shown.</p></div>
+      )}
       <div className="history">
         <ol className="commits" aria-label="Versions, newest first">
-          {entries.map((e) => (
-            <li key={e.sha}>
-              <button type="button" aria-current={e.sha === rightSha} onClick={() => pick(e)}>
-                <span><span className={`tag ${actionOf(e)}`}>{actionOf(e)}</span><span className="who">{changedBy(e)}</span></span>
-                <span className="what">{summaryOf(e)}</span>
-                <span className="when" title={fullDate(e.date)}>{timeAgo(e.date)} <span className="sha">{e.sha.slice(0, 8)}</span></span>
-              </button>
-            </li>
-          ))}
+          {entries.map((e, i) => {
+            const op = operationOf(e);
+            return (
+              <li key={e.id ?? `current-${i}`}>
+                <button type="button" aria-current={String(i) === right} onClick={() => pick(i)}>
+                  <span><span className={`tag ${op.tag}`}>{op.label}</span><span className="who">{e.changedBy ?? 'unknown'}</span></span>
+                  {notes[i] && <span className="what">{notes[i]}</span>}
+                  <span className="when" title={e.date ? fullDate(e.date) : undefined}>
+                    {e.date ? timeAgo(e.date) : 'unknown date'}
+                    {e.integrityHash && <span className="sha" title={`Signed: ${e.integrityHash}`}> signed</span>}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ol>
         <div className="compare">
           <div className="compare-pick">
-            <label>Left <select className="input" value={leftSha} onChange={(e) => setLeftSha(e.target.value)}>
+            <label>Left <select className="input" value={left} onChange={(e) => setLeft(e.target.value)}>
               {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select></label>
-            <label>Right <select className="input" value={rightSha} onChange={(e) => setRightSha(e.target.value)}>
+            <label>Right <select className="input" value={right} onChange={(e) => setRight(e.target.value)}>
               {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select></label>
-            {onRestore && right?.data && rightSha !== SERVER && (
-              <button type="button" className="btn" onClick={() => onRestore(right.data, `the version of ${name(rightSha)}`)}>
+            {onRestore && rightEntry?.data && (
+              <button type="button" className="btn" onClick={() => onRestore(rightEntry.data!, `the version of ${label(rightEntry)}`)}>
                 Edit from the right version
               </button>
             )}
           </div>
           <MergeEditor
             modelKey={`history/${recordKey.schemaCode}/${recordKey.uniqueIdentifier ?? ''}`}
-            original={content(leftSha) === undefined ? '' : pretty(content(leftSha))}
-            modified={right === undefined ? '' : pretty(right)}
-            originalLabel={name(leftSha)}
-            modifiedLabel={name(rightSha)}
+            original={content(left) === undefined ? '' : pretty(content(left))}
+            modified={content(right) === undefined ? '' : pretty(content(right))}
+            originalLabel={name(left)}
+            modifiedLabel={name(right)}
             editable={false}
           />
         </div>
@@ -105,3 +116,12 @@ export function HistoryTab({ recordKey, server, onRestore }: Props) {
     </div>
   );
 }
+
+function noteOf(entry: HistoryEntry, previous: HistoryEntry | undefined): string {
+  if (!previous) return entry.operation === 'CREATE' || entry.operation === 'UPSERT' ? 'created' : '';
+  if (previous.isActive !== false && entry.isActive === false) return 'deactivated';
+  if (previous.isActive === false && entry.isActive !== false) return 'reactivated';
+  return '';
+}
+
+const idOf = (entries: HistoryEntry[], i: number) => (entries.length ? String(i) : '');

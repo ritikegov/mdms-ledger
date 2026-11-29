@@ -2,20 +2,17 @@
 
 How to get the MDMS Ledger tool running on your laptop, on **Ubuntu / Debian Linux** or **macOS**. On Windows, use WSL2 with Ubuntu and follow the Linux steps.
 
-You can do it in one go with the script (step 1), or by hand (steps 2 to 4). Both end at step 5.
+You can do it in one go with the script (step 1), or by hand (step 2). Both end at step 3.
 
 ## What you need
 
 | Tool | Why | Needed for |
 |---|---|---|
-| git | clone the repo, the tool's ledger | running the tool |
+| git | clone and update the repo | running the tool |
 | Docker + Compose v2 | runs the tool (UI + backend in one container) | running the tool |
-| SSH key added to GitHub | clone the repo; the tool pushes as you | running the tool |
-| git `user.name` / `user.email` | author of your ledger commits | running the tool |
+| DIGIT employee account | you log in to the tool with it; your changes are recorded under it | running the tool |
 | JDK 17, Maven | build and test the backend outside Docker | development only |
 | Node.js 20 | build and test the UI outside Docker | development only |
-
-You also need to be a **collaborator** on `github.com/ritikegov/mdms-ledger`, so ask the repo owner to add your GitHub account.
 
 ## 1. Quick way: the setup script
 
@@ -32,15 +29,12 @@ bash setup-local.sh --skip-dev-tools   # skip JDK / Maven / Node
 ```
 
 It also:
-- creates an SSH key if you have none;
-- adds GitHub's host key after checking it against GitHub's published fingerprint;
-- shows you the public key to add on GitHub, and waits until GitHub accepts it;
-- clones the repo to `~/mdms-ledger` (unless you run it from inside a clone);
+- clones the repo over HTTPS to `~/mdms-ledger` (unless you run it from inside a clone);
 - creates `mdms-leader-code/.env` from the example.
 
-**If you don't have the repo yet,** get just the script from a teammate, or open it on GitHub, choose **Raw** and save it. Then run it: it clones the repo for you once your SSH key works.
+**If you don't have the repo yet,** clone it first (`git clone https://github.com/ritikegov/mdms-ledger.git ~/mdms-ledger`) and run the script from there.
 
-After it reports **All set**, continue at [step 5](#5-configure-env).
+After it reports **All set**, continue at [step 3](#3-configure-env).
 
 **After the script, on Linux:** if Docker was just installed, log out and back in (or run `newgrp docker`) so you can use `docker` without `sudo`.
 
@@ -81,97 +75,53 @@ git --version; docker --version; docker compose version
 java -version; mvn -v; node -v        # development only
 ```
 
-## 3. Git identity
-
+**Clone the repo:**
 ```bash
-git config --global user.name  "Your Name"
-git config --global user.email "you@example.org"    # the email on your GitHub account
+git clone https://github.com/ritikegov/mdms-ledger.git ~/mdms-ledger
 ```
 
-## 4. SSH key for GitHub
-
-1. **Do you already have a key?**
-   ```bash
-   ls ~/.ssh/id_ed25519.pub ~/.ssh/id_rsa.pub 2>/dev/null
-   ```
-2. **If not, create one.** A passphrase is recommended.
-   ```bash
-   ssh-keygen -t ed25519 -C "you@example.org"
-   ```
-3. **Load it into your ssh-agent.** The tool's container uses your agent, so the key must be loaded there.
-   ```bash
-   # Linux (desktop sessions usually start an agent; otherwise: eval "$(ssh-agent -s)")
-   ssh-add ~/.ssh/id_ed25519
-   # macOS (also stores the passphrase in Keychain)
-   ssh-add --apple-use-keychain ~/.ssh/id_ed25519
-   ```
-4. **Add the public key to GitHub.** Print it, then paste it at **https://github.com/settings/ssh/new**. The title can be anything, e.g. your laptop's name; the key type is **Authentication Key**.
-   ```bash
-   cat ~/.ssh/id_ed25519.pub
-   ```
-5. **Test it.** The answer must greet you by your GitHub username:
-   ```bash
-   ssh -T git@github.com
-   # Hi <your-github-username>! You've successfully authenticated, but GitHub does not provide shell access.
-   ```
-6. **Clone the repo:**
-   ```bash
-   git clone git@github.com:ritikegov/mdms-ledger.git ~/mdms-ledger
-   ```
-
-## 5. Configure `.env`
+## 3. Configure `.env`
 
 ```bash
 cd ~/mdms-ledger/mdms-leader-code
 cp .env.example .env          # if the script did not already do it
 ```
 
-Edit `.env` for the cluster you work on. Example for dev through a port-forward:
+Edit `.env` for the cluster you work on. Example for dev:
 
 ```ini
-CLUSTER_ENV_NAME=dev                          # folder under mdms-leader-data/
-BASE_URL_MDMS_V2=http://localhost:8080        # or https://<cluster-domain>
-MDMS_CONTEXT_PATH=/egov-mdms-service          # differs per cluster
-ACCESS_TOKEN=                                 # only for a domain URL; ignored for localhost
-MDMS_TENANT_ID=dev                            # state-level tenant
-GITHUB_REPO=git@github.com:ritikegov/mdms-ledger.git
-GITHUB_BRANCH=main
+BASE_URL=https://unified-dev.digit.org        # the cluster's domain
+MDMS_CONTEXT_PATH=/mdms-v2                    # differs per cluster
+MDMS_TENANT_ID=dev                            # state-level tenant you log in to
 ```
 
-`.env` is gitignored. Never commit it, because it can hold your access token.
+`.env` is gitignored. Never commit it.
 
-## 6. Run it
+## 4. Run it
 
-1. **Reach MDMS.** Either port-forward it:
-   ```bash
-   kubectl port-forward svc/<mdms-service> 8080:8080 -n <namespace>   # or Shift-F on the pod in k9s
-   ```
-   or set `BASE_URL_MDMS_V2` to the cluster domain and fill in `ACCESS_TOKEN`.
-2. **Start the tool:**
+1. **Start the tool:**
    ```bash
    # Linux
    docker compose up -d --build
    # macOS (Docker Desktop)
    docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d --build
    ```
-3. **Open http://localhost:8085.** The header should show:
+2. **Open http://localhost:8085** and log in with your own DIGIT employee username and password. The header then shows:
    - the cluster badge;
    - **MDMS reachable**;
-   - **GitHub @your-username**, about 10 seconds after start.
-4. **First time on a cluster:** click **Sync from MDMS** to import it.
+   - **Logged in as** your name.
 
-To stop the tool, run `docker compose down`. Its own copy of the ledger is kept in a Docker volume, so the next start is fast.
+To stop the tool, run `docker compose down`. To update it, run `git pull`, then `docker compose up -d --build`.
 
 ## Troubleshooting
 
 | You see | Fix |
 |---|---|
-| `ssh-agent is not running` when starting Compose | Start an agent and load your key: `eval "$(ssh-agent -s)" && ssh-add`, then start again from the same terminal. |
-| **GitHub: no push access** | Check that `ssh -T git@github.com` greets you, that `ssh-add -l` lists your key, and that you are a collaborator on the repo. Then click **Check again**. |
-| **MDMS not reachable … Connection refused** | Start the port-forward, and make sure its local port matches `BASE_URL_MDMS_V2`. |
-| **MDMS … HTTP 401 / 403** | `ACCESS_TOKEN` has expired. Get a new one, update `.env`, and run `docker compose up -d`. |
+| **DIGIT did not accept this username and password** | Check them, and that your account belongs to the tenant in `MDMS_TENANT_ID`. |
+| **Your DIGIT role is not allowed to do this** | Your roles lack that action (e.g. `_update/<schemaCode>` or audit search). Ask a DIGIT admin to grant it. |
+| **MDMS not reachable** | Check `BASE_URL` and `MDMS_CONTEXT_PATH` in `.env`, and that the cluster is up. |
 | `permission denied … docker.sock` (Linux) | Log out and back in after being added to the `docker` group, or run `newgrp docker`. |
-| `git push` rejected (`fetch first`) when pushing code | The tool pushes data commits to `main`. Run `git pull --rebase origin main` before committing code. |
+| History tab: **History is not available** | The cluster's mdms-v2 has no `/v2/_history` yet, or audit-service is not recording MDMS changes. Editing and publishing still work. |
 | Port 8085 is busy | Set `LEDGER_PORT=<free port>` in `.env`. |
 
 macOS support (`docker-compose.mac.yml`) has not been tested on a Mac yet. Please report anything that doesn't work.

@@ -2,7 +2,7 @@
 # Local setup for the MDMS Ledger tool.
 #
 # Checks every prerequisite and installs only what is missing:
-#   required:   git, Docker + Compose v2, an SSH key GitHub accepts, git user.name/email
+#   required:   git, Docker + Compose v2
 #   dev tools:  JDK 17, Maven, Node.js 20   (only needed to build/test outside Docker)
 #
 # Supported: Ubuntu / Debian (apt) and macOS (Homebrew). Safe to run again at any time.
@@ -15,12 +15,10 @@
 
 set -euo pipefail
 
-REPO_SSH_URL="git@github.com:ritikegov/mdms-ledger.git"
+REPO_URL="https://github.com/ritikegov/mdms-ledger.git"
 CLONE_DIR="${HOME}/mdms-ledger"
 JAVA_MIN=17
 NODE_MIN=20
-# GitHub's published ED25519 host key fingerprint (docs.github.com: "GitHub's SSH key fingerprints").
-GITHUB_ED25519_FP="SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"
 
 CHECK_ONLY=false
 DEV_TOOLS=true
@@ -180,89 +178,16 @@ else
   fi
 fi
 
-# ---------------------------------------------------------------- git identity
-step "4. Git identity (used as the commit author for your changes)"
-GIT_NAME="$(git config --global user.name 2>/dev/null || true)"
-GIT_EMAIL="$(git config --global user.email 2>/dev/null || true)"
-if [ -n "$GIT_NAME" ] && [ -n "$GIT_EMAIL" ]; then ok "user.name / user.email set ($GIT_NAME)"
-elif [ "$CHECK_ONLY" = true ]; then miss "git user.name / user.email not set"; need
-else
-  [ -n "$GIT_NAME" ] || { printf '  Your full name: '; read -r GIT_NAME; git config --global user.name "$GIT_NAME"; }
-  [ -n "$GIT_EMAIL" ] || { printf '  Your email (the one on your GitHub account): '; read -r GIT_EMAIL; git config --global user.email "$GIT_EMAIL"; }
-  ok "git identity set"
-fi
-
-# ---------------------------------------------------------------- ssh key
-step "5. SSH key for GitHub"
-mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
-KEY="$HOME/.ssh/id_ed25519"
-if [ -f "$KEY" ]; then ok "key exists: $KEY"
-elif [ -f "$HOME/.ssh/id_rsa" ]; then KEY="$HOME/.ssh/id_rsa"; ok "key exists: $KEY"
-elif [ "$CHECK_ONLY" = true ]; then miss "no SSH key in ~/.ssh"; need
-else
-  echo "  creating an ed25519 key (you may set a passphrase, recommended)..."
-  ssh-keygen -t ed25519 -C "${GIT_EMAIL:-$(git config --global user.email 2>/dev/null || echo mdms-ledger)}" -f "$KEY"
-  ok "key created: $KEY"
-fi
-
-# GitHub host key, checked against GitHub's published fingerprint (not blindly trusted).
-touch "$HOME/.ssh/known_hosts"
-if ssh-keygen -F github.com -f "$HOME/.ssh/known_hosts" >/dev/null 2>&1; then ok "github.com is in known_hosts"
-elif [ "$CHECK_ONLY" = true ]; then miss "github.com host key not in known_hosts"; need
-else
-  scanned="$(ssh-keyscan -t ed25519 github.com 2>/dev/null)"
-  fp="$(echo "$scanned" | ssh-keygen -lf - 2>/dev/null | awk '{print $2}')"
-  if [ "$fp" = "$GITHUB_ED25519_FP" ]; then echo "$scanned" >> "$HOME/.ssh/known_hosts"; ok "github.com host key verified and added"
-  else die "github.com host key fingerprint '$fp' does not match GitHub's published $GITHUB_ED25519_FP - not adding it."; fi
-fi
-
-# Agent: the tool's container uses your ssh-agent, so the key must be loaded in it.
-if [ -f "$KEY" ]; then
-  # ssh-add -l exits 0 = keys loaded, 1 = agent running but empty, 2 = no agent reachable.
-  agent_rc=0; ssh-add -l >/dev/null 2>&1 || agent_rc=$?
-  if [ "$agent_rc" -eq 2 ]; then
-    warn "No ssh-agent in this shell. Desktop sessions (Ubuntu, macOS) start one at login; otherwise run: eval \"\$(ssh-agent -s)\" and re-run."
-    need
-  elif ssh-add -l 2>/dev/null | grep -q "$(ssh-keygen -lf "$KEY.pub" | awk '{print $2}')"; then ok "key loaded in ssh-agent"
-  elif [ "$CHECK_ONLY" = true ]; then miss "key not loaded in ssh-agent (ssh-add)"; need
-  else
-    if [ "$PLATFORM" = mac ]; then ssh-add --apple-use-keychain "$KEY" 2>/dev/null || ssh-add "$KEY"; else ssh-add "$KEY"; fi
-    ok "key added to ssh-agent"
-  fi
-fi
-
-# Does GitHub accept the key?
-GH_GREETING="$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 git@github.com 2>&1 || true)"
-GH_LOGIN="$(echo "$GH_GREETING" | sed -n 's/^Hi \([A-Za-z0-9-]*\)!.*/\1/p')"
-if [ -n "$GH_LOGIN" ]; then ok "GitHub accepts your key: @$GH_LOGIN"
-elif [ "$CHECK_ONLY" = true ]; then miss "GitHub does not accept your key yet"; need
-elif [ -f "$KEY.pub" ]; then
-  echo
-  echo "  Add this public key to GitHub: ${B}https://github.com/settings/ssh/new${N}"
-  echo "  (Title: anything, e.g. your laptop name. Key type: Authentication Key.)"
-  echo
-  cat "$KEY.pub"
-  echo
-  printf '  Press Enter once you have added it... '; read -r _ || true
-  GH_GREETING="$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 git@github.com 2>&1 || true)"
-  GH_LOGIN="$(echo "$GH_GREETING" | sed -n 's/^Hi \([A-Za-z0-9-]*\)!.*/\1/p')"
-  if [ -n "$GH_LOGIN" ]; then ok "GitHub accepts your key: @$GH_LOGIN"; else miss "GitHub still rejects the key: $GH_GREETING"; need; fi
-fi
-
 # ---------------------------------------------------------------- repo
-step "6. The repo"
+step "4. The repo"
 REPO_DIR=""
 here="$(cd "$(dirname "$0")" && pwd)"
 if [ -d "$here/mdms-leader-code" ] && git -C "$here" rev-parse >/dev/null 2>&1; then REPO_DIR="$here"
 elif [ -d "$CLONE_DIR/mdms-leader-code" ]; then REPO_DIR="$CLONE_DIR"; fi
 
 if [ -n "$REPO_DIR" ]; then ok "repo at $REPO_DIR"
-elif [ "$CHECK_ONLY" = true ]; then miss "repo not cloned ($REPO_SSH_URL)"; need
-elif [ -n "$GH_LOGIN" ]; then
-  if git ls-remote "$REPO_SSH_URL" >/dev/null 2>&1; then
-    git clone "$REPO_SSH_URL" "$CLONE_DIR" && REPO_DIR="$CLONE_DIR" && ok "cloned into $CLONE_DIR"
-  else miss "@$GH_LOGIN has no access to $REPO_SSH_URL - ask the repo owner to add you as a collaborator, then re-run."; need; fi
-else warn "Skipping clone until GitHub accepts your SSH key."; fi
+elif [ "$CHECK_ONLY" = true ]; then miss "repo not cloned ($REPO_URL)"; need
+else git clone "$REPO_URL" "$CLONE_DIR" && REPO_DIR="$CLONE_DIR" && ok "cloned into $CLONE_DIR"; fi
 
 if [ -n "$REPO_DIR" ]; then
   ENV_FILE="$REPO_DIR/mdms-leader-code/.env"
@@ -278,8 +203,8 @@ if [ "$MISSING" -gt 0 ]; then
   exit 1
 fi
 echo "  ${G}All set.${N} Next:"
-echo "    1. Edit ${REPO_DIR:-<repo>}/mdms-leader-code/.env (cluster name, MDMS URL, context path, tenant)."
-echo "    2. Port-forward MDMS (kubectl/k9s) or use the cluster URL + ACCESS_TOKEN."
+echo "    1. Edit ${REPO_DIR:-<repo>}/mdms-leader-code/.env (BASE_URL, MDMS context path, tenant)."
+echo "    2. Have your DIGIT employee username and password for that cluster ready."
 if [ "$PLATFORM" = mac ]; then
   echo "    3. cd ${REPO_DIR:-<repo>}/mdms-leader-code && docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d --build"
 else

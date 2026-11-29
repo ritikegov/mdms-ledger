@@ -7,6 +7,11 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import org.egov.mdms.ledger.auth.DigitSession;
 import org.egov.mdms.ledger.config.LedgerProperties;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -18,17 +23,22 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 class MdmsClientTest {
 
-    private static LedgerProperties props(String baseUrl, String token) {
-        return new LedgerProperties("qa",
-                new LedgerProperties.Mdms(baseUrl, "/mdms-v2", token, "pb", false, 2),
-                new LedgerProperties.Git("git@github.com:me/r.git", "main", "/tmp/w", "mdms-leader-data", null, "/tmp/kh"));
+    private final DigitSession session = mock(DigitSession.class);
+
+    private static LedgerProperties props(String baseUrl) {
+        return new LedgerProperties(baseUrl, new LedgerProperties.Mdms("/mdms-v2", "pb", 2), "/audit-service");
+    }
+
+    private MdmsClient client(RestClient.Builder builder, String baseUrl) {
+        when(session.accessToken()).thenReturn("secret");
+        return new MdmsClient(builder, new ObjectMapper(), props(baseUrl), session);
     }
 
     @Test
     void pagesThroughDataAndSendsTokenForDomain() {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-        MdmsClient client = new MdmsClient(builder, new ObjectMapper(), props("https://qa.digit.org", "secret"));
+        MdmsClient client = client(builder, "https://qa.digit.org");
 
         server.expect(requestTo("https://qa.digit.org/mdms-v2/v2/_search"))
                 .andExpect(jsonPath("$.RequestInfo.authToken").value("secret"))
@@ -43,24 +53,40 @@ class MdmsClientTest {
     }
 
     @Test
-    void localhostDoesNotSendToken() {
+    void expiredTokenEndsTheSession() {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-        MdmsClient client = new MdmsClient(builder, new ObjectMapper(), props("http://localhost:8094", "ignored"));
+        MdmsClient client = client(builder, "https://qa.digit.org");
+        when(session.expired()).thenReturn(new DigitSession.NotLoggedIn("expired"));
 
-        server.expect(requestTo("http://localhost:8094/mdms-v2/schema/v1/_search"))
-                .andExpect(jsonPath("$.RequestInfo.authToken").doesNotExist())
-                .andRespond(withSuccess("{\"SchemaDefinitions\":[{\"code\":\"a.b\"}]}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo("https://qa.digit.org/mdms-v2/schema/v1/_search"))
+                .andRespond(withStatus(HttpStatus.UNAUTHORIZED).contentType(MediaType.APPLICATION_JSON).body(
+                        "{\"Errors\":[{\"code\":\"CustomException\",\"message\":\"400 on POST request for \\\"http://egov-user.egov:8080/user/_details\\\"\"}]}"));
 
-        assertThat(client.searchSchemas("pb")).hasSize(1);
-        server.verify();
+        assertThatThrownBy(() -> client.searchSchemas("pb")).isInstanceOf(DigitSession.NotLoggedIn.class);
+        verify(session).expired();
+    }
+
+    @Test
+    void actionTheRoleLacksIsRefusedButKeepsTheSession() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        MdmsClient client = client(builder, "https://qa.digit.org");
+
+        server.expect(requestTo("https://qa.digit.org/mdms-v2/v2/_count"))
+                .andRespond(withStatus(HttpStatus.UNAUTHORIZED).contentType(MediaType.APPLICATION_JSON).body(
+                        "{\"Errors\":[{\"code\":\"CustomException\",\"message\":\"You are not authorized to access this resource\"}]}"));
+
+        assertThatThrownBy(() -> client.count("pb", "HCM.Types"))
+                .isInstanceOfSatisfying(MdmsException.class, e -> assertThat(e.notAllowed()).isTrue());
+        org.mockito.Mockito.verify(session, org.mockito.Mockito.never()).expired();
     }
 
     @Test
     void surfacesMdmsErrorCodes() {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-        MdmsClient client = new MdmsClient(builder, new ObjectMapper(), props("https://qa.digit.org", "t"));
+        MdmsClient client = client(builder, "https://qa.digit.org");
 
         server.expect(requestTo("https://qa.digit.org/mdms-v2/v2/_search"))
                 .andRespond(withStatus(HttpStatus.BAD_REQUEST).contentType(MediaType.APPLICATION_JSON)
@@ -70,5 +96,52 @@ class MdmsClientTest {
                 .isInstanceOf(MdmsException.class)
                 .hasMessageContaining("HTTP 400")
                 .hasMessageContaining("INVALID_TENANT: bad tenant");
+    }
+
+    @Test
+    void noOwnRowsWhenSearchFallsBackToAParentTenant() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        MdmsClient client = client(builder, "http://localhost:8094");
+
+        server.expect(requestTo("http://localhost:8094/mdms-v2/v2/_search"))
+                .andExpect(jsonPath("$.MdmsCriteria.limit").value(1))
+                .andRespond(withSuccess("{\"mdms\":[{\"tenantId\":\"pb\"}]}", MediaType.APPLICATION_JSON));
+
+        assertThat(client.hasOwnRows("pb.amritsar", "HCM.Types")).isFalse();
+        server.verify();
+    }
+
+    @Test
+    void countsTheTenantsOwnRecords() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        MdmsClient client = client(builder, "http://localhost:8094");
+
+        server.expect(requestTo("http://localhost:8094/mdms-v2/v2/_search"))
+                .andRespond(withSuccess("{\"mdms\":[{\"tenantId\":\"pb.amritsar\"}]}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo("http://localhost:8094/mdms-v2/v2/_count"))
+                .andExpect(jsonPath("$.MdmsCriteria.tenantId").value("pb.amritsar"))
+                .andRespond(withSuccess("{\"totalCount\":7}", MediaType.APPLICATION_JSON));
+
+        assertThat(client.hasOwnRows("pb.amritsar", "HCM.Types")).isTrue();
+        assertThat(client.count("pb.amritsar", "HCM.Types")).isEqualTo(7);
+        server.verify();
+    }
+
+    @Test
+    void writesCarryTheTokenAndNoUserSoTheGatewaySetsIt() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        MdmsClient client = client(builder, "https://qa.digit.org");
+        ObjectMapper json = new ObjectMapper();
+
+        server.expect(requestTo("https://qa.digit.org/mdms-v2/v2/_update/HCM.Types"))
+                .andExpect(jsonPath("$.RequestInfo.authToken").value("secret"))
+                .andExpect(jsonPath("$.RequestInfo.userInfo").doesNotExist())
+                .andRespond(withSuccess("{\"mdms\":[{\"id\":\"1\"}]}", MediaType.APPLICATION_JSON));
+
+        client.update(json.createObjectNode().put("schemaCode", "HCM.Types"));
+        server.verify();
     }
 }

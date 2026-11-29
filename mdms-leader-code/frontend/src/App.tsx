@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api, type SchemaSummary, type Status, type SyncJob } from './api';
+import { api, LOGGED_OUT, type SchemaSummary, type Status } from './api';
 import { envColor } from './util';
 import { Header } from './components/Header';
+import { Login } from './components/Login';
 import { Sidebar, type Selection } from './components/Sidebar';
 import { RecordPanel } from './components/RecordPanel';
 import { SidebarResizer, useSidebarWidth } from './components/SidebarResizer';
@@ -10,14 +11,12 @@ import type { Notice } from './components/EditTab';
 export function App() {
   const [status, setStatus] = useState<Status | null>(null);
   const [statusError, setStatusError] = useState<string | null>(null);
-  const [sync, setSync] = useState<SyncJob | null>(null);
+  // Why the login screen is showing again (e.g. the session expired).
+  const [loggedOutReason, setLoggedOutReason] = useState<string | null>(null);
   const [schemas, setSchemas] = useState<SchemaSummary[] | null>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [recordsVersion, setRecordsVersion] = useState(0);
   const [sidebarWidth, setSidebarWidth] = useSidebarWidth();
-  // The build this page was loaded from, and whether a newer one is running now.
-  const loadedVersion = useRef<string | null>(null);
-  const [newVersion, setNewVersion] = useState(false);
   // Result of the last publish; cleared when another record is opened.
   const [published, setPublished] = useState<Notice | null>(null);
   // Your version has edits that are not published yet.
@@ -45,74 +44,75 @@ export function App() {
   const loadStatus = useCallback(() => {
     api.status().then((s) => {
       setStatus(s);
-      setSync(s.lastSync);
       setStatusError(null);
-      if (s.toolVersion) {
-        loadedVersion.current ??= s.toolVersion;
-        if (s.toolVersion !== loadedVersion.current) setNewVersion(true);
-      }
     })
       .catch((e) => setStatusError(e.message));
   }, []);
   const loadSchemas = useCallback(() => {
-    api.schemas().then(setSchemas).catch(() => setSchemas([]));
+    api.schemas().then(setSchemas).catch((e) => {
+      setSchemas([]);
+      setStatusError(`Could not load schemas: ${e.message}`);
+    });
   }, []);
 
   useEffect(() => {
     loadStatus();
-    loadSchemas();
     const t = setInterval(loadStatus, 15000);
-    return () => clearInterval(t);
-  }, [loadStatus, loadSchemas]);
+    const onLoggedOut = (e: Event) => {
+      setLoggedOutReason((e as CustomEvent<string>).detail ?? null);
+      loadStatus();
+    };
+    window.addEventListener(LOGGED_OUT, onLoggedOut);
+    return () => {
+      clearInterval(t);
+      window.removeEventListener(LOGGED_OUT, onLoggedOut);
+    };
+  }, [loadStatus]);
+
+  const loggedIn = !!status?.user;
+  useEffect(() => {
+    if (loggedIn) {
+      loadSchemas();
+    } else {
+      unsaved.current = false;
+      setSchemas(null);
+      setSelection(null);
+      setPublished(null);
+    }
+  }, [loggedIn, loadSchemas]);
+
+  const logout = () => {
+    if (unsaved.current && !window.confirm('Log out and discard your unpublished changes?')) return;
+    setLoggedOutReason(null);
+    api.logout().finally(loadStatus);
+  };
 
   useEffect(() => {
     if (status) document.documentElement.style.setProperty('--env', envColor(status.clusterEnv));
     if (status) document.title = `MDMS Ledger (${status.clusterEnv})`;
   }, [status?.clusterEnv]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Follow a running sync until it finishes, then reload what it changed.
-  useEffect(() => {
-    if (sync?.state !== 'RUNNING') return;
-    const t = setInterval(() => {
-      api.syncStatus().then((j) => {
-        setSync(j);
-        if (j && j.state !== 'RUNNING') {
-          loadSchemas();
-          loadStatus();
-          setRecordsVersion((v) => v + 1);
-        }
-      });
-    }, 2000);
-    return () => clearInterval(t);
-  }, [sync?.state, loadSchemas, loadStatus]);
-
-  const startSync = () => api.startSync().then(setSync).catch((e) => setStatusError(e.message));
+  if (status && !status.user) {
+    return (
+      <div className="app">
+        <div className="env-band" />
+        <Header status={status} onLogout={logout} />
+        <main className="main"><Login status={status} reason={loggedOutReason ?? status.sessionEnded ?? null}
+          onLoggedIn={() => { setLoggedOutReason(null); setStatusError(null); loadStatus(); }} /></main>
+      </div>
+    );
+  }
 
   return (
     <div className="app">
       <div className="env-band" />
-      <Header status={status} sync={sync} onSync={startSync}
-        onRecheckAccess={() => api.checkAccess().then(loadStatus)} />
+      <Header status={status} onLogout={logout} />
       <div className="body" style={{ '--sidebar-w': `${sidebarWidth}px` } as React.CSSProperties}>
         <Sidebar env={status?.clusterEnv ?? ''} schemas={schemas} selection={selection} recordsVersion={recordsVersion}
-          onSelect={select} onSync={startSync} />
+          onSelect={select} />
         <SidebarResizer width={sidebarWidth} onResize={setSidebarWidth} />
         <main className="main">
-          {newVersion && (
-            <div className="tab-body" style={{ flex: 'none' }}>
-              <div className="notice" role="status">
-                <p>A newer version of this tool is running. Reload the page to use it
-                  (publish or copy any unpublished edits first).</p>
-                <div className="row">
-                  <button type="button" className="btn small" onClick={() => window.location.reload()}>Reload</button>
-                </div>
-              </div>
-            </div>
-          )}
           {statusError && <div className="tab-body" style={{ flex: 'none' }}><div className="notice bad"><p>{statusError}</p></div></div>}
-          {sync?.state === 'FAILED' && (
-            <div className="tab-body" style={{ flex: 'none' }}><div className="notice bad"><p>Last sync failed: {sync.message}</p></div></div>
-          )}
           {published && (
             <div className="tab-body" style={{ flex: 'none', paddingBottom: 0 }}>
               <div className={`notice ${published.tone}`} role="status"><p>{published.text}</p></div>
@@ -127,14 +127,8 @@ export function App() {
               tenantId={selection.tenantId}
               uniqueIdentifier={selection.uniqueIdentifier}
               onUnsavedChange={(u) => { unsaved.current = u; }}
-              onSchemaSynced={() => {
-                loadSchemas();
-                setRecordsVersion((v) => v + 1);
-              }}
               onPublished={(uid, result) => {
                 setPublished(result);
-                loadSchemas();
-                loadStatus();
                 setRecordsVersion((v) => v + 1);
                 if (selection.uniqueIdentifier === null) setSelection({ ...selection, uniqueIdentifier: uid });
               }}
@@ -144,7 +138,7 @@ export function App() {
               <h2>Pick a record to review or change</h2>
               <p>Choose a schema and a record on the left. You can compare it with any earlier version,
                 paste new JSON, see exactly what changes, and publish it to {status?.clusterEnv ?? 'the cluster'} with
-                your GitHub name on the change.</p>
+                your DIGIT user on the change.</p>
             </div>
           )}
         </main>

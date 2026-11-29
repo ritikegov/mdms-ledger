@@ -9,60 +9,52 @@ export interface Key {
   uniqueIdentifier?: string;
 }
 
-export interface SyncJob {
-  id: string;
-  state: 'RUNNING' | 'SUCCEEDED' | 'FAILED';
-  clusterEnv: string;
-  startedBy: string;
-  startedAt: string;
-  finishedAt: string | null;
-  tenants: string[];
-  schemas: number;
-  records: number;
-  added: number;
-  modified: number;
-  removed: number;
-  commitSha: string | null;
-  message: string;
-}
-
 export interface Status {
   clusterEnv: string;
-  /** Which build of the tool is running; changes when the launcher swaps in new code. */
-  toolVersion?: string;
-  dataFolder: string;
-  mdms: { url: string; tenantId: string; authMode: 'localhost' | 'access-token'; reachable: boolean; error?: string };
-  github: { repo: string; branch: string; ready: boolean; login: string | null; error: string | null };
-  lastSync: SyncJob | null;
-  pendingLedgerCommits: number;
+  /** reachable is only known once logged in. */
+  mdms: { url: string; tenantId: string; reachable?: boolean; error?: string };
+  /** null until the user logs in with their DIGIT username and password. */
+  user: User | null;
+  /** Why the last session ended (e.g. it expired), when no one is logged in. */
+  sessionEnded?: string | null;
+}
+
+export interface User {
+  uuid: string;
+  userName: string;
+  name: string | null;
+  tenantId: string;
+  roles: string[];
 }
 
 export interface SchemaSummary {
   schemaCode: string;
   schemaTenantId: string | null;
-  recordsByTenant: Record<string, number>;
 }
 
 export interface HistoryEntry {
-  sha: string;
-  authorName: string;
-  authorEmail: string;
-  date: string;
-  subject: string;
-  /** What the person wrote when publishing (empty for most syncs). */
-  note: string;
-  trailers: Record<string, string>;
+  id: string | null;
+  operation: 'CREATE' | 'UPDATE' | 'UPSERT' | 'CURRENT_SNAPSHOT' | string;
+  changedBy: string | null;
+  date: string | null;
+  isActive: boolean | null;
+  data: Row | null;
+  integrityHash: string | null;
 }
 
-/** An MDMS row (data record) or schema definition, as stored in the ledger. */
+export interface HistoryView {
+  entries: HistoryEntry[];
+  baselineMissing: boolean;
+  truncated: boolean;
+  unavailable: string | null;
+}
+
 export type Row = Record<string, any>;
 
 export interface RecordView {
   key: Key;
-  ledger: { content: Row; lastChange: HistoryEntry | null } | null;
   server: Row | null;
   serverError: string | null;
-  inSync: boolean;
 }
 
 export interface Problem {
@@ -85,13 +77,11 @@ export interface PublishRequest {
   schemaCode: string;
   uniqueIdentifier?: string;
   baseLastModifiedTime?: number;
-  note?: string;
 }
 
 export interface PublishResult {
-  status: 'PUBLISHED' | 'PENDING_LEDGER' | 'UNCONFIRMED';
+  status: 'PUBLISHED' | 'UNCONFIRMED';
   record: Row | null;
-  commitSha: string | null;
   message: string;
 }
 
@@ -102,16 +92,25 @@ export class ApiError extends Error {
   }
 }
 
+export const LOGGED_OUT = 'ledger:logged-out';
+
 async function call<T>(method: string, url: string, body?: string): Promise<T> {
   const res = await fetch(url, {
     method,
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    // X-Ledger: the backend accepts changes only from the tool's own page.
+    headers: body ? { 'Content-Type': 'application/json', 'X-Ledger': '1' } : { 'X-Ledger': '1' },
     body,
   });
   if (res.status === 204) return null as T;
   const text = await res.text();
   const parsed = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new ApiError(res.status, parsed ?? {});
+  if (!res.ok) {
+    // The session expired or was never opened: the app shows the login screen.
+    if (res.status === 401 && parsed?.code === 'NOT_LOGGED_IN') {
+      window.dispatchEvent(new CustomEvent(LOGGED_OUT, { detail: parsed.message }));
+    }
+    throw new ApiError(res.status, parsed ?? {});
+  }
   return parsed as T;
 }
 
@@ -129,16 +128,13 @@ function withRawData(fields: object, rawData: string | null): string {
 
 export const api = {
   status: () => call<Status>('GET', '/api/status'),
-  checkAccess: () => call<unknown>('POST', '/api/access/check'),
-  startSync: () => call<SyncJob>('POST', '/api/sync'),
-  syncStatus: () => call<SyncJob | null>('GET', '/api/sync'),
-  /** Syncs one schema (its definition and records at every tenant) and waits for it. */
-  syncSchema: (schemaCode: string) => call<SyncJob>('POST', '/api/sync/schema', JSON.stringify({ schemaCode })),
+  login: (username: string, password: string) => call<User>('POST', '/api/login', JSON.stringify({ username, password })),
+  logout: () => call<void>('POST', '/api/logout'),
   schemas: () => call<SchemaSummary[]>('GET', '/api/schemas'),
+  tenants: (schemaCode: string) => call<Record<string, number>>('GET', `/api/tenants?${qs({ schemaCode })}`),
   records: (tenantId: string, schemaCode: string) => call<string[]>('GET', `/api/records?${qs({ tenantId, schemaCode })}`),
   record: (key: Key) => call<RecordView>('GET', `/api/record?${qs(key)}`),
-  history: (key: Key) => call<HistoryEntry[]>('GET', `/api/history?${qs(key)}`),
-  version: (key: Key, sha: string) => call<Row | null>('GET', `/api/version?${qs({ ...key, sha })}`),
+  history: (key: Key) => call<HistoryView>('GET', `/api/history?${qs(key)}`),
   validate: (tenantId: string, schemaCode: string, existingUniqueIdentifier: string | undefined, rawData: string) =>
     call<ValidationResult>('POST', '/api/validate', withRawData({ tenantId, schemaCode, existingUniqueIdentifier }, rawData)),
   publish: (req: PublishRequest, rawData: string | null) =>

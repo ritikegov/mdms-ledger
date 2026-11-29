@@ -3,10 +3,7 @@ package org.egov.mdms.ledger.api;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import org.egov.mdms.ledger.access.AccessService.AccessDeniedException;
-import org.egov.mdms.ledger.git.GitException;
-import org.egov.mdms.ledger.git.LedgerRepository.LockHeldException;
-import org.egov.mdms.ledger.git.LedgerRepository.WorkspaceBusyException;
+import org.egov.mdms.ledger.auth.DigitSession;
 import org.egov.mdms.ledger.mdms.MdmsException;
 import org.egov.mdms.ledger.publish.PublishException;
 import org.springframework.http.HttpStatus;
@@ -18,21 +15,24 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
-    @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<Map<String, Object>> accessDenied(AccessDeniedException e) {
-        return error(HttpStatus.FORBIDDEN, "GITHUB_ACCESS_DENIED", e.getMessage());
-    }
-
     @ExceptionHandler(MdmsException.class)
     public ResponseEntity<Map<String, Object>> mdms(MdmsException e) {
-        boolean auth = e.getHttpStatus() == 401 || e.getHttpStatus() == 403;
-        return error(auth ? HttpStatus.UNAUTHORIZED : HttpStatus.BAD_GATEWAY, "MDMS_ERROR",
-                auth ? "MDMS rejected the ACCESS_TOKEN (expired?). Update it in .env and restart. " + e.getMessage() : e.getMessage());
+        ResponseEntity<Map<String, Object>> response = e.notAllowed()
+                ? error(HttpStatus.FORBIDDEN, "NOT_ALLOWED", e.explain())
+                : error(HttpStatus.BAD_GATEWAY, "DIGIT_ERROR", e.explain());
+        response.getBody().put("path", e.getPath());
+        response.getBody().put("digitStatus", e.getHttpStatus());
+        return response;
     }
 
-    @ExceptionHandler(GitException.class)
-    public ResponseEntity<Map<String, Object>> git(GitException e) {
-        return error(HttpStatus.BAD_GATEWAY, "GIT_ERROR", e.getMessage());
+    @ExceptionHandler(DigitSession.NotLoggedIn.class)
+    public ResponseEntity<Map<String, Object>> notLoggedIn(DigitSession.NotLoggedIn e) {
+        return error(HttpStatus.UNAUTHORIZED, "NOT_LOGGED_IN", e.getMessage());
+    }
+
+    @ExceptionHandler(DigitSession.LoginFailed.class)
+    public ResponseEntity<Map<String, Object>> loginFailed(DigitSession.LoginFailed e) {
+        return error(HttpStatus.UNAUTHORIZED, "LOGIN_FAILED", e.getMessage());
     }
 
     @ExceptionHandler(PublishException.Invalid.class)
@@ -47,19 +47,6 @@ public class ApiExceptionHandler {
         ResponseEntity<Map<String, Object>> response = error(HttpStatus.CONFLICT, "CONFLICT", e.getMessage());
         response.getBody().put("current", e.current());
         return response;
-    }
-
-    @ExceptionHandler(LockHeldException.class)
-    public ResponseEntity<Map<String, Object>> locked(LockHeldException e) {
-        ResponseEntity<Map<String, Object>> response = error(HttpStatus.LOCKED, "RECORD_LOCKED", e.getMessage());
-        response.getBody().put("heldBy", e.heldBy());
-        response.getBody().put("since", e.since().toString());
-        return response;
-    }
-
-    @ExceptionHandler(WorkspaceBusyException.class)
-    public ResponseEntity<Map<String, Object>> busy(WorkspaceBusyException e) {
-        return error(HttpStatus.CONFLICT, "BUSY", e.getMessage());
     }
 
     @ExceptionHandler(PublishException.NotFound.class)

@@ -7,50 +7,37 @@ import org.junit.jupiter.api.Test;
 
 class LedgerPropertiesTest {
 
-    private static LedgerProperties props(String env, String baseUrl, String contextPath, String token, boolean docker) {
-        return new LedgerProperties(env,
-                new LedgerProperties.Mdms(baseUrl, contextPath, token, "pb", docker, 500),
-                new LedgerProperties.Git("git@github.com:me/mdms-ledger.git", "main", "/tmp/w", "mdms-leader-data", null, "/tmp/kh"));
+    private static LedgerProperties props(String baseUrl, String contextPath) {
+        return new LedgerProperties(baseUrl, new LedgerProperties.Mdms(contextPath, "pb", 500), "/audit-service");
     }
 
     @Test
-    void domainUrlUsesTokenAndContextPath() {
-        LedgerProperties p = props("qa", "https://unified-dev.digit.org/", "/mdms-v2/", "tok", false);
-        assertThat(p.usesAccessToken()).isTrue();
+    void servicesAreReachedThroughTheGateway() {
+        LedgerProperties p = props("https://unified-dev.digit.org/", "/mdms-v2/");
+        assertThat(p.gatewayUrl()).isEqualTo("https://unified-dev.digit.org");
         assertThat(p.mdmsRootUrl()).isEqualTo("https://unified-dev.digit.org/mdms-v2");
-        assertThat(p.envDataDir()).isEqualTo("mdms-leader-data/qa");
+        assertThat(p.auditRootUrl()).isEqualTo("https://unified-dev.digit.org/audit-service");
+    }
+
+    @Test
+    void clusterNameComesFromTheDomain() {
+        assertThat(props("https://unified-dev.digit.org", "/m").clusterEnvName()).isEqualTo("unified-dev");
+        assertThat(props("https://UNIFIED-QA.digit.org/", "/m").clusterEnvName()).isEqualTo("unified-qa");
+        assertThat(props("http://localhost:18200", "/m").clusterEnvName()).isEqualTo("localhost");
+        assertThat(props("http://10.0.0.5:8080", "/m").clusterEnvName()).isEqualTo("10.0.0.5");
     }
 
     @Test
     void contextPathDiffersPerCluster() {
-        assertThat(props("dev", "https://x.digit.org", "mdms-v2-dev", "t", false).mdmsRootUrl())
-                .isEqualTo("https://x.digit.org/mdms-v2-dev");
-        assertThat(props("dev", "https://x.digit.org", "", "t", false).mdmsRootUrl())
-                .isEqualTo("https://x.digit.org");
+        assertThat(props("https://x.digit.org", "mdms-v2-dev").mdmsRootUrl()).isEqualTo("https://x.digit.org/mdms-v2-dev");
+        assertThat(props("https://x.digit.org", "").mdmsRootUrl()).isEqualTo("https://x.digit.org");
     }
 
     @Test
-    void localhostIgnoresTokenAndIsRewrittenInsideDocker() {
-        LedgerProperties p = props("dev", "http://localhost:8094", "/mdms-v2", null, true);
-        assertThat(p.usesAccessToken()).isFalse();
-        assertThat(p.mdmsRootUrl()).isEqualTo("http://host.docker.internal:8094/mdms-v2");
-        assertThat(props("dev", "http://127.0.0.1:8094", "/mdms-v2", null, false).mdmsRootUrl())
-                .isEqualTo("http://127.0.0.1:8094/mdms-v2");
-    }
-
-    @Test
-    void domainWithoutTokenFailsFast() {
-        assertThatThrownBy(() -> props("qa", "https://unified-qa.digit.org", "/mdms-v2", "", false))
-                .hasMessageContaining("ACCESS_TOKEN is required");
-    }
-
-    @Test
-    void rejectsBadEnvNameAndHttpsRepo() {
-        assertThatThrownBy(() -> props("QA env", "http://localhost:1", "/m", null, false))
-                .hasMessageContaining("CLUSTER_ENV_NAME");
-        assertThatThrownBy(() -> new LedgerProperties("qa",
-                new LedgerProperties.Mdms("http://localhost:1", "/m", null, "pb", false, 10),
-                new LedgerProperties.Git("https://github.com/me/r.git", "main", "/w", "d", null, "/k")))
-                .hasMessageContaining("SSH URL");
+    void badConfigFailsFast() {
+        assertThatThrownBy(() -> props("", "/m")).hasMessageContaining("BASE_URL is not set");
+        assertThatThrownBy(() -> props("unified-dev.digit.org", "/m")).hasMessageContaining("BASE_URL must be");
+        assertThatThrownBy(() -> new LedgerProperties("https://x.digit.org", new LedgerProperties.Mdms("/m", "", 1), "/a"))
+                .hasMessageContaining("MDMS_TENANT_ID");
     }
 }

@@ -1,6 +1,6 @@
 server:
   port: 8080
-  # On restart (e.g. the launcher switching to newer code) let an in-flight publish finish.
+  # On restart let an in-flight publish finish.
   shutdown: graceful
 
 spring:
@@ -8,9 +8,8 @@ spring:
     name: mdms-ledger
   lifecycle:
     timeout-per-shutdown-phase: 90s
-  # Browsers must re-check the UI on every load (a cheap 304 when unchanged): the launcher swaps
-  # in new versions while people keep the tool open, and a cached index.html would keep running
-  # the old version.
+  # Browsers must re-check the UI on every load (a cheap 304 when unchanged), so a rebuilt tool
+  # is picked up on the next reload instead of a cached index.html running the old version.
   web:
     resources:
       cache:
@@ -19,18 +18,9 @@ spring:
 
 # Every value comes from the developer's local .env (see ../.env.example).
 ledger:
-  cluster-env-name: ${CLUSTER_ENV_NAME:}
+  base-url: ${BASE_URL:}
+  audit-context-path: ${AUDIT_CONTEXT_PATH:/audit-service}
   mdms:
-    base-url: ${BASE_URL_MDMS_V2:}
     context-path: ${MDMS_CONTEXT_PATH:/mdms-v2}
-    access-token: ${ACCESS_TOKEN:}
     tenant-id: ${MDMS_TENANT_ID:}
-    running-in-docker: ${RUNNING_IN_DOCKER:false}
     page-size: ${MDMS_PAGE_SIZE:500}
-  git:
-    repo: ${GITHUB_REPO:}
-    branch: ${GITHUB_BRANCH:main}
-    work-dir: ${LEDGER_WORK_DIR:./.ledger-work/repo}
-    data-root: mdms-leader-data
-    host-known-hosts: ${HOST_KNOWN_HOSTS:}
-    local-known-hosts: ${LEDGER_KNOWN_HOSTS:./.ledger-work/known_hosts}

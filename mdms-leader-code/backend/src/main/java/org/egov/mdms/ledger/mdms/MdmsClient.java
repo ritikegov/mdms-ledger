@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
+import org.egov.mdms.ledger.auth.DigitSession;
 import org.egov.mdms.ledger.config.LedgerProperties;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -20,24 +23,29 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /**
  * Thin client over the existing MDMS-v2 HTTP API. Records are kept as raw JSON so
- * nothing is lost or reshaped on the way into Git.
+ * nothing is lost or reshaped on the way to the editor.
  */
 @Component
 public class MdmsClient {
 
+    private static final Logger log = LoggerFactory.getLogger(MdmsClient.class);
     private static final String API_ID = "mdms-ledger";
 
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
     private final LedgerProperties properties;
+    private final DigitSession session;
+    private final String servicePath;
 
-    public MdmsClient(RestClient.Builder builder, ObjectMapper objectMapper, LedgerProperties properties) {
+    public MdmsClient(RestClient.Builder builder, ObjectMapper objectMapper, LedgerProperties properties, DigitSession session) {
         this.restClient = builder.baseUrl(properties.mdmsRootUrl()).build();
-        // Exact decimals: 0.10 must stay 0.10 in the snapshot, not become 0.1 or 0.1000000001.
+        // Exact decimals: 0.10 must stay 0.10 in the editor, not become 0.1 or 0.1000000001.
         this.objectMapper = objectMapper.copy()
                 .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
                 .setNodeFactory(JsonNodeFactory.withExactBigDecimals(true));
         this.properties = properties;
+        this.session = session;
+        this.servicePath = java.net.URI.create(properties.mdmsRootUrl()).getPath();
     }
 
     /** All schema definitions of a tenant (schemas live at state level). */
@@ -127,6 +135,28 @@ public class MdmsClient {
         return null;
     }
 
+    // MDMS search and count fall back to a parent tenant, so one row is read to check the tenant.
+    public boolean hasOwnRows(String tenantId, String schemaCode) {
+        ObjectNode probe = objectMapper.createObjectNode()
+                .put("tenantId", tenantId)
+                .put("schemaCode", schemaCode)
+                .put("limit", 1);
+        ObjectNode probeBody = requestWithInfo();
+        probeBody.set("MdmsCriteria", probe);
+        JsonNode rows = post("/v2/_search", probeBody).path("mdms");
+        return !rows.isEmpty() && tenantId.equals(rows.get(0).path("tenantId").asText());
+    }
+
+    /** Rows at a tenant; call only when {@link #hasOwnRows} is true, since MDMS counts the parent's otherwise. */
+    public long count(String tenantId, String schemaCode) {
+        ObjectNode criteria = objectMapper.createObjectNode()
+                .put("tenantId", tenantId)
+                .put("schemaCode", schemaCode);
+        ObjectNode body = requestWithInfo();
+        body.set("MdmsCriteria", criteria);
+        return post("/v2/_count", body).path("totalCount").asLong(0);
+    }
+
     /** Count of active rows with these unique identifiers at a tenant (for x-ref-schema checks). */
     public int countExisting(String tenantId, String schemaCode, List<String> uniqueIdentifiers) {
         ObjectNode criteria = objectMapper.createObjectNode()
@@ -146,35 +176,26 @@ public class MdmsClient {
         return found;
     }
 
-    /** Submits a create. MDMS persists asynchronously, so the caller must confirm by reading back. */
-    public JsonNode create(JsonNode mdms, String actorLogin) {
-        return write("/v2/_create/", mdms, actorLogin);
+    // The gateway sets the token's user, which MDMS records as createdBy/lastModifiedBy.
+    public JsonNode create(JsonNode mdms) {
+        return write("/v2/_create/", mdms);
     }
 
-    /** Submits an update. MDMS persists asynchronously, so the caller must confirm by reading back. */
-    public JsonNode update(JsonNode mdms, String actorLogin) {
-        return write("/v2/_update/", mdms, actorLogin);
+    public JsonNode update(JsonNode mdms) {
+        return write("/v2/_update/", mdms);
     }
 
-    private JsonNode write(String pathPrefix, JsonNode mdms, String actorLogin) {
+    private JsonNode write(String pathPrefix, JsonNode mdms) {
         ObjectNode body = requestWithInfo();
-        // MDMS stamps userInfo.uuid into createdBy/lastModifiedBy. Through the gateway it is
-        // replaced by the token's user; on a port-forward it records the GitHub login.
-        ObjectNode userInfo = ((ObjectNode) body.get("RequestInfo")).putObject("userInfo");
-        userInfo.put("uuid", "github:" + actorLogin)
-                .put("userName", actorLogin)
-                .put("type", "EMPLOYEE")
-                .put("tenantId", properties.mdms().tenantId());
         body.set("Mdms", mdms);
         JsonNode response = post(pathPrefix + mdms.path("schemaCode").asText(), body).path("mdms");
         return response.isArray() && !response.isEmpty() ? response.get(0) : null;
     }
 
     private ObjectNode requestWithInfo() {
-        ObjectNode requestInfo = objectMapper.createObjectNode().put("apiId", API_ID);
-        if (properties.usesAccessToken()) {
-            requestInfo.put("authToken", properties.mdms().accessToken());
-        }
+        ObjectNode requestInfo = objectMapper.createObjectNode()
+                .put("apiId", API_ID)
+                .put("authToken", session.accessToken());
         ObjectNode body = objectMapper.createObjectNode();
         body.set("RequestInfo", requestInfo);
         return body;
@@ -194,24 +215,27 @@ public class MdmsClient {
                     .body(String.class);
             return response == null || response.isBlank() ? objectMapper.createObjectNode() : objectMapper.readTree(response);
         } catch (RestClientResponseException e) {
-            throw new MdmsException(path, e.getStatusCode().value(), describeErrors(e.getResponseBodyAsString()));
+            int status = e.getStatusCode().value();
+            String responseBody = e.getResponseBodyAsString();
+            if (status == 401 || status == 403) {
+                log.warn("DIGIT refused {}{} with HTTP {}: {}", servicePath, path, status, describeErrors(responseBody));
+                if (status == 401 && DigitSession.isInvalidToken(responseBody)) {
+                    throw session.expired();
+                }
+                if (status == 401 && DigitSession.isLoginCheckDown(responseBody)) {
+                    throw new MdmsException(servicePath + path, 503,
+                            "the gateway could not reach DIGIT's user service to check your login. Try again shortly.");
+                }
+            }
+            throw new MdmsException(servicePath + path, status, describeErrors(responseBody));
         } catch (JsonProcessingException e) {
-            throw new MdmsException(path, 0, "response is not valid JSON: " + e.getOriginalMessage());
+            throw new MdmsException(servicePath + path, 0, "response is not valid JSON: " + e.getOriginalMessage());
         } catch (RuntimeException e) {
-            throw new MdmsException(path, 0, e.getMessage() + portForwardHint(e));
+            throw new MdmsException(servicePath + path, 0, e.getMessage());
         }
     }
 
-    /** In localhost mode, "connection refused" almost always means the port-forward is not running. */
-    private String portForwardHint(RuntimeException e) {
-        if (properties.usesAccessToken() || e.getMessage() == null || !e.getMessage().contains("Connection refused")) {
-            return "";
-        }
-        return ". Is the port-forward to MDMS running on that port? e.g. kubectl port-forward svc/<mdms-service> "
-                + "<localPort>:8080 -n <namespace>, or Shift-F on the MDMS pod in k9s";
-    }
-
-    /** MDMS reports failures as {"Errors":[{"code","message"}]}; fall back to the raw body. */
+    /** DIGIT services report failures as {"Errors":[{"code","message"}]}; fall back to the raw body. */
     private String describeErrors(String responseBody) {
         try {
             JsonNode errors = objectMapper.readTree(responseBody).path("Errors");

@@ -4,44 +4,13 @@ services:
   backend:
     build: .
     env_file: .env
-    # The container updates itself to the latest code on GitHub (see launcher.sh), so a plain
-    # `docker compose up -d` is all anyone needs. It restarts itself if the tool crashes.
+    # Restarts the tool if it crashes. To update it: `git pull`, then `docker compose up -d --build`.
     restart: on-failure:5
     # Lets a running publish finish when the container is stopped.
     stop_grace_period: 2m
-    # Host networking (Linux): "localhost" in the container is your machine, so any port-forward
-    # (kubectl, k9s, default settings) is reachable as-is. macOS: see docker-compose.mac.yml.
+    # Linux: host networking. macOS: see docker-compose.mac.yml.
     network_mode: host
     environment:
-      # Listen on localhost only: the tool acts with your GitHub identity.
+      # Listen on localhost only: the tool holds your DIGIT session.
       SERVER_ADDRESS: 127.0.0.1
       SERVER_PORT: ${LEDGER_PORT:-8085}
-      RUNNING_IN_DOCKER: "false"
-      SSH_AUTH_SOCK: /ssh-agent
-      LEDGER_WORK_DIR: /data/repo
-      LEDGER_KNOWN_HOSTS: /data/ssh/known_hosts
-      HOST_KNOWN_HOSTS: /host-ssh/known_hosts
-    volumes:
-      # Your running ssh-agent: private keys never enter the container.
-      - type: bind
-        source: ${SSH_AUTH_SOCK:?ssh-agent is not running - run `eval $(ssh-agent)` and `ssh-add`}
-        target: /ssh-agent
-      # Your git name/email, used as the commit author.
-      - type: bind
-        source: ${HOME}/.gitconfig
-        target: /home/app/.gitconfig
-        read_only: true
-        bind:
-          create_host_path: false
-      # Your known_hosts, so a spoofed github.com is rejected.
-      - type: bind
-        source: ${HOME}/.ssh/known_hosts
-        target: /host-ssh/known_hosts
-        read_only: true
-        bind:
-          create_host_path: false
-      # The tool's own clone of the ledger repo (never your working copy).
-      - ledger-work:/data
-
-volumes:
-  ledger-work:

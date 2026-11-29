@@ -4,199 +4,162 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.TreeSet;
 
-import org.egov.mdms.ledger.git.GitException;
-import org.egov.mdms.ledger.git.LedgerRepository;
-import org.egov.mdms.ledger.git.LedgerRepository.HistoryEntry;
-import org.egov.mdms.ledger.git.LedgerRepository.WorkspaceBusyException;
+import org.egov.mdms.ledger.audit.AuditClient;
+import org.egov.mdms.ledger.config.LedgerProperties;
 import org.egov.mdms.ledger.mdms.MdmsClient;
-import org.egov.mdms.ledger.snapshot.SnapshotLayout;
+import org.egov.mdms.ledger.mdms.MdmsException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 
-/** Read side: what is in the ledger, its history, and how it compares with the live server. */
 @Service
 public class RecordService {
 
-    private static final Duration FRESHNESS = Duration.ofSeconds(15);
+    private static final String TENANT_SCHEMA = "tenant.tenants";
+    private static final Duration TENANTS_FRESHNESS = Duration.ofMinutes(5);
 
     public enum Kind { SCHEMA, DATA }
 
-    /** Identifies one file in the ledger. uniqueIdentifier is null for a schema. */
     public record Key(Kind kind, String tenantId, String schemaCode, String uniqueIdentifier) {
     }
 
-    public record SchemaSummary(String schemaCode, String schemaTenantId, Map<String, Integer> recordsByTenant) {
+    public record SchemaSummary(String schemaCode, String schemaTenantId) {
     }
 
-    public record LedgerVersion(JsonNode content, HistoryEntry lastChange) {
+    public record RecordView(Key key, JsonNode server, String serverError) {
     }
 
-    /** The ledger's copy next to the live MDMS copy; inSync is false when they differ (drift). */
-    public record RecordView(Key key, LedgerVersion ledger, JsonNode server, String serverError, boolean inSync) {
+    public record HistoryEntry(String id, String operation, String changedBy, Instant date, Boolean isActive,
+                               JsonNode data, String integrityHash) {
     }
 
-    private final LedgerRepository repository;
-    private final SnapshotLayout layout;
+    public record HistoryView(List<HistoryEntry> entries, boolean baselineMissing, boolean truncated, String unavailable) {
+    }
+
     private final MdmsClient mdmsClient;
-    private volatile Instant lastFetch = Instant.EPOCH;
+    private final AuditClient auditClient;
+    private final HistoryBuilder historyBuilder;
+    private final LedgerProperties properties;
+    private final int maxVersions;
+    private volatile List<String> tenants;
+    private volatile Instant tenantsLoadedAt = Instant.EPOCH;
 
-    public RecordService(LedgerRepository repository, SnapshotLayout layout, MdmsClient mdmsClient) {
-        this.repository = repository;
-        this.layout = layout;
+    public RecordService(MdmsClient mdmsClient, AuditClient auditClient, LedgerProperties properties,
+                         @Value("${ledger.history.max-versions:100}") int maxVersions) {
         this.mdmsClient = mdmsClient;
+        this.auditClient = auditClient;
+        this.historyBuilder = new HistoryBuilder(mdmsClient.objectMapper());
+        this.properties = properties;
+        this.maxVersions = maxVersions;
     }
 
     public List<SchemaSummary> schemas() {
-        freshen();
-        Map<String, String> schemaTenant = new TreeMap<>();
-        for (String path : repository.listFiles("schemas")) {
-            String[] p = path.split("/");
-            if (p.length == 3) {
-                schemaTenant.put(SnapshotLayout.decodeSegment(p[2]), SnapshotLayout.decodeSegment(p[1]));
-            }
-        }
-        Map<String, Map<String, Integer>> counts = new TreeMap<>();
-        for (String path : repository.listFiles("data")) {
-            String[] p = path.split("/");
-            if (p.length == 4) {
-                counts.computeIfAbsent(SnapshotLayout.decodeSegment(p[2]), k -> new TreeMap<>())
-                        .merge(SnapshotLayout.decodeSegment(p[1]), 1, Integer::sum);
-            }
-        }
+        String stateTenant = properties.mdms().tenantId();
         List<SchemaSummary> result = new ArrayList<>();
-        schemaTenant.forEach((code, tenant) -> result.add(new SchemaSummary(code, tenant, counts.getOrDefault(code, Map.of()))));
-        // Data whose schema is missing from the ledger still shows up, so nothing is hidden.
-        counts.forEach((code, byTenant) -> {
-            if (!schemaTenant.containsKey(code)) {
-                result.add(new SchemaSummary(code, null, byTenant));
-            }
-        });
+        for (JsonNode schema : mdmsClient.searchSchemas(stateTenant)) {
+            result.add(new SchemaSummary(schema.path("code").asText(), schema.path("tenantId").asText(stateTenant)));
+        }
         result.sort(Comparator.comparing(SchemaSummary::schemaCode));
         return result;
     }
 
-    /** Unique identifiers of the records of one schema at one tenant. */
-    public List<String> records(String tenantId, String schemaCode) {
-        freshen();
-        // The folder may still carry the pre-case-suffix name if an older build wrote it last.
-        Set<String> dirs = new LinkedHashSet<>(List.of(
-                "data/" + seg(tenantId) + "/" + seg(schemaCode),
-                "data/" + SnapshotLayout.legacySegment(tenantId) + "/" + SnapshotLayout.legacySegment(schemaCode)));
-        Set<String> ids = new TreeSet<>();
-        for (String dir : dirs) {
-            for (String path : repository.listFiles(dir)) {
-                ids.add(SnapshotLayout.decodeSegment(path.substring(path.lastIndexOf('/') + 1)));
+    /** Record count per tenant that has rows of its own; -1 when the user's role may not count. */
+    public Map<String, Long> recordsByTenant(String schemaCode) {
+        Map<String, Long> counts = new LinkedHashMap<>();
+        boolean mayCount = true;
+        for (String tenantId : tenants()) {
+            if (!mdmsClient.hasOwnRows(tenantId, schemaCode)) {
+                continue;
+            }
+            long count = -1;
+            if (mayCount) {
+                try {
+                    count = mdmsClient.count(tenantId, schemaCode);
+                } catch (MdmsException e) {
+                    if (!e.notAllowed()) {
+                        throw e;
+                    }
+                    mayCount = false;
+                }
+            }
+            if (count != 0) {
+                counts.put(tenantId, count);
             }
         }
+        return counts;
+    }
+
+    public List<String> records(String tenantId, String schemaCode) {
+        Set<String> ids = new TreeSet<>();
+        mdmsClient.forEachData(tenantId, schemaCode, row -> {
+            if (tenantId.equals(row.path("tenantId").asText())) {
+                ids.add(row.path("uniqueIdentifier").asText());
+            }
+        });
         List<String> sorted = new ArrayList<>(ids);
         sorted.sort(String.CASE_INSENSITIVE_ORDER);
         return sorted;
     }
 
     public RecordView view(Key key) {
-        freshen();
-        LedgerVersion ledger = ledgerVersion(key);
-        JsonNode server = null;
-        String serverError = null;
         try {
-            server = key.kind() == Kind.SCHEMA ? mdmsClient.searchSchema(key.schemaCode())
+            JsonNode server = key.kind() == Kind.SCHEMA ? mdmsClient.searchSchema(key.schemaCode())
                     : mdmsClient.searchRecord(key.tenantId(), key.schemaCode(), key.uniqueIdentifier());
-        } catch (RuntimeException e) {
-            serverError = e.getMessage();
+            return new RecordView(key, server, null);
+        } catch (MdmsException e) {
+            if (e.notAllowed()) {
+                throw e;
+            }
+            return new RecordView(key, null, e.explain());
         }
-        boolean inSync = serverError == null && SnapshotLayout.sameJson(ledger == null ? null : ledger.content(), server);
-        return new RecordView(key, ledger, server, serverError, inSync);
     }
 
-    public List<HistoryEntry> history(Key key) {
-        freshen();
-        return repository.history(path(key), 200);
-    }
-
-    /** The file as it was at one commit, or null if it did not exist there. */
-    public JsonNode version(Key key, String sha) {
-        if (!sha.matches("[0-9a-f]{7,40}")) {
-            throw new IllegalArgumentException("Not a commit id: " + sha);
+    public HistoryView history(Key key) {
+        if (key.kind() == Kind.SCHEMA) {
+            return new HistoryView(List.of(), false, false, "Schemas have no version history.");
         }
-        String path = path(key);
-        String content = repository.show(sha, path);
-        if (content == null) {
-            // The file may have had another name then (renamed by a file-name scheme change).
-            String oldPath = repository.history(path, 200).stream()
-                    .filter(h -> h.sha().startsWith(sha) && !h.path().equals(path))
-                    .map(HistoryEntry::path).findFirst().orElse(null);
-            content = oldPath == null ? null : repository.show(sha, oldPath);
+        JsonNode record = mdmsClient.searchRecord(key.tenantId(), key.schemaCode(), key.uniqueIdentifier());
+        if (record == null) {
+            return new HistoryView(List.of(), false, false, null);
         }
-        return parse(content);
-    }
-
-    /**
-     * The record's file in the ledger. Uses the current file name, or the pre-case-suffix name
-     * when only that exists (the folder was last written by an older build of this tool).
-     */
-    public String path(Key key) {
-        String current = key.kind() == Kind.SCHEMA
-                ? layout.schemaPath(key.tenantId(), key.schemaCode())
-                : layout.dataPath(key.tenantId(), key.schemaCode(), key.uniqueIdentifier());
-        String legacy = key.kind() == Kind.SCHEMA
-                ? layout.legacySchemaPath(key.tenantId(), key.schemaCode())
-                : layout.legacyDataPath(key.tenantId(), key.schemaCode(), key.uniqueIdentifier());
-        if (legacy.equals(current) || repository.show(null, current) != null || repository.show(null, legacy) == null) {
-            return current;
-        }
-        return legacy;
-    }
-
-    private LedgerVersion ledgerVersion(Key key) {
-        String path = path(key);
-        JsonNode content = parse(repository.show(null, path));
-        if (content == null) {
-            return null;
-        }
-        List<HistoryEntry> last = repository.history(path, 1);
-        return new LedgerVersion(content, last.isEmpty() ? null : last.get(0));
-    }
-
-    /** Pulls teammates' commits at most every few seconds; skipped while a sync/publish is running. */
-    public void freshen() {
-        if (Instant.now().isBefore(lastFetch.plus(FRESHNESS))) {
-            return;
-        }
+        List<JsonNode> logs;
         try {
-            repository.exclusively(Duration.ZERO, () -> {
-                repository.refresh();
-                return null;
-            });
-            lastFetch = Instant.now();
-        } catch (WorkspaceBusyException ignored) {
-            // a sync or publish is refreshing anyway
-        } catch (GitException e) {
-            // GitHub unreachable: keep serving the last fetched state rather than failing reads
-            lastFetch = Instant.now();
+            logs = auditClient.logsOf(key.tenantId(), record.path("id").asText());
+        } catch (MdmsException e) {
+            return new HistoryView(List.of(), false, false, "History is not available. " + e.explain());
         }
+        return historyBuilder.build(record, logs, maxVersions);
     }
 
-    private JsonNode parse(String json) {
-        if (json == null) {
-            return null;
+    private List<String> tenants() {
+        if (tenants != null && Instant.now().isBefore(tenantsLoadedAt.plus(TENANTS_FRESHNESS))) {
+            return tenants;
         }
-        try {
-            return mdmsClient.objectMapper().readTree(json);
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException("Ledger file is not valid JSON", e);
+        String stateTenant = properties.mdms().tenantId();
+        Set<String> found = new LinkedHashSet<>();
+        found.add(stateTenant);
+        if (mdmsClient.searchSchema(TENANT_SCHEMA) != null) {
+            for (JsonNode row : mdmsClient.searchData(stateTenant, TENANT_SCHEMA)) {
+                String code = row.path("data").path("code").asText("");
+                if (!code.isBlank()) {
+                    found.add(code);
+                }
+            }
         }
+        tenants = new ArrayList<>(found);
+        tenantsLoadedAt = Instant.now();
+        return tenants;
     }
 
-    private static String seg(String value) {
-        return SnapshotLayout.segment(value);
+    private static String text(JsonNode node, String field) {
+        return node.hasNonNull(field) ? node.path(field).asText() : null;
     }
 }

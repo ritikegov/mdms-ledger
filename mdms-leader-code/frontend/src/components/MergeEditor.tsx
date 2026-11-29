@@ -178,7 +178,7 @@ export function MergeEditor(props: Props) {
           original={props.original}
           modified={props.modified}
           language="json"
-          theme={dark ? 'vs-dark' : 'vs'}
+          theme={dark ? 'ledger-dark' : 'ledger-light'}
           originalModelPath={`inmemory://ledger/${instance.current}/${props.modelKey}/left.json`}
           modifiedModelPath={`inmemory://ledger/${instance.current}/${props.modelKey}/right.json`}
           keepCurrentOriginalModel

@@ -1,6 +1,5 @@
-# macOS (Docker Desktop) override - containers cannot share the Mac's network, so use a bridge
-# and reach port-forwards through host.docker.internal (Docker Desktop forwards it to the Mac's
-# localhost). Not tested on macOS yet.
+# macOS (Docker Desktop) override: Docker Desktop has no host networking, so use a bridge and
+# publish the port on the Mac's localhost. Not tested on macOS yet.
 #   docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d --build
 services:
   backend:
@@ -8,13 +7,5 @@ services:
     environment:
       SERVER_ADDRESS: 0.0.0.0
       SERVER_PORT: "8080"
-      RUNNING_IN_DOCKER: "true"
-    volumes:
-      # Docker Desktop cannot mount the Mac's $SSH_AUTH_SOCK; it exposes the host agent here instead.
-      - type: bind
-        source: /run/host-services/ssh-auth.sock
-        target: /ssh-agent
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:${LEDGER_PORT:-8085}:8080"

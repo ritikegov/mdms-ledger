@@ -1,8 +1,8 @@
 package org.egov.mdms.ledger.api;
 
 import java.util.List;
+import java.util.Map;
 
-import org.egov.mdms.ledger.git.LedgerRepository.HistoryEntry;
 import org.egov.mdms.ledger.publish.PublishService;
 import org.egov.mdms.ledger.records.RecordService;
 import org.egov.mdms.ledger.records.RecordService.Key;
@@ -18,8 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
- * Browse, history, validate and publish. A file is addressed by kind + tenantId + schemaCode
- * (+ uniqueIdentifier for data), never by a raw path.
+ * Browse, history, validate and publish. A record is addressed by kind + tenantId + schemaCode
+ * (+ uniqueIdentifier for data).
  */
 @RestController
 @RequestMapping("/api")
@@ -38,12 +38,16 @@ public class RecordController {
         return recordService.schemas();
     }
 
+    @GetMapping("/tenants")
+    public Map<String, Long> tenants(@RequestParam String schemaCode) {
+        return recordService.recordsByTenant(schemaCode);
+    }
+
     @GetMapping("/records")
     public List<String> records(@RequestParam String tenantId, @RequestParam String schemaCode) {
         return recordService.records(tenantId, schemaCode);
     }
 
-    /** The ledger copy next to the live server copy. */
     @GetMapping("/record")
     public RecordService.RecordView record(@RequestParam Kind kind, @RequestParam String tenantId,
                                            @RequestParam String schemaCode,
@@ -52,17 +56,10 @@ public class RecordController {
     }
 
     @GetMapping("/history")
-    public List<HistoryEntry> history(@RequestParam Kind kind, @RequestParam String tenantId,
+    public RecordService.HistoryView history(@RequestParam Kind kind, @RequestParam String tenantId,
                                       @RequestParam String schemaCode,
                                       @RequestParam(required = false) String uniqueIdentifier) {
         return recordService.history(key(kind, tenantId, schemaCode, uniqueIdentifier));
-    }
-
-    /** The file at one commit (null body if it did not exist then). */
-    @GetMapping("/version")
-    public JsonNode version(@RequestParam Kind kind, @RequestParam String tenantId, @RequestParam String schemaCode,
-                            @RequestParam(required = false) String uniqueIdentifier, @RequestParam String sha) {
-        return recordService.version(key(kind, tenantId, schemaCode, uniqueIdentifier), sha);
     }
 
     public record ValidateRequest(String tenantId, String schemaCode, String existingUniqueIdentifier, JsonNode data) {
