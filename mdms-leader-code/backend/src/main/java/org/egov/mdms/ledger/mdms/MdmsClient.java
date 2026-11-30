@@ -7,8 +7,10 @@ import java.util.function.Consumer;
 
 import org.egov.mdms.ledger.auth.DigitSession;
 import org.egov.mdms.ledger.config.LedgerProperties;
+import org.egov.mdms.ledger.kube.MdmsPortForward;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -36,8 +38,20 @@ public class MdmsClient {
     private final LedgerProperties properties;
     private final DigitSession session;
     private final String servicePath;
+    private final MdmsPortForward portForward;
+    private final RestClient directClient;
 
+    /** Every call through the gateway. */
     public MdmsClient(RestClient.Builder builder, ObjectMapper objectMapper, LedgerProperties properties, DigitSession session) {
+        this(builder, objectMapper, properties, session, null);
+    }
+
+    /** With a port-forward, creates and updates go to the mdms-v2 service directly; the rest through the gateway. */
+    @Autowired
+    public MdmsClient(RestClient.Builder builder, ObjectMapper objectMapper, LedgerProperties properties, DigitSession session,
+                      MdmsPortForward portForward) {
+        this.portForward = portForward != null && portForward.enabled() ? portForward : null;
+        this.directClient = builder.clone().build();
         this.restClient = builder.baseUrl(properties.mdmsRootUrl()).build();
         // Exact decimals: 0.10 must stay 0.10 in the editor, not become 0.1 or 0.1000000001.
         this.objectMapper = objectMapper.copy()
@@ -186,10 +200,98 @@ public class MdmsClient {
     }
 
     private JsonNode write(String pathPrefix, JsonNode mdms) {
-        ObjectNode body = requestWithInfo();
+        String path = pathPrefix + mdms.path("schemaCode").asText();
+        JsonNode response;
+        if (portForward != null) {
+            response = writeThroughPortForward(path, mdms);
+        } else {
+            ObjectNode body = requestWithInfo();
+            body.set("Mdms", mdms);
+            response = post(path, body);
+        }
+        JsonNode rows = response.path("mdms");
+        return rows.isArray() && !rows.isEmpty() ? rows.get(0) : null;
+    }
+
+    /**
+     * Sends a create or update straight to the mdms-v2 service. No gateway checks the token or
+     * fills in the user here, so the user is taken from the DIGIT login (MDMS records it as
+     * createdBy/lastModifiedBy), and the schema is first compared with the gateway's copy so a
+     * forward to the wrong cluster or namespace can never be written to.
+     */
+    private JsonNode writeThroughPortForward(String path, JsonNode mdms) {
+        String token = session.accessToken();
+        DigitSession.User user = session.user();
+        if (user == null || user.uuid() == null) {
+            throw session.expired(token);
+        }
+        String target = "mdms-v2 at " + portForward.describe();
+        int port;
+        try {
+            port = portForward.awaitPort();
+        } catch (IllegalStateException e) {
+            throw new MdmsException(target, 0, e.getMessage());
+        }
+        String root = "http://127.0.0.1:" + port + properties.mdmsContextPath();
+        String schemaCode = mdms.path("schemaCode").asText();
+
+        JsonNode viaGateway = searchSchema(schemaCode);
+        JsonNode direct = postDirect(root, target, "/schema/v1/_search", schemaSearch(schemaCode)).path("SchemaDefinitions").path(0);
+        String gatewayId = viaGateway == null ? null : viaGateway.path("id").asText(null);
+        String directId = direct.path("id").asText(null);
+        if (gatewayId == null || !gatewayId.equals(directId)) {
+            throw new MdmsException(target, 0, "it is not the MDMS behind " + properties.gatewayUrl()
+                    + " (schema " + schemaCode + " differs). Check KUBE_CONTEXT and MDMS_NAMESPACE in .env. Nothing was written.");
+        }
+
+        ObjectNode body = objectMapper.createObjectNode();
+        body.set("RequestInfo", requestInfo(token, user));
         body.set("Mdms", mdms);
-        JsonNode response = post(pathPrefix + mdms.path("schemaCode").asText(), body).path("mdms");
-        return response.isArray() && !response.isEmpty() ? response.get(0) : null;
+        log.info("Sending {} for {} to {} as {}", path, schemaCode, target, user.userName());
+        return postDirect(root, target, path, body);
+    }
+
+    private ObjectNode schemaSearch(String schemaCode) {
+        ObjectNode body = requestWithInfo();
+        body.set("SchemaDefCriteria", objectMapper.valueToTree(Map.of(
+                "tenantId", properties.mdms().tenantId(), "codes", List.of(schemaCode), "limit", 1)));
+        return body;
+    }
+
+    /** RequestInfo as the gateway would pass it on: the token plus the user it belongs to. */
+    private ObjectNode requestInfo(String token, DigitSession.User user) {
+        ObjectNode requestInfo = objectMapper.createObjectNode()
+                .put("apiId", API_ID)
+                .put("authToken", token);
+        ObjectNode userInfo = requestInfo.putObject("userInfo")
+                .put("uuid", user.uuid())
+                .put("userName", user.userName())
+                .put("name", user.name())
+                .put("type", "EMPLOYEE")
+                .put("tenantId", user.tenantId());
+        var roles = userInfo.putArray("roles");
+        for (String code : user.roles()) {
+            roles.addObject().put("code", code).put("name", code).put("tenantId", user.tenantId());
+        }
+        return requestInfo;
+    }
+
+    private JsonNode postDirect(String root, String target, String path, JsonNode body) {
+        try {
+            String response = directClient.post()
+                    .uri(java.net.URI.create(root + path))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(objectMapper.writeValueAsString(body))
+                    .retrieve()
+                    .body(String.class);
+            return response == null || response.isBlank() ? objectMapper.createObjectNode() : objectMapper.readTree(response);
+        } catch (RestClientResponseException e) {
+            throw new MdmsException(target + " " + servicePath + path, e.getStatusCode().value(), describeErrors(e.getResponseBodyAsString()));
+        } catch (JsonProcessingException e) {
+            throw new MdmsException(target + " " + servicePath + path, 0, "response is not valid JSON: " + e.getOriginalMessage());
+        } catch (RuntimeException e) {
+            throw new MdmsException(target + " " + servicePath + path, 0, e.getMessage());
+        }
     }
 
     private ObjectNode requestWithInfo() {
@@ -220,7 +322,7 @@ public class MdmsClient {
             if (status == 401 || status == 403) {
                 log.warn("DIGIT refused {}{} with HTTP {}: {}", servicePath, path, status, describeErrors(responseBody));
                 if (status == 401 && DigitSession.isInvalidToken(responseBody)) {
-                    throw session.expired();
+                    throw session.expired(body.path("RequestInfo").path("authToken").asText());
                 }
                 if (status == 401 && DigitSession.isLoginCheckDown(responseBody)) {
                     throw new MdmsException(servicePath + path, 503,

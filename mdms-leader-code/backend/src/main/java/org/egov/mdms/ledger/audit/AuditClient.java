@@ -46,7 +46,7 @@ public class AuditClient {
 
     /**
      * Every audit log of one MDMS row. audit-service may not order its pages, so rows repeated
-     * across pages are dropped by id and the caller sorts.
+     * across pages are dropped by id (rows without an id are all kept) and the caller sorts.
      */
     public List<JsonNode> logsOf(String tenantId, String objectId) {
         List<JsonNode> logs = new ArrayList<>();
@@ -54,7 +54,8 @@ public class AuditClient {
         for (int page = 0; page < maxPages; page++) {
             JsonNode rows = search(tenantId, objectId, page * PAGE_SIZE).path("AuditLogs");
             for (JsonNode row : rows) {
-                if (seen.add(row.path("id").asText())) {
+                String id = row.path("id").asText("");
+                if (id.isEmpty() || seen.add(id)) {
                     logs.add(row);
                 }
             }
@@ -66,8 +67,9 @@ public class AuditClient {
     }
 
     private JsonNode search(String tenantId, String objectId, int offset) {
+        String token = session.accessToken();
         ObjectNode body = objectMapper.createObjectNode();
-        body.putObject("RequestInfo").put("apiId", "mdms-ledger").put("authToken", session.accessToken());
+        body.putObject("RequestInfo").put("apiId", "mdms-ledger").put("authToken", token);
         try {
             String response = restClient.post()
                     .uri(uri -> uri.path(SEARCH)
@@ -88,7 +90,7 @@ public class AuditClient {
             if (status == 401 || status == 403) {
                 log.warn("DIGIT refused /audit-service{} with HTTP {}: {}", SEARCH, status, describe(responseBody, e.getStatusText()));
                 if (status == 401 && DigitSession.isInvalidToken(responseBody)) {
-                    throw session.expired();
+                    throw session.expired(token);
                 }
                 if (status == 401 && DigitSession.isLoginCheckDown(responseBody)) {
                     throw new MdmsException("/audit-service" + SEARCH, 503,

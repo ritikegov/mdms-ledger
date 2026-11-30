@@ -40,11 +40,14 @@ public class RecordController {
 
     @GetMapping("/tenants")
     public Map<String, Long> tenants(@RequestParam String schemaCode) {
+        required("schemaCode", schemaCode);
         return recordService.recordsByTenant(schemaCode);
     }
 
     @GetMapping("/records")
     public List<String> records(@RequestParam String tenantId, @RequestParam String schemaCode) {
+        required("tenantId", tenantId);
+        required("schemaCode", schemaCode);
         return recordService.records(tenantId, schemaCode);
     }
 
@@ -67,6 +70,8 @@ public class RecordController {
 
     @PostMapping("/validate")
     public RecordValidator.Result validate(@RequestBody ValidateRequest req) {
+        required("tenantId", req.tenantId());
+        required("schemaCode", req.schemaCode());
         return publishService.validate(req.tenantId(), req.schemaCode(), req.data(), req.existingUniqueIdentifier());
     }
 
@@ -79,10 +84,18 @@ public class RecordController {
     }
 
     private static Key key(Kind kind, String tenantId, String schemaCode, String uniqueIdentifier) {
+        required("tenantId", tenantId);
+        required("schemaCode", schemaCode);
         if (kind == Kind.DATA && isBlank(uniqueIdentifier)) {
             throw new IllegalArgumentException("uniqueIdentifier is required for data records");
         }
         return new Key(kind, tenantId, schemaCode, kind == Kind.DATA ? uniqueIdentifier : null);
+    }
+
+    private static void required(String name, String value) {
+        if (isBlank(value)) {
+            throw new IllegalArgumentException(name + " is required");
+        }
     }
 
     private static boolean isBlank(String s) {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api, ApiError, type Action, type Problem, type RecordView, type Row } from '../api';
 import { autoMerge, threeWay } from '../jsonDiff';
-import { looksLikeFullRecord, parseJson, pretty, templateFor } from '../util';
+import { fullDate, looksLikeFullRecord, parseJson, pretty, templateFor } from '../util';
 import { describeJsonError, MergeEditor } from './MergeEditor';
 import { PublishDialog } from './PublishDialog';
 
@@ -228,7 +228,7 @@ export function EditTab(props: Props) {
   const leftLabel = theirs ? `Server now (changed by someone else)` : isNew ? 'Nothing yet' : `Server (${props.env})`;
   const leftNote = theirs
     ? `last modified by ${theirs.auditDetails?.lastModifiedBy ?? '?'}`
-    : server ? `last modified ${new Date(server.auditDetails?.lastModifiedTime).toLocaleString()}` : undefined;
+    : server ? `last modified ${fullDate(server.auditDetails?.lastModifiedTime)}` : undefined;
 
   return (
     <div className="tab-body">

@@ -15,7 +15,7 @@ Every developer runs it on their own machine with Docker Compose. Nothing is dep
 - Docker with Compose v2.
 - A DIGIT employee account on the cluster's state tenant, with roles that allow:
   - MDMS search: `/mdms-v2/v2/_search`, `/mdms-v2/v2/_count`, `/mdms-v2/schema/v1/_search`;
-  - publishing a schema's records: `/mdms-v2/v2/_create/<schemaCode>` and `/mdms-v2/v2/_update/<schemaCode>` (granted per schema);
+  - publishing a schema's records: `/mdms-v2/v2/_create/<schemaCode>` and `/mdms-v2/v2/_update/<schemaCode>` (granted per schema), unless publishing goes through the port-forward below;
   - history: `/audit-service/log/v1/_search`.
 - audit-service recording MDMS changes on the cluster. Without it, editing and publishing still work, and the History tab says history is not available.
 
@@ -34,6 +34,23 @@ Then open **http://localhost:8085** and log in.
 | `BASE_URL` | The cluster's domain, e.g. `https://unified-dev.digit.org`. The tool shows the cluster as the first part of it (`unified-dev`), coloured by environment so you never publish to the wrong one: dev green, qa amber, uat purple, and red for every other cluster, which is treated as production. |
 | `MDMS_CONTEXT_PATH` | The MDMS-v2 context path on that cluster, e.g. `/egov-mdms-service` or `/mdms-v2`. |
 | `MDMS_TENANT_ID` | The state-level tenant (e.g. `dev`, `pb`). You log in to it; city tenants come from its `tenant.tenants` master. |
+| `KUBE_CONTEXT` | Optional. A kubectl context for `BASE_URL`'s cluster. When set, creates and updates go to the mdms-v2 service through a `kubectl port-forward` the tool opens itself (see below). Empty: everything goes through the gateway. |
+| `MDMS_NAMESPACE` | Namespace of the mdms-v2 service for the port-forward. Default `egov`. |
+| `LEDGER_PORT` | The local port of the tool. Default 8085. |
+
+### Publishing through a port-forward (`KUBE_CONTEXT`)
+
+DIGIT grants `_create/<schemaCode>` and `_update/<schemaCode>` one schema at a time, so an account can be refused for masters it has no action for. With `KUBE_CONTEXT` set:
+
+- On start, the tool reads your `~/.kube/config` (mounted read-only; restart the tool after changing it) and runs `kubectl port-forward service/mdms-v2 :8080` in `MDMS_NAMESPACE`. kubectl picks a free local port, so it cannot collide with anything. If kubectl exits or mdms-v2 stops answering, the forward is restarted.
+- You still log in with your DIGIT account. Reads, counts and history still go through the gateway.
+- Only creates and updates go through the port-forward. The tool sends them with your user from the DIGIT login, and MDMS records you as the author.
+- Before each write, the tool reads the schema both through the gateway and through the port-forward. If they differ (wrong context or namespace), nothing is written.
+- The header shows **Writes port-forward** and its state.
+
+What this gives up: the gateway's token and role check does not apply to these writes. mdms-v2 trusts the user in the request, so anyone with port-forward access to the cluster can write any master under any name. Use it only where your team accepts that.
+
+Your kube context must log in by itself inside the container: a token or certificate in the kubeconfig works; exec plugins (`kubelogin`, `aws-iam-authenticator`, `gke-gcloud-auth-plugin`) are not installed in the image.
 
 The tool listens on `127.0.0.1:8085` only.
 
@@ -86,7 +103,8 @@ MDMS never deletes records, so nothing ever leaves the history.
 | Someone published the record after you loaded it | Publishing is refused, nothing is written, and their version replaces the left side. A summary lists fields **both** of you changed, fields only they changed, and fields only you changed. **Merge non-conflicting fields** applies your changes on top of theirs, and you decide the rest. |
 | Two people publish the same record within the same moment | MDMS has no version check of its own, so the later write can replace the earlier one without either person being told. Both versions are in the history. |
 | MDMS accepted the change but has not saved it | MDMS saves asynchronously (Kafka, then the persister). The tool waits up to 30 s for the row to appear. If it doesn't, the result is **unconfirmed**; reload the record later to check. |
-| Your DIGIT role may not publish that schema | The gateway refuses it and nothing is written; the tool says which role permission is missing. |
+| Your DIGIT role may not publish that schema | The gateway refuses it and nothing is written; the tool says which role permission is missing. With `KUBE_CONTEXT` set, writes skip the gateway and are not refused. |
+| The port-forward points at another cluster or namespace | The schema read through it differs from the gateway's, so the write is refused and nothing is written. |
 | Your DIGIT session expired | The tool shows the login screen again. Unpublished edits are lost, so copy them first if the session is close to its end (7 days). |
 | Creating a record whose unique identifier exists (even inactive) | Refused with "update it" or "reactivate it". MDMS's own check ignores inactive rows, and the database would reject the duplicate silently. |
 | Someone changed MDMS directly (kubectl, another UI) | The change is in the record's history like any other, and the stale-edit check above protects it. |

@@ -57,14 +57,14 @@ class MdmsClientTest {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
         MdmsClient client = client(builder, "https://qa.digit.org");
-        when(session.expired()).thenReturn(new DigitSession.NotLoggedIn("expired"));
+        when(session.expired("secret")).thenReturn(new DigitSession.NotLoggedIn("expired"));
 
         server.expect(requestTo("https://qa.digit.org/mdms-v2/schema/v1/_search"))
                 .andRespond(withStatus(HttpStatus.UNAUTHORIZED).contentType(MediaType.APPLICATION_JSON).body(
                         "{\"Errors\":[{\"code\":\"CustomException\",\"message\":\"400 on POST request for \\\"http://egov-user.egov:8080/user/_details\\\"\"}]}"));
 
         assertThatThrownBy(() -> client.searchSchemas("pb")).isInstanceOf(DigitSession.NotLoggedIn.class);
-        verify(session).expired();
+        verify(session).expired("secret");
     }
 
     @Test
@@ -79,7 +79,7 @@ class MdmsClientTest {
 
         assertThatThrownBy(() -> client.count("pb", "HCM.Types"))
                 .isInstanceOfSatisfying(MdmsException.class, e -> assertThat(e.notAllowed()).isTrue());
-        org.mockito.Mockito.verify(session, org.mockito.Mockito.never()).expired();
+        org.mockito.Mockito.verify(session, org.mockito.Mockito.never()).expired(org.mockito.ArgumentMatchers.anyString());
     }
 
     @Test
@@ -142,6 +142,83 @@ class MdmsClientTest {
                 .andRespond(withSuccess("{\"mdms\":[{\"id\":\"1\"}]}", MediaType.APPLICATION_JSON));
 
         client.update(json.createObjectNode().put("schemaCode", "HCM.Types"));
+        server.verify();
+    }
+
+    private MdmsClient forwardedClient(RestClient.Builder builder) {
+        when(session.accessToken()).thenReturn("secret");
+        when(session.user()).thenReturn(new DigitSession.User("u-1", "SUPERUSER", "Ritik", "dev", java.util.List.of("MDMS_ADMIN")));
+        org.egov.mdms.ledger.kube.MdmsPortForward pf = mock(org.egov.mdms.ledger.kube.MdmsPortForward.class);
+        when(pf.enabled()).thenReturn(true);
+        when(pf.awaitPort()).thenReturn(4321);
+        when(pf.describe()).thenReturn("egov/mdms-v2 via kubectl context unified-dev-read");
+        return new MdmsClient(builder, new ObjectMapper(), props("https://unified-dev.digit.org"), session, pf);
+    }
+
+    private static com.fasterxml.jackson.databind.node.ObjectNode record() {
+        com.fasterxml.jackson.databind.node.ObjectNode mdms = new ObjectMapper().createObjectNode()
+                .put("tenantId", "dev").put("schemaCode", "HCM-ADMIN-CONSOLE.schemas").put("uniqueIdentifier", "x");
+        mdms.putObject("data").put("code", "x");
+        return mdms;
+    }
+
+    @Test
+    void writesGoThroughThePortForwardAsTheLoggedInUser() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        MdmsClient client = forwardedClient(builder);
+
+        server.expect(requestTo("https://unified-dev.digit.org/mdms-v2/schema/v1/_search"))
+                .andRespond(withSuccess("{\"SchemaDefinitions\":[{\"id\":\"schema-row-1\"}]}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo("http://127.0.0.1:4321/mdms-v2/schema/v1/_search"))
+                .andRespond(withSuccess("{\"SchemaDefinitions\":[{\"id\":\"schema-row-1\"}]}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo("http://127.0.0.1:4321/mdms-v2/v2/_update/HCM-ADMIN-CONSOLE.schemas"))
+                .andExpect(jsonPath("$.RequestInfo.authToken").value("secret"))
+                .andExpect(jsonPath("$.RequestInfo.userInfo.uuid").value("u-1"))
+                .andExpect(jsonPath("$.RequestInfo.userInfo.userName").value("SUPERUSER"))
+                .andExpect(jsonPath("$.RequestInfo.userInfo.roles[0].code").value("MDMS_ADMIN"))
+                .andExpect(jsonPath("$.RequestInfo.userInfo.roles[0].tenantId").value("dev"))
+                .andExpect(jsonPath("$.Mdms.uniqueIdentifier").value("x"))
+                .andRespond(withSuccess("{\"mdms\":[{\"id\":\"row-9\"}]}", MediaType.APPLICATION_JSON));
+
+        assertThat(client.update(record()).path("id").asText()).isEqualTo("row-9");
+        server.verify();
+    }
+
+    @Test
+    void aForwardToAnotherClusterIsNeverWrittenTo() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        MdmsClient client = forwardedClient(builder);
+
+        server.expect(requestTo("https://unified-dev.digit.org/mdms-v2/schema/v1/_search"))
+                .andRespond(withSuccess("{\"SchemaDefinitions\":[{\"id\":\"schema-row-1\"}]}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo("http://127.0.0.1:4321/mdms-v2/schema/v1/_search"))
+                .andRespond(withSuccess("{\"SchemaDefinitions\":[{\"id\":\"other-cluster\"}]}", MediaType.APPLICATION_JSON));
+
+        assertThatThrownBy(() -> client.update(record()))
+                .isInstanceOf(MdmsException.class)
+                .hasMessageContaining("not the MDMS behind https://unified-dev.digit.org")
+                .hasMessageContaining("Nothing was written");
+        server.verify();
+    }
+
+    @Test
+    void aStoppedForwardIsAReadableErrorAndNothingIsSent() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        when(session.accessToken()).thenReturn("secret");
+        when(session.user()).thenReturn(new DigitSession.User("u-1", "SUPERUSER", "Ritik", "dev", java.util.List.of()));
+        org.egov.mdms.ledger.kube.MdmsPortForward pf = mock(org.egov.mdms.ledger.kube.MdmsPortForward.class);
+        when(pf.enabled()).thenReturn(true);
+        when(pf.describe()).thenReturn("egov/mdms-v2 via kubectl context unified-dev-read");
+        when(pf.awaitPort()).thenThrow(new IllegalStateException("The kubectl port-forward to egov/mdms-v2 is not running: error: forbidden"));
+        MdmsClient client = new MdmsClient(builder, new ObjectMapper(), props("https://unified-dev.digit.org"), session, pf);
+
+        assertThatThrownBy(() -> client.update(record()))
+                .isInstanceOf(MdmsException.class)
+                .hasMessageContaining("port-forward")
+                .hasMessageContaining("forbidden");
         server.verify();
     }
 }

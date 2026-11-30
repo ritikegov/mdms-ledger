@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.egov.mdms.ledger.auth.DigitSession;
 import org.egov.mdms.ledger.config.LedgerProperties;
+import org.egov.mdms.ledger.kube.MdmsPortForward;
 import org.egov.mdms.ledger.mdms.MdmsClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,11 +21,13 @@ public class LedgerController {
     private final LedgerProperties properties;
     private final MdmsClient mdmsClient;
     private final DigitSession session;
+    private final MdmsPortForward portForward;
 
-    public LedgerController(LedgerProperties properties, MdmsClient mdmsClient, DigitSession session) {
+    public LedgerController(LedgerProperties properties, MdmsClient mdmsClient, DigitSession session, MdmsPortForward portForward) {
         this.properties = properties;
         this.mdmsClient = mdmsClient;
         this.session = session;
+        this.portForward = portForward;
     }
 
     @GetMapping("/status")
@@ -51,6 +54,8 @@ public class LedgerController {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("clusterEnv", properties.clusterEnvName());
         body.put("mdms", mdms);
+        // Where creates and updates go: "gateway", or the port-forward and its state.
+        body.put("writes", portForward.enabled() ? portForward.snapshot() : Map.of("state", "GATEWAY"));
         body.put("user", user);
         if (user == null) {
             body.put("sessionEnded", session.endReason());

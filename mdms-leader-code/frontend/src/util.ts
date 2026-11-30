@@ -40,10 +40,28 @@ export function timeAgo(iso: string): string {
   if (s < 3600) return `${Math.floor(s / 60)} min ago`;
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
   if (s < 86400 * 30) return `${Math.floor(s / 86400)} d ago`;
-  return new Date(iso).toLocaleDateString();
+  return istParts(iso).date;
 }
 
-export const fullDate = (iso: string) => new Date(iso).toLocaleString();
+// The server sends UTC instants (ISO with Z); every date is shown in IST as DD/MM/YYYY,
+// whatever the browser's own time zone or locale.
+const IST = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+});
+
+function istParts(iso: string | number): { date: string; time: string } {
+  const p = Object.fromEntries(IST.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return { date: `${p.day}/${p.month}/${p.year}`, time: `${p.hour}:${p.minute}:${p.second}` };
+}
+
+/** DD/MM/YYYY HH:mm:ss IST, from an ISO string or epoch milliseconds. */
+export function fullDate(iso: string | number | null | undefined): string {
+  if (iso === null || iso === undefined || iso === '') return 'unknown date';
+  if (Number.isNaN(new Date(iso).getTime())) return 'unknown date';
+  const { date, time } = istParts(iso);
+  return `${date} ${time} IST`;
+}
 
 export function operationOf(h: HistoryEntry): { label: string; tag: string } {
   switch (h.operation) {

@@ -47,6 +47,21 @@ class DigitSessionTest {
     }
 
     @Test
+    void aLateRefusalOfAnOldTokenKeepsTheNewLogin() {
+        server.expect(requestTo("https://unified-dev.digit.org/user/oauth/token"))
+                .andRespond(withSuccess(LOGIN_RESPONSE, MediaType.APPLICATION_JSON));
+        server.expect(requestTo("https://unified-dev.digit.org/user/oauth/token"))
+                .andRespond(withSuccess(LOGIN_RESPONSE.replace("tok-1", "tok-2"), MediaType.APPLICATION_JSON));
+        session.login("BM1", "pw");
+        session.login("BM1", "pw");
+
+        assertThatThrownBy(() -> { throw session.expired("tok-1"); }).isInstanceOf(DigitSession.NotLoggedIn.class);
+
+        assertThat(session.accessToken()).isEqualTo("tok-2");
+        assertThat(session.endReason()).isNull();
+    }
+
+    @Test
     void wrongPasswordIsALoginFailureAndNoSession() {
         server.expect(requestTo("https://unified-dev.digit.org/user/oauth/token"))
                 .andRespond(withStatus(HttpStatus.BAD_REQUEST).body("{\"error\":\"invalid_request\"}").contentType(MediaType.APPLICATION_JSON));
@@ -64,7 +79,7 @@ class DigitSessionTest {
         server.expect(requestTo("https://unified-dev.digit.org/user/oauth/token"))
                 .andRespond(withSuccess(LOGIN_RESPONSE, MediaType.APPLICATION_JSON));
         session.login("BM1", "pw");
-        session.expired();
+        session.expired("tok-1");
         assertThat(session.user()).isNull();
         assertThat(session.endReason()).contains("expired");
         assertThatThrownBy(session::accessToken).isInstanceOf(DigitSession.NotLoggedIn.class);

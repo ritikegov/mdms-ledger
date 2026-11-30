@@ -80,8 +80,8 @@ export function HistoryTab({ recordKey, server, onRestore }: Props) {
                 <button type="button" aria-current={String(i) === right} onClick={() => pick(i)}>
                   <span><span className={`tag ${op.tag}`}>{op.label}</span><span className="who">{e.changedBy ?? 'unknown'}</span></span>
                   {notes[i] && <span className="what">{notes[i]}</span>}
-                  <span className="when" title={e.date ? fullDate(e.date) : undefined}>
-                    {e.date ? timeAgo(e.date) : 'unknown date'}
+                  <span className="when" title={e.date ? timeAgo(e.date) : undefined}>
+                    {e.date ? fullDate(e.date) : 'unknown date'}
                     {e.integrityHash && <span className="sha" title={`Signed: ${e.integrityHash}`}> signed</span>}
                   </span>
                 </button>

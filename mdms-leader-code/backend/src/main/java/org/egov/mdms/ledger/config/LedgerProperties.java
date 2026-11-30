@@ -3,23 +3,63 @@ package org.egov.mdms.ledger.config;
 import java.net.URI;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.ConstructorBinding;
 
 /**
  * Local configuration, bound from the developer's .env file.
  * Validated eagerly so that a bad .env fails at startup with a readable message.
  */
 @ConfigurationProperties(prefix = "ledger")
-public record LedgerProperties(String baseUrl, Mdms mdms, String auditContextPath) {
+public record LedgerProperties(String baseUrl, Mdms mdms, String auditContextPath, Kube kube) {
 
     public record Mdms(String contextPath, String tenantId, int pageSize) {
     }
 
+    /**
+     * Where MDMS writes go. With a kube context set, the tool port-forwards to the mdms-v2
+     * service in that namespace and sends creates and updates there; everything else still
+     * goes through the gateway. Without one, writes go through the gateway too.
+     */
+    public record Kube(String context, String namespace) {
+
+        private static final Pattern DNS_LABEL = Pattern.compile("[a-z0-9]([-a-z0-9]*[a-z0-9])?");
+
+        public static final Kube OFF = new Kube(null, null);
+
+        public Kube {
+            if (!isBlank(context)) {
+                if (isBlank(namespace) || !DNS_LABEL.matcher(namespace.trim()).matches()) {
+                    throw new IllegalStateException("MDMS_NAMESPACE must be a Kubernetes namespace name like egov; got: " + namespace);
+                }
+                context = context.trim();
+                namespace = namespace.trim();
+            }
+        }
+
+        public boolean enabled() {
+            return !isBlank(context);
+        }
+    }
+
+    @ConstructorBinding
     public LedgerProperties {
         require(baseUrl, "BASE_URL");
         parseBaseUrl(baseUrl);
         require(mdms.tenantId(), "MDMS_TENANT_ID");
+        kube = kube == null ? Kube.OFF : kube;
+    }
+
+    /** Writes through the gateway (no port-forward). */
+    public LedgerProperties(String baseUrl, Mdms mdms, String auditContextPath) {
+        this(baseUrl, mdms, auditContextPath, Kube.OFF);
+    }
+
+    /** The service's own path, e.g. /egov-mdms-service: the gateway routes by it, so the pod serves the same path. */
+    public String mdmsContextPath() {
+        return trimSlashes(mdms.contextPath());
     }
 
     /** The cluster's name for display, from the domain: https://unified-dev.digit.org gives unified-dev. */
@@ -41,7 +81,7 @@ public record LedgerProperties(String baseUrl, Mdms mdms, String auditContextPat
 
     /** e.g. https://unified-dev.digit.org/mdms-v2 */
     public String mdmsRootUrl() {
-        return gatewayUrl() + trimSlashes(mdms.contextPath());
+        return gatewayUrl() + mdmsContextPath();
     }
 
     /** e.g. https://unified-dev.digit.org/audit-service */

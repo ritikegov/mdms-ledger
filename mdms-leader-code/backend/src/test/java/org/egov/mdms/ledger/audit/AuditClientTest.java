@@ -49,4 +49,24 @@ class AuditClientTest {
         assertThat(client.logsOf("dev", "row-1")).hasSize(35);
         server.verify();
     }
+
+    @Test
+    void rowsWithoutAnIdAreAllKept() {
+        LedgerProperties props = new LedgerProperties("https://unified-dev.digit.org",
+                new LedgerProperties.Mdms("/mdms-v2", "dev", 10), "/audit-service");
+        DigitSession session = mock(DigitSession.class);
+        when(session.accessToken()).thenReturn("tok");
+        MdmsClient mdms = mock(MdmsClient.class);
+        when(mdms.objectMapper()).thenReturn(new ObjectMapper());
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        AuditClient client = new AuditClient(builder, mdms, props, session, 50);
+
+        server.expect(requestTo("https://unified-dev.digit.org/audit-service/log/v1/_search?tenantId=dev&objectId=row-1&module=MDMS&offset=0&limit=30"))
+                .andRespond(withSuccess("{\"AuditLogs\":[{\"operationType\":\"UPDATE\"},{\"operationType\":\"UPDATE\"},{\"id\":\"\"}]}",
+                        MediaType.APPLICATION_JSON));
+
+        assertThat(client.logsOf("dev", "row-1")).hasSize(3);
+        server.verify();
+    }
 }

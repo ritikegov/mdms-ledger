@@ -5,7 +5,6 @@ import java.util.Locale;
 import java.util.Set;
 
 import org.springframework.core.annotation.Order;
-import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -18,6 +17,9 @@ import jakarta.servlet.http.HttpServletResponse;
  * The tool holds the user's DIGIT session, so only the tool's own page may use the API:
  * the Host must be this machine (blocks DNS rebinding), and every POST must carry X-Ledger,
  * which a page on another site cannot add without a preflight that is refused.
+ *
+ * Both checks apply to every path. Deciding by path would let "/api;x/..." or "/%61pi/..." slip
+ * past the filter while Spring still routes them to the API.
  */
 @Component
 @Order(1)
@@ -25,11 +27,7 @@ public class LocalRequestGuard extends OncePerRequestFilter {
 
     public static final String HEADER = "X-Ledger";
     private static final Set<String> LOCAL_HOSTS = Set.of("localhost", "127.0.0.1", "[::1]");
-
-    @Override
-    protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !request.getRequestURI().startsWith("/api/");
-    }
+    private static final Set<String> SAFE_METHODS = Set.of("GET", "HEAD", "OPTIONS");
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
@@ -38,7 +36,7 @@ public class LocalRequestGuard extends OncePerRequestFilter {
             refuse(response, "Requests must be addressed to localhost.");
             return;
         }
-        if (HttpMethod.POST.matches(request.getMethod()) && request.getHeader(HEADER) == null) {
+        if (!SAFE_METHODS.contains(request.getMethod().toUpperCase(Locale.ROOT)) && request.getHeader(HEADER) == null) {
             refuse(response, "Missing " + HEADER + " header: only the tool's own page may change anything.");
             return;
         }

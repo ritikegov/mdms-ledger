@@ -1,4 +1,4 @@
-import type { Status } from '../api';
+import type { Status, Writes } from '../api';
 import { setTheme, useTheme } from '../util';
 
 interface Props {
@@ -18,6 +18,12 @@ export function Header({ status, onLogout }: Props) {
         <span className="fact" title={status.mdms.error ?? status.mdms.url}>
           <span className={`dot ${status.mdms.reachable ? 'on' : ''}`} />
           MDMS <strong>{status.mdms.reachable ? 'reachable' : 'not reachable'}</strong>
+        </span>
+      )}
+      {user && status.writes && status.writes.state !== 'GATEWAY' && (
+        <span className="fact" title={writesTitle(status.writes)}>
+          <span className={`dot ${status.writes.state === 'UP' ? 'on' : ''}`} />
+          Writes <strong>{status.writes.state === 'UP' ? 'port-forward' : `port-forward ${status.writes.state.toLowerCase()}`}</strong>
         </span>
       )}
       <span className="spacer" />
@@ -42,4 +48,10 @@ export function Header({ status, onLogout }: Props) {
       </button>
     </header>
   );
+}
+
+function writesTitle(w: Writes): string {
+  const where = `${w.namespace}/${w.service} via kubectl context ${w.context}`;
+  if (w.state === 'UP') return `Creates and updates go to ${where} on 127.0.0.1:${w.localPort}`;
+  return `Port-forward to ${where} is ${w.state.toLowerCase()}${w.error ? `: ${w.error}` : ''}. Publishing waits for it.`;
 }

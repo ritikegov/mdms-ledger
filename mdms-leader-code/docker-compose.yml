@@ -10,7 +10,14 @@ services:
     stop_grace_period: 2m
     # Linux: host networking. macOS: see docker-compose.mac.yml.
     network_mode: host
+    # Your ~/.kube folder, read-only, for the port-forward to mdms-v2 (KUBE_CONTEXT in .env).
+    # The tool copies ~/.kube/config for itself at start; restart it after changing that file.
+    volumes:
+      - ~/.kube:/host-kube:ro
     environment:
       # Listen on localhost only: the tool holds your DIGIT session.
       SERVER_ADDRESS: 127.0.0.1
       SERVER_PORT: ${LEDGER_PORT:-8085}
+      KUBECONFIG: /tmp/kube/config
+      # Writable home for kubectl's cache.
+      HOME: /tmp

@@ -86,8 +86,10 @@ public class DigitSession {
         User user = new User(u.path("uuid").asText(null), u.path("userName").asText(null), u.path("name").asText(null),
                 u.path("tenantId").asText(null), List.copyOf(roles));
         long expiresIn = response.path("expires_in").asLong(0);
-        login = new Login(token, user, expiresIn > 0 ? Instant.now().plusSeconds(expiresIn) : null);
-        endReason = null;
+        synchronized (this) {
+            login = new Login(token, user, expiresIn > 0 ? Instant.now().plusSeconds(expiresIn) : null);
+            endReason = null;
+        }
         return user;
     }
 
@@ -132,10 +134,17 @@ public class DigitSession {
                 || responseBody.contains("timed out") || responseBody.contains("503"));
     }
 
-    /** The gateway rejected the token (expired or revoked): the user has to log in again. */
-    public NotLoggedIn expired() {
-        login = null;
-        endReason = EXPIRED;
+    /**
+     * The gateway rejected this token (expired or revoked): the user has to log in again. The
+     * session ends only if the token is still the current one; a late refusal of an older token
+     * must not end a login made since.
+     */
+    public synchronized NotLoggedIn expired(String rejectedToken) {
+        Login current = login;
+        if (current != null && current.accessToken().equals(rejectedToken)) {
+            login = null;
+            endReason = EXPIRED;
+        }
         return new NotLoggedIn(EXPIRED);
     }
 

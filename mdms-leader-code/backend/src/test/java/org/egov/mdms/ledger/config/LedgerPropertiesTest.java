@@ -40,4 +40,18 @@ class LedgerPropertiesTest {
         assertThatThrownBy(() -> new LedgerProperties("https://x.digit.org", new LedgerProperties.Mdms("/m", "", 1), "/a"))
                 .hasMessageContaining("MDMS_TENANT_ID");
     }
+
+    @Test
+    void theKubeSettingsAreCheckedOnlyWhenAContextIsSet() {
+        assertThat(new LedgerProperties.Kube("", "Not A Namespace").enabled()).isFalse();
+        assertThat(props("https://unified-dev.digit.org", "/m").kube().enabled()).isFalse();
+
+        LedgerProperties.Kube kube = new LedgerProperties.Kube(" unified-dev-read ", " egov ");
+        assertThat(kube.enabled()).isTrue();
+        assertThat(kube.context()).isEqualTo("unified-dev-read");
+        assertThat(kube.namespace()).isEqualTo("egov");
+
+        assertThatThrownBy(() -> new LedgerProperties.Kube("unified-dev", "Egov; rm"))
+                .hasMessageContaining("MDMS_NAMESPACE");
+    }
 }

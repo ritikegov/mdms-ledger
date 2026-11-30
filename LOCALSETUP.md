@@ -93,6 +93,10 @@ Edit `.env` for the cluster you work on. Example for dev:
 BASE_URL=https://unified-dev.digit.org        # the cluster's domain
 MDMS_CONTEXT_PATH=/mdms-v2                    # differs per cluster
 MDMS_TENANT_ID=dev                            # state-level tenant you log in to
+
+# Optional: publish through a kubectl port-forward to mdms-v2 (see the README)
+KUBE_CONTEXT=unified-dev-read                 # from `kubectl config get-contexts`
+MDMS_NAMESPACE=egov                           # namespace of the mdms-v2 service
 ```
 
 `.env` is gitignored. Never commit it.
@@ -121,7 +125,10 @@ To stop the tool, run `docker compose down`. To update it, run `git pull`, then 
 | **Your DIGIT role is not allowed to do this** | Your roles lack that action (e.g. `_update/<schemaCode>` or audit search). Ask a DIGIT admin to grant it. |
 | **MDMS not reachable** | Check `BASE_URL` and `MDMS_CONTEXT_PATH` in `.env`, and that the cluster is up. |
 | `permission denied … docker.sock` (Linux) | Log out and back in after being added to the `docker` group, or run `newgrp docker`. |
-| History tab: **History is not available** | The cluster's mdms-v2 has no `/v2/_history` yet, or audit-service is not recording MDMS changes. Editing and publishing still work. |
+| History tab: **History is not available** | The cluster has no audit-service at `AUDIT_CONTEXT_PATH` (default `/audit-service`), your role may not call `/log/v1/_search`, or audit-service is not recording MDMS changes. Editing and publishing still work. |
 | Port 8085 is busy | Set `LEDGER_PORT=<free port>` in `.env`. |
+| **Writes port-forward down**: `stat /tmp/kube/config: no such file` | The tool reads `~/.kube/config`. Make sure your kubeconfig is there, then `docker compose up -d`. |
+| **Writes port-forward down**: `context ... does not exist` or `forbidden` | Check `KUBE_CONTEXT` with `kubectl config get-contexts`, and that it may port-forward in `MDMS_NAMESPACE`. |
+| **not the MDMS behind ...** when publishing | `KUBE_CONTEXT` or `MDMS_NAMESPACE` points at another cluster or namespace. Nothing was written. |
 
 macOS support (`docker-compose.mac.yml`) has not been tested on a Mac yet. Please report anything that doesn't work.

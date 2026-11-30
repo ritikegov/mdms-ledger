@@ -24,3 +24,8 @@ ledger:
     context-path: ${MDMS_CONTEXT_PATH:/mdms-v2}
     tenant-id: ${MDMS_TENANT_ID:}
     page-size: ${MDMS_PAGE_SIZE:500}
+  # Set KUBE_CONTEXT to send MDMS creates and updates to the mdms-v2 service through a
+  # kubectl port-forward instead of the gateway. Empty: everything goes through the gateway.
+  kube:
+    context: ${KUBE_CONTEXT:}
+    namespace: ${MDMS_NAMESPACE:egov}

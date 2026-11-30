@@ -17,6 +17,17 @@ export interface Status {
   user: User | null;
   /** Why the last session ended (e.g. it expired), when no one is logged in. */
   sessionEnded?: string | null;
+  /** Where creates and updates go: through the gateway, or a kubectl port-forward to mdms-v2. */
+  writes?: Writes;
+}
+
+export interface Writes {
+  state: 'GATEWAY' | 'OFF' | 'STARTING' | 'UP' | 'DOWN';
+  context?: string;
+  namespace?: string;
+  service?: string;
+  localPort?: number | null;
+  error?: string | null;
 }
 
 export interface User {

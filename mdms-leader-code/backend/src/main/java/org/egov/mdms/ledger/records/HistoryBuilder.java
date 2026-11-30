@@ -39,8 +39,9 @@ class HistoryBuilder {
         boolean baselineMissing = !truncated
                 && logs.stream().noneMatch(log -> CREATE_OPERATIONS.contains(log.path("operationType").asText()));
 
-        // The live record is shown only when it holds a value no audit log carries.
-        if (baselineMissing && liveIsNewer(record, entries)) {
+        // The live record is shown only when it holds a value no audit log carries: it predates
+        // the audit logs, or its latest change has not reached audit-service yet.
+        if (liveIsNewer(record, entries)) {
             entries.add(0, currentSnapshot(record));
             if (entries.size() > maxVersions) {
                 entries.remove(entries.size() - 1);

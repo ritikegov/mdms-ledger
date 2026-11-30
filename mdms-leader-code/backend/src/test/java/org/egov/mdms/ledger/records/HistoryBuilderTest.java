@@ -68,4 +68,20 @@ class HistoryBuilderTest {
         assertThat(view.baselineMissing()).isFalse();
         assertThat(view.entries()).extracting(RecordService.HistoryEntry::id).containsExactly("c", "b");
     }
+
+    @Test
+    void aChangeNotYetInAuditIsShownEvenWhenTheCreateIsThere() {
+        RecordService.HistoryView view = builder.build(RECORD, List.of(log("a", "CREATE", 100, "alice", "{\"v\":1}", true)), 10);
+
+        assertThat(view.baselineMissing()).isFalse();
+        assertThat(view.entries()).extracting(RecordService.HistoryEntry::operation).containsExactly("CURRENT_SNAPSHOT", "CREATE");
+    }
+
+    @Test
+    void theLiveValueIsNotRepeatedWhenTheNewestLogHasIt() {
+        RecordService.HistoryView view = builder.build(RECORD, List.of(
+                log("a", "CREATE", 100, "alice", "{\"v\":1}", true), log("c", "UPDATE", 300, "carol", "{\"v\":3}", true)), 10);
+
+        assertThat(view.entries()).extracting(RecordService.HistoryEntry::id).containsExactly("c", "a");
+    }
 }

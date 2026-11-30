@@ -16,10 +16,20 @@ COPY backend/src ./src
 COPY --from=ui /ui/dist ./src/main/resources/static
 RUN mvn -q -B -DskipTests package
 
+# kubectl, for the optional port-forward to mdms-v2 (KUBE_CONTEXT in .env). Checksum-verified.
+FROM maven:3.9.9-eclipse-temurin-17 AS kubectl
+ARG KUBECTL_VERSION=v1.35.0
+ARG TARGETARCH=amd64
+RUN curl -fsSLo /kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${TARGETARCH}/kubectl" \
+ && echo "$(curl -fsSL "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${TARGETARCH}/kubectl.sha256")  /kubectl" | sha256sum -c - \
+ && chmod 0755 /kubectl
+
 FROM eclipse-temurin:17-jre-jammy
 RUN useradd --create-home --uid 1000 app
+COPY --from=kubectl /kubectl /usr/local/bin/kubectl
 COPY --from=api /src/target/mdms-ledger.jar /opt/ledger/app.jar
-USER app
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/ledger-entrypoint
 WORKDIR /home/app
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/opt/ledger/app.jar"]
+# Runs as root only to copy the kubeconfig, then as `app` (see entrypoint.sh).
+ENTRYPOINT ["/usr/local/bin/ledger-entrypoint"]
